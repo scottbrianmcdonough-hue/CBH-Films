@@ -61,19 +61,20 @@ const rand = (seed: number) => {
 /* Timing (frames at 30fps), on the track's beat (120 BPM, 15 frames), counted back from END: the end card lands on the
    track's last hit */
 export const BEAT = 15;
-export const END = 765;
+export const END = 690; // the Revanista stretch 2.5s shorter (feedback, 29 Nov: "trim the dead time"): everything before it moved 5 beats on
 const beat = (n: number) => END - n * BEAT;
 export const T = {
-  HOOK1: beat(51), // "December's busy." over December filling up (in from the first frame: LinkedIn previews it)
-  DEC: [-36, beat(46)] as [number, number], // December's dates fill in, a few already booked on frame one
-  FLIP: beat(44), // the page turns to January
-  HOOK2: beat(43), // "January's quieter.", held 3s on the empty month (Scott: "I didn't get to January's quieter, I was
+  HOOK1: beat(46), // "December's busy." over December filling up (in from the first frame: LinkedIn previews it)
+  DEC: [-36, beat(41)] as [number, number], // December's dates fill in, a few already booked on frame one
+  FLIP: beat(39), // the page turns to January
+  HOOK2: beat(38), // "January's quieter.", held 3s on the empty month (Scott: "I didn't get to January's quieter, I was
   // busy looking at the calendar")
-  HOOK3: beat(37), // "We set the right price for every night." (what revenue management is, in one line)
-  JAN: [beat(36), beat(29)] as [number, number], // January's dates tick off as the line lands, over 3.5s (Scott: "too fast")
-  HOOK_OUT: beat(27),
-  DEVICES: beat(26), // Revanista as GN shows it
-  FEATURES: [beat(22), beat(18), beat(14)], // three points, in plain words, 2 seconds apart, each its own beat
+  HOOK3: beat(32), // "We set the right price for every night." (what revenue management is, in one line)
+  JAN: [beat(31), beat(24)] as [number, number], // January's dates tick off as the line lands, over 3.5s (Scott: "too fast"),
+  // staggered and not every day (JAN_AT)
+  HOOK_OUT: beat(22),
+  DEVICES: beat(21), // Revanista as GN shows it
+  FEATURES: [beat(18), beat(15), beat(12)], // three points, in plain words, 1.5 seconds apart (was 2: tightened, 29 Nov)
   CLEAR: beat(9), // the studio clears to white
   A1: beat(8), // "You look after Christmas."
   A2: beat(6), // "We'll get January ready."
@@ -85,8 +86,8 @@ export const GN_REVENUE_FRAMES = T.END + 150; // the end card held ~4s (Scott: "
 /* What the service gives a hotel, from GN's Revenue Management page */
 const FEATURES = [
   "Your own revenue manager",
-  "Prices set up to two years ahead",
-  "We watch what competitors charge",
+  "Rates set two years ahead",
+  "We watch competitors' prices",
 ];
 
 /* Layouts */
@@ -184,7 +185,7 @@ const Hotels: React.FC<{ f: number; L: Layout; wide: boolean }> = ({ f, L, wide 
 };
 
 /* A simple wall calendar, dates only (Scott: "add the calendar bit in the first part"; no rates, nothing invented):
-   December fills up busy, the page turns, and January's dates tick off one after another */
+   December fills up busy, the page turns, and January's dates are set, staggered (JAN_AT) */
 const MONTHS = { dec: { name: "December 2026", offset: 1 }, jan: { name: "January 2027", offset: 4 } };
 const SCATTER = (() => {
   const o = Array.from({ length: 31 }, (_, i) => i);
@@ -194,6 +195,27 @@ const SCATTER = (() => {
   }
   const at: number[] = [];
   o.forEach((d, k) => (at[d] = k));
+  return at;
+})();
+
+/* January doesn't tick off 1 to 31 in a row (feedback, 29 Nov: it read as ticking into the future all at once): the dates
+   are set in a staggered order, the early weeks and the weekends first, and a few midweek nights late in the month are
+   still open when the line leaves. The sound script mirrors this order. */
+const JAN_OPEN = [19, 20, 26, 27, 28];
+const NEVER = 1e9;
+const JAN_AT = (() => {
+  const off = MONTHS.jan.offset; // January 2027 starts on a Friday
+  const days = Array.from({ length: 31 }, (_, d) => d).filter((d) => !JAN_OPEN.includes(d + 1));
+  const key = (d: number) => Math.floor((d + off) / 7) + rand(d + 101) * 1.4 - ((d + off) % 7 >= 4 ? 1 : 0);
+  const order = [...days].sort((a, b) => key(a) - key(b));
+  const gaps = order.map((_, k) => 0.4 + rand(k + 201));
+  const total = gaps.reduce((a, g) => a + g, 0);
+  const at: number[] = Array(31).fill(NEVER);
+  let cum = 0;
+  order.forEach((d, k) => {
+    at[d] = T.JAN[0] + (cum / total) * (T.JAN[1] - T.JAN[0]);
+    cum += gaps[k];
+  });
   return at;
 })();
 
@@ -215,7 +237,7 @@ const Month: React.FC<{ f: number; m: "dec" | "jan"; c: Layout["cal"] }> = ({ f,
           <div key={`e${i}`} />
         ))}
         {Array.from({ length: 31 }, (_, d) => {
-          const at = m === "dec" ? T.DEC[0] + (SCATTER[d] / 30) * (T.DEC[1] - T.DEC[0]) : T.JAN[0] + (d / 30) * (T.JAN[1] - T.JAN[0]);
+          const at = m === "dec" ? T.DEC[0] + (SCATTER[d] / 30) * (T.DEC[1] - T.DEC[0]) : JAN_AT[d];
           const p = ramp(f, at, 8);
           const filled = p > 0.5;
           return (

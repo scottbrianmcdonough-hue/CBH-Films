@@ -120,10 +120,17 @@ k = np.clip(t / 0.42, 0, 1)
 swish = (lo * (1 - k) + hi * k * 0.6) * env
 place(swish / np.max(np.abs(swish)) * 0.12, FLIP)
 
-# January ticking off: light pencil ticks, rising a touch through the month
-for d in range(31):
-    at = JAN[0] + d / 30 * (JAN[1] - JAN[0]) + 4
-    place(tick(2200 + d * 12, 0.03, 0.0012), at)
+# January being set: light pencil ticks in the picture's staggered order (JAN_AT in GNRevenue.tsx), a few nights left open
+JAN_OPEN = [19, 20, 26, 27, 28]
+JAN_OFF = 4  # January 2027 starts on a Friday
+days = [d for d in range(31) if d + 1 not in JAN_OPEN]
+jan_order = sorted(days, key=lambda d: (d + JAN_OFF) // 7 + jsrand(d + 101) * 1.4 - (1 if (d + JAN_OFF) % 7 >= 4 else 0))
+gaps = [0.4 + jsrand(k + 201) for k in range(len(jan_order))]
+cum = 0
+for k, d in enumerate(jan_order):
+    at = JAN[0] + cum / sum(gaps) * (JAN[1] - JAN[0]) + 4
+    place(tick(2200 + k * 14, 0.03, 0.0012), at)
+    cum += gaps[k]
 
 # each point of the service: a soft tap as its tick draws
 for k2, at in enumerate(FEATURES):
