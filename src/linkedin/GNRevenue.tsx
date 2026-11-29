@@ -86,7 +86,7 @@ export const GN_REVENUE_FRAMES = T.END + 150; // the end card held ~4s (Scott: "
 const FEATURES = [
   "Your own revenue manager",
   "Prices set up to two years ahead",
-  "We check what nearby hotels charge",
+  "We watch what competitors charge",
 ];
 
 /* Layouts */
