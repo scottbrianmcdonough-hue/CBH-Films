@@ -158,11 +158,11 @@ tips = [
 tip_html = "".join(f'<li class="tip">{icon(i)}<span>{t}</span></li>' for i, t in tips)
 
 # ------------------------------------------------------------------ more itineraries / more inspiration
-# every tile has a photo (Scott, 28 Nov); Cotswolds reuses one already on this page until its destination photo comes in
+# every tile has a photo (Scott, 28 Nov); the Cotswolds tile is the village aerial Scott sent (30 Nov)
 
 itin_tiles = (
     f'<a class="tile" href="#" style="background-image:url({img("hebden-bridge-canal")})"><span>Yorkshire itineraries<small>Coming soon</small></span></a>'
-    f'<a class="tile" href="#" style="background-image:url({img("wild-boar-exterior")})"><span>Cotswolds itineraries<small>Coming soon</small></span></a>'
+    f'<a class="tile" href="#" style="background-image:url({img("cotswolds-village-aerial")})"><span>Cotswolds itineraries<small>Coming soon</small></span></a>'
     f'<a class="tile" href="#" style="background-image:url({img("destination-edinburgh-scotland")})"><span>Scotland itineraries<small>Coming soon</small></span></a>'
 )
 insp_tiles = (

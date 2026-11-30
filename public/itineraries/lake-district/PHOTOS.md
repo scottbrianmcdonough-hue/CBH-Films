@@ -25,7 +25,7 @@ Source is the original file on classicbritishhotels.com (files were renamed for 
 | low-wood-bay-restaurant.jpg | 2 nights, Day 1 | https://classicbritishhotels.com/wp-content/uploads/2026/03/low-wood-bay-resort-windermere-windermere-restaurant-002_web.jpg |
 | low-wood-bay-lime-room-lake-view-bath.jpg | Gallery (the big photo) | https://classicbritishhotels.com/wp-content/uploads/2026/03/low-wood-bay-resort-windermere-lime-room-lake-view-feature-bath-002_web.jpg |
 | low-wood-bay-blue-smoke-restaurant.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/02/low-wood-bay-resort-windermere-blue-smoke-restaurant-002_web.jpg |
-| wild-boar-exterior.jpg | About, hotel thumbnail; Where to stay, Wild Boar Estate card; More itineraries, Cotswolds itineraries tile (stand in) | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-exterior-001_web.jpg |
+| wild-boar-exterior.jpg | About, hotel thumbnail; Where to stay, Wild Boar Estate card | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-exterior-001_web.jpg |
 | wild-boar-smokehouse.jpg | 2 nights, Day 1 | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-smokehouse-001_web.jpg |
 | wild-boar-dining.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-dining-004_web.jpg |
 | wild-boar-local-ales.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-local-ales-001_web.jpg |
@@ -36,6 +36,7 @@ Source is the original file on classicbritishhotels.com (files were renamed for 
 | castle-inn-four-poster-room.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/08/lake-district-castle-inn-hotel-keswick-four-poster-room-001_web.jpg |
 | destination-edinburgh-scotland.jpg | More itineraries, Scotland itineraries tile | https://classicbritishhotels.com/wp-content/uploads/2026/06/destination-edinburgh-scotland-002_web.jpg |
 | dalmahoy-golf-course.jpg | More inspiration, Golf breaks tile | A frame of the course from the terrace at Dalmahoy Hotel & Country Club (`public/hotels/dalmahoy/course-view.mp4`, 2s), cropped landscape |
+| cotswolds-village-aerial.jpg | More itineraries, Cotswolds itineraries tile | From Scott, 30 Nov: a Cotswold village from the air (it looks like Painswick); source and licence to confirm |
 | hebden-bridge-canal.jpg | More itineraries, Yorkshire itineraries tile | https://classicbritishhotels.com/wp-content/uploads/2026/04/destination-hebden-bridge-yorkshire-001_web.jpg |
 
 Only photos that are on the page are listed (round 2, 27 Nov: Bridge House, Dove Cottage, Castlerigg, the Low Wood Bay jetty and spa view and the Wild Boar tarn came off the page with Lee's "fewer images" note; their sources are in this file's git history).
