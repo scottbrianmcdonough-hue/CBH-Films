@@ -207,6 +207,26 @@ export const saturdayStory: PovSpec = {
   label: false, music: RICH_ENOUGH,
 };
 
+// festive TikTok for 2 Dec (Scott: "lights on"): six glowing shots, a loop of four bars of Christmas Jazz (Tunetank, the
+// festive reel's track) from its 14.12s downbeat, the brightest (Ramside's tree) first
+const KF = "hotels/the-kingfisher/festive";
+export const lightsOn: PovSpec = {
+  hook: ["the lights", "are on"],
+  place: "", name: "",
+  shots: [
+    { clip: "campaigns/festive/footage/ramside-tree", beats: 2 },
+    { clip: "campaigns/festive/footage/treehouse-canopy", beats: 2 },
+    { clip: `${KF}/tree`, beats: 2 },
+    { clip: `${KF}/fire`, beats: 2 },
+    { clip: "hotels/hogarths-stone-manor/lounge-tree", beats: 2 },
+    { clip: `${KF}/garland-30`, beats: 6, from: 90 },
+  ],
+  hookBeats: 4,
+  question: ["who's coming", "for Christmas?"],
+  label: false, loop: true,
+  music: { src: "campaigns/festive/christmas-jazz.mp3", from: 14.12, bpm: 86 },
+};
+
 // Waterton as a loop: four bars of Rich Enough from its drop (64 beats of 16 frames = 8.5s), the bedroom cutting back to
 // the aerial on the downbeat
 export const watertonLoop: PovSpec = {

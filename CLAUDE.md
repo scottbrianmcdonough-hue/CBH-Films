@@ -1524,3 +1524,6 @@ with no history and no renders:
   `GNContactCentre.tsx`, posts in `out/gn/`): Revenue Management video Mon 30 Nov; "5 ways to fill your hotel in January"
   carousel Thu 3 Dec (`gn-fill-january`, 7 stills -> PDF; rendered here 30 Nov from a worktree of that branch into
   `out/gn/fill-january/`); a Google listing checks carousel (`gn-website-tips`, set "google") also written there.
+- `lights-on-tiktok` (`lightsOn` in `cuts/PovShort.tsx`, 11.2s, loop; Scott, 30 Nov, festive TikTok for Wed 2 Dec): Ramside's
+  tree, the treehouse canopy lights, the Kingfisher's tree and fire, Hogarths' lounge tree, the Kingfisher's garland and
+  hearth held; "the lights / are on", "who's coming / for Christmas?"; four bars of Christmas Jazz (86 BPM from 14.12s).
