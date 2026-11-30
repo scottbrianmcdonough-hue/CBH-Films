@@ -1520,3 +1520,7 @@ with no history and no renders:
   dusk (no snow: Scott), Low Wood Bay misty lake and candles, Rutland candlelit bath; "saturday, / sorted", "what are you / up to today?".
 - TikTok captions have no scrim (Scott, 28 Nov: "don't like the smudgy scrim"): cream Cormorant in the lower third with a
   tight dark edge round each letter (`textShadow` only). `saturday-instagram-story-silent.mp4` is the Story's Instagram copy.
+- Great National, latest (built in another session, branch `claude/keen-galileo-k6vhv3`: `GNRevenue.tsx`, `GNWebsiteTips.tsx`,
+  `GNContactCentre.tsx`, posts in `out/gn/`): Revenue Management video Mon 30 Nov; "5 ways to fill your hotel in January"
+  carousel Thu 3 Dec (`gn-fill-january`, 7 stills -> PDF; rendered here 30 Nov from a worktree of that branch into
+  `out/gn/fill-january/`); a Google listing checks carousel (`gn-website-tips`, set "google") also written there.
