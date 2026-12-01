@@ -56,7 +56,7 @@ SECTIONS = [  # first selector of each group -> its heading
     (".attractions", "Top attractions"), (".attr", "Top attractions"), (".tip", "Top tips"),
     (".stop", "Itineraries: stops"), (".when", "Itineraries: stops"), (".fit", "Itineraries"),
     (".localtip", "Itineraries: stops"), (".route", "Itineraries: day route maps"), (".routemap", "Itineraries: day route maps"), (".leg", "Itineraries: travel between stops"), (".compare", "Where to stay: comparison table"), (".strip", "Photo strips"), ("figure", "Photo strips"),
-    (".map", "Map"), (".mapwrap", "Map"), (".maptabs", "Map"), (".maplegend", "Map"), (".key", "Map"),
+    (".map", "Map"), (".mapwrap", "Map"), (".livemap", "Map"), (".maptabs", "Map"), (".maplegend", "Map"), (".key", "Map"),
     (".tag", "Itineraries: time of day"), ("#rain", "Rainy day"), (".cards", "Where to stay"), (".card", "Where to stay"),
     (".tips", "Top tips"), (".gallery", "Gallery"), ("details", "FAQs"), (".faq", "FAQs"),
     (".tiles", "More inspiration"), (".tile", "More inspiration"), ("footer", "Footer"), ("@media", "Phones and tablets"),
@@ -82,7 +82,7 @@ def fmt_css(css):
                 depth += {"{": 1, "}": -1}.get(css[k], 0)
                 k += 1
             inner = fmt_css(css[j + 1:k - 1])
-            media = ("Print: the route maps become their links" if "print" in sel
+            media = ("Print: the live maps become their links" if "print" in sel
                      else "Map: phones and tablets" if ".mapwrap" in css[j:k] else "Phones and tablets")
             out.append(f"\n/* {media} */\n{sel} {{\n" + "".join("  " + l + "\n" if l else "\n" for l in inner.strip("\n").split("\n")) + "}\n")
             i = k
@@ -111,6 +111,8 @@ NAMES = {
     "#585858": "--text-soft", "#9a9a9a": "--text-faint", "#8a8a8a": "--placeholder", "#bdbdbd": "--footer-text",
     "#1d1d1b": "--ink-soft", "#2b2b28": "--charcoal", "#fff": "--white",
     "#fbf6ea": "--banner-bg", "#7a6630": "--banner-text", "#f0efed": "--search-bg", "#f3f1ed": "--chip-bg",
+    "#e9eee4": "--map-bg",  # behind the live maps while they load
+    "#a52714": "--hotel-pin",  # the hotels' dark red pins on the My Map
 }
 root_end = css.index("}", css.index(":root"))
 head, body = css[:root_end], css[root_end:]

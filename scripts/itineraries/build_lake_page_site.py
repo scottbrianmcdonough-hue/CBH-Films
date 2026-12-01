@@ -311,7 +311,7 @@ section.itin{{padding:80px 0 20px}}section.itin .head{{text-align:center;max-wid
 .day.flip .daylist{{order:2}}.day.flip .dayimgs{{order:1}}
 .dayimgs{{display:grid;gap:18px;padding-top:26px}}
 .route{{margin-top:40px}}.routemap{{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#e9eee4}}.routemap iframe{{width:100%;height:100%;border:0;display:block}}
-@media print{{.routemap{{display:none}}.route{{margin-top:24px}}}}
+@media print{{.routemap,.livemap{{display:none}}.route{{margin-top:24px}}#map .mapwrap{{grid-template-columns:1fr}}}}
 .group{{margin:22px 0 6px}}
 .tag{{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:0;text-transform:uppercase;margin-bottom:4px}}
 .stop{{padding:12px 0 14px;border-top:1px solid var(--line)}}.stop p{{margin:6px 0 0;color:#585858}}
@@ -375,7 +375,7 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <div class="split" id="rain"><div class="strip">{fig("castle-inn-indoor-pool", "Rain outside, warm water in", "", "The indoor pool at Lake District Castle Inn Hotel &amp; Spa")}{fig("castle-inn-spa-relaxation", "Somewhere to wait out a downpour", "", "The spa relaxation room at Lake District Castle Inn Hotel &amp; Spa")}</div>
 <div><div class="eyebrow">If it rains</div><h2>Rainy day alternative</h2><p>If it rains, there's plenty to do indoors. Spend the afternoon in the thermal spa at Low Wood Bay, or the indoor pool and steam room at Lake District Castle Inn Hotel &amp; Spa. Explore the boats at Windermere Jetty Museum in Bowness, or Beatrix Potter's Hill Top near Hawkshead (open seasonally: check dates with the National Trust, and book ahead if you're arriving by car).</p></div></div>
 <section class="block" id="attractions"><div class="center"><div class="eyebrow">What to see</div><h2>Top attractions</h2></div><div class="attractions">{attr_html}</div></section>
-<section class="block center" id="map"><div class="eyebrow">The route</div><h2>Map</h2><div class="mapwrap">{lake_map.svg()}{lake_map.legend()}</div></section>
+<section class="block center" id="map"><div class="eyebrow">The route</div><h2>Map</h2><div class="mapwrap">{lake_map.live()}{lake_map.legend()}</div></section>
 <section class="block" id="stay"><div class="center"><div class="eyebrow">Where to stay</div><h2>Our hotels in the Lake District</h2></div>{compare_html}<div class="cards">{cards}</div></section>
 <section class="block tips" id="tips"><div class="center"><div class="eyebrow">Good to know</div><h2>Top tips</h2></div><ul>{tip_html}</ul></section>
 <section class="block"><div class="center"><div class="eyebrow">Gallery</div><h2>The Lakes, our way</h2></div><div class="gallery"><img class="big" src="{img("low-wood-bay-lime-room-lake-view-bath")}" alt="A lake view room with a feature bath at Low Wood Bay Resort &amp; Spa"><img src="{img("low-wood-bay-blue-smoke-restaurant")}" alt="Blue Smoke on the Bay at Low Wood Bay Resort &amp; Spa"><img src="{img("wild-boar-dining")}" alt="Dining at Wild Boar Estate"><img src="{img("wild-boar-local-ales")}" alt="Local ales at Wild Boar Estate"><img src="{img("castle-inn-four-poster-room")}" alt="A canopied bedroom at Lake District Castle Inn Hotel &amp; Spa"></div></section>
