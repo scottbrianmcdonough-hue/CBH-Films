@@ -103,7 +103,7 @@ one_night = (
         + fig("low-wood-bay-infinity-pool", "Lengths with a lake view at Low Wood Bay", "", "The infinity pool at Low Wood Bay Resort &amp; Spa")),
     day("one-day2", 2, "Before you head home",
         group("Morning", stop("10:00am", "Allow half a day", "Grasmere",
-              "After breakfast, drive north to Grasmere, the village where William Wordsworth lived and wrote. Dove Cottage, his home from 1799 to 1808, shows how simply he lived, and the Wordsworth Museum sits next door. Pick up some Grasmere Gingerbread before you leave.",
+              "After breakfast, drive north to Grasmere, the village where William Wordsworth lived and wrote. Dove Cottage, his home from 1799 to 1808, is largely unchanged since his day, and the Wordsworth Museum sits next door. Pick up some Grasmere Gingerbread before you leave.",
               "Dove Cottage is open Tuesday to Saturday, 10am to 4pm (daily in July and August), with visits by timed ticket, so book ahead. On a Sunday or Monday, walk round the village and the lake instead.")),
         fig("grasmere-lake-and-village", "Grasmere, Wordsworth's home village", "Photo: Peter S, CC BY-SA 2.0", "Grasmere, its lake and village from above"),
         flip=True),
@@ -112,7 +112,7 @@ one_night = (
 two_nights = (
     # Day 1 is its own day, not the one night plan again (Scott, 1 Dec: "I don't want any questions")
     day("two-day1", 1, "Hawkshead and Beatrix Potter",
-        group("Morning", stop("10:00am", "Allow 1 to 2 hours", "Hill Top",
+        group("Morning", stop("10:00am", "Allow 1 to 1½ hours", "Hill Top",
               "Beatrix Potter's farmhouse in Near Sawrey, full of her own furniture and belongings, with the cottage garden that appears in her books. It's about 20 minutes' drive from Low Wood Bay Resort &amp; Spa, and from Wild Boar Estate about 20 minutes with the Windermere car ferry or 40 minutes by road round the lake.",
               "Hill Top opens seasonally, so check dates with the National Trust. If you're arriving by car, book a timed ticket ahead, members too, and arrive at your time: the car park is small."))
         + leg("To Hawkshead: about 2 miles, a few minutes' drive")
@@ -367,7 +367,7 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <div class="jump"><a class="pill outline" href="#one">1 night</a><a class="pill outline" href="#two">2 nights</a><a class="pill outline" href="#rain">Rainy day</a><a class="pill outline" href="#attractions">Attractions</a><a class="pill outline" href="#map">Map</a><a class="pill outline" href="#stay">Where to stay</a><a class="pill outline" href="#tips">Top tips</a><a class="pill outline" href="#faqs">FAQs</a></div></div>
 <section class="about" id="about"><h2>About the Lake District</h2>
 <p>The Lake District is a UNESCO World Heritage Site, with Windermere, England's largest natural lake, at its heart, and three of our hotels to explore it from.</p>
-<p>In spring there are the daffodils that William Wordsworth (the poet behind “I Wandered Lonely as a Cloud”) wrote about, and in autumn the fells turn copper. Winter is quieter, with emptier paths and, often, snow on the high fells. Windermere has its own station, linked to the West Coast Main Line at Oxenholme, and the M6 runs past Kendal and Penrith, on the park's eastern side.</p>
+<p>In spring there are the daffodils that William Wordsworth (the poet behind “I Wandered Lonely as a Cloud”) wrote about, and in autumn the bracken on the fells turns russet. Winter is quieter, with emptier paths and, often, snow on the high fells. Windermere has its own station, linked to the West Coast Main Line at Oxenholme, and the M6 runs past Kendal and Penrith, on the park's eastern side.</p>
 <dl class="quick"><dt>Best for</dt><dd>Walkers, couples, spa lovers, foodies</dd><dt>Ideal stay</dt><dd>1 to 2 nights</dd><dt>Covers</dt><dd>Windermere, Bowness, Ambleside, Grasmere, Keswick, Derwentwater, Bassenthwaite Lake</dd><dt>Highlights</dt><dd>Orrest Head, Windermere Lake Cruises, Dove Cottage, Castlerigg Stone Circle, Catbells</dd></dl>
 <div class="thumbs">{thumbs}</div></section>
 <section class="itin" id="one"><div class="head"><div class="eyebrow">Itinerary</div><h2>One night in the Lake District</h2><p>A night by Windermere: a walk and a lake cruise, then the evening at a lakeside spa or a traditional inn.</p><p class="fit">Best for couples and spa lovers. Short on time? Keep Orrest Head and the lake cruise.</p></div>{"".join(one_night)}<div class="cta"><a class="pill" href="#stay">Choose your hotel</a></div></section>
