@@ -54,10 +54,32 @@ def group(label, stops):
     return f'<div class="group"><div class="tag">{label}</div>{stops}</div>'
 
 
+# each day's driving route on the two night plan: Google's own embeds (Share > Embed a map, no API key) and the same
+# route as a link for the Word doc, PDFs and print (Scott, 1 Dec)
+ROUTES = {
+    "two-day1": ("Day 1 route: Hill Top, Hawkshead and Tarn Hows",
+                 "https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d37188.50549280528!2d-3.0454353302494908!3d54.36967488634996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e6!4m5!1s0x487c959e363f861d%3A0xc8b6ce5d4a11f964!2sNational%20Trust%20-%20Hill%20Top%2C%20Near%20Sawrey%2C%20Ambleside%20LA22%200LF!3m2!1d54.3517192!2d-2.9694784!4m5!1s0x487cbfcfd8b14747%3A0x4e4bff5c1a18aab0!2sHawkshead%2C%20Ambleside!3m2!1d54.375776099999996!2d-2.9994256999999998!4m5!1s0x487cbf0014865e9d%3A0x8a12d4e8b95ee18e!2sTarn%20Hows%20Car%20Park%2C%209XP6%2BMG%2C%20Ambleside%20LA21%208AG!3m2!1d54.386717499999996!2d-3.0386273!5e0!3m2!1sen!2suk!4v1796144729098!5m2!1sen!2suk",
+                 "https://www.google.com/maps/dir/?api=1&origin=Hill%20Top%2C%20Near%20Sawrey%2C%20Ambleside%20LA22%200LF&destination=Tarn%20Hows%20Car%20Park%2C%20Ambleside%20LA21%208AG&travelmode=driving&waypoints=Hawkshead%2C%20Ambleside"),
+    "two-day2": ("Day 2 route: Grasmere, Keswick, Castlerigg and Lake District Castle Inn Hotel &amp; Spa",
+                 "https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d148022.22664648533!2d-3.2846149482739557!3d54.57144304213891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e6!4m5!1s0x487cc194a9ef34f9%3A0x3d8ffdec8fb1681a!2sGrasmere%2C%20Ambleside!3m2!1d54.459734!2d-3.0243919!4m5!1s0x487cc2477a050ef9%3A0xc5fde4338572418d!2sKeswick!3m2!1d54.601276!2d-3.134706!4m5!1s0x487cdc966add2a85%3A0x3320a7342b26eeea!2sCastlerigg%20Stone%20Circle%2C%20Castle%20Ln%2C%20Keswick%20CA12%204RN!3m2!1d54.602824!2d-3.0984019999999997!4m5!1s0x487cd9bc81b7bab1%3A0xcd39510028eb1f51!2sLake%20District%20Castle%20Inn%20Hotel%20%26%20Spa%2C%20Bassenthwaite%2C%20Keswick%20CA12%204RG!3m2!1d54.6833992!2d-3.2192616!5e0!3m2!1sen!2suk!4v1796144758064!5m2!1sen!2suk",
+                 "https://www.google.com/maps/dir/?api=1&origin=Grasmere%2C%20Ambleside&destination=Lake%20District%20Castle%20Inn%20Hotel%20%26%20Spa%2C%20Bassenthwaite%2C%20Keswick%20CA12%204RG&travelmode=driving&waypoints=Keswick%7CCastlerigg%20Stone%20Circle%2C%20Castle%20Ln%2C%20Keswick%20CA12%204RN"),
+}
+
+
+def route(anchor):
+    # a live Google map of the day's drive, full width under the day, rounded like the photos, loaded only when scrolled to
+    if anchor not in ROUTES:
+        return ""
+    cap, embed, link = ROUTES[anchor]
+    return (f'<figure class="route"><div class="routemap"><iframe src="{embed}" title="{cap}" loading="lazy" '
+            f'referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'
+            f'<figcaption>{cap} · <a href="{link.replace("&", "&amp;")}" target="_blank" rel="noopener">View the route on Google Maps</a></figcaption></figure>')
+
+
 def day(anchor, n, title, groups, figs, flip=False):
     return (f'<div class="day{" flip" if flip else ""}" id="{anchor}">'
             f'<div class="dayhead"><span class="dayno">Day {n}</span><span class="daytitle">{title}</span></div>'
-            f'<div class="daybody"><div class="daylist">{groups}</div><div class="dayimgs">{figs}</div></div></div>')
+            f'<div class="daybody"><div class="daylist">{groups}</div><div class="dayimgs">{figs}</div></div>{route(anchor)}</div>')
 
 
 one_night = (
@@ -288,6 +310,8 @@ section.itin{{padding:80px 0 20px}}section.itin .head{{text-align:center;max-wid
 .daybody{{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}}
 .day.flip .daylist{{order:2}}.day.flip .dayimgs{{order:1}}
 .dayimgs{{display:grid;gap:18px;padding-top:26px}}
+.route{{margin-top:40px}}.routemap{{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#e9eee4}}.routemap iframe{{width:100%;height:100%;border:0;display:block}}
+@media print{{.routemap{{display:none}}.route{{margin-top:24px}}}}
 .group{{margin:22px 0 6px}}
 .tag{{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:0;text-transform:uppercase;margin-bottom:4px}}
 .stop{{padding:12px 0 14px;border-top:1px solid var(--line)}}.stop p{{margin:6px 0 0;color:#585858}}

@@ -55,7 +55,7 @@ SECTIONS = [  # first selector of each group -> its heading
     (".day", "Itineraries"), (".dayhead", "Itineraries"), (".group", "Itineraries: time of day"), 
     (".attractions", "Top attractions"), (".attr", "Top attractions"), (".tip", "Top tips"),
     (".stop", "Itineraries: stops"), (".when", "Itineraries: stops"), (".fit", "Itineraries"),
-    (".localtip", "Itineraries: stops"), (".leg", "Itineraries: travel between stops"), (".compare", "Where to stay: comparison table"), (".strip", "Photo strips"), ("figure", "Photo strips"),
+    (".localtip", "Itineraries: stops"), (".route", "Itineraries: day route maps"), (".routemap", "Itineraries: day route maps"), (".leg", "Itineraries: travel between stops"), (".compare", "Where to stay: comparison table"), (".strip", "Photo strips"), ("figure", "Photo strips"),
     (".map", "Map"), (".mapwrap", "Map"), (".maptabs", "Map"), (".maplegend", "Map"), (".key", "Map"),
     (".tag", "Itineraries: time of day"), ("#rain", "Rainy day"), (".cards", "Where to stay"), (".card", "Where to stay"),
     (".tips", "Top tips"), (".gallery", "Gallery"), ("details", "FAQs"), (".faq", "FAQs"),
@@ -82,7 +82,8 @@ def fmt_css(css):
                 depth += {"{": 1, "}": -1}.get(css[k], 0)
                 k += 1
             inner = fmt_css(css[j + 1:k - 1])
-            media = "Map: phones and tablets" if ".mapwrap" in css[j:k] else "Phones and tablets"
+            media = ("Print: the route maps become their links" if "print" in sel
+                     else "Map: phones and tablets" if ".mapwrap" in css[j:k] else "Phones and tablets")
             out.append(f"\n/* {media} */\n{sel} {{\n" + "".join("  " + l + "\n" if l else "\n" for l in inner.strip("\n").split("\n")) + "}\n")
             i = k
             continue
