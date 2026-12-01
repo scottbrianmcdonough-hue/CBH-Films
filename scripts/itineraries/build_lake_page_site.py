@@ -268,14 +268,14 @@ section.itin{{padding:80px 0 20px}}section.itin .head{{text-align:center;max-wid
 .daytitle{{font-size:15px;font-weight:600;text-transform:uppercase;color:var(--gold)}}
 .daybody{{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}}
 .day.flip .daylist{{order:2}}.day.flip .dayimgs{{order:1}}
-.dayimgs{{display:grid;gap:18px;padding-top:26px;position:sticky;top:110px}}
+.dayimgs{{display:grid;gap:18px;padding-top:26px}}
 .group{{margin:22px 0 6px}}
 .tag{{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:0;text-transform:uppercase;margin-bottom:4px}}
 .stop{{padding:12px 0 14px;border-top:1px solid var(--line)}}.stop p{{margin:6px 0 0;color:#585858}}
 .when{{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--grey);margin-top:2px}}
 .stop p.localtip{{font-size:15px;margin-top:8px}}.localtip b{{color:var(--gold);font-weight:600;text-transform:uppercase;font-size:12.5px;margin-right:6px}}
 .fit{{font-size:15px;color:var(--grey);margin-top:4px}}
-.leg{{font-size:14px;font-style:italic;color:var(--grey);padding:6px 0 2px 18px;position:relative}}.leg::before{{content:"";position:absolute;left:4px;top:4px;bottom:4px;border-left:1.5px dashed var(--gold)}}
+.leg{{font-size:14px;font-style:italic;color:var(--grey);padding:6px 0 2px}}
 .compare{{width:100%;border-collapse:collapse;margin:30px 0 8px;font-size:15.5px}}.compare th{{text-align:left;color:var(--gold);font-size:12.5px;font-weight:600;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--ink)}}.compare td{{padding:14px 12px;border-bottom:1px solid var(--line);color:#585858;vertical-align:top}}.compare td:first-child{{font-family:{SERIF};font-size:20px;color:var(--ink)}}
 figure{{margin:0}}figure img{{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:12px}}figcaption{{font-size:14px;font-style:italic;color:var(--grey);padding-top:8px}}.credit{{display:block;font-style:normal;font-size:11.5px;color:#9a9a9a;margin-top:2px}}
 .cta{{text-align:center;margin-top:44px}}
@@ -303,7 +303,7 @@ summary::-webkit-details-marker{{display:none}}summary::after{{content:"+";font-
 section.block{{padding:70px 0 10px}}
 footer{{margin-top:90px;background:var(--ink);color:#bdbdbd;text-align:center;padding:40px;font-size:14px}}
 @media(max-width:900px){{header{{padding:10px 16px}}.search,nav.main{{display:none}}header .pill{{margin-left:auto}}.wrap{{padding:0 16px}}.hero{{height:380px}}h1{{font-size:42px}}
-.split,.cards,.tiles,.thumbs,.daybody{{grid-template-columns:1fr;gap:24px}}.day.flip .daylist{{order:1}}.day.flip .dayimgs{{order:2}}.dayimgs{{position:static;padding-top:0}}.dayno{{font-size:44px}}
+.split,.cards,.tiles,.thumbs,.daybody{{grid-template-columns:1fr;gap:24px}}.day.flip .daylist{{order:1}}.day.flip .dayimgs{{order:2}}.dayimgs{{padding-top:0}}.dayno{{font-size:44px}}
 .attractions{{grid-template-columns:1fr 1fr}}.compare td:last-child,.compare th:last-child{{display:none}}.tips ul{{grid-template-columns:1fr}}.gallery{{grid-template-columns:1fr 1fr}}}}
 """
 
