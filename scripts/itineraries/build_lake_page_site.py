@@ -36,16 +36,13 @@ def fig(name, cap, credit="", alt=""):
 
 # ------------------------------------------------------------------ itineraries
 
-def stop(when, allow, title, body, suits="", tip="", key=False):
-    # round 2 (Bianca, 1 Dec): clock times back beside the durations ("AI answers have exact timing"); who each stop
-    # suits, a local tip, and a flag on the stops worth keeping if time is short
-    chips = " · ".join(x for x in (when, allow) if x)
-    a = f'<div class="allow">{chips}</div>' if chips else ""
-    k = '<div class="keystop">Short on time? Keep this one</div>' if key else ""
-    sut = f'<div class="suits">Good for: {suits}</div>' if suits else ""
-    t = f'<p class="localtip"><b>Local tip</b> {tip}</p>' if tip else ""
-    row = f'<div class="chips">{a}{k}</div>' if (a or k) else ""
-    return f'<div class="stop"><h4>{title}</h4>{row}<p>{body}</p>{sut}{t}</div>'
+def stop(when, allow, title, body, tip=""):
+    # round 2: a clock time beside the duration (Bianca: AI answers give exact timings; Lee: durations), as one quiet
+    # line; a tip only on the stops where it really helps (Scott: "too much going on ... keep it clean and simple")
+    timing = " · ".join(x for x in (when, allow) if x)
+    w = f'<div class="when">{timing}</div>' if timing else ""
+    t = f'<p class="localtip"><b>Tip</b> {tip}</p>' if tip else ""
+    return f'<div class="stop"><h4>{title}</h4>{w}<p>{body}</p>{t}</div>'
 
 
 def leg(text):
@@ -67,28 +64,25 @@ one_night = (
     day("one-day1", 1, "Windermere and Ambleside",
         group("Morning", stop("9:30am", "Allow 1 hour", "Orrest Head",
               "Start in Windermere village with the short climb up Orrest Head, about 20 minutes on foot from the station. It's the quickest big view in the Lakes: from the top you see the whole length of Windermere, with the Langdale Pikes beyond.",
-              "walkers, couples", "The path starts across the road from the station. It's steady rather than steep, and fine in trainers when it's dry.", key=True))
+              "The path starts across the road from the station, and it's fine in trainers when it's dry."))
         + leg("To Bowness: about 30 minutes on foot, or a short taxi ride")
         + group("Lunch", stop("12:30pm", "Allow 1 hour", "Bowness",
-              "Walk down to Bowness for lunch by the water. It's the liveliest spot on the lake and the place to board the boats.",
-              "food lovers, families", "Parking fills early in summer and at weekends. If you're staying at Low Wood Bay or Wild Boar Estate, leave the car at the hotel."))
+              "Walk down to Bowness for lunch by the water. It's the liveliest spot on the lake and the place to board the boats."))
         + group("Afternoon", stop("2:00pm", "Allow 2 to 3 hours", "Windermere Lake Cruises and Ambleside",
-              "Seeing Windermere from the water shows you how big England's largest lake really is, and the boat drops you in Ambleside without the traffic. The boats run between Bowness, Ambleside and Lakeside. Get off at Waterhead and walk into Ambleside to see the tiny Bridge House over Stock Beck, with Stock Ghyll Force waterfall a short walk from the town. Then take the boat back, or the 555 bus to Windermere.",
-              "couples, families", "A hop on, hop off ticket lets you stay in Ambleside as long as you like before the boat back.", key=True))
+              "Seeing Windermere from the water shows you how big England's largest lake really is, and the boat drops you in Ambleside without the traffic. Get off at Waterhead and walk into Ambleside to see the tiny Bridge House over Stock Beck, with Stock Ghyll Force waterfall a short walk from the town. Then take the boat back, or the 555 bus to Windermere.",
+              "A hop on, hop off ticket lets you stay in Ambleside as long as you like."))
         + group("Evening · choose your base",
               stop("6:00pm", "", "Low Wood Bay Resort &amp; Spa",
-                   "Right on the shore of Windermere, so the evening starts as soon as you're off the water. Spend it in the spa, rated 5 Bubbles by the Good Spa Guide, with its lake view infinity pools and fellside sauna. Then dinner at The W, or at Blue Smoke on the Bay, where dishes are cooked on a wood fired grill.",
-                   "spa guests, couples")
+                   "Right on the shore of Windermere, so the evening starts as soon as you're off the water. Spend it in the spa, rated 5 Bubbles by the Good Spa Guide, with its lake view infinity pools and fellside sauna. Then dinner at The W, or at Blue Smoke on the Bay, where dishes are cooked on a wood fired grill.")
               + stop("6:00pm", "", "Or Wild Boar Estate",
-                   "A traditional inn under 10 minutes from Bowness. Have a candlelit dinner in the Grill &amp; Smokehouse, made with seasonal Cumbrian produce, with a pint from its own microbrewery.",
-                   "food lovers, couples")),
+                   "A traditional inn under 10 minutes from Bowness. Have a candlelit dinner in the Grill &amp; Smokehouse, made with seasonal Cumbrian produce, with a pint from its own microbrewery.")),
         fig("orrest-head-windermere-view", "Twenty minutes' climb, all of Windermere below", "Photo: Peter S, CC BY-SA 2.0", "Windermere from Orrest Head")
         + fig("windermere-lake-cruises-mv-teal-bowness", "MV Teal at Bowness: Windermere, seen from its middle", "Photo: Nthep, CC BY-SA 4.0", "MV Teal at Bowness")
         + fig("low-wood-bay-infinity-pool", "Lengths with a lake view at Low Wood Bay", "", "The infinity pool at Low Wood Bay Resort &amp; Spa")),
     day("one-day2", 2, "Before you head home",
         group("Morning", stop("10:00am", "Allow half a day", "Grasmere",
               "After breakfast, drive north to Grasmere, the village where William Wordsworth lived and wrote. Dove Cottage, his home from 1799 to 1808, shows how simply he lived, and the Wordsworth Museum sits next door. Pick up some Grasmere Gingerbread before you leave.",
-              "couples, culture lovers", "Dove Cottage visits are by timed ticket, so book ahead in summer. The gingerbread is sold from a tiny shop by St Oswald's Church, where Wordsworth is buried.", key=True)),
+              "Dove Cottage visits are by timed ticket, so book ahead in summer.")),
         fig("grasmere-lake-and-village", "Grasmere, Wordsworth's home village", "Photo: Peter S, CC BY-SA 2.0", "Grasmere, its lake and village from above"),
         flip=True),
 )
@@ -96,48 +90,40 @@ one_night = (
 two_nights = (
     day("two-day1", 1, "Windermere",
         group("Morning", stop("9:30am", "Allow 1 hour", "Orrest Head",
-              "Begin with the short walk up Orrest Head from Windermere village for a view down the length of the lake. If you only do one walk around Windermere, make it this one.",
-              "walkers, couples", "The path starts across the road from Windermere station.", key=True))
+              "Begin with the short walk up Orrest Head from Windermere village for a view down the length of the lake. If you only do one walk around Windermere, make it this one."))
         + leg("To Bowness: about 30 minutes on foot, or a short taxi ride")
         + group("Lunch and afternoon", stop("12:30pm", "Allow 3 hours", "Bowness, then the lake",
-              "Lunch by the water in Bowness, then a Windermere Lake Cruise to Ambleside to look round the town. The boat is the most relaxing way between the two, and the views of the fells open up from the middle of the lake.",
-              "couples, families", "Parking in Bowness and Ambleside fills early in summer. The boat and the 555 bus save the search for a space."))
+              "Lunch by the water in Bowness, then a Windermere Lake Cruise to Ambleside to look round the town. The boat is the most relaxing way between the two, and the fells open up from the middle of the lake."))
         + group("Evening · choose your base", stop("6:00pm", "", "Low Wood Bay Resort &amp; Spa or Wild Boar Estate",
-              "Stay at Low Wood Bay for the spa and its lake view infinity pools, or at Wild Boar Estate for a fireside dinner in the Grill &amp; Smokehouse. Both are close to Windermere, so tomorrow's drive north starts from the right side of the Lakes.",
-              "spa guests, food lovers")),
+              "Stay at Low Wood Bay for the spa and its lake view infinity pools, or at Wild Boar Estate for a fireside dinner in the Grill &amp; Smokehouse. Both are close to Windermere, so tomorrow's drive north starts from the right side of the Lakes.")),
         fig("low-wood-bay-restaurant", "Dinner at Low Wood Bay, after a day afloat", "", "Dinner at Low Wood Bay Resort &amp; Spa")
         + fig("wild-boar-smokehouse", "Candlelit dinners at Wild Boar's Grill &amp; Smokehouse", "", "The Grill &amp; Smokehouse at Wild Boar Estate")),
     day("two-day2", 2, "Grasmere and the north",
         group("Before breakfast",
-              stop("8:00am", "Allow 1 hour", "Staying at Low Wood Bay Resort &amp; Spa?", "Start the day in the lake view infinity pool, while the water is still quiet.", "spa guests")
-              + stop("8:00am", "Allow 1 hour", "Staying at Wild Boar Estate?", "Follow the trails up through the ancient woodland behind the inn to its tarn, with a good chance of spotting wildlife on the way.", "walkers"))
+              stop("8:00am", "Allow 1 hour", "Staying at Low Wood Bay Resort &amp; Spa?", "Start the day in the lake view infinity pool, while the water is still quiet.")
+              + stop("8:00am", "Allow 1 hour", "Staying at Wild Boar Estate?", "Follow the trails up through the ancient woodland behind the inn to its tarn, with a good chance of spotting wildlife on the way."))
         + group("Morning", stop("10:00am", "Allow 2 hours", "Grasmere",
-              "Head to Grasmere for Dove Cottage (William Wordsworth's home from 1799 to 1808) and the Wordsworth Museum, and a stop for Grasmere Gingerbread.",
-              "couples, culture lovers", "Book Dove Cottage ahead in summer: visits are by timed ticket.", key=True))
+              "Head to Grasmere for Dove Cottage (William Wordsworth's home from 1799 to 1808) and the Wordsworth Museum, and a stop for Grasmere Gingerbread, sold from a tiny shop by St Oswald's Church, where Wordsworth is buried."))
         + leg("To Keswick: about 25 minutes' drive north over Dunmail Raise, past Thirlmere")
         + group("Lunch and afternoon",
-              stop("12:30pm", "Allow 1 hour", "Keswick", "Lunch in Keswick, a market town ringed by fells, with plenty of cafés, outdoor shops and galleries.",
-                   "food lovers", "Keswick's market fills the main square on Thursdays and Saturdays.")
+              stop("12:30pm", "Allow 1 hour", "Keswick", "Lunch in Keswick, a market town ringed by fells, with plenty of cafés, outdoor shops and galleries.")
               + stop("2:30pm", "Allow 30 to 45 minutes", "Castlerigg Stone Circle",
-                   "Castlerigg is one of the Lake District's most memorable viewpoints. The stones stand on a natural plateau above Keswick, with panoramic views towards Helvellyn and High Seat. Allow around 30 to 45 minutes to explore the circle and take in the scenery.",
-                   "couples, walkers, photographers", "It's a five minute drive from Keswick and free to visit. Parking is in a small roadside lay-by, so it's quieter early or late in the day.", key=True)
+                   "Castlerigg is one of the Lake District's most memorable viewpoints. The stones stand on a natural plateau above Keswick, with panoramic views towards Helvellyn and High Seat.",
+                   "It's a five minute drive from Keswick and free to visit, with parking in a small roadside lay-by.")
               + stop("4:00pm", "Allow 1 hour", "Keswick Launch",
-                   "A boat trip round Derwentwater, with Catbells rising from the far shore. A full circuit takes about 50 minutes, and you can hop off at the landing stages for a walk along the shore.",
-                   "couples, families"))
+                   "A boat trip round Derwentwater, with Catbells rising from the far shore. A full circuit takes about 50 minutes, and you can hop off at the landing stages for a walk along the shore."))
         + group("Evening", stop("6:30pm", "", "Lake District Castle Inn Hotel &amp; Spa",
-              "Spend your second night by Bassenthwaite Lake, under 15 minutes from Keswick, which makes it the natural base for the northern Lakes. Have a swim in the indoor pool, then a Cumbrian ale in the Castle Inn Tavern, where the garden looks across the lake to Skiddaw.",
-              "spa guests, walkers")),
+              "Spend your second night by Bassenthwaite Lake, under 15 minutes from Keswick, which makes it the natural base for the northern Lakes. Have a swim in the indoor pool, then a Cumbrian ale in the Castle Inn Tavern, where the garden looks across the lake to Skiddaw.")),
         fig("keswick-and-derwentwater-aerial", "Market town, lake and fells, all in one view", "Photo: Lieven Smits, CC BY-SA 4.0", "Keswick and Derwentwater from the air")
         + fig("castle-inn-terrace-fells", "Castle Inn's garden, fells for company", "", "The garden terrace at Lake District Castle Inn Hotel &amp; Spa"),
         flip=True),
     day("two-day3", 3, "A walk before home",
         group("Morning",
               stop("9:30am", "Allow 2 to 3 hours", "Catbells or Whinlatter",
-                   "For a classic Lakeland walk, climb Catbells above Derwentwater. It gives one of the best views in the Lakes for the effort: the path is short but steep, with a little scrambling near the top, and the view takes in the whole lake. For something gentler, try the forest trails at Whinlatter, a short drive from Castle Inn.",
-                   "walkers", "Parking at the foot of Catbells is very limited. Take the Keswick Launch to Hawes End and start the walk from the jetty.", key=True)
+                   "For a classic Lakeland walk, climb Catbells above Derwentwater. It gives one of the best views in the Lakes for the effort: the path is short but steep, with a little scrambling near the top. For something gentler, try the forest trails at Whinlatter, a short drive from Castle Inn.",
+                   "Parking at the foot of Catbells is very limited, so take the Keswick Launch to Hawes End and walk from the jetty.")
               + stop("12:30pm", "Allow 30 minutes", "Ashness Bridge",
-                   "Stop at the old packhorse bridge for the famous view over Derwentwater to Skiddaw, one of the most photographed spots in the Lakes, then head home.",
-                   "photographers, couples", "The lane up from the Borrowdale road is narrow, so take it slowly and use the small car park just above the bridge.")),
+                   "Stop at the old packhorse bridge for the famous view over Derwentwater to Skiddaw, one of the most photographed spots in the Lakes, then head home.")),
         fig("catbells-and-derwentwater", "Catbells: short, steep and worth every step", "Photo: RKL, CC BY-SA 2.0", "Catbells above Derwentwater")),
 )
 
@@ -286,11 +272,9 @@ section.itin{{padding:80px 0 20px}}section.itin .head{{text-align:center;max-wid
 .group{{margin:22px 0 6px}}
 .tag{{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:0;text-transform:uppercase;margin-bottom:4px}}
 .stop{{padding:12px 0 14px;border-top:1px solid var(--line)}}.stop p{{margin:6px 0 0;color:#585858}}
-.allow{{display:inline-block;font-size:13px;font-weight:600;text-transform:uppercase;color:var(--grey);background:#f3f1ed;border-radius:800px;padding:3px 12px;margin-top:4px}}
-.chips{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:4px}}.chips .allow{{margin-top:0}}
-.keystop{{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}}
-.suits{{font-size:14px;color:var(--grey);margin-top:8px}}
-.stop p.localtip{{font-size:15px;margin-top:8px;padding:10px 14px;background:var(--warm);border-radius:8px}}.localtip b{{color:var(--gold);font-weight:600;text-transform:uppercase;font-size:12.5px;margin-right:6px}}
+.when{{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--grey);margin-top:2px}}
+.stop p.localtip{{font-size:15px;margin-top:8px}}.localtip b{{color:var(--gold);font-weight:600;text-transform:uppercase;font-size:12.5px;margin-right:6px}}
+.fit{{font-size:15px;color:var(--grey);margin-top:4px}}
 .leg{{font-size:14px;font-style:italic;color:var(--grey);padding:6px 0 2px 18px;position:relative}}.leg::before{{content:"";position:absolute;left:4px;top:4px;bottom:4px;border-left:1.5px dashed var(--gold)}}
 .compare{{width:100%;border-collapse:collapse;margin:30px 0 8px;font-size:15.5px}}.compare th{{text-align:left;color:var(--gold);font-size:12.5px;font-weight:600;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--ink)}}.compare td{{padding:14px 12px;border-bottom:1px solid var(--line);color:#585858;vertical-align:top}}.compare td:first-child{{font-family:{SERIF};font-size:20px;color:var(--ink)}}
 figure{{margin:0}}figure img{{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:12px}}figcaption{{font-size:14px;font-style:italic;color:var(--grey);padding-top:8px}}.credit{{display:block;font-style:normal;font-size:11.5px;color:#9a9a9a;margin-top:2px}}
@@ -344,8 +328,8 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <p>In spring there are the daffodils that William Wordsworth (the poet behind “I Wandered Lonely as a Cloud”) wrote about, and in autumn the fells turn copper. Winter is quieter, with log fires to come back to. Windermere has its own station, linked to the West Coast Main Line at Oxenholme, and the M6 brings you to the edge of the park at Kendal and Penrith.</p>
 <dl class="quick"><dt>Best for</dt><dd>Walkers, couples, spa lovers, foodies</dd><dt>Ideal stay</dt><dd>1 to 2 nights</dd><dt>Covers</dt><dd>Windermere, Bowness, Ambleside, Grasmere, Keswick, Derwentwater, Bassenthwaite Lake</dd><dt>Highlights</dt><dd>Orrest Head, Windermere Lake Cruises, Dove Cottage, Castlerigg Stone Circle, Catbells</dd></dl>
 <div class="thumbs">{thumbs}</div></section>
-<section class="itin" id="one"><div class="head"><div class="eyebrow">Itinerary</div><h2>One night in the Lake District</h2><p>A night by Windermere: a walk and a lake cruise, then the evening at a lakeside spa or a fireside inn.</p></div>{"".join(one_night)}<div class="cta"><a class="pill" href="#stay">Choose your hotel</a></div></section>
-<section class="itin" id="two"><div class="head"><div class="eyebrow">Itinerary</div><h2>Two nights in the Lake District</h2><p>Both sides of the Lakes: Windermere and Grasmere in the south, then Keswick and Derwentwater in the north.</p></div>{"".join(two_nights)}<div class="cta"><a class="pill" href="#stay">Choose your hotel</a></div></section>
+<section class="itin" id="one"><div class="head"><div class="eyebrow">Itinerary</div><h2>One night in the Lake District</h2><p>A night by Windermere: a walk and a lake cruise, then the evening at a lakeside spa or a fireside inn.</p><p class="fit">Best for couples and spa lovers. Short on time? Keep Orrest Head and the lake cruise.</p></div>{"".join(one_night)}<div class="cta"><a class="pill" href="#stay">Choose your hotel</a></div></section>
+<section class="itin" id="two"><div class="head"><div class="eyebrow">Itinerary</div><h2>Two nights in the Lake District</h2><p>Both sides of the Lakes: Windermere and Grasmere in the south, then Keswick and Derwentwater in the north.</p><p class="fit">Best for walkers and first time visitors. Short on time? Keep Castlerigg and the walk up Catbells.</p></div>{"".join(two_nights)}<div class="cta"><a class="pill" href="#stay">Choose your hotel</a></div></section>
 <div class="split" id="rain"><div class="strip">{fig("castle-inn-indoor-pool", "Rain outside, warm water in", "", "The indoor pool at Lake District Castle Inn Hotel &amp; Spa")}{fig("castle-inn-spa-relaxation", "Somewhere to wait out a downpour", "", "The spa relaxation room at Lake District Castle Inn Hotel &amp; Spa")}</div>
 <div><div class="caps">If it rains</div><h2>Rainy day alternative</h2><p>If it rains, there's plenty to do indoors. Spend the afternoon in the thermal spa at Low Wood Bay, or the indoor pool and steam room at Lake District Castle Inn Hotel &amp; Spa. Explore the boats at Windermere Jetty Museum in Bowness, or, from March to mid December, Beatrix Potter's Hill Top near Hawkshead, about 30 minutes from Wild Boar Estate (check dates with the National Trust). In Keswick, there's the Derwent Pencil Museum.</p></div></div>
 <section class="block" id="attractions"><div class="center"><div class="eyebrow">What to see</div><h2>Top attractions</h2></div><div class="attractions">{attr_html}</div></section>
