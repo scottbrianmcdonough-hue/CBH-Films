@@ -51,11 +51,11 @@ SECTIONS = [  # first selector of each group -> its heading
     (":root", "Colours"), ("*", "Base"), (".note", "Draft banner"), ("header", "Site header"),
     (".pill", "Buttons"), (".wrap", "Layout"), (".crumb", "Breadcrumb"), (".hero", "Hero"),
     (".titleblock", "Title and intro"), ("h2", "Type"), (".toc", "Contents"), (".quick", "Quick view"),
-    (".about", "About the Lake District"), (".thumbs", "About the Lake District"), (".thumb", "About the Lake District"),
+    (".about", "About the Lake District"), (".thumbs", "About the Lake District: hotel thumbnails"), (".thumb", "About the Lake District: hotel thumbnails"),
     (".day", "Itineraries"), (".dayhead", "Itineraries"), (".group", "Itineraries: time of day"), (".allow", "Itineraries: stops"),
     (".attractions", "Top attractions"), (".attr", "Top attractions"), (".tip", "Top tips"),
     (".stop", "Itineraries: stops"), (".chips", "Itineraries: stops"), (".keystop", "Itineraries: stops"), (".suits", "Itineraries: stops"),
-    (".localtip", "Itineraries: stops"), (".leg", "Itineraries: travel between stops"), (".compare", "Where to stay"), (".strip", "Photo strips"), ("figure", "Photo strips"),
+    (".localtip", "Itineraries: stops"), (".leg", "Itineraries: travel between stops"), (".compare", "Where to stay: comparison table"), (".strip", "Photo strips"), ("figure", "Photo strips"),
     (".map", "Map"), (".mapwrap", "Map"), (".maptabs", "Map"), (".maplegend", "Map"), (".key", "Map"),
     (".tag", "Itineraries: time of day"), ("#rain", "Rainy day"), (".cards", "Where to stay"), (".card", "Where to stay"),
     (".tips", "Top tips"), (".gallery", "Gallery"), ("details", "FAQs"), (".faq", "FAQs"),
@@ -82,7 +82,8 @@ def fmt_css(css):
                 depth += {"{": 1, "}": -1}.get(css[k], 0)
                 k += 1
             inner = fmt_css(css[j + 1:k - 1])
-            out.append(f"\n/* {'Phones and tablets'} */\n{sel} {{\n" + "".join("  " + l + "\n" if l else "\n" for l in inner.strip("\n").split("\n")) + "}\n")
+            media = "Map: phones and tablets" if ".mapwrap" in css[j:k] else "Phones and tablets"
+            out.append(f"\n/* {media} */\n{sel} {{\n" + "".join("  " + l + "\n" if l else "\n" for l in inner.strip("\n").split("\n")) + "}\n")
             i = k
             continue
         k = css.find("}", j)
@@ -102,11 +103,28 @@ html = html.replace('<div class="strip two" style="margin:0">', '<div class="str
 styles = re.findall(r"<style>(.*?)</style>", html, re.S)
 css = fmt_css("".join(styles))
 
+# every colour named (Scott, 26 Nov: "colours named"): the raw colours in the rules become variables declared once in
+# :root, with the same values, so the page renders the same
+NAMES = {
+    "#C39E55": "--gold", "#e4e2de": "--line",  # already named in :root
+    "#585858": "--text-soft", "#9a9a9a": "--text-faint", "#8a8a8a": "--placeholder", "#bdbdbd": "--footer-text",
+    "#1d1d1b": "--ink-soft", "#2b2b28": "--charcoal", "#fff": "--white",
+    "#fbf6ea": "--banner-bg", "#7a6630": "--banner-text", "#f0efed": "--search-bg", "#f3f1ed": "--chip-bg",
+}
+root_end = css.index("}", css.index(":root"))
+head, body = css[:root_end], css[root_end:]
+for hexv, var in NAMES.items():
+    body = re.sub(re.escape(hexv) + r"(?![0-9a-fA-F])", f"var({var})", body)
+    if f"{var}:" not in head:
+        head += f"  {var}: {hexv};\n"
+css = head + body
+
 # ---------------------------------------------------------------- HTML
 VOID = {"meta", "link", "img", "br", "hr", "input", "source", "path", "circle", "rect", "ellipse", "line", "polyline", "polygon", "use", "stop"}
 INLINE = {"a", "span", "strong", "b", "em", "i", "small", "br", "img", "sup", "sub", "u", "code", "label", "time", "tspan"}
 LABELS = {  # comment shown above each top-level block, by id or class; sections without one use their eyebrow
-    "header": "Site header", "hero": "Hero", "titleblock": "Title, quick facts, intro and contents",
+    "header": "Site header", "hero": "Hero", "titleblock": "Title, the line under it and the jump buttons",
+    "about": "About the Lake District, quick view and hotel thumbnails", "attractions": "Top attractions",
     "statement": "Statement", "split": "About the Lake District", "one": "1 night itinerary",
     "two": "2 night itinerary", "map": "Map", "stay": "Where to stay", "tips": "Top tips", "faqs": "FAQs",
     "rain": "Rainy day alternative", "footer": "Footer", "note": "Draft banner (mock-up only)",
@@ -175,8 +193,8 @@ def label(node):
     for k in keys:
         if k in LABELS:
             return LABELS[k]
-    if name == "section":
-        m = re.search(r'class="eyebrow">([^<]+)<', raw(node))
+    if name == "section":  # sections without a label take their heading
+        m = re.search(r"<h2>([^<]+)</h2>", raw(node))
         if m:
             return m.group(1).strip()
     return None
