@@ -102,7 +102,9 @@ two_nights = (
         + group("Evening · choose your base", stop("6:00pm", "", "Low Wood Bay Resort &amp; Spa or Wild Boar Estate",
               "Stay at Low Wood Bay for the spa and its lake view infinity pools, or at Wild Boar Estate for a fireside dinner in the Grill &amp; Smokehouse. Both are close to Windermere, so tomorrow's drive north starts from the right side of the Lakes.")),
         fig("low-wood-bay-restaurant", "Dinner at Low Wood Bay, back from Beatrix Potter country", "", "Dinner at Low Wood Bay Resort &amp; Spa")
-        + fig("wild-boar-smokehouse", "Candlelit dinners at Wild Boar's Grill &amp; Smokehouse", "", "The Grill &amp; Smokehouse at Wild Boar Estate")),
+        + fig("wild-boar-smokehouse", "Candlelit dinners at Wild Boar's Grill &amp; Smokehouse", "", "The Grill &amp; Smokehouse at Wild Boar Estate")
+        # one more photo each on the two night Day 1 and Day 2 (Scott, 1 Dec)
+        + fig("wild-boar-woodland-tarn", "Wild Boar's own tarn, a stroll from the inn", "", "A couple and their dog by the woodland tarn at Wild Boar Estate")),
     day("two-day2", 2, "Grasmere and the north",
         group("Before breakfast",
               stop("", "Allow 1 hour", "Staying at Low Wood Bay Resort &amp; Spa?", "If the spa is open, start the day in the lake view infinity pool while the water is still quiet.")
@@ -120,6 +122,7 @@ two_nights = (
         + group("Evening", stop("6:30pm", "", "Lake District Castle Inn Hotel &amp; Spa",
               "Spend your second night by Bassenthwaite Lake, under 15 minutes from Keswick, which makes it the natural base for the northern Lakes. Have a swim in the indoor pool, then a Cumbrian ale in the Castle Inn Tavern, where the garden looks across the lake to Skiddaw.")),
         fig("keswick-and-derwentwater-aerial", "Market town, lake and fells, all in one view", "Photo: Lieven Smits, CC BY-SA 4.0", "Keswick and Derwentwater from the air")
+        + fig("castlerigg-stone-circle", "Castlerigg: standing stones under a ring of fells", "Photo: HeritageDaily, CC BY-SA 4.0", "Castlerigg Stone Circle with the fells behind")
         + fig("castle-inn-terrace-fells", "Castle Inn's garden, fells for company", "", "The garden terrace at Lake District Castle Inn Hotel &amp; Spa"),
         flip=True),
     day("two-day3", 3, "A walk before home",
