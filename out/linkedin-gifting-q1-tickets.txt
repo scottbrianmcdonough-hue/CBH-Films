@@ -1,38 +1,27 @@
 LinkedIn: corporate gifting and Q1 2027 meetings (Jira CBH-164, CBH-165). Final after the fact check, 1 Dec 2026.
 
 ============================================================
-[LINKEDIN] Corporate gifting
-
-Hook
-Classic British Hotels gift vouchers as a thank you for teams and clients, an overnight break they choose themselves.
+[LINKEDIN] Corporate gifting (Bianca's version, 1 Dec, with the voucher amounts corrected)
 
 Post
-𝗖𝗼𝗿𝗽𝗼𝗿𝗮𝘁𝗲 𝗴𝗶𝗳𝘁𝗶𝗻𝗴, 𝘀𝗼𝗿𝘁𝗲𝗱 𝗯𝗲𝗳𝗼𝗿𝗲 𝘁𝗵𝗲 𝗯𝗿𝗲𝗮𝗸 🎁
+Effortless corporate gifting 🎁
 
-Thank your team and clients with a gift they choose themselves.
+Recognise your team and thank your clients with a Classic British Hotels gift voucher - giving them the freedom to choose their own UK hotel stay, spa retreat, dining break, or golf getaway.
 
-Classic British Hotels gift vouchers are for overnight breaks at hotels across our collection, from spa breaks to dining and golf breaks.
+✨ From £50 to £500 to match your budget
+✨ Instant email delivery with no postage delays
+✨ Flexibility on dates and locations across our UK collection
 
-🔹 From £50 to £500
-🔹 Delivered instantly by email
-🔹 Recipients choose the hotel and the date
-🔹 No wrapping, no postage
+🔗 Sort your corporate gifts in minutes: The Perfect Gift (https://classicbritishhotels.com/the-perfect-gift/)
 
-Spa and golf vouchers are for hotels in our Spa and Golf Collections. Dates are subject to availability, and Christmas, New Year and peak dates can be excluded.
+#CorporateGifts #StaffRewards #ClientThankYou #UKStaycation
 
-🔗 Buy gift vouchers: https://classicbritishhotels.com/gift-vouchers/
-
-CTA
-🔗 Buy gift vouchers: https://classicbritishhotels.com/gift-vouchers/
-
-Time slot: suggested Wed 2 Dec, 9:00 AM
 Platforms: LinkedIn
-Creative: cbh-corporate-gifting-4x5.jpg (4:5, Hogarths Hotel, Solihull festive table; "CORPORATE GIFTING / A thank you they choose themselves.")
+Creative: cbh-corporate-gifting-4x5.jpg
 
 Notes
-- Links to the gift vouchers page, not the blog: the blog's "Unlock the perfect gift today!" button is a 404 and its copy still mentions spa days and dining experiences (note to Lee below).
-- Vouchers come in set amounts, £50 to £500 in £50 steps. They are for overnight packages only.
-- Delete LinkedIn's link preview card before adding the image.
+- Bianca's copy, two changes: "Any value to match your budget" is now "From £50 to £500" (vouchers come in set amounts, £50 to £500 in £50 steps), and "Complete flexibility" is now "Flexibility" (Christmas, New Year and peak dates can be excluded).
+- The blog page works; its "Unlock the perfect gift today!" button goes to a broken page (note to Lee below).
 
 ============================================================
 [LINKEDIN] Planning ahead for Q1 2027
@@ -73,4 +62,4 @@ Hi Lee, two things on the gift voucher blog (https://classicbritishhotels.com/th
 1. The "Unlock the perfect gift today!" button goes to www.classicbritishhotels.com/gift-vouchers-by-classic-british-hotels/, which is a 404. Could it point to https://classicbritishhotels.com/gift-vouchers/ instead?
 2. The copy still mentions spa days and dining experiences. The vouchers are for overnight packages only (a spa voucher is a spa break with a stay), so those lines need updating to match.
 
-For now I'm linking the LinkedIn post straight to the gift vouchers page. Thanks!
+The LinkedIn post links to the blog, so it'd be good to get the button fixed. Thanks!
