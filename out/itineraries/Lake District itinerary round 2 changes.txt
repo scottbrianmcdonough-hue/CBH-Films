@@ -17,9 +17,9 @@ Softened
 
 Accuracy pass (every line checked; anything that couldn't be confirmed was cut or softened)
 - Keswick Launch: sails less often in winter and not at all in some months (none in December or January last winter). There's now a tip on the Day 2 launch stop, the Catbells tip says "when the launch is running", and the attractions card says fewer sailings in winter.
-- Hill Top: "around 30 minutes' drive from Wild Boar Estate" (the hotel's own figure), not "30 to 40 minutes from either hotel".
-- Hawkshead: the centre is car free, so park on the edge of the village and walk in. "By the church" is out (couldn't be confirmed). Hill Top to Hawkshead is about 2 miles; Tarn Hows is a short drive north of the village.
-- Tarn Hows: the main path is suitable for wheelchairs (the National Trust's wording). "Pushchairs" is out.
+- Drive times checked live on Google Maps (1 Dec) and written per hotel: Hill Top is about 20 minutes from Low Wood Bay, and from Wild Boar about 20 minutes with the Windermere car ferry or 40 by road round the lake. Hill Top to Hawkshead is about 2 miles, a few minutes; Hawkshead to Tarn Hows about 10 minutes; Grasmere to Keswick about 20 minutes (was 25). The "around 30 minutes" lines for Wild Boar (rainy day, its card and FAQ) now say "within easy reach", since the live times differ.
+- Hawkshead: the centre is car free, so park on the edge of the village and walk in. Wordsworth's old grammar school by the church is confirmed (its museum only opens April to October, so the page doesn't suggest going in).
+- Tarn Hows: the main path is suitable for wheelchairs and pushchairs (the National Trust's wording).
 - Freedom of the Lake ticket named: 24 hours of hop on, hop off sailings.
 - Orrest Head: "look out over Windermere to the Langdale Pikes", not "the whole length of Windermere". The trainers tip is out; the path starts across the A591 from the station.
 - Bowness: "lunch by the water, where the lake cruises leave from the pier" (it no longer says "walk down", which clashed with the bus or taxi line).
