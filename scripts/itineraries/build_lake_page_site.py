@@ -132,7 +132,7 @@ two_nights = (
               stop("", "Allow 1 hour", "Staying at Low Wood Bay Resort &amp; Spa?", "If the spa is open, start the day in the lake view infinity pool while the water is still quiet.")
               + stop("", "Allow 1 hour", "Staying at Wild Boar Estate?", "Walk through the ancient woodland behind the inn to its tarn."))
         + group("Morning", stop("10:00am", "Allow 2 hours", "Grasmere and Loughrigg Terrace",
-              "From Grasmere village, follow the lake shore and climb gently onto Loughrigg Terrace for the view back over the lake and the village. Back in the village, pick up Grasmere Gingerbread from the tiny shop by St Oswald's Church, where Wordsworth is buried."))
+              "From Grasmere village, follow the lake shore and climb gently onto Loughrigg Terrace for the view back over the lake and the village. Back in the village, call in at the Grasmere Gingerbread Shop, by St Oswald's Church, where Wordsworth is buried."))
         + leg("To Keswick: about 20 minutes' drive north over Dunmail Raise, past Thirlmere")
         + group("Lunch and afternoon",
               stop("12:30pm", "Allow 1 hour", "Keswick", "Lunch in Keswick, a market town ringed by fells, with plenty of cafés, outdoor shops and galleries.")
