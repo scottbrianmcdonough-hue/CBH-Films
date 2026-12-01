@@ -85,7 +85,7 @@ def day(anchor, n, title, groups, figs, flip=False):
 one_night = (
     day("one-day1", 1, "Windermere and Ambleside",
         group("Morning", stop("9:30am", "Allow 1 hour", "Orrest Head",
-              "Start in Windermere village with the short climb up Orrest Head, about 20 minutes on foot from the station. It's one of the quickest big views in the Lakes: from the top you look out over Windermere to the Langdale Pikes.",
+              "Start in Windermere village with the short climb up Orrest Head, about 20 minutes on foot from the station. From the top you look out over Windermere to the Langdale Pikes.",
               "The path starts across the A591 from the station."))
         + leg("To Bowness: about 1.5 miles, a short bus or taxi ride")
         + group("Lunch", stop("12:30pm", "Allow 1 hour", "Bowness",
@@ -135,9 +135,9 @@ two_nights = (
               "From Grasmere village, follow the lake shore and climb gently onto Loughrigg Terrace for the view back over the lake and the village. Back in the village, call in at the Grasmere Gingerbread Shop, by St Oswald's Church, where Wordsworth is buried."))
         + leg("To Keswick: about 20 minutes' drive north over Dunmail Raise, past Thirlmere")
         + group("Lunch and afternoon",
-              stop("12:30pm", "Allow 1 hour", "Keswick", "Lunch in Keswick, a market town ringed by fells, with plenty of cafés, outdoor shops and galleries.")
+              stop("12:30pm", "Allow 1 hour", "Keswick", "Lunch in Keswick, a market town ringed by fells, with its cafés and outdoor shops around the Moot Hall in the market square.")
               + stop("2:30pm", "Allow 30 to 45 minutes", "Castlerigg Stone Circle",
-                   "Castlerigg is one of the Lake District's most memorable viewpoints. The stones stand on a natural plateau above Keswick, with panoramic views towards Helvellyn and High Seat.",
+                   "A ring of standing stones on a natural plateau above Keswick, with views towards Helvellyn and High Seat.",
                    "It's a five minute drive from Keswick and free to visit, with parking in a small roadside lay-by.")
               + stop("4:00pm", "Allow 1 hour", "Keswick Launch",
                    "A boat trip round Derwentwater, with Catbells rising from the far shore. A full circuit takes about 50 minutes, and you can hop off at the landing stages for a walk along the shore.",
@@ -151,7 +151,7 @@ two_nights = (
     day("two-day3", 3, "A walk before home",
         group("Morning",
               stop("9:30am", "Allow 2 to 3 hours", "Catbells or Whinlatter",
-                   "For a classic Lakeland walk, climb Catbells above Derwentwater. It gives one of the best views in the Lakes for the effort: the path is short but steep, with a little scrambling near the top. For something gentler, try the forest trails at Whinlatter, a short drive from Castle Inn.",
+                   "Climb Catbells above Derwentwater: the path is short but steep, with a little scrambling near the top, and the lake is below you all the way up. For something gentler, try the forest trails at Whinlatter, a short drive from Castle Inn.",
                    "Parking at the foot of Catbells is very limited, so when the launch is running, take it to Hawse End and walk from the jetty.")
               + stop("12:30pm", "Allow 30 minutes", "Ashness Bridge",
                    "Stop at the old packhorse bridge for the famous view over Derwentwater to Skiddaw, a favourite with photographers, then head home.")),
@@ -165,10 +165,10 @@ attractions = [
     ("Orrest Head", "Windermere", "A short climb from Windermere village to a wide view over the lake."),
     ("Dove Cottage and the Wordsworth Museum", "Grasmere", "William Wordsworth's home from 1799 to 1808. Open Tuesday to Saturday, daily in July and August."),
     ("Beatrix Potter's Hill Top", "Near Hawkshead", "Her farmhouse home, open seasonally: check dates with the National Trust, and book ahead if arriving by car."),
-    ("Windermere Jetty Museum", "Bowness", "Boats and the stories of the lake, a good one for a rainy day."),
+    ("Windermere Jetty Museum", "Bowness", "The museum of boats, steam and stories, and a good one for a rainy day."),
     ("Castlerigg Stone Circle", "Near Keswick", "Standing stones on a plateau above Keswick, with views to Helvellyn and High Seat."),
     ("Keswick Launch", "Derwentwater", "A boat trip round the lake, with stops for walks along the shore. Fewer sailings in winter."),
-    ("Catbells", "Derwentwater", "A short, steep climb with one of the best views in the Lakes."),
+    ("Catbells", "Derwentwater", "A short, steep climb above Derwentwater, with a little scrambling near the top."),
 ]
 attr_html = "".join(f'<div class="attr"><h4>{n}</h4><div class="meta">{p}</div><p>{d}</p></div>' for n, p, d in attractions)
 
@@ -185,7 +185,7 @@ faqs = [  # round 2 (Bianca, 1 Dec): twelve, more of them answering where to sta
     ("What is the best Lake District itinerary for couples?", "A night by Windermere: Orrest Head in the morning, lunch in Bowness, a lake cruise to Ambleside, then the spa and dinner at Low Wood Bay Resort &amp; Spa, or a candlelit dinner at Wild Boar Estate. Add Grasmere the next morning."),
     ("Where is Wild Boar Estate in the Lake District?", "Wild Boar Estate is near Windermere, under 10 minutes from Bowness, with ancient woodland and a tarn behind it. It has its own microbrewery and the Grill &amp; Smokehouse restaurant, and Beatrix Potter's Hill Top and Dove Cottage are both within easy reach."),
     ("What can I do in the Lake District when it rains?", "Spend the day in a spa, such as the thermal spa at Low Wood Bay, or visit Windermere Jetty Museum. Beatrix Potter's Hill Top opens seasonally (check dates with the National Trust, and book ahead if you're arriving by car)."),
-    ("When is the best time to visit the Lake District?", "Any time of year. Spring and summer are best for the lakes and long walks. Autumn and winter are quieter, with crisp walks and cosy evenings back at the hotel."),
+    ("When is the best time to visit the Lake District?", "Any time of year. Spring and summer bring the longest days for walks and boat trips. Autumn and winter are quieter, with emptier paths."),
     ("What is the best short walk in the Lake District?", "Orrest Head, about 20 minutes up from Windermere village, looks out over Windermere. For something bigger, climb Catbells above Derwentwater."),
 ]
 faq_html = "".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(faqs))
@@ -367,7 +367,7 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <div class="jump"><a class="pill outline" href="#one">1 night</a><a class="pill outline" href="#two">2 nights</a><a class="pill outline" href="#rain">Rainy day</a><a class="pill outline" href="#attractions">Attractions</a><a class="pill outline" href="#map">Map</a><a class="pill outline" href="#stay">Where to stay</a><a class="pill outline" href="#tips">Top tips</a><a class="pill outline" href="#faqs">FAQs</a></div></div>
 <section class="about" id="about"><h2>About the Lake District</h2>
 <p>The Lake District is a UNESCO World Heritage Site, with Windermere, England's largest natural lake, at its heart, and three of our hotels to explore it from.</p>
-<p>In spring there are the daffodils that William Wordsworth (the poet behind “I Wandered Lonely as a Cloud”) wrote about, and in autumn the fells turn copper. Winter is quieter, with crisp walks and cosy evenings. Windermere has its own station, linked to the West Coast Main Line at Oxenholme, and the M6 runs past Kendal and Penrith, on the park's eastern side.</p>
+<p>In spring there are the daffodils that William Wordsworth (the poet behind “I Wandered Lonely as a Cloud”) wrote about, and in autumn the fells turn copper. Winter is quieter, with emptier paths and, often, snow on the high fells. Windermere has its own station, linked to the West Coast Main Line at Oxenholme, and the M6 runs past Kendal and Penrith, on the park's eastern side.</p>
 <dl class="quick"><dt>Best for</dt><dd>Walkers, couples, spa lovers, foodies</dd><dt>Ideal stay</dt><dd>1 to 2 nights</dd><dt>Covers</dt><dd>Windermere, Bowness, Ambleside, Grasmere, Keswick, Derwentwater, Bassenthwaite Lake</dd><dt>Highlights</dt><dd>Orrest Head, Windermere Lake Cruises, Dove Cottage, Castlerigg Stone Circle, Catbells</dd></dl>
 <div class="thumbs">{thumbs}</div></section>
 <section class="itin" id="one"><div class="head"><div class="eyebrow">Itinerary</div><h2>One night in the Lake District</h2><p>A night by Windermere: a walk and a lake cruise, then the evening at a lakeside spa or a traditional inn.</p><p class="fit">Best for couples and spa lovers. Short on time? Keep Orrest Head and the lake cruise.</p></div>{"".join(one_night)}<div class="cta"><a class="pill" href="#stay">Choose your hotel</a></div></section>
