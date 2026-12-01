@@ -24,19 +24,20 @@ LAKES = {
     "Derwentwater": [(54.596, -3.146), (54.585, -3.132), (54.567, -3.137), (54.553, -3.152), (54.558, -3.167), (54.575, -3.166), (54.59, -3.16)],
     "Bassenthwaite Lake": [(54.693, -3.226), (54.675, -3.205), (54.655, -3.193), (54.64, -3.19), (54.638, -3.197), (54.655, -3.208), (54.675, -3.222), (54.69, -3.236)],
 }
-LAKE_LABELS = {"Windermere": (54.35, -2.985, -78), "Derwentwater": (54.544, -3.165, 0), "Bassenthwaite Lake": (54.662, -3.245, -60), "Thirlmere": (54.543, -3.035, -70)}  # Grasmere the lake is left unlabelled: the town carries the name
+LAKE_LABELS = {"Windermere": (54.331, -2.993, 0), "Derwentwater": (54.544, -3.165, 0), "Bassenthwaite Lake": (54.662, -3.245, -60), "Thirlmere": (54.543, -3.035, -70)}  # Grasmere the lake is left unlabelled: the town carries the name
 FELLS = {"Skiddaw": (54.651, -3.147), "Helvellyn": (54.527, -3.016), "Blencathra": (54.639, -3.05)}
 
 # the attractions, numbered for the key (Lee, 27 Nov: "use that key for attractions only and put the towns on the map
 # itself"); places nudged a little apart where markers would overlap (the map is a mock-up, not to scale)
 STOPS = [  # (n, name, lat, lon)
     (1, "Orrest Head", 54.392, -2.893), (2, "Windermere Lake Cruises", 54.392, -2.942), (3, "Dove Cottage", 54.452, -3.008),
-    (4, "Castlerigg Stone Circle", 54.603, -3.098), (5, "Keswick Launch", 54.583, -3.146), (6, "Catbells", 54.569, -3.170),
-    (7, "Ashness Bridge", 54.567, -3.120),
+    (4, "Hill Top", 54.352, -2.975), (5, "Tarn Hows", 54.392, -3.040), (6, "Loughrigg Terrace", 54.440, -3.026),
+    (7, "Castlerigg Stone Circle", 54.603, -3.098), (8, "Keswick Launch", 54.583, -3.146), (9, "Catbells", 54.569, -3.170),
+    (10, "Ashness Bridge", 54.567, -3.120),
 ]
 TOWNS = [  # (name, lat, lon, label dx, dy, anchor)
     ("Windermere", 54.378, -2.907, -9, -6, "end"), ("Bowness", 54.363, -2.918, -9, 4, "end"), ("Ambleside", 54.432, -2.963, -9, -6, "end"),
-    ("Grasmere", 54.458, -3.024, -9, 0, "end"), ("Keswick", 54.600, -3.134, -9, -8, "end"),
+    ("Grasmere", 54.458, -3.024, -9, 0, "end"), ("Hawkshead", 54.375, -3.000, -9, 4, "end"), ("Keswick", 54.600, -3.134, -9, -8, "end"),
 ]
 HOTELS = [("Low Wood Bay|Resort &amp; Spa", 54.408, -2.953, (16, -14, "start")), ("Wild Boar Estate", 54.356, -2.866, (36, 26, "end")), ("Lake District Castle Inn|Hotel &amp; Spa", 54.683, -3.205, (16, -14, "start"))]
 ROUTE = [(54.392, -2.893), (54.363, -2.918), (54.392, -2.942), (54.432, -2.963), (54.408, -2.953), (54.432, -2.963), (54.452, -3.008),
@@ -59,6 +60,8 @@ def svg():
         x, y = X(lo), Y(la)
         o.append(f'<text x="{x:.0f}" y="{y:.0f}" transform="rotate({rot} {x:.0f} {y:.0f})" text-anchor="middle" font-size="13" font-style="italic" fill="#5d7f8f" font-family="Cormorant Garamond,serif">{name}</text>')
     o.append(f'<polyline points="{poly(ROUTE)}" fill="none" stroke="#1d1d1b" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round" opacity=".55"/>')
+    # the two night plan's first day: Ambleside to Hawkshead, Hill Top, back through Hawkshead to Tarn Hows
+    o.append(f'<polyline points="{poly([(54.432, -2.963), (54.375, -3.000), (54.352, -2.975), (54.375, -3.000), (54.392, -3.040)])}" fill="none" stroke="#1d1d1b" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round" opacity=".55"/>')
     o.append(f'<polyline points="{poly([(54.363, -2.918), (54.356, -2.866)])}" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="3 4"/>')
     for name, la, lo, (dx, dy, anchor) in HOTELS:
         x, y = X(lo), Y(la)
