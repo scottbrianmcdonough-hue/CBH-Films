@@ -19,7 +19,7 @@ Also in this round
 - The two night plan no longer repeats the one night plan. Day 1 is Hawkshead and Beatrix Potter (Hill Top, lunch in Hawkshead, the walk round Tarn Hows), and Day 2 opens with the Loughrigg Terrace walk from Grasmere. The map key adds Hill Top, Tarn Hows and Loughrigg Terrace.
 - Elementor build notes in the working draft, matching each section to a standard Elementor widget. Sticky photos and the custom dashed line between stops are gone, so everything builds with standard widgets.
 - The hotel thumbnails under About the Lake District open the hotel's CBH page in a new tab, and so does every part of each hotel card under Where to stay: the photo, the name, Book now and Details. Book now can go to the booking engine once Lee has the link.
-- One more photo each on the two night Day 1 (Wild Boar's woodland tarn) and Day 2 (Castlerigg Stone Circle), so the photo column runs the length of each day.
+- One more photo each on the two night Day 1 (Tarn Hows, Peter Jeffery, CC BY-SA 2.0, credited under the photo) and Day 2 (Castlerigg Stone Circle, HeritageDaily, CC BY-SA 4.0), so the photo column runs the length of each day.
 - Polish: Coming soon tiles easier to read, the hotel comparison stacks on phones, the map key lists attractions only.
 
 Files

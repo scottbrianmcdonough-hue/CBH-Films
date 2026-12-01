@@ -101,10 +101,10 @@ two_nights = (
               "An easy path runs all the way round the tarn, about a mile and three quarters, with woods at the water's edge and the fells behind. It's one of the best short walks in the Lakes, and suitable for wheelchairs and pushchairs."))
         + group("Evening · choose your base", stop("6:00pm", "", "Low Wood Bay Resort &amp; Spa or Wild Boar Estate",
               "Stay at Low Wood Bay for the spa and its lake view infinity pools, or at Wild Boar Estate for a fireside dinner in the Grill &amp; Smokehouse. Both are close to Windermere, so tomorrow's drive north starts from the right side of the Lakes.")),
-        fig("low-wood-bay-restaurant", "Dinner at Low Wood Bay, back from Beatrix Potter country", "", "Dinner at Low Wood Bay Resort &amp; Spa")
-        + fig("wild-boar-smokehouse", "Candlelit dinners at Wild Boar's Grill &amp; Smokehouse", "", "The Grill &amp; Smokehouse at Wild Boar Estate")
-        # one more photo each on the two night Day 1 and Day 2 (Scott, 1 Dec)
-        + fig("wild-boar-woodland-tarn", "Wild Boar's own tarn, a stroll from the inn", "", "A couple and their dog by the woodland tarn at Wild Boar Estate")),
+        # Tarn Hows (Scott, 1 Dec: the real place, in for the Wild Boar tarn stand-in), then the evening's two dinners
+        fig("tarn-hows", "Tarn Hows, an easy loop with the fells behind", "Photo: Peter Jeffery, CC BY-SA 2.0", "Tarn Hows, with pines on its shore and the fells behind")
+        + fig("low-wood-bay-restaurant", "Dinner at Low Wood Bay, back from Beatrix Potter country", "", "Dinner at Low Wood Bay Resort &amp; Spa")
+        + fig("wild-boar-smokehouse", "Candlelit dinners at Wild Boar's Grill &amp; Smokehouse", "", "The Grill &amp; Smokehouse at Wild Boar Estate")),
     day("two-day2", 2, "Grasmere and the north",
         group("Before breakfast",
               stop("", "Allow 1 hour", "Staying at Low Wood Bay Resort &amp; Spa?", "If the spa is open, start the day in the lake view infinity pool while the water is still quiet.")

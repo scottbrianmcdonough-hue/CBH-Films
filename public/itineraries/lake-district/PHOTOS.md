@@ -10,6 +10,7 @@ Creative Commons photos need their credit on the page; CC BY-SA edits (crops cou
 | orrest-head-windermere-view.jpg | 1 night, Day 1 | https://commons.wikimedia.org/wiki/File:Windermere_from_Orrest_Head_-_geograph.org.uk_-_6169269.jpg | Peter S, CC BY-SA 2.0 |
 | windermere-lake-cruises-mv-teal-bowness.jpg | 1 night, Day 1 | https://commons.wikimedia.org/wiki/File:MV_Teal_in_2019_at_Bowness.jpeg | Nthep, CC BY-SA 4.0 |
 | grasmere-lake-and-village.jpg | 1 night, Day 2 | https://commons.wikimedia.org/wiki/File:Overview_of_Grasmere_-_lake_and_village_-_geograph.org.uk_-_4142757.jpg | Peter S, CC BY-SA 2.0 |
+| tarn-hows.jpg | 2 nights, Day 1 | https://www.geograph.org.uk/photo/5158197 (on Wikimedia Commons as geograph.org.uk 5158197; supplied by Scott, 1 Dec) | Peter Jeffery, CC BY-SA 2.0 |
 | keswick-and-derwentwater-aerial.jpg | 2 nights, Day 2 | https://commons.wikimedia.org/wiki/File:Keswick_and_Derwentwater_aerial.jpg | Lieven Smits, CC BY-SA 4.0 |
 | castlerigg-stone-circle.jpg | 2 nights, Day 2 | https://commons.wikimedia.org/wiki/File:Castlerigg_Stone_Circle_Keswick.jpg | HeritageDaily, CC BY-SA 4.0 |
 | catbells-and-derwentwater.jpg | 2 nights, Day 3 | https://commons.wikimedia.org/wiki/File:Catbells_and_Derwentwater_-_geograph.org.uk_-_7344943.jpg | RKL, CC BY-SA 2.0 |
@@ -28,7 +29,6 @@ Source is the original file on classicbritishhotels.com (files were renamed for 
 | low-wood-bay-blue-smoke-restaurant.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/02/low-wood-bay-resort-windermere-blue-smoke-restaurant-002_web.jpg |
 | wild-boar-exterior.jpg | About, hotel thumbnail; Where to stay, Wild Boar Estate card | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-exterior-001_web.jpg |
 | wild-boar-smokehouse.jpg | 2 nights, Day 1 | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-smokehouse-001_web.jpg |
-| wild-boar-woodland-tarn.jpg | 2 nights, Day 1 | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-private-woodland-tarns-001_web.jpg |
 | wild-boar-dining.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-dining-004_web.jpg |
 | wild-boar-local-ales.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-local-ales-001_web.jpg |
 | castle-inn-lawn.jpg | About, hotel thumbnail; Where to stay, Lake District Castle Inn Hotel & Spa card | https://classicbritishhotels.com/wp-content/uploads/2026/08/lake-district-castle-inn-hotel-keswick-exterior-008_web.jpg |
@@ -41,4 +41,4 @@ Source is the original file on classicbritishhotels.com (files were renamed for 
 | cotswolds-village-aerial.jpg | More itineraries, Cotswolds itineraries tile | From Scott, 30 Nov: a Cotswold village from the air (it looks like Painswick); source and licence to confirm |
 | hebden-bridge-canal.jpg | More itineraries, Yorkshire itineraries tile | https://classicbritishhotels.com/wp-content/uploads/2026/04/destination-hebden-bridge-yorkshire-001_web.jpg |
 
-Only photos that are on the page are listed (round 2, 27 Nov: Bridge House, Dove Cottage, the Low Wood Bay jetty and spa view came off; Castlerigg and the Wild Boar tarn came back on 1 Dec, one more photo each on the two night Day 1 and Day 2; the others came off the page with Lee's "fewer images" note; their sources are in this file's git history).
+Only photos that are on the page are listed (round 2, 27 Nov: Bridge House, Dove Cottage, the Low Wood Bay jetty and spa view came off; on 1 Dec Castlerigg came back and Tarn Hows went in, one more photo each on the two night Day 2 and Day 1, Tarn Hows after the Wild Boar tarn stood in for an hour; the others came off the page with Lee's "fewer images" note; their sources are in this file's git history).
