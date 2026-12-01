@@ -113,6 +113,8 @@ NAMES = {
     "#fbf6ea": "--banner-bg", "#7a6630": "--banner-text", "#f0efed": "--search-bg", "#f3f1ed": "--chip-bg",
     "#e9eee4": "--map-bg",  # behind the live maps while they load
     "#a52714": "--hotel-pin",  # the hotels' dark red pins on the My Map
+    "rgba(0,0,0,.72)": "--tile-shade",  # the More itineraries and inspiration tiles: the shade behind their words
+    "rgba(0,0,0,.25)": "--tile-shade-soft", "rgba(0,0,0,0)": "--clear", "rgba(0,0,0,.35)": "--text-glow",
 }
 root_end = css.index("}", css.index(":root"))
 head, body = css[:root_end], css[root_end:]
@@ -171,7 +173,7 @@ def raw(node):
     return f"<{name}{attrs}>" + "".join(raw(k) for k in kids) + f"</{name}>"
 
 
-ROWS = {"jump", "gallery", "tiles", "main", "cards", "strip"}  # grid or flex containers
+ROWS = {"jump", "gallery", "tiles", "main", "cards", "strip", "thumbs"}  # grid or flex containers
 
 
 def is_leaf(node):
