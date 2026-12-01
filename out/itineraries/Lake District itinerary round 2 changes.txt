@@ -15,6 +15,20 @@ Softened
 - Windermere Lake Cruises card: "hop on and off around the lake" (the Freedom of the Lake ticket covers more stops than three piers), and Bowness to Lakeside boats run at weekends only in January.
 - Windermere is now "England's largest natural lake" throughout.
 
+Accuracy pass (every line checked; anything that couldn't be confirmed was cut or softened)
+- Keswick Launch: sails less often in winter and not at all in some months (none in December or January last winter). There's now a tip on the Day 2 launch stop, the Catbells tip says "when the launch is running", and the attractions card says fewer sailings in winter.
+- Hill Top: "around 30 minutes' drive from Wild Boar Estate" (the hotel's own figure), not "30 to 40 minutes from either hotel".
+- Hawkshead: the centre is car free, so park on the edge of the village and walk in. "By the church" is out (couldn't be confirmed). Hill Top to Hawkshead is about 2 miles; Tarn Hows is a short drive north of the village.
+- Tarn Hows: the main path is suitable for wheelchairs (the National Trust's wording). "Pushchairs" is out.
+- Freedom of the Lake ticket named: 24 hours of hop on, hop off sailings.
+- Orrest Head: "look out over Windermere to the Langdale Pikes", not "the whole length of Windermere". The trainers tip is out; the path starts across the A591 from the station.
+- Bowness: "lunch by the water, where the lake cruises leave from the pier" (it no longer says "walk down", which clashed with the bus or taxi line).
+- Wild Boar: "candlelit" everywhere, not "fireside", and no "seasonal Cumbrian produce" or "wildlife" (not on the hotel's page).
+- Castle Inn: the garden "looks out to Skiddaw", not "across the lake".
+- Log fires: now "crisp walks and cosy evenings", with no claim about fires.
+- Softened: Ashness Bridge is "a favourite with photographers"; car parks "get busy in summer, so arrive early or take the bus"; the M6 "runs past Kendal and Penrith, on the park's eastern side"; Low Wood Bay's card says Ambleside, Bowness and Grasmere are "a short drive".
+- Dove Cottage: the one night FAQ says "if it's open"; the couples FAQ just says "add Grasmere".
+
 Also in this round
 - The two night plan no longer repeats the one night plan. Day 1 is Hawkshead and Beatrix Potter (Hill Top, lunch in Hawkshead, the walk round Tarn Hows), and Day 2 opens with the Loughrigg Terrace walk from Grasmere. The map key adds Hill Top, Tarn Hows and Loughrigg Terrace.
 - Elementor build notes in the working draft, matching each section to a standard Elementor widget. Sticky photos and the custom dashed line between stops are gone, so everything builds with standard widgets.
