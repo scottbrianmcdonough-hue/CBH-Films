@@ -82,7 +82,7 @@ def svg():
 def legend():
     rows = "".join(f'<li><b>{n}</b>{name}</li>' for n, name, _, _ in STOPS)
     return (f'<div class="maplegend">'
-            f'<ol>{rows}</ol><div class="hotels"><i></i><span>Our hotels: Low Wood Bay Resort &amp; Spa, Wild Boar Estate, Lake District Castle Inn Hotel &amp; Spa</span></div><div class="hotels town"><i></i><span>Towns are named on the map</span></div>'
+            f'<ol>{rows}</ol><div class="hotels"><i></i><span>Our hotels: Low Wood Bay Resort &amp; Spa, Wild Boar Estate, Lake District Castle Inn Hotel &amp; Spa</span></div>'
             f'<a class="pill outline" href="#">Open in Google Maps</a></div>')
 
 
@@ -91,5 +91,4 @@ CSS = """.mapwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1
 .maplegend ol{list-style:none;padding:0;margin:0 0 20px;columns:1}.maplegend li{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid #e4e2de;font-size:16px}
 .maplegend li b{flex:none;width:26px;height:26px;border-radius:50%;background:#C39E55;color:#1d1d1b;font-size:12px;display:flex;align-items:center;justify-content:center}
 .maplegend .hotels{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#585858;margin-bottom:22px}.maplegend .hotels i{flex:none;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1d1d1b;margin-top:4px;box-shadow:inset 0 0 0 4.5px #1d1d1b,inset 0 0 0 9px #C39E55}
-.maplegend .town i{width:8px;height:8px;border-radius:50%;transform:none;background:#1d1d1b;box-shadow:none;margin:8px 4px 0}
 @media(max-width:900px){.mapwrap{grid-template-columns:1fr}}"""

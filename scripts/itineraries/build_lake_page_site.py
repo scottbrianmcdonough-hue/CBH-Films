@@ -204,7 +204,7 @@ def icon(name):
 
 tips = [
     ("ticket", "Book lake cruises and Dove Cottage ahead in summer and the school holidays."),
-    ("bus", "Parking in Bowness, Ambleside and Keswick fills early in summer; the 555 bus links Windermere, Ambleside, Grasmere and Keswick, and the boats link Bowness and Ambleside."),
+    ("bus", "Parking in Bowness, Ambleside and Keswick fills early in summer. The 555 bus links Windermere, Ambleside, Grasmere and Keswick, and the boats link Bowness and Ambleside."),
     ("rain", "Pack waterproofs and proper boots, even for short walks: the weather on the fells turns quickly."),
     ("dinner", "Book dinner when you book your room, especially at weekends."),
     ("calendar", "Hill Top closes in January and February, and some attractions keep shorter winter hours, so check before you go."),
@@ -280,7 +280,6 @@ section.itin{{padding:80px 0 20px}}section.itin .head{{text-align:center;max-wid
 figure{{margin:0}}figure img{{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:12px}}figcaption{{font-size:14px;font-style:italic;color:var(--grey);padding-top:8px}}.credit{{display:block;font-style:normal;font-size:11.5px;color:#9a9a9a;margin-top:2px}}
 .cta{{text-align:center;margin-top:44px}}
 .split{{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding:60px 0}}
-.caps{{font-size:17px;font-weight:600;letter-spacing:0;text-transform:uppercase;margin:0 0 14px;font-family:{SANS}}}
 .split p{{color:#585858}}
 #rain .strip{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
 .attractions{{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin-top:30px}}
@@ -298,13 +297,13 @@ details{{border-bottom:1px solid var(--line);padding:18px 0}}summary{{cursor:poi
 summary::-webkit-details-marker{{display:none}}summary::after{{content:"+";font-family:{SANS};font-size:26px;font-weight:300}}details[open] summary::after{{content:"\\2212"}}details p{{margin:10px 0 0;color:#585858}}
 .tiles{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}}
 .tile{{position:relative;height:220px;border-radius:12px;overflow:hidden;background:center/cover no-repeat #2b2b28;display:flex;align-items:flex-end;justify-content:center;text-decoration:none}}
-.tile::after{{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 60%)}}
-.tile span{{position:relative;z-index:1;color:#fff;font-family:{SERIF};font-size:28px;font-weight:400;text-align:center;padding:0 16px 22px;line-height:1.15}}.tile small{{display:block;font-family:{SANS};font-size:12px;letter-spacing:0;text-transform:uppercase;margin-top:6px;color:var(--gold)}}
+.tile::after{{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.25) 55%,rgba(0,0,0,0) 80%)}}
+.tile span{{position:relative;z-index:1;color:#fff;font-family:{SERIF};font-size:28px;font-weight:400;text-align:center;padding:0 16px 22px;line-height:1.15;text-shadow:0 1px 10px rgba(0,0,0,.35)}}.tile small{{display:block;font-family:{SANS};font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:8px;color:var(--gold)}}
 section.block{{padding:70px 0 10px}}
 footer{{margin-top:90px;background:var(--ink);color:#bdbdbd;text-align:center;padding:40px;font-size:14px}}
 @media(max-width:900px){{header{{padding:10px 16px}}.search,nav.main{{display:none}}header .pill{{margin-left:auto}}.wrap{{padding:0 16px}}.hero{{height:380px}}h1{{font-size:42px}}
 .split,.cards,.tiles,.thumbs,.daybody{{grid-template-columns:1fr;gap:24px}}.day.flip .daylist{{order:1}}.day.flip .dayimgs{{order:2}}.dayimgs{{padding-top:0}}.dayno{{font-size:44px}}
-.attractions{{grid-template-columns:1fr 1fr}}.compare td:last-child,.compare th:last-child{{display:none}}.tips ul{{grid-template-columns:1fr}}.gallery{{grid-template-columns:1fr 1fr}}}}
+.attractions{{grid-template-columns:1fr 1fr}}.compare thead{{display:none}}.compare tr{{display:block;padding:16px 0;border-bottom:1px solid var(--line)}}.compare td{{display:block;padding:2px 0;border:0}}.compare td:first-child{{margin-bottom:6px}}.compare td:nth-child(2)::before,.compare td:nth-child(3)::before{{display:block;color:var(--gold);font-size:11.5px;font-weight:600;text-transform:uppercase;margin:8px 0 2px}}.compare td:nth-child(2)::before{{content:"Best suited to"}}.compare td:nth-child(3)::before{{content:"Your base for"}}.tips ul{{grid-template-columns:1fr}}.gallery{{grid-template-columns:1fr 1fr}}}}
 """
 
 html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -331,7 +330,7 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <section class="itin" id="one"><div class="head"><div class="eyebrow">Itinerary</div><h2>One night in the Lake District</h2><p>A night by Windermere: a walk and a lake cruise, then the evening at a lakeside spa or a fireside inn.</p><p class="fit">Best for couples and spa lovers. Short on time? Keep Orrest Head and the lake cruise.</p></div>{"".join(one_night)}<div class="cta"><a class="pill" href="#stay">Choose your hotel</a></div></section>
 <section class="itin" id="two"><div class="head"><div class="eyebrow">Itinerary</div><h2>Two nights in the Lake District</h2><p>Both sides of the Lakes: Windermere and Grasmere in the south, then Keswick and Derwentwater in the north.</p><p class="fit">Best for walkers and first time visitors. Short on time? Keep Castlerigg and the walk up Catbells.</p></div>{"".join(two_nights)}<div class="cta"><a class="pill" href="#stay">Choose your hotel</a></div></section>
 <div class="split" id="rain"><div class="strip">{fig("castle-inn-indoor-pool", "Rain outside, warm water in", "", "The indoor pool at Lake District Castle Inn Hotel &amp; Spa")}{fig("castle-inn-spa-relaxation", "Somewhere to wait out a downpour", "", "The spa relaxation room at Lake District Castle Inn Hotel &amp; Spa")}</div>
-<div><div class="caps">If it rains</div><h2>Rainy day alternative</h2><p>If it rains, there's plenty to do indoors. Spend the afternoon in the thermal spa at Low Wood Bay, or the indoor pool and steam room at Lake District Castle Inn Hotel &amp; Spa. Explore the boats at Windermere Jetty Museum in Bowness, or, from March to mid December, Beatrix Potter's Hill Top near Hawkshead, about 30 minutes from Wild Boar Estate (check dates with the National Trust). In Keswick, there's the Derwent Pencil Museum.</p></div></div>
+<div><div class="eyebrow">If it rains</div><h2>Rainy day alternative</h2><p>If it rains, there's plenty to do indoors. Spend the afternoon in the thermal spa at Low Wood Bay, or the indoor pool and steam room at Lake District Castle Inn Hotel &amp; Spa. Explore the boats at Windermere Jetty Museum in Bowness, or, from March to mid December, Beatrix Potter's Hill Top near Hawkshead, about 30 minutes from Wild Boar Estate (check dates with the National Trust). In Keswick, there's the Derwent Pencil Museum.</p></div></div>
 <section class="block" id="attractions"><div class="center"><div class="eyebrow">What to see</div><h2>Top attractions</h2></div><div class="attractions">{attr_html}</div></section>
 <section class="block center" id="map"><div class="eyebrow">The route</div><h2>Map</h2><div class="mapwrap">{lake_map.svg()}{lake_map.legend()}</div></section>
 <section class="block" id="stay"><div class="center"><div class="eyebrow">Where to stay</div><h2>Our hotels in the Lake District</h2></div>{compare_html}<div class="cards">{cards}</div></section>
