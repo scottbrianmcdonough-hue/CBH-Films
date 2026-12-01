@@ -135,7 +135,7 @@ two_nights = (
               "From Grasmere village, follow the lake shore and climb gently onto Loughrigg Terrace for the view back over the lake and the village. Back in the village, call in at the Grasmere Gingerbread Shop, by St Oswald's Church, where Wordsworth is buried."))
         + leg("To Keswick: about 20 minutes' drive north over Dunmail Raise, past Thirlmere")
         + group("Lunch and afternoon",
-              stop("12:30pm", "Allow 1 hour", "Keswick", "Lunch in Keswick, a market town ringed by fells, with its cafés and outdoor shops around the Moot Hall in the market square.")
+              stop("12:30pm", "Allow 1 hour", "Keswick", "Lunch in Keswick, a market town ringed by fells, with cafés, pubs and shops around the Moot Hall in the market square.")
               + stop("2:30pm", "Allow 30 to 45 minutes", "Castlerigg Stone Circle",
                    "A ring of standing stones on a natural plateau above Keswick, with views towards Helvellyn and High Seat.",
                    "It's a five minute drive from Keswick and free to visit, with parking in a small roadside lay-by.")
@@ -151,7 +151,7 @@ two_nights = (
     day("two-day3", 3, "A walk before home",
         group("Morning",
               stop("9:30am", "Allow 2 to 3 hours", "Catbells or Whinlatter",
-                   "Climb Catbells above Derwentwater: the path is short but steep, with a little scrambling near the top, and the lake is below you all the way up. For something gentler, try the forest trails at Whinlatter, a short drive from Castle Inn.",
+                   "Climb Catbells above Derwentwater: the path is short but steep, with a little scrambling near the top, and the views over Derwentwater open up as you climb. For something gentler, try the forest trails at Whinlatter, a short drive from Castle Inn.",
                    "Parking at the foot of Catbells is very limited, so when the launch is running, take it to Hawse End and walk from the jetty.")
               + stop("12:30pm", "Allow 30 minutes", "Ashness Bridge",
                    "Stop at the old packhorse bridge for the famous view over Derwentwater to Skiddaw, a favourite with photographers, then head home.")),
