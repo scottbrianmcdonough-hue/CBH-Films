@@ -37,6 +37,11 @@ with no history and no renders:
   hotel's name and location line exactly as its classicbritishhotels.com hotel page shows them (e.g. Burleigh Court is
   "Cotswolds (Stroud)", not Minchinhampton); never a place from a search or a map. If the page can't be checked, flag it.
 
+- Gold caps on graphics and posts (Scott, 1 Dec: "make the yellow caps wider or thicker like Lee's official artwork",
+  "remember that"): bold and solid like Lee's "LAST CHANCE TO BOOK!", not thin and widely spaced. Open Sans 700 (Lee's
+  own font if he sends it), about 31px on a 1080px wide graphic, tracking .06em, gold `#c7ab77`, a soft shadow over
+  photos; the cream Cormorant line sits under it.
+
 - CBH charcoal `#282825` (Scott, 22 Oct: "remember that charcoal colour"): the ink of CBH's 25 Years
   lockup, a house colour beside the gold `#C39E55` and black; the AMC reel's end card turns to it
   so the lockup sits in the card.
