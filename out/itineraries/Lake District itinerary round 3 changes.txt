@@ -1,0 +1,27 @@
+Lake District itinerary page: round 3 changes (1 December 2026)
+
+Every fact on the page has been checked against the CBH hotel pages and each attraction's official site. All three hotels' details checked out and are unchanged.
+
+Fixed
+- Dove Cottage: it opens Tuesday to Saturday, 10am to 4pm (daily in July and August only). The opening days are now in the Dove Cottage tip, the Top attractions card and the Top tips. The tip on the one night plan's Sunday morning says what to do instead on a Sunday or Monday: walk round the village and the lake.
+- Weekend break FAQ: Sunday morning is now a walk round Grasmere village and the gingerbread shop, not Dove Cottage.
+- Derwent Pencil Museum: taken out of the rainy day section. It closed at its old site on 1 November and reopens in March 2027 at Rawnsley Hall, Keswick.
+- Hill Top: no fixed dates any more. It now says "open seasonally, check dates with the National Trust" everywhere it appears (rainy day, Top attractions, Top tips, FAQ), and that visitors arriving by car must book ahead.
+- Spelling: the jetty is Hawse End, as the Keswick Launch spells it.
+
+Softened
+- Low Wood Bay before breakfast: no set time, and it now reads "If the spa is open". The Wild Boar walk beside it loses its time too, so the two match.
+- Windermere to Bowness: now "about 1.5 miles, a short bus or taxi ride", not "30 minutes on foot".
+- Windermere Lake Cruises card: "hop on and off around the lake" (the Freedom of the Lake ticket covers more stops than three piers), and Bowness to Lakeside boats run at weekends only in January.
+- Windermere is now "England's largest natural lake" throughout.
+
+Also new since round 2
+- The two night plan no longer repeats the one night plan. Day 1 is Hawkshead and Beatrix Potter (Hill Top, lunch in Hawkshead, the walk round Tarn Hows), and Day 2 opens with the Loughrigg Terrace walk from Grasmere. The map key adds Hill Top, Tarn Hows and Loughrigg Terrace.
+- Elementor build notes in the working draft, matching each section to a standard Elementor widget.
+
+Files
+- Lake District itinerary page mockup round 3.html: the page in one file, opens in any browser
+- Lake District itinerary page mockup round 3.pdf
+- Lake District itinerary page working draft round 3.docx and .pdf: the copy section by section, with notes for Lee
+- lake-district-itinerary-site.zip: the tidy code (index.html, css, images)
+- photo list.md: every photo, where it sits and its source and licence

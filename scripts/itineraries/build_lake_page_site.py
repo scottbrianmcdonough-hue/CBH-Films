@@ -65,11 +65,11 @@ one_night = (
         group("Morning", stop("9:30am", "Allow 1 hour", "Orrest Head",
               "Start in Windermere village with the short climb up Orrest Head, about 20 minutes on foot from the station. It's the quickest big view in the Lakes: from the top you see the whole length of Windermere, with the Langdale Pikes beyond.",
               "The path starts across the road from the station, and it's fine in trainers when it's dry."))
-        + leg("To Bowness: about 30 minutes on foot, or a short taxi ride")
+        + leg("To Bowness: about 1.5 miles, a short bus or taxi ride")
         + group("Lunch", stop("12:30pm", "Allow 1 hour", "Bowness",
               "Walk down to Bowness for lunch by the water. It's the liveliest spot on the lake and the place to board the boats."))
         + group("Afternoon", stop("2:00pm", "Allow 2 to 3 hours", "Windermere Lake Cruises and Ambleside",
-              "Seeing Windermere from the water shows you how big England's largest lake really is, and the boat drops you in Ambleside without the traffic. Get off at Waterhead and walk into Ambleside to see the tiny Bridge House over Stock Beck, with Stock Ghyll Force waterfall a short walk from the town. Then take the boat back, or the 555 bus to Windermere.",
+              "Seeing Windermere from the water shows you how big England's largest natural lake really is, and the boat drops you in Ambleside without the traffic. Get off at Waterhead and walk into Ambleside to see the tiny Bridge House over Stock Beck, with Stock Ghyll Force waterfall a short walk from the town. Then take the boat back, or the 555 bus to Windermere.",
               "A hop on, hop off ticket lets you stay in Ambleside as long as you like."))
         + group("Evening · choose your base",
               stop("6:00pm", "", "Low Wood Bay Resort &amp; Spa",
@@ -82,7 +82,7 @@ one_night = (
     day("one-day2", 2, "Before you head home",
         group("Morning", stop("10:00am", "Allow half a day", "Grasmere",
               "After breakfast, drive north to Grasmere, the village where William Wordsworth lived and wrote. Dove Cottage, his home from 1799 to 1808, shows how simply he lived, and the Wordsworth Museum sits next door. Pick up some Grasmere Gingerbread before you leave.",
-              "Dove Cottage visits are by timed ticket, so book ahead in summer.")),
+              "Dove Cottage is open Tuesday to Saturday, 10am to 4pm (daily in July and August), with visits by timed ticket, so book ahead. On a Sunday or Monday, walk round the village and the lake instead.")),
         fig("grasmere-lake-and-village", "Grasmere, Wordsworth's home village", "Photo: Peter S, CC BY-SA 2.0", "Grasmere, its lake and village from above"),
         flip=True),
 )
@@ -92,7 +92,7 @@ two_nights = (
     day("two-day1", 1, "Hawkshead and Beatrix Potter",
         group("Morning", stop("10:00am", "Allow 1 to 2 hours", "Hill Top",
               "Beatrix Potter's farmhouse in Near Sawrey, full of her own furniture and belongings, with the cottage garden that appears in her books. It's about 30 to 40 minutes' drive from either hotel.",
-              "If you're driving, book a timed ticket with the National Trust before you go (members too). The car park is small, so arrive at your time."))
+              "Hill Top opens seasonally, so check dates with the National Trust. If you're arriving by car, book a timed ticket ahead, members too, and arrive at your time: the car park is small."))
         + leg("To Hawkshead: about 10 minutes' drive")
         + group("Lunch", stop("12:00pm", "Allow 1 to 2 hours", "Hawkshead",
               "Lunch in Hawkshead, a village of whitewashed cottages, alleys and little squares, best explored on foot from the car park on its edge. Wordsworth went to school here, at the old grammar school by the church."))
@@ -105,8 +105,8 @@ two_nights = (
         + fig("wild-boar-smokehouse", "Candlelit dinners at Wild Boar's Grill &amp; Smokehouse", "", "The Grill &amp; Smokehouse at Wild Boar Estate")),
     day("two-day2", 2, "Grasmere and the north",
         group("Before breakfast",
-              stop("8:00am", "Allow 1 hour", "Staying at Low Wood Bay Resort &amp; Spa?", "Start the day in the lake view infinity pool, while the water is still quiet.")
-              + stop("8:00am", "Allow 1 hour", "Staying at Wild Boar Estate?", "Follow the trails up through the ancient woodland behind the inn to its tarn, with a good chance of spotting wildlife on the way."))
+              stop("", "Allow 1 hour", "Staying at Low Wood Bay Resort &amp; Spa?", "If the spa is open, start the day in the lake view infinity pool while the water is still quiet.")
+              + stop("", "Allow 1 hour", "Staying at Wild Boar Estate?", "Follow the trails up through the ancient woodland behind the inn to its tarn, with a good chance of spotting wildlife on the way."))
         + group("Morning", stop("10:00am", "Allow 2 hours", "Grasmere and Loughrigg Terrace",
               "From Grasmere village, follow the lake shore and climb gently onto Loughrigg Terrace for the view back over the lake and the village. Back in the village, pick up Grasmere Gingerbread from the tiny shop by St Oswald's Church, where Wordsworth is buried."))
         + leg("To Keswick: about 25 minutes' drive north over Dunmail Raise, past Thirlmere")
@@ -126,7 +126,7 @@ two_nights = (
         group("Morning",
               stop("9:30am", "Allow 2 to 3 hours", "Catbells or Whinlatter",
                    "For a classic Lakeland walk, climb Catbells above Derwentwater. It gives one of the best views in the Lakes for the effort: the path is short but steep, with a little scrambling near the top. For something gentler, try the forest trails at Whinlatter, a short drive from Castle Inn.",
-                   "Parking at the foot of Catbells is very limited, so take the Keswick Launch to Hawes End and walk from the jetty.")
+                   "Parking at the foot of Catbells is very limited, so take the Keswick Launch to Hawse End and walk from the jetty.")
               + stop("12:30pm", "Allow 30 minutes", "Ashness Bridge",
                    "Stop at the old packhorse bridge for the famous view over Derwentwater to Skiddaw, one of the most photographed spots in the Lakes, then head home.")),
         fig("catbells-and-derwentwater", "Catbells: short, steep and worth every step", "Photo: RKL, CC BY-SA 2.0", "Catbells above Derwentwater")),
@@ -135,10 +135,10 @@ two_nights = (
 # ------------------------------------------------------------------ attractions (on the page for now; pages of their own later)
 
 attractions = [
-    ("Windermere Lake Cruises", "Bowness, Ambleside and Lakeside", "Boats across England's largest lake, hop on and off between the three piers."),
+    ("Windermere Lake Cruises", "Bowness, Ambleside and Lakeside", "Boats across England's largest natural lake, hop on and off around the lake. Bowness to Lakeside boats run at weekends only in January."),
     ("Orrest Head", "Windermere", "A short climb from Windermere village to a view of the whole lake."),
-    ("Dove Cottage and the Wordsworth Museum", "Grasmere", "William Wordsworth's home from 1799 to 1808."),
-    ("Beatrix Potter's Hill Top", "Near Hawkshead", "Her farmhouse home, full of her own belongings. Book a timed ticket."),
+    ("Dove Cottage and the Wordsworth Museum", "Grasmere", "William Wordsworth's home from 1799 to 1808. Open Tuesday to Saturday, daily in July and August."),
+    ("Beatrix Potter's Hill Top", "Near Hawkshead", "Her farmhouse home, open seasonally: check dates with the National Trust, and book ahead if arriving by car."),
     ("Windermere Jetty Museum", "Bowness", "Boats and the stories of the lake, a good one for a rainy day."),
     ("Castlerigg Stone Circle", "Near Keswick", "Standing stones on a plateau above Keswick, with views to Helvellyn and High Seat."),
     ("Keswick Launch", "Derwentwater", "A boat trip round the lake, with stops for walks along the shore."),
@@ -151,14 +151,14 @@ attr_html = "".join(f'<div class="attr"><h4>{n}</h4><div class="meta">{p}</div><
 faqs = [  # round 2 (Bianca, 1 Dec): twelve, more of them answering where to stay
     ("What can I do with one night in the Lake District?", "Walk up Orrest Head for a view over Windermere, take a lake cruise from Bowness to Ambleside, then spend the evening at Low Wood Bay Resort &amp; Spa on the shore of Windermere or by the fire at Wild Boar Estate. Before heading home, visit Wordsworth's Dove Cottage in Grasmere."),
     ("Is two nights enough for the Lake District?", "Yes. Two nights is enough to see both the south and north Lakes: Hill Top, Hawkshead and Tarn Hows first, then Grasmere, Keswick, Castlerigg Stone Circle and Derwentwater, with a walk up Catbells before you leave. Spend the first night near Windermere and the second near Keswick."),
-    ("Is the Lake District good for a weekend break?", "Yes. Arrive on Friday evening, spend Saturday around Windermere and Ambleside, and visit Grasmere on Sunday morning before the drive home. Windermere station links to the West Coast Main Line at Oxenholme, and the M6 runs along the edge of the national park."),
+    ("Is the Lake District good for a weekend break?", "Yes. Arrive on Friday evening, spend Saturday around Windermere and Ambleside, and on Sunday morning walk round Grasmere village and pick up Grasmere Gingerbread before the drive home. Windermere station links to the West Coast Main Line at Oxenholme, and the M6 runs along the edge of the national park."),
     ("Where is the best place to stay for exploring Windermere?", "Low Wood Bay Resort &amp; Spa sits on the shore of Windermere, with a 5 Bubble spa and lake view infinity pools. Wild Boar Estate is a traditional inn under 10 minutes from Bowness, with ancient woodland behind it. Both put Bowness, Ambleside and Grasmere within easy reach."),
     ("What is the best base for visiting Keswick and Derwentwater?", "Lake District Castle Inn Hotel &amp; Spa, near Bassenthwaite Lake and less than 15 minutes from Keswick. Derwentwater, Catbells, Castlerigg Stone Circle and Whinlatter Forest are all close by."),
     ("Can you explore the Lake District from one hotel?", "You can see a lot from one base, but the Lakes are bigger than they look on a map. For both the south and the north, split two nights between a hotel near Windermere and Lake District Castle Inn Hotel &amp; Spa near Keswick, so neither day starts with a long drive."),
     ("Which Lake District hotels have spa facilities?", "Low Wood Bay Resort &amp; Spa has a spa rated 5 Bubbles by the Good Spa Guide, with lake view infinity pools and a fellside sauna. Lake District Castle Inn Hotel &amp; Spa has an indoor pool, sauna, steam room and hot tub, with Thalgo treatments."),
     ("What is the best Lake District itinerary for couples?", "A night by Windermere: Orrest Head in the morning, lunch in Bowness, a lake cruise to Ambleside, then the spa and dinner at Low Wood Bay Resort &amp; Spa, or a candlelit dinner at Wild Boar Estate. Add Grasmere and Dove Cottage the next morning."),
     ("Where is Wild Boar Estate in the Lake District?", "Wild Boar Estate is near Windermere, under 10 minutes from Bowness, with ancient woodland and a tarn behind it. It has its own microbrewery and the Grill &amp; Smokehouse restaurant, and Beatrix Potter's Hill Top and Dove Cottage are both around 30 minutes away."),
-    ("What can I do in the Lake District when it rains?", "Spend the day in a spa, such as the thermal spa at Low Wood Bay, or visit Windermere Jetty Museum. Beatrix Potter's Hill Top is another good choice (book a timed ticket with the National Trust)."),
+    ("What can I do in the Lake District when it rains?", "Spend the day in a spa, such as the thermal spa at Low Wood Bay, or visit Windermere Jetty Museum. Beatrix Potter's Hill Top opens seasonally (check dates with the National Trust, and book ahead if you're arriving by car)."),
     ("When is the best time to visit the Lake District?", "Any time of year. Spring and summer are best for the lakes and long walks. Autumn and winter are quieter, with log fires to come back to."),
     ("What is the best short walk in the Lake District?", "Orrest Head, about 20 minutes up from Windermere village, looks out over the whole lake. For something bigger, climb Catbells above Derwentwater."),
 ]
@@ -212,7 +212,7 @@ tips = [
     ("bus", "Parking in Bowness, Ambleside and Keswick fills early in summer. The 555 bus links Windermere, Ambleside, Grasmere and Keswick, and the boats link Bowness and Ambleside."),
     ("rain", "Pack waterproofs and proper boots, even for short walks: the weather on the fells turns quickly."),
     ("dinner", "Book dinner when you book your room, especially at weekends."),
-    ("calendar", "Opening days and hours change through the year, and some attractions close one day a week, so check before you go."),
+    ("calendar", "Hill Top opens seasonally, so check dates with the National Trust and book ahead if you're arriving by car. Dove Cottage opens Tuesday to Saturday outside July and August."),
     ("swim", "Fancy a wild swim in Bassenthwaite Lake? Licences are available at Castle Inn reception."),
 ]
 tip_html = "".join(f'<li class="tip">{icon(i)}<span>{t}</span></li>' for i, t in tips)
@@ -316,7 +316,7 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <meta name="description" content="Discover our Lake District itineraries for one or two nights. Explore Windermere, Grasmere and Keswick, find things to do, and choose the ideal hotel base for your stay.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400;700&display=swap">
 <style>{css}</style><style>{lake_map.CSS}</style></head><body>
-<div class="note">Working draft of the Lake District itinerary page for review, round 2 (Lee and Bianca's notes): layout and copy draft, not live. Credited photos are Creative Commons placeholders.</div>
+<div class="note">Working draft of the Lake District itinerary page for review, round 3 (Lee and Bianca's notes, facts checked): layout and copy draft, not live. Credited photos are Creative Commons placeholders.</div>
 <header><a class="logo" href="#"><img src="{logo}" alt="Classic British Hotels &amp; Resorts"></a>
 <div class="search">Search hotels <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>
 <nav class="main"><a class="dd" href="#">Hotels</a><a class="dd" href="#">Offers &amp; Inspiration</a><a class="dd" href="#">Meetings</a><a href="#">Gifts</a></nav>
@@ -328,14 +328,14 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <p class="sub">Your stay in the Lake District, with itineraries for a one or two night break based at one of our hotels.</p>
 <div class="jump"><a class="pill outline" href="#one">1 night</a><a class="pill outline" href="#two">2 nights</a><a class="pill outline" href="#rain">Rainy day</a><a class="pill outline" href="#attractions">Attractions</a><a class="pill outline" href="#map">Map</a><a class="pill outline" href="#stay">Where to stay</a><a class="pill outline" href="#tips">Top tips</a><a class="pill outline" href="#faqs">FAQs</a></div></div>
 <section class="about" id="about"><h2>About the Lake District</h2>
-<p>The Lake District is a UNESCO World Heritage Site, with Windermere, England's largest lake, at its heart, and three of our hotels to explore it from.</p>
+<p>The Lake District is a UNESCO World Heritage Site, with Windermere, England's largest natural lake, at its heart, and three of our hotels to explore it from.</p>
 <p>In spring there are the daffodils that William Wordsworth (the poet behind “I Wandered Lonely as a Cloud”) wrote about, and in autumn the fells turn copper. Winter is quieter, with log fires to come back to. Windermere has its own station, linked to the West Coast Main Line at Oxenholme, and the M6 brings you to the edge of the park at Kendal and Penrith.</p>
 <dl class="quick"><dt>Best for</dt><dd>Walkers, couples, spa lovers, foodies</dd><dt>Ideal stay</dt><dd>1 to 2 nights</dd><dt>Covers</dt><dd>Windermere, Bowness, Ambleside, Grasmere, Keswick, Derwentwater, Bassenthwaite Lake</dd><dt>Highlights</dt><dd>Orrest Head, Windermere Lake Cruises, Dove Cottage, Castlerigg Stone Circle, Catbells</dd></dl>
 <div class="thumbs">{thumbs}</div></section>
 <section class="itin" id="one"><div class="head"><div class="eyebrow">Itinerary</div><h2>One night in the Lake District</h2><p>A night by Windermere: a walk and a lake cruise, then the evening at a lakeside spa or a fireside inn.</p><p class="fit">Best for couples and spa lovers. Short on time? Keep Orrest Head and the lake cruise.</p></div>{"".join(one_night)}<div class="cta"><a class="pill" href="#stay">Choose your hotel</a></div></section>
 <section class="itin" id="two"><div class="head"><div class="eyebrow">Itinerary</div><h2>Two nights in the Lake District</h2><p>Beatrix Potter country west of Windermere, then Grasmere, Keswick and Derwentwater in the north.</p><p class="fit">Best for walkers and first time visitors. Short on time? Keep Castlerigg and the walk up Catbells.</p></div>{"".join(two_nights)}<div class="cta"><a class="pill" href="#stay">Choose your hotel</a></div></section>
 <div class="split" id="rain"><div class="strip">{fig("castle-inn-indoor-pool", "Rain outside, warm water in", "", "The indoor pool at Lake District Castle Inn Hotel &amp; Spa")}{fig("castle-inn-spa-relaxation", "Somewhere to wait out a downpour", "", "The spa relaxation room at Lake District Castle Inn Hotel &amp; Spa")}</div>
-<div><div class="eyebrow">If it rains</div><h2>Rainy day alternative</h2><p>If it rains, there's plenty to do indoors. Spend the afternoon in the thermal spa at Low Wood Bay, or the indoor pool and steam room at Lake District Castle Inn Hotel &amp; Spa. Explore the boats at Windermere Jetty Museum in Bowness, or Beatrix Potter's Hill Top near Hawkshead, about 30 minutes from Wild Boar Estate (book ahead with the National Trust). In Keswick, there's the Derwent Pencil Museum.</p></div></div>
+<div><div class="eyebrow">If it rains</div><h2>Rainy day alternative</h2><p>If it rains, there's plenty to do indoors. Spend the afternoon in the thermal spa at Low Wood Bay, or the indoor pool and steam room at Lake District Castle Inn Hotel &amp; Spa. Explore the boats at Windermere Jetty Museum in Bowness, or Beatrix Potter's Hill Top near Hawkshead, about 30 minutes from Wild Boar Estate (open seasonally: check dates with the National Trust, and book ahead if you're arriving by car).</p></div></div>
 <section class="block" id="attractions"><div class="center"><div class="eyebrow">What to see</div><h2>Top attractions</h2></div><div class="attractions">{attr_html}</div></section>
 <section class="block center" id="map"><div class="eyebrow">The route</div><h2>Map</h2><div class="mapwrap">{lake_map.svg()}{lake_map.legend()}</div></section>
 <section class="block" id="stay"><div class="center"><div class="eyebrow">Where to stay</div><h2>Our hotels in the Lake District</h2></div>{compare_html}<div class="cards">{cards}</div></section>
