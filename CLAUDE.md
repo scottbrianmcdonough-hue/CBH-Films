@@ -37,6 +37,13 @@ with no history and no renders:
   hotel's name and location line exactly as its classicbritishhotels.com hotel page shows them (e.g. Burleigh Court is
   "Cotswolds (Stroud)", not Minchinhampton); never a place from a search or a map. If the page can't be checked, flag it.
 
+- B2B copy (LinkedIn, corporate, meetings and events; Bianca, 1 Dec: "tighten the tone, move away from the casual,
+  conversational style and make the copy sharper and more direct"): lead with the benefit, short firm sentences, no
+  chatty openers ("For the person who gets asked to sort it"), one message per post (split rather than combine), a
+  direct CTA to the right page (meetings go to the enquiry form, "Make an enquiry", plus meetings@ email), no 👉.
+  Gift vouchers are for overnight packages only (a spa voucher is a spa break with a stay): never "dinner, a spa
+  treatment or a round of golf" on their own.
+
 - Gold caps on graphics and posts (Scott, 1 Dec: "make the yellow caps wider or thicker like Lee's official artwork",
   "remember that"): bold and solid like Lee's "LAST CHANCE TO BOOK!", not thin and widely spaced. Open Sans 700 (Lee's
   own font if he sends it), about 31px on a 1080px wide graphic, tracking .06em, gold `#c7ab77`, a soft shadow over
