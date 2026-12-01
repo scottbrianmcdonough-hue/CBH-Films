@@ -179,8 +179,11 @@ HOTEL_URL = {
 }
 NEW_TAB = 'target="_blank" rel="noopener"'
 cards = "".join(
-    f'<article class="card"><img src="{img(n)}" alt="{h}"><div class="cb"><div class="meta">{loc}</div><h4>{h}</h4><p>{d}</p>'
-    f'<div class="btns"><a class="pill" href="#">Book now</a><a class="pill outline" href="{HOTEL_URL[h]}" {NEW_TAB}>Details</a></div></div></article>'
+    # the photo, the name and both buttons all open the hotel's CBH page in a new tab (Scott, 1 Dec: "same with this part");
+    # Book now can point at the booking engine once Lee has its link
+    f'<article class="card"><a href="{HOTEL_URL[h]}" {NEW_TAB}><img src="{img(n)}" alt="{h}"></a><div class="cb"><div class="meta">{loc}</div>'
+    f'<h4><a href="{HOTEL_URL[h]}" {NEW_TAB}>{h}</a></h4><p>{d}</p>'
+    f'<div class="btns"><a class="pill" href="{HOTEL_URL[h]}" {NEW_TAB}>Book now</a><a class="pill outline" href="{HOTEL_URL[h]}" {NEW_TAB}>Details</a></div></div></article>'
     for n, h, loc, d in hotels
 )
 # which hotel suits whom (Bianca, 1 Dec: "a simple comparison table")
@@ -300,7 +303,7 @@ figure{{margin:0}}figure img{{width:100%;aspect-ratio:3/2;object-fit:cover;displ
 .cards{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}}
 .card{{border:1px solid var(--line);display:flex;flex-direction:column;background:#fff}}.card img{{width:100%;aspect-ratio:5/3;object-fit:cover;display:block}}
 .card .cb{{padding:22px 20px 22px;display:flex;flex-direction:column;flex:1}}.card .meta{{color:var(--gold);font-size:13px;font-weight:600;text-transform:uppercase;line-height:1.45;margin-bottom:8px}}
-.card h4{{font-size:24px;margin-bottom:10px;text-wrap:balance}}.card p{{font-size:15.5px;color:#585858;flex:1;margin:0 0 18px}}.btns{{display:flex;gap:10px}}
+.card h4{{font-size:24px;margin-bottom:10px;text-wrap:balance}}.card h4 a{{color:inherit;text-decoration:none}}.card p{{font-size:15.5px;color:#585858;flex:1;margin:0 0 18px}}.btns{{display:flex;gap:10px}}
 .tips ul{{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}}
 .tip{{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line);color:#585858}}
 .tip .icon{{flex:none;width:34px;height:34px;color:var(--gold);margin-top:2px}}
