@@ -120,7 +120,7 @@ two_nights = (
               "Lunch in Hawkshead, a village of whitewashed cottages and little squares. The centre is car free, so park on the edge of the village and walk in. Wordsworth went to school here, at the old grammar school by the church."))
         + leg("To Tarn Hows: about 10 minutes' drive")
         + group("Afternoon", stop("2:30pm", "Allow 1 to 1½ hours", "Tarn Hows",
-              "An easy path runs all the way round the tarn, about a mile and three quarters, with woods at the water's edge and the fells behind. It's one of the best short walks in the Lakes, and the main path is suitable for wheelchairs and pushchairs."))
+              "An easy path runs all the way round the tarn, about a mile and three quarters, with woods at the water's edge and the fells behind. The main path is suitable for wheelchairs and pushchairs, so the whole party can come."))
         + group("Evening · choose your base", stop("6:00pm", "", "Low Wood Bay Resort &amp; Spa or Wild Boar Estate",
               "Stay at Low Wood Bay for the spa and its lake view infinity pools, or at Wild Boar Estate for a candlelit dinner in the Grill &amp; Smokehouse. Both are close to Windermere, so tomorrow's drive north starts from the right side of the Lakes.")),
         # Tarn Hows (Scott, 1 Dec: the real place, in for the Wild Boar tarn stand-in), then the evening's two dinners
