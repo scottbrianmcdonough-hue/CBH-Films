@@ -1,0 +1,76 @@
+LinkedIn: corporate gifting and Q1 2027 meetings (Jira CBH-164, CBH-165). Final after the fact check, 1 Dec 2026.
+
+============================================================
+[LINKEDIN] Corporate gifting
+
+Hook
+Classic British Hotels gift vouchers as a thank you for teams and clients, an overnight break they choose themselves.
+
+Post
+𝗖𝗼𝗿𝗽𝗼𝗿𝗮𝘁𝗲 𝗴𝗶𝗳𝘁𝗶𝗻𝗴, 𝘀𝗼𝗿𝘁𝗲𝗱 𝗯𝗲𝗳𝗼𝗿𝗲 𝘁𝗵𝗲 𝗯𝗿𝗲𝗮𝗸 🎁
+
+Thank your team and clients with a gift they choose themselves.
+
+Classic British Hotels gift vouchers are for overnight breaks at hotels across our collection, from spa breaks to dining and golf breaks.
+
+🔹 From £50 to £500
+🔹 Delivered instantly by email
+🔹 Recipients choose the hotel and the date
+🔹 No wrapping, no postage
+
+Spa and golf vouchers are for hotels in our Spa and Golf Collections. Dates are subject to availability, and Christmas, New Year and peak dates can be excluded.
+
+🔗 Buy gift vouchers: https://classicbritishhotels.com/gift-vouchers/
+
+CTA
+🔗 Buy gift vouchers: https://classicbritishhotels.com/gift-vouchers/
+
+Time slot: suggested Wed 2 Dec, 9:00 AM
+Platforms: LinkedIn
+Creative: cbh-corporate-gifting-4x5.jpg (4:5, Hogarths Hotel, Solihull festive table; "CORPORATE GIFTING / A thank you they choose themselves.")
+
+Notes
+- Links to the gift vouchers page, not the blog: the blog's "Unlock the perfect gift today!" button is a 404 and its copy still mentions spa days and dining experiences (note to Lee below).
+- Vouchers come in set amounts, £50 to £500 in £50 steps. They are for overnight packages only.
+- Delete LinkedIn's link preview card before adding the image.
+
+============================================================
+[LINKEDIN] Planning ahead for Q1 2027
+
+Hook
+Get Q1 2027 strategy days and away days booked before the Christmas break, with CBH's free venue finding service.
+
+Post
+𝗣𝗹𝗮𝗻𝗻𝗶𝗻𝗴 𝗤𝟭 𝟮𝟬𝟮𝟳? 𝗦𝗲𝗰𝘂𝗿𝗲 𝘆𝗼𝘂𝗿 𝘃𝗲𝗻𝘂𝗲 𝗻𝗼𝘄 📅
+
+Get your January and February strategy days and team away days booked before the Christmas break.
+
+Our free venue finding service does the searching for you. Share your dates and numbers, and we'll find the right hotel in our collection.
+
+Our hotels offer meeting space for everything from a small boardroom session to a full conference, with accommodation and dining on site.
+
+🔗 Make an enquiry: https://classicbritishhotels.com/conferences-meetings-events-your-enquiry/
+✉️ Or email meetings@classicbritishhotels.com
+
+CTA
+🔗 Make an enquiry: https://classicbritishhotels.com/conferences-meetings-events-your-enquiry/
+✉️ Or email meetings@classicbritishhotels.com
+
+Time slot: suggested Tue 8 Dec, 9:00 AM
+Platforms: LinkedIn
+Creative: cbh-q1-2027-meetings-4x5.jpg (4:5, Haycock Manor's Barnaby meeting room; "PLANNING AHEAD / Q1 2027 meetings, booked before the break.")
+
+Notes
+- Leads with the free venue finding service (stated on the meetings page). "The best dates go first" is out: no source.
+- The link goes straight to the enquiry form, as Bianca asked.
+- Delete LinkedIn's link preview card before adding the image.
+
+============================================================
+Note to Lee
+
+Hi Lee, two things on the gift voucher blog (https://classicbritishhotels.com/the-perfect-gift/):
+
+1. The "Unlock the perfect gift today!" button goes to www.classicbritishhotels.com/gift-vouchers-by-classic-british-hotels/, which is a 404. Could it point to https://classicbritishhotels.com/gift-vouchers/ instead?
+2. The copy still mentions spa days and dining experiences. The vouchers are for overnight packages only (a spa voucher is a spa break with a stay), so those lines need updating to match.
+
+For now I'm linking the LinkedIn post straight to the gift vouchers page. Thanks!
