@@ -171,9 +171,16 @@ hotels = [
     ("wild-boar-exterior", "Wild Boar Estate", "Lake District National Park (Windermere)", "A traditional inn under 10 minutes from Bowness, with ancient woodland and a tarn behind it. Dinner is by candlelight in the Grill &amp; Smokehouse, with ales from its own microbrewery. Hill Top, Hawkshead and Dove Cottage are all around 30 minutes away."),
     ("castle-inn-lawn", "Lake District Castle Inn Hotel &amp; Spa", "Bassenthwaite/Keswick, Lake District", "Set in gardens by Bassenthwaite Lake, under 15 minutes from Keswick. Derwentwater, Catbells and Whinlatter are close by, so it's the base for the north Lakes. After a day on the fells there's the indoor pool and spa, then a Cumbrian ale in the Castle Inn Tavern."),
 ]
+# each hotel's CBH page (all three confirmed, Scott, 1 Dec); the thumbnails and the Details buttons open it in a new tab
+HOTEL_URL = {
+    "Low Wood Bay Resort &amp; Spa": "https://classicbritishhotels.com/hotels/low-wood-bay-resort-spa/",
+    "Wild Boar Estate": "https://classicbritishhotels.com/hotels/wild-boar-estate/",
+    "Lake District Castle Inn Hotel &amp; Spa": "https://classicbritishhotels.com/hotels/lake-district-castle-inn-hotel-spa/",
+}
+NEW_TAB = 'target="_blank" rel="noopener"'
 cards = "".join(
     f'<article class="card"><img src="{img(n)}" alt="{h}"><div class="cb"><div class="meta">{loc}</div><h4>{h}</h4><p>{d}</p>'
-    f'<div class="btns"><a class="pill" href="#">Book now</a><a class="pill outline" href="#">Details</a></div></div></article>'
+    f'<div class="btns"><a class="pill" href="#">Book now</a><a class="pill outline" href="{HOTEL_URL[h]}" {NEW_TAB}>Details</a></div></div></article>'
     for n, h, loc, d in hotels
 )
 # which hotel suits whom (Bianca, 1 Dec: "a simple comparison table")
@@ -186,7 +193,7 @@ compare_html = ('<table class="compare"><thead><tr><th>Hotel</th><th>Best suited
                 + "".join(f"<tr><td>{h}</td><td>{b}</td><td>{p}</td></tr>" for h, b, p in compare) + "</tbody></table>")
 
 thumbs = "".join(
-    f'<a class="thumb" href="#"><img src="{img(n)}" alt="{h}"><span class="meta">{loc}</span><span class="name">{h}</span></a>'
+    f'<a class="thumb" href="{HOTEL_URL[h]}" {NEW_TAB}><img src="{img(n)}" alt="{h}"><span class="meta">{loc}</span><span class="name">{h}</span></a>'
     for n, h, loc, d in hotels
 )
 
