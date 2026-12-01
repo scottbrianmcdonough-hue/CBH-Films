@@ -316,7 +316,7 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <meta name="description" content="Discover our Lake District itineraries for one or two nights. Explore Windermere, Grasmere and Keswick, find things to do, and choose the ideal hotel base for your stay.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400;700&display=swap">
 <style>{css}</style><style>{lake_map.CSS}</style></head><body>
-<div class="note">Working draft of the Lake District itinerary page for review, round 3 (Lee and Bianca's notes, facts checked): layout and copy draft, not live. Credited photos are Creative Commons placeholders.</div>
+<div class="note">Working draft of the Lake District itinerary page for review, round 2 (Lee and Bianca's notes, facts checked): layout and copy draft, not live. Credited photos are Creative Commons placeholders.</div>
 <header><a class="logo" href="#"><img src="{logo}" alt="Classic British Hotels &amp; Resorts"></a>
 <div class="search">Search hotels <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>
 <nav class="main"><a class="dd" href="#">Hotels</a><a class="dd" href="#">Offers &amp; Inspiration</a><a class="dd" href="#">Meetings</a><a href="#">Gifts</a></nav>

@@ -1,4 +1,4 @@
-Lake District itinerary page: round 3 changes (1 December 2026)
+Lake District itinerary page: round 2 changes (1 December 2026)
 
 Every fact on the page has been checked against the CBH hotel pages and each attraction's official site. All three hotels' details checked out and are unchanged.
 
@@ -15,13 +15,14 @@ Softened
 - Windermere Lake Cruises card: "hop on and off around the lake" (the Freedom of the Lake ticket covers more stops than three piers), and Bowness to Lakeside boats run at weekends only in January.
 - Windermere is now "England's largest natural lake" throughout.
 
-Also new since round 2
+Also in this round
 - The two night plan no longer repeats the one night plan. Day 1 is Hawkshead and Beatrix Potter (Hill Top, lunch in Hawkshead, the walk round Tarn Hows), and Day 2 opens with the Loughrigg Terrace walk from Grasmere. The map key adds Hill Top, Tarn Hows and Loughrigg Terrace.
-- Elementor build notes in the working draft, matching each section to a standard Elementor widget.
+- Elementor build notes in the working draft, matching each section to a standard Elementor widget. Sticky photos and the custom dashed line between stops are gone, so everything builds with standard widgets.
+- Polish: Coming soon tiles easier to read, the hotel comparison stacks on phones, the map key lists attractions only.
 
 Files
-- Lake District itinerary page mockup round 3.html: the page in one file, opens in any browser
-- Lake District itinerary page mockup round 3.pdf
-- Lake District itinerary page working draft round 3.docx and .pdf: the copy section by section, with notes for Lee
+- Lake District itinerary page mockup round 2.html: the page in one file, opens in any browser
+- Lake District itinerary page mockup round 2.pdf
+- Lake District itinerary page working draft round 2.docx and .pdf: the copy section by section, with notes for Lee
 - lake-district-itinerary-site.zip: the tidy code (index.html, css, images)
 - photo list.md: every photo, where it sits and its source and licence
