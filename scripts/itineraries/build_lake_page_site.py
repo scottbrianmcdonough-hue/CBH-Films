@@ -288,6 +288,24 @@ insp_tiles = (
     + tile("https://classicbritishhotels.com/offer-category/golf-breaks/", "dalmahoy-golf-course", "Golf breaks")
 )
 
+# the foot of the page: one line inviting tags, then the CBH social icons as on the live site footer (black circles,
+# white logos), each opening its profile in a new tab (Scott, 2 Dec). Same handle on Instagram and TikTok.
+SOCIAL = [
+    ("Facebook", "https://www.facebook.com/classicbritishhotels",
+     '<path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/>'),
+    ("Instagram", "https://www.instagram.com/classicbritishhotels",
+     '<rect x="4.5" y="4.5" width="15" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+     '<circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1"/>'),
+    ("TikTok", "https://www.tiktok.com/@classicbritishhotels",
+     '<path d="M15.6 3.5c.3 2.1 1.6 3.5 3.7 3.7v2.9a6.6 6.6 0 0 1-3.7-1.1v6.1a5.1 5.1 0 1 1-5.1-5.1c.3 0 .6 0 .9.1v3a2.2 2.2 0 1 0 1.3 2V3.5z"/>'),
+    ("LinkedIn", "https://www.linkedin.com/company/classic-british-hotels",
+     '<path d="M5.3 9.4h3v9.8h-3zM6.8 4.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.2 9.4h2.9v1.3c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.6 2 3.6 4.6v5.5h-3v-4.9c0-1.2 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v5h-3z"/>'),
+]
+social_html = ('<section class="social"><p>Tag us on your trip @classicbritishhotels</p><div class="socials">'
+               + "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="Classic British Hotels on {n}">'
+                         f'<svg viewBox="0 0 24 24" aria-hidden="true">{g}</svg></a>' for n, u, g in SOCIAL)
+               + "</div></section>")
+
 SERIF = "'ivypresto-display','Cormorant Garamond',Georgia,serif"
 SANS = "'gill-sans-nova','Gill Sans','Gill Sans MT',Lato,sans-serif"
 
@@ -363,6 +381,7 @@ summary::-webkit-details-marker{{display:none}}summary::after{{content:"+";font-
 .tile::after{{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.25) 55%,rgba(0,0,0,0) 80%)}}
 .tile span{{position:relative;z-index:1;color:#fff;font-family:{SERIF};font-size:28px;font-weight:400;text-align:center;padding:0 16px 22px;line-height:1.15;text-shadow:0 1px 10px rgba(0,0,0,.35)}}.tile small{{display:block;font-family:{SANS};font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:8px;color:var(--gold)}}
 section.block{{padding:70px 0 10px}}
+.social{{text-align:center;margin-top:70px}}.social p{{font-size:15px;color:var(--grey);margin:0 0 14px}}.socials{{display:flex;justify-content:center;gap:12px}}.socials a{{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}}.socials svg{{width:20px;height:20px;fill:currentColor}}
 footer{{margin-top:90px;background:var(--ink);color:#bdbdbd;text-align:center;padding:40px;font-size:14px}}
 @media(max-width:900px){{header{{padding:10px 16px}}.search,nav.main{{display:none}}header .pill{{margin-left:auto}}.wrap{{padding:0 16px}}.hero{{height:380px}}h1{{font-size:42px}}
 .split,.cards,.tiles,.thumbs,.daybody{{grid-template-columns:1fr;gap:24px}}.day.flip .daylist{{order:1}}.day.flip .dayimgs{{order:2}}.dayimgs{{padding-top:0}}.dayno{{font-size:44px}}
@@ -405,6 +424,7 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <section class="block" id="faqs"><div class="center"><div class="eyebrow">Good to know</div><h2>Lake District FAQs</h2></div>{faq_html}</section>
 <section class="block"><div class="center"><div class="eyebrow">Plan your next break</div><h2>More itineraries</h2></div><div class="tiles">{itin_tiles}</div></section>
 <section class="block"><div class="center"><div class="eyebrow">Ideas for your stay</div><h2>More inspiration</h2></div><div class="tiles">{insp_tiles}</div></section>
-</div><footer>Classic British Hotels &amp; Resorts · draft for review</footer></body></html>"""
+</div>{social_html}
+<footer>Classic British Hotels &amp; Resorts · draft for review</footer></body></html>"""
 OUT.write_text(html)
 print(OUT, len(html) // 1024, "KB")
