@@ -8,7 +8,7 @@ Post
 
 Four shortlistings across three of our member hotels, two of them for events.
 
-🎖️ @Coombe Abbey Hotel is up for Collaboration of the Year at the beam Awards with @Granicus Destinations, and Large Hotel of the Year at the West Midlands Tourism Awards, a category it won Gold in 2020 and 2024.
+🎖️ @Coombe Abbey Hotel is up for Collaboration of the Year at the beam Awards with Granicus Destinations, and Large Hotel of the Year at the West Midlands Tourism Awards, a category it won Gold in 2020 and 2024.
 
 🎖️ @Fairlawns Hotel & Spa joins it on the Large Hotel of the Year shortlist.
 
@@ -36,9 +36,10 @@ Creative: cbh-award-season-4x5-c-bands.jpg (4:5, 1080 x 1350; Coombe Abbey, Hyth
 
 Notes
 - B2B tone (Bianca, 1 Dec): leads with the news, one line per hotel, then a bridge from the awards to meetings and events (Scott: the jump from the awards to "Planning an event" felt fragmented), closes on the benefit (the free venue finding service, on the CBH meetings page), CTA "Make an enquiry" to the enquiry form plus meetings@.
-- Tag from the @ dropdown so each becomes a link: Coombe Abbey Hotel, Granicus Destinations, Fairlawns Hotel & Spa, Hythe Imperial Hotel, Golf & Spa (the CBH site's full name).
+- Tag from the @ dropdown so each becomes a link: Coombe Abbey Hotel, Fairlawns Hotel & Spa, Hythe Imperial Hotel, Golf & Spa (the CBH site's full name).
 - Award names as the organisers give them: Collaboration of the Year (beam's release), Large Hotel of the Year, Business Events Venue of the Year. No award years in the post or on the graphic's headline: Beautiful South calls this edition 2026, Hythe's post says 2027.
 - Dates checked (2 Dec): Beautiful South ceremony Thu 10 December 2026 (Tourism South East); beam Fri 22 January at The Tower Hotel, London (Event Industry News and Coombe Abbey's beam release); West Midlands early in the New Year.
 - If it goes out after 10 December, change "Winners are announced from 10 December" (Beautiful South's will be known; beam is 22 January).
 - Trimmed (Scott, 2 Dec: "mad long"), the graphic carries the rest. Cut, all checked if wanted back: Coombe Abbey's 11 meeting and function rooms (its own site), its Gold in Large Hotel of the Year in 2020 and 2024 (its West Midlands release), Hythe's Bronze at the previous awards (its own Instagram).
+- Granicus Destinations named, not tagged (Scott: no plug for another marketing company): beam's release names them as joint finalist, the client who organised the EMEA Summit 2026 at Coombe Abbey.
 - Delete LinkedIn's link preview card before adding the image.
