@@ -32,11 +32,12 @@ const COOMBE: Hotel = {
   awards: ["Collaboration Award", "Large Hotel of the Year"],
   name: ["Coombe Abbey Hotel"],
 };
-// daylight life shot (Scott: "not sure about the two night photos"; the dusk exterior is in the folder)
+// the hotel itself (Scott: "a pic of the hotel not a guy"): the exterior at dusk, the only exterior in the library
+// set; Hythe's daylight aerial means only one dusk shot now
 const FAIRLAWNS: Hotel = {
-  src: "fairlawns-spa-hot-tubs.jpg",
-  pos: "80% 50%",
-  zoom: 1,
+  src: "fairlawns-exterior-dusk.jpg",
+  pos: "74% 100%",
+  zoom: 1.45,
   awards: ["Large Hotel", "of the Year"],
   name: ["Fairlawns", "Hotel & Spa"],
 };
@@ -251,7 +252,7 @@ const Bands: React.FC = () => {
   const bandH = (H - M - top - 2 * G) / 3;
   const bands: [Hotel, string, number][] = [
     [COOMBE, "50% 32%", 1],
-    [FAIRLAWNS, "100% 42%", 1],
+    [FAIRLAWNS, "100% 62%", 1.2], // from the right, so the lit sign clears the label
     [HYTHE, "8% 42%", 1.18], // zoomed from the left edge so the hotel clears the label
   ];
   return (
