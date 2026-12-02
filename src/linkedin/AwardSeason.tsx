@@ -1,7 +1,7 @@
 // Award season (CBH-166, 2 Dec 2026): a 4:5 LinkedIn still for the members shortlisted for industry awards,
 // after the Good Spa Guide winners graphic: labelled photo panels round a centre roundel. Coombe Abbey across the
-// top (two shortlistings), Fairlawns and Hythe Imperial below; between them Coombe Abbey's boardroom, marquee and
-// aerial, and Fairlawns' spa hot tubs (Bianca prefers life shots). Photos from the CBH media library (Scott, 2 Dec).
+// top (two shortlistings), Fairlawns and Hythe Imperial below; between them the roundel with Coombe Abbey's
+// boardroom and Fairlawns' spa hot tubs either side (Bianca prefers life shots; 2 Dec, less busy: no half-hidden tiles). Photos from the CBH media library (Scott, 2 Dec).
 // Caps in Lee's style (Open Sans 700, tracking .06em, #c7ab77); names in cream Cormorant; no place lines.
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
@@ -92,9 +92,9 @@ const MID_Y = M + TOP_H + G;
 const MID_H = 260;
 const BOT_Y = MID_Y + MID_H + G;
 const BOT_H = 1350 - M - BOT_Y;
-const TILE_W = (W - 2 * M - 3 * G) / 4;
 const HALF_W = (W - 2 * M - G) / 2;
-const R = 172; // roundel radius
+const R = 164; // roundel radius
+const SIDE_W = W / 2 - R - G - M; // side tiles stop a gutter short of the roundel
 const CY = MID_Y + MID_H / 2;
 
 export const AwardSeason: React.FC = () => (
@@ -110,17 +110,9 @@ export const AwardSeason: React.FC = () => (
       name={["Coombe Abbey Hotel"]}
       nameSize={66}
     />
-    {["coombe-harrington.jpg", "coombe-marquee.jpg", "coombe-aerial.jpg", "fairlawns-spa-hot-tubs.jpg"].map((src, i) => (
-      <Panel
-        key={src}
-        x={M + i * (TILE_W + G)}
-        y={MID_Y}
-        w={TILE_W}
-        h={MID_H}
-        src={src}
-        pos={src.startsWith("fairlawns") ? "78% 50%" : "50% 50%"}
-      />
-    ))}
+    {/* two side tiles either side of the roundel: Coombe Abbey's boardroom, Fairlawns' spa (a life shot) */}
+    <Panel x={M} y={MID_Y} w={SIDE_W} h={MID_H} src="coombe-harrington.jpg" pos="50% 50%" />
+    <Panel x={W - M - SIDE_W} y={MID_Y} w={SIDE_W} h={MID_H} src="fairlawns-spa-hot-tubs.jpg" pos="78% 50%" />
     <Panel
       x={M}
       y={BOT_Y}
