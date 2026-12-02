@@ -1,20 +1,59 @@
-// Award season (CBH-166, 2 Dec 2026): a 4:5 LinkedIn still for the members shortlisted for industry awards,
-// after the Good Spa Guide winners graphic: labelled photo panels round a centre roundel. Coombe Abbey across the
-// top (two shortlistings), Fairlawns and Hythe Imperial below, the roundel as a seal on the seam (Scott, 2 Dec: the
-// middle row of tiles was too busy, so just the hero and the two below). Photos from the CBH media library (Scott, 2 Dec).
+// Award season (CBH-166, 2 Dec 2026): a 4:5 LinkedIn still for the members shortlisted for industry awards:
+// Coombe Abbey (two shortlistings), Fairlawns and Hythe Imperial. Photos from the CBH media library (Scott, 2 Dec).
 // Caps in Lee's style (Open Sans 700, tracking .06em, #c7ab77); names in cream Cormorant; no place lines.
+// Four looks (Scott: "give me a few different looks"), one per composition:
+//   seal     the hero and two below, the roundel as a seal on the seam (the middle row of tiles was too busy)
+//   columns  a header band, then the three hotels as tall columns side by side
+//   bands    a header band, then the three hotels as wide bands, one above the other
+//   list     typographic: "Shortlisted" large, each hotel a round photo beside its award and name
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { sans, serif } from "../hotel-film/theme";
+
+export type AwardLook = "seal" | "columns" | "bands" | "list";
 
 const A = "campaigns/award-season/";
 const GOLD = "#c7ab77";
 const CREAM = "#F5EFE3";
 const CHARCOAL = "#282825";
+const W = 1080;
+const H = 1350;
 const M = 24; // outer margin
 const G = 16; // gutter
 
-const Caps: React.FC<{ children: React.ReactNode; size?: number }> = ({ children, size = 28 }) => (
+// ---------- the three hotels ----------
+
+type Hotel = { src: string; pos: string; zoom: number; awards: string[]; name: string[] };
+
+const COOMBE: Hotel = {
+  src: "coombe-house.jpg",
+  pos: "50% 30%",
+  zoom: 1,
+  awards: ["Collaboration Award", "Large Hotel of the Year"],
+  name: ["Coombe Abbey Hotel"],
+};
+const FAIRLAWNS: Hotel = {
+  src: "fairlawns-exterior-dusk.jpg",
+  pos: "74% 100%",
+  zoom: 1.45,
+  awards: ["Large Hotel", "of the Year"],
+  name: ["Fairlawns", "Hotel & Spa"],
+};
+const HYTHE: Hotel = {
+  src: "hythe-ballroom-dusk.jpg",
+  pos: "50% 100%",
+  zoom: 1.3,
+  awards: ["Business Events", "Venue of the Year"],
+  name: ["Hythe Imperial", "Hotel, Golf & Spa"],
+};
+
+// ---------- type ----------
+
+const Caps: React.FC<{ children: React.ReactNode; size?: number; shadow?: boolean }> = ({
+  children,
+  size = 28,
+  shadow = true,
+}) => (
   <div
     style={{
       fontFamily: sans,
@@ -24,158 +63,265 @@ const Caps: React.FC<{ children: React.ReactNode; size?: number }> = ({ children
       lineHeight: 1.3,
       color: GOLD,
       textTransform: "uppercase",
-      textShadow: "0 1px 8px rgba(0,0,0,.45)",
+      textShadow: shadow ? "0 1px 8px rgba(0,0,0,.45)" : undefined,
     }}
   >
     {children}
   </div>
 );
 
+const Name: React.FC<{ lines: string[]; size: number }> = ({ lines, size }) => (
+  <div
+    style={{
+      fontFamily: serif,
+      fontWeight: 500,
+      fontSize: size,
+      lineHeight: 1.04,
+      color: CREAM,
+      marginTop: 12,
+      textShadow: "0 1px 10px rgba(0,0,0,.4)",
+    }}
+  >
+    {lines.map((l) => (
+      <div key={l}>{l}</div>
+    ))}
+  </div>
+);
+
+const Photo: React.FC<{ hotel: Hotel; pos?: string; zoom?: number }> = ({ hotel, pos, zoom }) => (
+  <Img
+    src={staticFile(A + hotel.src)}
+    style={{
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      objectPosition: pos ?? hotel.pos,
+      transform: `scale(${zoom ?? hotel.zoom})`,
+      transformOrigin: pos ?? hotel.pos,
+    }}
+  />
+);
+
+// ---------- a labelled photo panel ----------
+
 const Panel: React.FC<{
   x: number;
   y: number;
   w: number;
   h: number;
-  src: string;
+  hotel: Hotel;
   pos?: string;
   zoom?: number;
+  capsSize?: number;
+  nameSize?: number;
+  side?: boolean; // the label at the left over a sideways shade, not at the bottom
   awards?: string[];
   name?: string[];
-  nameSize?: number;
-}> = ({ x, y, w, h, src, pos = "50% 50%", zoom = 1, awards, name, nameSize = 60 }) => (
+}> = ({ x, y, w, h, hotel, pos, zoom, capsSize = 28, nameSize = 52, side = false, awards, name }) => (
   <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: 6, overflow: "hidden" }}>
-    <Img src={staticFile(A + src)} style={{
-        width: "100%",
-        height: "100%",
-        objectFit: "cover",
-        objectPosition: pos,
-        transform: `scale(${zoom})`,
-        transformOrigin: pos,
-      }} />
-    {name ? (
-      <>
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: "linear-gradient(to bottom, rgba(0,0,0,0) 28%, rgba(0,0,0,.5) 55%, rgba(0,0,0,.88) 100%)",
-          }}
-        />
-        <div style={{ position: "absolute", left: 36, right: 36, bottom: 34 }}>
-          {awards!.map((a) => (
-            <Caps key={a}>{a}</Caps>
-          ))}
-          <div
-            style={{
-              fontFamily: serif,
-              fontWeight: 500,
-              fontSize: nameSize,
-              lineHeight: 1.04,
-              color: CREAM,
-              marginTop: 14,
-              textShadow: "0 1px 10px rgba(0,0,0,.4)",
-            }}
-          >
-            {name.map((l) => (
-              <div key={l}>{l}</div>
-            ))}
-          </div>
-        </div>
-      </>
-    ) : null}
-  </div>
-);
-
-const W = 1080;
-const TOP_H = 660;
-const BOT_Y = M + TOP_H + G;
-const BOT_H = 1350 - M - BOT_Y;
-const HALF_W = (W - 2 * M - G) / 2;
-const R = 150; // roundel radius
-// the roundel sits like a seal on the seam, over the right-hand panels, clear of every label
-const CX = W - M - R - 44;
-const CY = M + TOP_H + G / 2;
-
-export const AwardSeason: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: CHARCOAL }}>
-    <Panel
-      x={M}
-      y={M}
-      w={W - 2 * M}
-      h={TOP_H}
-      src="coombe-house.jpg"
-      pos="50% 30%"
-      awards={["Collaboration Award", "Large Hotel of the Year"]}
-      name={["Coombe Abbey Hotel"]}
-      nameSize={66}
-    />
-    <Panel
-      x={M}
-      y={BOT_Y}
-      w={HALF_W}
-      h={BOT_H}
-      src="fairlawns-exterior-dusk.jpg"
-      pos="74% 100%"
-      zoom={1.45}
-      awards={["Large Hotel", "of the Year"]}
-      name={["Fairlawns", "Hotel & Spa"]}
-      nameSize={52}
-    />
-    <Panel
-      x={M + HALF_W + G}
-      y={BOT_Y}
-      w={HALF_W}
-      h={BOT_H}
-      src="hythe-ballroom-dusk.jpg"
-      pos="50% 100%"
-      zoom={1.3}
-      awards={["Business Events", "Venue of the Year"]}
-      name={["Hythe Imperial", "Hotel, Golf & Spa"]}
-      nameSize={52}
-    />
-    {/* the roundel */}
+    <Photo hotel={hotel} pos={pos} zoom={zoom} />
     <div
       style={{
         position: "absolute",
-        left: CX - R,
-        top: CY - R,
-        width: 2 * R,
-        height: 2 * R,
-        borderRadius: "50%",
-        background: CHARCOAL,
-        boxShadow: `0 0 0 6px ${CHARCOAL}, 0 10px 40px rgba(0,0,0,.5)`,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
+        inset: 0,
+        background: side
+          ? "linear-gradient(to right, rgba(0,0,0,.86) 0%, rgba(0,0,0,.6) 38%, rgba(0,0,0,0) 72%)"
+          : "linear-gradient(to bottom, rgba(0,0,0,0) 28%, rgba(0,0,0,.5) 55%, rgba(0,0,0,.88) 100%)",
       }}
+    />
+    <div
+      style={
+        side
+          ? { position: "absolute", left: 40, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center" }
+          : { position: "absolute", left: 32, right: 28, bottom: 32 }
+      }
     >
-      <div
-        style={{
-          position: "absolute",
-          inset: 12,
-          borderRadius: "50%",
-          border: `2px solid ${GOLD}`,
-        }}
-      />
-      <div style={{ textAlign: "center", marginTop: -6 }}>
-        <Img src={staticFile("brand/cb-watermark.png")} style={{ width: 62, opacity: 0.95 }} />
-        <div style={{ marginTop: 18 }}>
-          <Caps size={21}>Industry awards</Caps>
-        </div>
-        <div
-          style={{
-            fontFamily: serif,
-            fontStyle: "italic",
-            fontWeight: 500,
-            fontSize: 54,
-            lineHeight: 1,
-            color: CREAM,
-            marginTop: 10,
-          }}
-        >
-          Shortlisted
-        </div>
+      {(awards ?? hotel.awards).map((a) => (
+        <Caps key={a} size={capsSize}>
+          {a}
+        </Caps>
+      ))}
+      <Name lines={name ?? hotel.name} size={nameSize} />
+    </div>
+  </div>
+);
+
+// ---------- the header: CB, INDUSTRY AWARDS, Shortlisted ----------
+
+const Roundel: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: cx - r,
+      top: cy - r,
+      width: 2 * r,
+      height: 2 * r,
+      borderRadius: "50%",
+      background: CHARCOAL,
+      boxShadow: `0 0 0 6px ${CHARCOAL}, 0 10px 40px rgba(0,0,0,.5)`,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    <div style={{ position: "absolute", inset: 12, borderRadius: "50%", border: `2px solid ${GOLD}` }} />
+    <div style={{ textAlign: "center", marginTop: -6 }}>
+      <Img src={staticFile("brand/cb-watermark.png")} style={{ width: 62, opacity: 0.95 }} />
+      <div style={{ marginTop: 18 }}>
+        <Caps size={21}>Industry awards</Caps>
+      </div>
+      <div style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 500, fontSize: 54, lineHeight: 1, color: CREAM, marginTop: 10 }}>
+        Shortlisted
       </div>
     </div>
+  </div>
+);
+
+const Header: React.FC<{ top: number; size?: number }> = ({ top, size = 112 }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center" }}>
+    <Caps size={31} shadow={false}>
+      Industry awards
+    </Caps>
+    <div style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 500, fontSize: size, lineHeight: 1, color: CREAM, marginTop: 14 }}>
+      Shortlisted
+    </div>
+  </div>
+);
+
+// the white CB in the corner, as on the reels' end cards
+const CornerCB: React.FC = () => (
+  <Img src={staticFile("brand/cb-watermark.png")} style={{ position: "absolute", right: 48, top: 44, width: 54, opacity: 0.9 }} />
+);
+
+// ---------- the four looks ----------
+
+const Seal: React.FC = () => {
+  const topH = 660;
+  const botY = M + topH + G;
+  const botH = H - M - botY;
+  const half = (W - 2 * M - G) / 2;
+  const r = 150;
+  return (
+    <>
+      <Panel x={M} y={M} w={W - 2 * M} h={topH} hotel={COOMBE} nameSize={66} />
+      <Panel x={M} y={botY} w={half} h={botH} hotel={FAIRLAWNS} />
+      <Panel x={M + half + G} y={botY} w={half} h={botH} hotel={HYTHE} />
+      <Roundel cx={W - M - r - 44} cy={M + topH + G / 2} r={r} />
+    </>
+  );
+};
+
+const Columns: React.FC = () => {
+  const top = 300;
+  const colW = (W - 2 * M - 2 * G) / 3;
+  const colH = H - M - top;
+  const cols: [Hotel, string, number, string[]?, string[]?][] = [
+    [COOMBE, "47% 50%", 1, ["Collaboration", "Award", "Large Hotel", "of the Year"]],
+    [FAIRLAWNS, "80% 100%", 1.25],
+    [HYTHE, "50% 100%", 1.15, ["Business", "Events Venue", "of the Year"], ["Hythe Imperial", "Hotel, Golf", "& Spa"]],
+  ];
+  return (
+    <>
+      <CornerCB />
+      <Header top={92} size={104} />
+      {cols.map(([hotel, pos, zoom, awards, name], i) => (
+        <Panel
+          key={hotel.src}
+          x={M + i * (colW + G)}
+          y={top}
+          w={colW}
+          h={colH}
+          hotel={hotel}
+          pos={pos}
+          zoom={zoom}
+          awards={awards}
+          name={name}
+          capsSize={22}
+          nameSize={hotel === COOMBE ? 44 : 42}
+        />
+      ))}
+    </>
+  );
+};
+
+const Bands: React.FC = () => {
+  const top = 290;
+  const bandH = (H - M - top - 2 * G) / 3;
+  const bands: [Hotel, string, number][] = [
+    [COOMBE, "50% 32%", 1],
+    [FAIRLAWNS, "90% 62%", 1.15],
+    [HYTHE, "60% 66%", 1.1],
+  ];
+  return (
+    <>
+      <CornerCB />
+      <Header top={84} size={104} />
+      {bands.map(([hotel, pos, zoom], i) => (
+        <Panel
+          key={hotel.src}
+          x={M}
+          y={top + i * (bandH + G)}
+          w={W - 2 * M}
+          h={bandH}
+          hotel={hotel}
+          pos={pos}
+          zoom={zoom}
+          side
+          capsSize={26}
+          nameSize={50}
+        />
+      ))}
+    </>
+  );
+};
+
+const List: React.FC = () => {
+  const d = 236; // photo circle
+  const rows: [Hotel, string, number][] = [
+    [COOMBE, "46% 40%", 1.25],
+    [FAIRLAWNS, "74% 60%", 1.6],
+    [HYTHE, "52% 66%", 1.5],
+  ];
+  return (
+    <>
+      <CornerCB />
+      <Header top={110} size={124} />
+      <div style={{ position: "absolute", left: 96, right: 72, top: 400, display: "flex", flexDirection: "column", gap: 56 }}>
+        {rows.map(([hotel, pos, zoom]) => (
+          <div key={hotel.src} style={{ display: "flex", alignItems: "center", gap: 52 }}>
+            <div
+              style={{
+                width: d,
+                height: d,
+                flex: "none",
+                borderRadius: "50%",
+                overflow: "hidden",
+                boxShadow: `0 0 0 3px ${CHARCOAL}, 0 0 0 5px ${GOLD}`,
+              }}
+            >
+              <Photo hotel={hotel} pos={pos} zoom={zoom} />
+            </div>
+            <div>
+              {hotel.awards.length > 2 || hotel === COOMBE
+                ? hotel.awards.map((a) => (
+                    <Caps key={a} size={26} shadow={false}>
+                      {a}
+                    </Caps>
+                  ))
+                : <Caps size={26} shadow={false}>{hotel.awards.join(" ")}</Caps>}
+              <Name lines={[hotel.name.join(" ")]} size={hotel === HYTHE ? 46 : 50} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+};
+
+export const AwardSeason: React.FC<{ look?: AwardLook }> = ({ look = "seal" }) => (
+  <AbsoluteFill style={{ backgroundColor: CHARCOAL }}>
+    {look === "seal" ? <Seal /> : look === "columns" ? <Columns /> : look === "bands" ? <Bands /> : <List />}
   </AbsoluteFill>
 );
+
+export const AWARD_LOOKS: AwardLook[] = ["seal", "columns", "bands", "list"];

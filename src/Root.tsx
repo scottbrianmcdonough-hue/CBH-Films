@@ -62,7 +62,7 @@ import {
   BestLovedCarousel,
   CAROUSEL_SLIDES,
 } from "./hotel-film/carousel/BestLovedCarousel";
-import { AwardSeason } from "./linkedin/AwardSeason";
+import { AWARD_LOOKS, AwardSeason } from "./linkedin/AwardSeason";
 import {
   ChristmasMarketsCarousel,
   MARKETS_SLIDES,
@@ -487,14 +487,18 @@ export const RemotionRoot: React.FC = () => {
         height={HEIGHT}
       />
       {/* November Best Loved as a 4:5 carousel, a frame per slide (render each as a still) */}
-      <Composition
-        id="cbh-award-season"
-        component={AwardSeason}
-        durationInFrames={1}
-        fps={FPS}
-        width={1080}
-        height={1350}
-      />
+      {AWARD_LOOKS.map((look) => (
+        <Composition
+          key={look}
+          id={look === "seal" ? "cbh-award-season" : `cbh-award-season-${look}`}
+          component={AwardSeason}
+          defaultProps={{ look }}
+          durationInFrames={1}
+          fps={FPS}
+          width={1080}
+          height={1350}
+        />
+      ))}
       <Composition
         id="christmas-markets-carousel"
         component={ChristmasMarketsCarousel}
