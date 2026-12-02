@@ -30,7 +30,7 @@ const COOMBE: Hotel = {
   src: "coombe-house.jpg",
   pos: "50% 30%",
   zoom: 1,
-  awards: ["Collaboration Award", "Large Hotel of the Year"],
+  awards: ["Collaboration of the Year", "Large Hotel of the Year"], // beam's own name for the award
   name: ["Coombe Abbey Hotel"],
 };
 // the hotel itself (Scott: "a pic of the hotel not a guy"): the exterior at dusk, the only exterior in the library
@@ -220,7 +220,7 @@ const Columns: React.FC = () => {
   const colW = (W - 2 * M - 2 * G) / 3;
   const colH = H - M - top;
   const cols: [Hotel, string, number, string[]?, string[]?][] = [
-    [COOMBE, "47% 50%", 1, ["Collaboration", "Award", "Large Hotel", "of the Year"]],
+    [COOMBE, "47% 50%", 1, ["Collaboration", "of the Year", "Large Hotel", "of the Year"]],
     [FAIRLAWNS, "80% 100%", 1.25],
     [HYTHE, "50% 100%", 1.15, ["Business", "Events Venue", "of the Year"], ["Hythe Imperial", "Hotel, Golf", "& Spa"]],
   ];
@@ -251,18 +251,18 @@ const Columns: React.FC = () => {
 // full bleed bands (Scott: full bleed "looks more premium"): each photo fills its band, the label tucked into the
 // bottom left corner over a soft corner shade, the crops set so each building sits clear of it
 const Bands: React.FC = () => {
-  const top = 290;
+  const top = 262; // a shorter header than the other looks, so the bands get taller
   const bandH = (H - M - top - 2 * G) / 3;
   const bands: [Hotel, string, number, string[]][] = [
     [COOMBE, "50% 30%", 1, ["Coombe Abbey Hotel"]], // the house up top, the knot garden under the label
     // light to dark down the page (Scott): Fairlawns at dusk sits at the bottom
-    [HYTHE, "0% 60%", 1.15, ["Hythe Imperial Hotel,", "Golf & Spa"]], // the hotel up top, the forecourt under the label
-    [FAIRLAWNS, "68% 90%", 1, ["Fairlawns Hotel & Spa"]], // the lit entrance up top, the driveway under the label
+    [HYTHE, "50% 46%", 1, ["Hythe Imperial Hotel,", "Golf & Spa"]], // the sea and the hotel, the car park cropped out (Scott)
+    [FAIRLAWNS, "68% 74%", 1, ["Fairlawns Hotel & Spa"]], // the lit entrance up top, the driveway under the label
   ];
   return (
     <>
       <CornerCB />
-      <Header top={84} size={104} />
+      <Header top={66} size={100} />
       {bands.map(([hotel, pos, zoom, name], i) => (
         <div
           key={hotel.src}
@@ -282,7 +282,9 @@ const Bands: React.FC = () => {
               position: "absolute",
               inset: 0,
               background:
-                "radial-gradient(ellipse 62% 105% at 0% 100%, rgba(0,0,0,.78) 0%, rgba(0,0,0,.5) 45%, rgba(0,0,0,0) 80%)",
+                // a dark fade along the bottom so the caps read over hedges, windows and cars (Scott), plus the corner
+                "linear-gradient(to bottom, rgba(0,0,0,0) 38%, rgba(0,0,0,.55) 68%, rgba(0,0,0,.88) 100%), " +
+                "radial-gradient(ellipse 60% 100% at 0% 100%, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 75%)",
             }}
           />
           <div style={{ position: "absolute", left: 30, bottom: 26 }}>
