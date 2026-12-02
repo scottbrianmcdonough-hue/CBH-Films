@@ -252,8 +252,9 @@ const Bands: React.FC = () => {
   const bandH = (H - M - top - 2 * G) / 3;
   const bands: [Hotel, string, number][] = [
     [COOMBE, "50% 32%", 1],
-    [FAIRLAWNS, "100% 62%", 1.2], // from the right, so the lit sign clears the label
+    // light to dark down the page (Scott): Fairlawns at dusk sits at the bottom
     [HYTHE, "8% 42%", 1.18], // zoomed from the left edge so the hotel clears the label
+    [FAIRLAWNS, "100% 62%", 1.2], // from the right, so the lit sign clears the label
   ];
   return (
     <>
