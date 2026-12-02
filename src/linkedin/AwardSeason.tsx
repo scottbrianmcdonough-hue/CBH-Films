@@ -256,7 +256,7 @@ const Bands: React.FC = () => {
   const bands: [Hotel, string, number, string[]][] = [
     [COOMBE, "50% 30%", 1, ["Coombe Abbey Hotel"]], // the house up top, the knot garden under the label
     // light to dark down the page (Scott): Fairlawns at dusk sits at the bottom
-    [HYTHE, "50% 46%", 1, ["Hythe Imperial Hotel,", "Golf & Spa"]], // the sea and the hotel, the car park cropped out (Scott)
+    [HYTHE, "50% 64%", 1, ["Hythe Imperial Hotel,", "Golf & Spa"]], // the sea and the hotel, the car park cropped out (Scott)
     [FAIRLAWNS, "68% 74%", 1, ["Fairlawns Hotel & Spa"]], // the lit entrance up top, the driveway under the label
   ];
   return (
