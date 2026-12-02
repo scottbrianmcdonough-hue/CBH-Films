@@ -33,11 +33,10 @@ Platforms: LinkedIn
 Creative: cbh-award-season-4x5-c-bands.jpg (4:5, 1080 x 1350; Coombe Abbey, Hythe Imperial, Fairlawns; photos from the CBH media library)
 
 Notes
-- B2B tone (Bianca, 1 Dec): leads with the news, short lines, closes on the benefit (the free venue finding service, on the CBH meetings page), "shortlisted" throughout, CTA "Make an enquiry" to the enquiry form plus meetings@.
-- Each hotel tagged once, on first mention: Coombe Abbey Hotel, Fairlawns Hotel & Spa, Hythe Imperial Hotel, Golf & Spa (the CBH site's full name), Granicus Destinations, beam.
-- Capacity figures left out where sources disagree (Fairlawns, Hythe). Coombe Abbey's 11 rooms are from its own site.
-- Checked (2 Dec): Coombe Abbey's Gold in Large Hotel of the Year in 2020 and 2024 (its own West Midlands Tourism Awards release); Hythe's Bronze at the previous awards (Hythe Imperial's own Instagram, category not named, so the wording stays loose); beam on Fri 22 January at The Tower Hotel, London (Event Industry News and Coombe Abbey's beam release); Beautiful South ceremony Thu 10 December 2026 (Tourism South East).
-- No year on the Beautiful South heading or the headline: the organisers call this edition 2026, Hythe's post says 2027.
+- B2B tone (Bianca, 1 Dec): leads with the news, one line per hotel, closes on the benefit (the free venue finding service, on the CBH meetings page), CTA "Make an enquiry" to the enquiry form plus meetings@.
+- Tag from the @ dropdown so each becomes a link: Coombe Abbey Hotel, Granicus Destinations, Fairlawns Hotel & Spa, Hythe Imperial Hotel, Golf & Spa (the CBH site's full name).
+- Award names as the organisers give them: Collaboration of the Year (beam's release), Large Hotel of the Year, Business Events Venue of the Year. No years on the awards except beam's: Beautiful South calls this edition 2026, Hythe's post says 2027.
+- Dates checked (2 Dec): Beautiful South ceremony Thu 10 December 2026 (Tourism South East); beam Fri 22 January at The Tower Hotel, London (Event Industry News and Coombe Abbey's beam release); West Midlands early in the New Year.
 - If it goes out after 10 December, change "Winners are announced from 10 December" (Beautiful South's will be known; beam is 22 January).
-- Trimmed (Scott, 2 Dec: "mad long"): one line per hotel, the graphic carries the rest. Cut: Coombe Abbey's 11 rooms, its Gold in 2020 and 2024, Hythe's Bronze, the three results dates (now "from 10 December"), two hashtags.
+- Trimmed (Scott, 2 Dec: "mad long"), the graphic carries the rest. Cut, all checked if wanted back: Coombe Abbey's 11 meeting and function rooms (its own site), its Gold in Large Hotel of the Year in 2020 and 2024 (its West Midlands release), Hythe's Bronze at the previous awards (its own Instagram).
 - Delete LinkedIn's link preview card before adding the image.
