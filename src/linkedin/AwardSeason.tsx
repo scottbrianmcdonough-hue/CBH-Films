@@ -247,34 +247,53 @@ const Columns: React.FC = () => {
   );
 };
 
+// the labels sit beside the photos, not over them (Scott: the shade and labels "just cover the hotel"), so each
+// hotel shows whole: the award and name on the page at the left, the photo to the right
 const Bands: React.FC = () => {
   const top = 290;
   const bandH = (H - M - top - 2 * G) / 3;
+  const textW = 430;
+  const photoX = M + textW;
+  const photoW = W - M - photoX;
   const bands: [Hotel, string, number][] = [
-    [COOMBE, "50% 32%", 1],
+    [COOMBE, "52% 18%", 1.3],
     // light to dark down the page (Scott): Fairlawns at dusk sits at the bottom
-    [HYTHE, "8% 42%", 1.18], // zoomed from the left edge so the hotel clears the label
-    [FAIRLAWNS, "100% 62%", 1.2], // from the right, so the lit sign clears the label
+    [HYTHE, "50% 30%", 1.3],
+    [FAIRLAWNS, "72% 62%", 1.15],
   ];
   return (
     <>
       <CornerCB />
       <Header top={84} size={104} />
-      {bands.map(([hotel, pos, zoom], i) => (
-        <Panel
-          key={hotel.src}
-          x={M}
-          y={top + i * (bandH + G)}
-          w={W - 2 * M}
-          h={bandH}
-          hotel={hotel}
-          pos={pos}
-          zoom={zoom}
-          side
-          capsSize={26}
-          nameSize={50}
-        />
-      ))}
+      {bands.map(([hotel, pos, zoom], i) => {
+        const y = top + i * (bandH + G);
+        return (
+          <React.Fragment key={hotel.src}>
+            <div
+              style={{
+                position: "absolute",
+                left: M + 26,
+                width: textW - 52,
+                top: y,
+                height: bandH,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+              }}
+            >
+              {hotel.awards.map((a) => (
+                <Caps key={a} size={25} shadow={false}>
+                  {a}
+                </Caps>
+              ))}
+              <Name lines={hotel.name} size={46} />
+            </div>
+            <div style={{ position: "absolute", left: photoX, top: y, width: photoW, height: bandH, borderRadius: 6, overflow: "hidden" }}>
+              <Photo hotel={hotel} pos={pos} zoom={zoom} />
+            </div>
+          </React.Fragment>
+        );
+      })}
     </>
   );
 };
