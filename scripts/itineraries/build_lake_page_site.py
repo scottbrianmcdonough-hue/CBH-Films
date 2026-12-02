@@ -270,15 +270,22 @@ tip_html = "".join(f'<li class="tip">{icon(i)}<span>{t}</span></li>' for i, t in
 # ------------------------------------------------------------------ more itineraries / more inspiration
 # every tile has a photo (Scott, 28 Nov); the Cotswolds tile is the village aerial Scott sent (30 Nov)
 
+# the six cards link to live CBH pages, the whole card clickable, same tab (internal links). Until the Yorkshire,
+# Cotswolds and Scotland itineraries exist, those cards go to the region's hotels page with "View hotels" (Scott, 2 Dec)
+def tile(href, photo, label, small=""):
+    s = f"<small>{small}</small>" if small else ""
+    return f'<a class="tile" href="{href}" style="background-image:url({img(photo)})"><span>{label}{s}</span></a>'
+
+
 itin_tiles = (
-    f'<div class="tile" style="background-image:url({img("hebden-bridge-canal")})"><span>Yorkshire itineraries<small>Coming soon</small></span></div>'
-    f'<div class="tile" style="background-image:url({img("cotswolds-village-aerial")})"><span>Cotswolds itineraries<small>Coming soon</small></span></div>'
-    f'<div class="tile" style="background-image:url({img("destination-edinburgh-scotland")})"><span>Scotland itineraries<small>Coming soon</small></span></div>'
+    tile("https://classicbritishhotels.com/location/hotels-in-yorkshire/", "hebden-bridge-canal", "Yorkshire itineraries", "View hotels")
+    + tile("https://classicbritishhotels.com/location/hotels-in-the-cotswolds/", "cotswolds-village-aerial", "Cotswolds itineraries", "View hotels")
+    + tile("https://classicbritishhotels.com/location/hotels-in-scotland/", "destination-edinburgh-scotland", "Scotland itineraries", "View hotels")
 )
 insp_tiles = (
-    f'<a class="tile" href="https://classicbritishhotels.com/location/hotels-in-the-lake-district/" target="_blank" rel="noopener" style="background-image:url({img("low-wood-bay-aerial")})"><span>Lake District hotels</span></a>'
-    f'<a class="tile" href="https://www.classicbritishhotels.com/spa-hotels-in-the-uk/" target="_blank" rel="noopener" style="background-image:url({img("castle-inn-indoor-pool")})"><span>Spa &amp; Wellness</span></a>'
-    f'<a class="tile" href="https://www.classicbritishhotels.com/golf-hotels-uk/" target="_blank" rel="noopener" style="background-image:url({img("dalmahoy-golf-course")})"><span>Golf breaks</span></a>'
+    tile("https://classicbritishhotels.com/location/hotels-in-the-lake-district/", "low-wood-bay-aerial", "Lake District hotels")
+    + tile("https://classicbritishhotels.com/offer-category/spa-breaks/", "castle-inn-indoor-pool", "Spa &amp; Wellness")
+    + tile("https://classicbritishhotels.com/offer-category/golf-breaks/", "dalmahoy-golf-course", "Golf breaks")
 )
 
 SERIF = "'ivypresto-display','Cormorant Garamond',Georgia,serif"
