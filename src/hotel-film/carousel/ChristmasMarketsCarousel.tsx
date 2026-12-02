@@ -77,16 +77,18 @@ export const MARKETS_SLIDES = MARKETS.length + 2;
 
 const Caps: React.FC<{ children: React.ReactNode; size?: number }> = ({
   children,
-  size = 28,
+  size = 31,
 }) => (
   <div style={{ display: "inline-block" }}>
     <div
       style={{
         fontFamily: sans,
-        fontWeight: 600,
+        // house gold caps (Scott, 1 Dec): bold and solid like Lee's artwork, not thin and widely spaced
+        fontWeight: 700,
         fontSize: size,
-        letterSpacing: "0.32em",
-        color: colors.gold,
+        letterSpacing: "0.06em",
+        color: "#c7ab77",
+        textShadow: "0 1px 8px rgba(0,0,0,.45)",
         textTransform: "uppercase",
       }}
     >
@@ -240,7 +242,7 @@ export const ChristmasMarketsCarousel: React.FC = () => {
           what the market is in gold caps with its underline, the city in cream Cormorant, the hotel one small
           italic line; dates stay in the post */}
       <div style={{ position: "absolute", left: 76, right: 170, bottom: 108 }}>
-        <Caps size={26}>{m.kind}</Caps>
+        <Caps>{m.kind}</Caps>
         <div
           style={{
             fontFamily: serif,

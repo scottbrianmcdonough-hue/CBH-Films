@@ -47,7 +47,8 @@ with no history and no renders:
 - Gold caps on graphics and posts (Scott, 1 Dec: "make the yellow caps wider or thicker like Lee's official artwork",
   "remember that"): bold and solid like Lee's "LAST CHANCE TO BOOK!", not thin and widely spaced. Open Sans 700 (Lee's
   own font if he sends it), about 31px on a 1080px wide graphic, tracking .06em, gold `#c7ab77`, a soft shadow over
-  photos; the cream Cormorant line sits under it.
+  photos; the cream Cormorant line sits under it. Always Lee's style (Scott, 2 Dec), on every graphic, carousel and post, old
+  components included (the thin 0.32em caps with a gold underline are out; the Christmas markets carousel is fixed).
 
 - CBH charcoal `#282825` (Scott, 22 Oct: "remember that charcoal colour"): the ink of CBH's 25 Years
   lockup, a house colour beside the gold `#C39E55` and black; the AMC reel's end card turns to it
