@@ -21,7 +21,8 @@ Creative: cbh-corporate-gifting-4x5.jpg
 
 Notes
 - Bianca's copy, two changes: "Any value to match your budget" is now "From £50 to £500" (vouchers come in set amounts, £50 to £500 in £50 steps), and "Complete flexibility" is now "Flexibility" (Christmas, New Year and peak dates can be excluded).
-- The blog page works; its "Unlock the perfect gift today!" button goes to a broken page (note to Lee below).
+- Bianca switched the post's link to https://classicbritishhotels.com/gift-vouchers/ (2 Dec: booking links at this time of year).
+- The blog's "Unlock the perfect gift today!" button: Scott fixed it himself (2 Dec), so item 1 in the note to Lee is done.
 
 ============================================================
 [LINKEDIN] Planning ahead for Q1 2027
