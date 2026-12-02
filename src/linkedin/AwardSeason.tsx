@@ -4,13 +4,14 @@
 // Four looks (Scott: "give me a few different looks"), one per composition:
 //   seal     the hero and two below, the roundel as a seal on the seam (the middle row of tiles was too busy)
 //   columns  a header band, then the three hotels as tall columns side by side
-//   bands    a header band, then the three hotels as wide bands, one above the other
+//   bands    a header band, then the three hotels as wide full bleed bands, one above the other
+//   split    the same bands with the labels beside the photos, not over them
 //   list     typographic: "Shortlisted" large, each hotel a round photo beside its award and name
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { sans, serif } from "../hotel-film/theme";
 
-export type AwardLook = "seal" | "columns" | "bands" | "list";
+export type AwardLook = "seal" | "columns" | "bands" | "split" | "list";
 
 const A = "campaigns/award-season/";
 const GOLD = "#c7ab77";
@@ -247,9 +248,60 @@ const Columns: React.FC = () => {
   );
 };
 
+// full bleed bands (Scott: full bleed "looks more premium"): each photo fills its band, the label tucked into the
+// bottom left corner over a soft corner shade, the crops set so each building sits clear of it
+const Bands: React.FC = () => {
+  const top = 290;
+  const bandH = (H - M - top - 2 * G) / 3;
+  const bands: [Hotel, string, number, string[]][] = [
+    [COOMBE, "50% 30%", 1, ["Coombe Abbey Hotel"]], // the house up top, the knot garden under the label
+    // light to dark down the page (Scott): Fairlawns at dusk sits at the bottom
+    [HYTHE, "0% 60%", 1.15, ["Hythe Imperial Hotel,", "Golf & Spa"]], // the hotel up top, the forecourt under the label
+    [FAIRLAWNS, "68% 90%", 1, ["Fairlawns Hotel & Spa"]], // the lit entrance up top, the driveway under the label
+  ];
+  return (
+    <>
+      <CornerCB />
+      <Header top={84} size={104} />
+      {bands.map(([hotel, pos, zoom, name], i) => (
+        <div
+          key={hotel.src}
+          style={{
+            position: "absolute",
+            left: M,
+            top: top + i * (bandH + G),
+            width: W - 2 * M,
+            height: bandH,
+            borderRadius: 6,
+            overflow: "hidden",
+          }}
+        >
+          <Photo hotel={hotel} pos={pos} zoom={zoom} />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "radial-gradient(ellipse 62% 105% at 0% 100%, rgba(0,0,0,.78) 0%, rgba(0,0,0,.5) 45%, rgba(0,0,0,0) 80%)",
+            }}
+          />
+          <div style={{ position: "absolute", left: 30, bottom: 26 }}>
+            {(hotel === COOMBE ? hotel.awards : [hotel.awards.join(" ")]).map((a) => (
+              <Caps key={a} size={22}>
+                {a}
+              </Caps>
+            ))}
+            <Name lines={name} size={40} />
+          </div>
+        </div>
+      ))}
+    </>
+  );
+};
+
 // the labels sit beside the photos, not over them (Scott: the shade and labels "just cover the hotel"), so each
 // hotel shows whole: the award and name on the page at the left, the photo to the right
-const Bands: React.FC = () => {
+const Split: React.FC = () => {
   const top = 290;
   const bandH = (H - M - top - 2 * G) / 3;
   const textW = 430;
@@ -343,8 +395,8 @@ const List: React.FC = () => {
 
 export const AwardSeason: React.FC<{ look?: AwardLook }> = ({ look = "seal" }) => (
   <AbsoluteFill style={{ backgroundColor: CHARCOAL }}>
-    {look === "seal" ? <Seal /> : look === "columns" ? <Columns /> : look === "bands" ? <Bands /> : <List />}
+    {look === "seal" ? <Seal /> : look === "columns" ? <Columns /> : look === "bands" ? <Bands /> : look === "split" ? <Split /> : <List />}
   </AbsoluteFill>
 );
 
-export const AWARD_LOOKS: AwardLook[] = ["seal", "columns", "bands", "list"];
+export const AWARD_LOOKS: AwardLook[] = ["seal", "columns", "bands", "split", "list"];
