@@ -38,7 +38,7 @@ Source is the original file on classicbritishhotels.com (files were renamed for 
 | castle-inn-four-poster-room.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/08/lake-district-castle-inn-hotel-keswick-four-poster-room-001_web.jpg |
 | destination-edinburgh-scotland.jpg | More itineraries, Scotland itineraries tile | https://classicbritishhotels.com/wp-content/uploads/2026/06/destination-edinburgh-scotland-002_web.jpg |
 | dalmahoy-golf-course.jpg | More inspiration, Golf breaks tile | A frame of the course from the terrace at Dalmahoy Hotel & Country Club (`public/hotels/dalmahoy/course-view.mp4`, 2s), cropped landscape |
-| cotswolds-village-aerial.jpg | More itineraries, Cotswolds itineraries tile | From Scott, 30 Nov: a Cotswold village from the air (it looks like Painswick); source and licence to confirm |
+| cotswolds-village-aerial.jpg | More itineraries, Cotswolds itineraries tile | CBH media library (confirmed by Scott, 2 Dec): a Cotswold village from the air |
 | hebden-bridge-canal.jpg | More itineraries, Yorkshire itineraries tile | https://classicbritishhotels.com/wp-content/uploads/2026/04/destination-hebden-bridge-yorkshire-001_web.jpg |
 
 Only photos that are on the page are listed (round 2, 27 Nov: Bridge House, Dove Cottage, the Low Wood Bay jetty and spa view came off; on 1 Dec Castlerigg came back and Tarn Hows went in, one more photo each on the two night Day 2 and Day 1, Tarn Hows after the Wild Boar tarn stood in for an hour; the others came off the page with Lee's "fewer images" note; their sources are in this file's git history).
