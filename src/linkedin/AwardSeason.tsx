@@ -1,7 +1,7 @@
 // Award season (CBH-166, 2 Dec 2026): a 4:5 LinkedIn still for the members shortlisted for industry awards,
 // after the Good Spa Guide winners graphic: labelled photo panels round a centre roundel. Coombe Abbey across the
-// top (two shortlistings), Fairlawns and Hythe Imperial below; between them the roundel with Coombe Abbey's
-// boardroom and Fairlawns' spa hot tubs either side (Bianca prefers life shots; 2 Dec, less busy: no half-hidden tiles). Photos from the CBH media library (Scott, 2 Dec).
+// top (two shortlistings), Fairlawns and Hythe Imperial below, the roundel as a seal on the seam (Scott, 2 Dec: the
+// middle row of tiles was too busy, so just the hero and the two below). Photos from the CBH media library (Scott, 2 Dec).
 // Caps in Lee's style (Open Sans 700, tracking .06em, #c7ab77); names in cream Cormorant; no place lines.
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
@@ -87,15 +87,14 @@ const Panel: React.FC<{
 );
 
 const W = 1080;
-const TOP_H = 540;
-const MID_Y = M + TOP_H + G;
-const MID_H = 260;
-const BOT_Y = MID_Y + MID_H + G;
+const TOP_H = 660;
+const BOT_Y = M + TOP_H + G;
 const BOT_H = 1350 - M - BOT_Y;
 const HALF_W = (W - 2 * M - G) / 2;
-const R = 164; // roundel radius
-const SIDE_W = W / 2 - R - G - M; // side tiles stop a gutter short of the roundel
-const CY = MID_Y + MID_H / 2;
+const R = 150; // roundel radius
+// the roundel sits like a seal on the seam, over the right-hand panels, clear of every label
+const CX = W - M - R - 44;
+const CY = M + TOP_H + G / 2;
 
 export const AwardSeason: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: CHARCOAL }}>
@@ -105,14 +104,11 @@ export const AwardSeason: React.FC = () => (
       w={W - 2 * M}
       h={TOP_H}
       src="coombe-house.jpg"
-      pos="50% 38%"
+      pos="50% 30%"
       awards={["Collaboration Award", "Large Hotel of the Year"]}
       name={["Coombe Abbey Hotel"]}
       nameSize={66}
     />
-    {/* two side tiles either side of the roundel: Coombe Abbey's boardroom, Fairlawns' spa (a life shot) */}
-    <Panel x={M} y={MID_Y} w={SIDE_W} h={MID_H} src="coombe-harrington.jpg" pos="50% 50%" />
-    <Panel x={W - M - SIDE_W} y={MID_Y} w={SIDE_W} h={MID_H} src="fairlawns-spa-hot-tubs.jpg" pos="78% 50%" />
     <Panel
       x={M}
       y={BOT_Y}
@@ -132,7 +128,7 @@ export const AwardSeason: React.FC = () => (
       h={BOT_H}
       src="hythe-ballroom-dusk.jpg"
       pos="50% 100%"
-      zoom={1.55}
+      zoom={1.3}
       awards={["Business Events", "Venue of the Year"]}
       name={["Hythe Imperial", "Hotel, Golf & Spa"]}
       nameSize={52}
@@ -141,7 +137,7 @@ export const AwardSeason: React.FC = () => (
     <div
       style={{
         position: "absolute",
-        left: W / 2 - R,
+        left: CX - R,
         top: CY - R,
         width: 2 * R,
         height: 2 * R,
@@ -162,16 +158,16 @@ export const AwardSeason: React.FC = () => (
         }}
       />
       <div style={{ textAlign: "center", marginTop: -6 }}>
-        <Img src={staticFile("brand/cb-watermark.png")} style={{ width: 70, opacity: 0.95 }} />
+        <Img src={staticFile("brand/cb-watermark.png")} style={{ width: 62, opacity: 0.95 }} />
         <div style={{ marginTop: 18 }}>
-          <Caps size={23}>Industry awards</Caps>
+          <Caps size={21}>Industry awards</Caps>
         </div>
         <div
           style={{
             fontFamily: serif,
             fontStyle: "italic",
             fontWeight: 500,
-            fontSize: 60,
+            fontSize: 54,
             lineHeight: 1,
             color: CREAM,
             marginTop: 10,
