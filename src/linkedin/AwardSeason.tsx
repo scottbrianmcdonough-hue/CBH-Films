@@ -1,6 +1,7 @@
 // Award season (CBH-166, 2 Dec 2026): a 4:5 LinkedIn still for the members shortlisted for industry awards,
 // after the Good Spa Guide winners graphic: labelled photo panels round a centre roundel. Coombe Abbey across the
-// top (two shortlistings), Fairlawns and Hythe Imperial below, a row of Coombe Abbey's event spaces between them.
+// top (two shortlistings), Fairlawns and Hythe Imperial below; between them Coombe Abbey's boardroom, marquee and
+// aerial, and Fairlawns' spa hot tubs (Bianca prefers life shots). Photos from the CBH media library (Scott, 2 Dec).
 // Caps in Lee's style (Open Sans 700, tracking .06em, #c7ab77); names in cream Cormorant; no place lines.
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
@@ -37,12 +38,20 @@ const Panel: React.FC<{
   h: number;
   src: string;
   pos?: string;
+  zoom?: number;
   awards?: string[];
   name?: string[];
   nameSize?: number;
-}> = ({ x, y, w, h, src, pos = "50% 50%", awards, name, nameSize = 60 }) => (
+}> = ({ x, y, w, h, src, pos = "50% 50%", zoom = 1, awards, name, nameSize = 60 }) => (
   <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: 6, overflow: "hidden" }}>
-    <Img src={staticFile(A + src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos }} />
+    <Img src={staticFile(A + src)} style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition: pos,
+        transform: `scale(${zoom})`,
+        transformOrigin: pos,
+      }} />
     {name ? (
       <>
         <div
@@ -101,15 +110,25 @@ export const AwardSeason: React.FC = () => (
       name={["Coombe Abbey Hotel"]}
       nameSize={66}
     />
-    {["coombe-harrington.jpg", "coombe-marquee.jpg", "coombe-aerial.jpg", "coombe-abbeygate.jpg"].map((src, i) => (
-      <Panel key={src} x={M + i * (TILE_W + G)} y={MID_Y} w={TILE_W} h={MID_H} src={src} />
+    {["coombe-harrington.jpg", "coombe-marquee.jpg", "coombe-aerial.jpg", "fairlawns-spa-hot-tubs.jpg"].map((src, i) => (
+      <Panel
+        key={src}
+        x={M + i * (TILE_W + G)}
+        y={MID_Y}
+        w={TILE_W}
+        h={MID_H}
+        src={src}
+        pos={src.startsWith("fairlawns") ? "78% 50%" : "50% 50%"}
+      />
     ))}
     <Panel
       x={M}
       y={BOT_Y}
       w={HALF_W}
       h={BOT_H}
-      src="fairlawns-standin.jpg"
+      src="fairlawns-exterior-dusk.jpg"
+      pos="74% 100%"
+      zoom={1.45}
       awards={["Large Hotel", "of the Year"]}
       name={["Fairlawns", "Hotel & Spa"]}
       nameSize={52}
@@ -120,7 +139,8 @@ export const AwardSeason: React.FC = () => (
       w={HALF_W}
       h={BOT_H}
       src="hythe-ballroom-dusk.jpg"
-      pos="50% 50%"
+      pos="50% 100%"
+      zoom={1.55}
       awards={["Business Events", "Venue of the Year"]}
       name={["Hythe Imperial", "Hotel, Golf & Spa"]}
       nameSize={52}
