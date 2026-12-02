@@ -63,6 +63,10 @@ import {
   CAROUSEL_SLIDES,
 } from "./hotel-film/carousel/BestLovedCarousel";
 import {
+  ChristmasMarketsCarousel,
+  MARKETS_SLIDES,
+} from "./hotel-film/carousel/ChristmasMarketsCarousel";
+import {
   PHANTOM_FPS,
   PHANTOM_FRAMES,
   PhantomCB,
@@ -482,6 +486,14 @@ export const RemotionRoot: React.FC = () => {
         height={HEIGHT}
       />
       {/* November Best Loved as a 4:5 carousel, a frame per slide (render each as a still) */}
+      <Composition
+        id="christmas-markets-carousel"
+        component={ChristmasMarketsCarousel}
+        durationInFrames={MARKETS_SLIDES}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
       <Composition
         id="november-best-loved-carousel"
         component={BestLovedCarousel}
