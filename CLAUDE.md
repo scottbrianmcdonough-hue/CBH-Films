@@ -1527,7 +1527,7 @@ with no history and no renders:
 - `lights-on-tiktok` (`lightsOn` in `cuts/PovShort.tsx`, 11.2s, loop; Scott, 30 Nov, festive TikTok for Wed 2 Dec): Ramside's
   tree, the treehouse canopy lights, the Kingfisher's tree and fire, Hogarths' lounge tree, the Kingfisher's garland and
   hearth held; "the lights / are on", "who's coming / for Christmas?"; four bars of Christmas Jazz (86 BPM from 14.12s).
-- Hotel FAQs for the CBH hotel pages (Coombe Abbey Hotel, The Imperial Hotel in Tenby, The Feathers Hotel, Ludlow; Lee's
+- Hotel FAQs for the CBH hotel pages (v3, 3 Dec, `out/hotel-faqs/hotel-faqs-v3.md`: Bianca, every hotel keeps the same 11 questions, a clear Yes or No where it lacks something, nothing removed; Coombe Abbey Hotel, The Imperial Hotel in Tenby, The Feathers Hotel, Ludlow; Lee's
   brief, Hythe Imperial as the benchmark): source `out/hotel-faqs/hotel-faqs-v2.md`, Word doc built by
   `out/hotel-faqs/build.js` (docx npm; `node build.js hotel-faqs-v2.md "Hotel FAQs v2, 2 Dec.docx"`). v2 (2 Dec) has Lee's
   notes: only what each hotel has (no spa or golf questions where there are none; pets stay either way), meetings and
