@@ -1538,3 +1538,9 @@ with no history and no renders:
   CMS once he's happy (Coombe Abbey first; the others when their CBH pages go live).
 - Gift voucher Stories (2 Dec): Dad first, Mum later in the week; link sticker "Shop gift vouchers". The Dad birthday chat
   (source in commit ea9b91a) could take a Christmas swap (opening line, "Merry Christmas" on the voucher): offered.
+- 2027 blogs (Bianca's plan, `Blog_Content_2027.docx`: six themes, occasions, travel problems, trends, experiences,
+  editorial, destinations): drafts in `out/blogs-2027/` (`drafts-set-1.md`; Word doc by `build.js`, run with
+  `NODE_PATH=/opt/node22/lib/node_modules`, then `fixstyles.py` on the docx). Set 1 (3 Dec): The Birthday Escape, The Art
+  of Doing Nothing, The Best Hotels for a Rainy Weekend Away. Each post has a meta title and description, a short Q&A for AI
+  search and notes to check. Facts only from `cbh-collections.ts`, our posted reels and the FAQ work; the open checks are
+  in the drafts' notes.
