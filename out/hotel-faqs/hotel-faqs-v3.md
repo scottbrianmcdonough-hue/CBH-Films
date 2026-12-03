@@ -1,6 +1,6 @@
 # Hotel FAQs: Coombe Abbey Hotel, The Imperial (Tenby), The Feathers (Ludlow)
 
-The same 11 questions as the live hotel pages (Hythe Imperial benchmark), worded the same for every hotel. The answers are tailored to each hotel, and where a hotel doesn't have something, the answer says so plainly with a Yes or No. Sources: CBH hotel, meetings and offer pages (Coombe Abbey Hotel only, as Imperial Tenby and Feathers aren't live on CBH yet), plus each hotel's own website, including FAQ, T&Cs, contact, accessibility, dining and dog pages. No other sites.
+The standard questions from the live hotel pages (Hythe Imperial benchmark), worded the same for every hotel. The golf question is only used for hotels with a course, so it's left off all three. The answers are tailored to each hotel, and where a hotel doesn't have something, the answer says so plainly with a Yes or No. Sources: CBH hotel, meetings and offer pages (Coombe Abbey Hotel only, as Imperial Tenby and Feathers aren't live on CBH yet), plus each hotel's own website, including FAQ, T&Cs, contact, accessibility, dining and dog pages. No other sites.
 
 ---
 
@@ -14,10 +14,7 @@ The Craven family owned the estate for around 300 years, bringing in Capability 
 **What spa and wellness facilities are available at the hotel?**
 No. Coombe Abbey Hotel does not have a spa. Its wellbeing offer centres on the surrounding country park.
 
-Three marked trails run from around one and a half to two and a half miles, passing historic woodland, a heronry and the lake, which is designated a Site of Special Scientific Interest (SSSI). Guests can also take a punting trip around the moat, which lasts 35 to 45 minutes. Booking is recommended.
-
-**Does the hotel offer golf courses or golf packages?**
-No. Coombe Abbey Hotel does not have a golf course or offer golf packages. For outdoor activity, Go Ape in the country park has zip lines, high ropes, treetop adventures and axe throwing.
+Three marked trails run from around one and a half to two and a half miles, passing historic woodland, a heronry and the lake, which is designated a Site of Special Scientific Interest (SSSI). Guests can also take a punting trip around the moat, which lasts 35 to 45 minutes. Booking is recommended. Go Ape in the park has zip lines, high ropes, treetop adventures and axe throwing.
 
 **What dining options are available, and do you cater to dietary requirements?**
 The Garden Room Restaurant, set in a conservatory, serves an à la carte menu of classic British dishes with a modern twist, using local ingredients where possible. The Garden Bar is open all day for platters, small plates and mains. Afternoon tea comes in several styles, including the classic Abbot's, the Knight's with ale and the Monk's with cheese.
@@ -69,9 +66,6 @@ The hotel began as Belmont Houses, a terrace built in 1832 on Tenby's seafront, 
 **What spa and wellness facilities are available at the hotel?**
 No. The Imperial Hotel in Tenby does not currently have a spa. The hotel sits within the Pembrokeshire Coast National Park, close to all four of Tenby's beaches, and the Pembrokeshire Coast Path is a short walk away.
 
-**Does the hotel offer golf courses or golf packages?**
-No. The Imperial Hotel in Tenby does not have a golf course or offer golf packages.
-
 **What dining options are available, and do you cater to dietary requirements?**
 Essence, the hotel's brasserie, serves Welsh coastal cuisine made with locally sourced, seasonal ingredients, with sea views from the clifftop balcony. Lunch and evening menus run Monday to Saturday. A small plates menu is served daily, and Sunday roast is available from 12:00 PM to 9:00 PM.
 
@@ -118,9 +112,6 @@ Original features include the studded front door, lattice windows and carved oak
 **What spa and wellness facilities are available at the hotel?**
 No. The Feathers Hotel does not have a spa or leisure facilities. Its town centre location puts countryside walks, woodland trails and the Shropshire Hills within easy reach.
 
-**Does the hotel offer golf courses or golf packages?**
-No. The Feathers Hotel does not have a golf course or offer golf packages.
-
 **What dining options are available, and do you cater to dietary requirements?**
 Plume@Feathers, the hotel's AA Rosette restaurant, serves an à la carte menu built around fresh, seasonal and locally sourced produce, Monday to Saturday from 6:00 PM to 9:00 PM.
 
@@ -164,7 +155,7 @@ The James I Suite suits ceremonies for up to 40. The James II Suite has its own 
 ## Flags
 
 **Coombe Abbey Hotel**
-- No spa and no golf (confirmed by Lee). Both questions stay with a clear No (Bianca), the spa answer moving on to the country park and the golf answer to Go Ape.
+- No spa (confirmed by Lee): the question stays with a clear No (Bianca), then moves on to the country park. No golf course, so the golf question is off (Bianca: only for hotels with a course).
 - Pets: no pets (confirmed by Lee). Neither site mentions assistance dogs, so they're left out.
 - Marquee capacity: 450 theatre style (confirmed by Lee with the hotel), in the business answer only.
 - CBH hotel page says the "future Queen Elizabeth I" lived there. The hotel's history page says Princess Elizabeth, daughter of James I, which is correct, so I used that. The CBH page wording needs a fix.
@@ -176,10 +167,10 @@ The James I Suite suits ceremonies for up to 40. The James II Suite has its own 
 - No car park, so the parking answer is a No for both parking and EV charging.
 - Room count: 52, as signed off on the original GDS sales profile (the site says 51, and 44 on the rooms page icon).
 - Breakfast and dinner times left out: they conflict on the site and change from time to time.
-- Golf: a clear No. There's no course, as the hotel is in the old town.
+- Golf: no course, as the hotel is in the old town, so the question is off.
 
 **The Feathers, Ludlow**
-- Not yet reviewed by Lee. Same approach as the other two: all 11 standard questions, with a clear No on spa and golf.
+- Not yet reviewed by Lee. Same approach as the other two: all 11 standard questions, with a clear No on spa and no golf question.
 - EV charging: its site doesn't mention it, so the parking answer is silent on EV for now. Please confirm with the hotel so we can give a Yes or No.
 - The room for 140: the meetings page calls it the "Prince of Wales Suite", while the weddings and accessibility pages say "Prince Charles Suite". I named it only in the events cell, as the Prince Charles Suite.
 - Restaurant name: mostly "Plume@Feathers", but the homepage and accessibility page say "Plumes". Used Plume@Feathers.
