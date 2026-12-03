@@ -1,6 +1,6 @@
 const fs = require("fs");
 const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, LevelFormat } = require("docx");
-const lines = fs.readFileSync(process.argv[2] || "hotel-faqs-v2.md", "utf8").split("\n");
+const lines = fs.readFileSync("draft.md", "utf8").split("\n");
 const FONT = "Arial";
 const kids = [];
 let inFlags = false;
@@ -41,4 +41,4 @@ const doc = new Document({
   numbering: { config: [{ reference: "bullets", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 720, hanging: 360 } } } }] }] },
   sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } }, children: kids }],
 });
-Packer.toBuffer(doc).then((b) => fs.writeFileSync(process.argv[3] || "Hotel FAQs v2, 2 Dec.docx", b));
+Packer.toBuffer(doc).then((b) => fs.writeFileSync("Hotel FAQs - Coombe Abbey Hotel, Imperial Tenby, Feathers Ludlow.docx", b));

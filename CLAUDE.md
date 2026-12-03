@@ -1527,15 +1527,16 @@ with no history and no renders:
 - `lights-on-tiktok` (`lightsOn` in `cuts/PovShort.tsx`, 11.2s, loop; Scott, 30 Nov, festive TikTok for Wed 2 Dec): Ramside's
   tree, the treehouse canopy lights, the Kingfisher's tree and fire, Hogarths' lounge tree, the Kingfisher's garland and
   hearth held; "the lights / are on", "who's coming / for Christmas?"; four bars of Christmas Jazz (86 BPM from 14.12s).
-- Hotel FAQs for the CBH hotel pages (v3, 3 Dec, `out/hotel-faqs/hotel-faqs-v3.md`: Bianca, every hotel keeps the same standard questions, a clear Yes or No where it lacks something (spa included), except golf, asked only where a hotel has a course; Coombe Abbey Hotel, The Imperial Hotel in Tenby, The Feathers Hotel, Ludlow; Lee's
-  brief, Hythe Imperial as the benchmark): source `out/hotel-faqs/hotel-faqs-v2.md`, Word doc built by
-  `out/hotel-faqs/build.js` (docx npm; `node build.js hotel-faqs-v2.md "Hotel FAQs v2, 2 Dec.docx"`). v2 (2 Dec) has Lee's
-  notes: only what each hotel has (no spa or golf questions where there are none; pets stay either way), meetings and
-  corporate events in place of business travel, team building its own question, Coombe's marquee only in meetings (450
-  theatre style, confirmed), the Imperial opening on its cliff top over the Pembrokeshire Coast National Park, "The
-  Imperial Hotel in Tenby" a few times, 52 rooms (GDS profile), its spa pending (left out); the venue is MIA accredited
-  (not the team); few hyphens, no comma splices. Lee hasn't reviewed The Feathers. Sent to Lee 2 Dec; next: load into the
-  CMS once he's happy (Coombe Abbey first; the others when their CBH pages go live).
+- Hotel FAQs for the CBH hotel pages (Coombe Abbey Hotel, The Imperial Hotel in Tenby, The Feathers Hotel, Ludlow; Lee's
+  brief, Hythe Imperial as the benchmark): v3 (3 Dec), `out/hotel-faqs/hotel-faqs-v3.md`, Word doc by `out/hotel-faqs/build.js`
+  (docx npm, reads `draft.md`; run with `NODE_PATH=/opt/node22/lib/node_modules`). Bianca's rules (3 Dec) override Lee's v2
+  notes: every hotel keeps the same standard questions in the same wording (spa, business travel and corporate events, etc.;
+  team building sits in the business answer), a clear Yes or No first where a hotel lacks something, nothing removed except
+  golf, asked only where a hotel has a course (Bianca: off for all hotels without one). No spa: "No. [Hotel] does not have spa
+  facilities, but ..." (the live Barnett Hill wording). Kept from v2: the Imperial's cliff top opening, 52 rooms (GDS), its spa
+  pending ("does not currently have"), the venue MIA accredited, Coombe's marquee in the business answer only, few hyphens, no
+  comma splices. Open: The Feathers' EV charging (its site is silent), Lee hasn't reviewed The Feathers. Next: load into the
+  CMS (Coombe Abbey first; the others when their CBH pages go live).
 - Gift voucher Stories (2 Dec): Dad first, Mum later in the week; link sticker "Shop gift vouchers". The Dad birthday chat
   (source in commit ea9b91a) could take a Christmas swap (opening line, "Merry Christmas" on the voucher): offered.
 - 2027 blogs (Bianca's plan, `Blog_Content_2027.docx`: six themes, occasions, travel problems, trends, experiences,
