@@ -133,7 +133,7 @@ Flexible delegate packages and room hire are available, with free WiFi, audio vi
 **Does the hotel offer onsite parking and EV charging stations?**
 Yes. The Feathers Hotel has a private car park with 27 spaces, including two accessible bays, reached through an arched entrance beside the building.
 
-Parking is chargeable and allocated on a first come, first served basis. Vehicles larger than a transit van cannot fit through the entrance. Galdeford pay and display car park is about three minutes away.
+Parking is chargeable and allocated on a first come, first served basis. Vehicles larger than a transit van cannot fit through the entrance. Galdeford pay and display car park is about three minutes away. The hotel does not list EV charging points, so guests who need to charge should contact the hotel before arrival.
 
 **What are the standard check-in/check-out times?**
 At The Feathers Hotel, guests can check in from 3:00 PM and check out by 11:00 AM.
@@ -171,7 +171,7 @@ The James I Suite suits ceremonies for up to 40. The James II Suite has its own 
 
 **The Feathers, Ludlow**
 - Not yet reviewed by Lee. Same approach as the other two: all 11 standard questions, with a clear No on spa and no golf question.
-- EV charging: its site doesn't mention it, so the parking answer is silent on EV for now. Please confirm with the hotel so we can give a Yes or No.
+- EV charging: its site doesn't mention it and we're not checking, so the answer says the hotel doesn't list EV charging points and to contact the hotel before arrival. Change it if the hotel confirms either way.
 - The room for 140: the meetings page calls it the "Prince of Wales Suite", while the weddings and accessibility pages say "Prince Charles Suite". I named it only in the events cell, as the Prince Charles Suite.
 - Restaurant name: mostly "Plume@Feathers", but the homepage and accessibility page say "Plumes". Used Plume@Feathers.
 - Sunday lunch hours conflict (12:00 PM to 4:00 PM vs 12:00 PM to 3:00 PM), so I left them out.
