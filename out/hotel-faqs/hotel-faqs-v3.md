@@ -12,7 +12,7 @@ Coombe Abbey Hotel occupies a restored Cistercian abbey founded in 1150, once th
 The Craven family owned the estate for around 300 years, bringing in Capability Brown to reshape the grounds and William Eden Nesfield to add Gothic Revival touches. The hotel opened in 1995 and today has 121 bedchambers, an ornamental moat and 500 acres of country park on its doorstep.
 
 **What spa and wellness facilities are available at the hotel?**
-No. Coombe Abbey Hotel does not have a spa. Its wellbeing offer centres on the surrounding country park.
+Coombe Abbey Hotel does not have spa facilities, but guests can make the most of the 500 acres of country park around the hotel.
 
 Three marked trails run from around one and a half to two and a half miles, passing historic woodland, a heronry and the lake, which is designated a Site of Special Scientific Interest (SSSI). Guests can also take a punting trip around the moat, which lasts 35 to 45 minutes. Booking is recommended. Go Ape in the park has zip lines, high ropes, treetop adventures and axe throwing.
 
@@ -64,7 +64,7 @@ The Imperial Hotel in Tenby stands on the cliff top above South Beach, with view
 The hotel began as Belmont Houses, a terrace built in 1832 on Tenby's seafront, and took the Imperial Hotel name in 1905 after a renovation by Maples of London. The Grade II listed building incorporates part of Tenby's medieval town walls, including a tower. Following a £3 million transformation, the hotel now has 52 bedrooms, all with air conditioning, and Essence, its brasserie and bar.
 
 **What spa and wellness facilities are available at the hotel?**
-No. The Imperial Hotel in Tenby does not currently have a spa. The hotel sits within the Pembrokeshire Coast National Park, close to all four of Tenby's beaches, and the Pembrokeshire Coast Path is a short walk away.
+The Imperial Hotel in Tenby does not currently have spa facilities, but it sits within the Pembrokeshire Coast National Park, close to all four of Tenby's beaches. The Pembrokeshire Coast Path is a short walk away.
 
 **What dining options are available, and do you cater to dietary requirements?**
 Essence, the hotel's brasserie, serves Welsh coastal cuisine made with locally sourced, seasonal ingredients, with sea views from the clifftop balcony. Lunch and evening menus run Monday to Saturday. A small plates menu is served daily, and Sunday roast is available from 12:00 PM to 9:00 PM.
@@ -110,7 +110,7 @@ The Feathers Hotel was built in 1619 for attorney Rees Jones and has welcomed gu
 Original features include the studded front door, lattice windows and carved oak panelling. Crest Hotels Group bought the hotel in 2018 and refurbished all 42 bedrooms, the lounge and the restaurant.
 
 **What spa and wellness facilities are available at the hotel?**
-No. The Feathers Hotel does not have a spa or leisure facilities. Its town centre location puts countryside walks, woodland trails and the Shropshire Hills within easy reach.
+The Feathers Hotel does not have spa or leisure facilities, but its town centre location puts countryside walks, woodland trails and the Shropshire Hills within easy reach.
 
 **What dining options are available, and do you cater to dietary requirements?**
 Plume@Feathers, the hotel's AA Rosette restaurant, serves an à la carte menu built around fresh, seasonal and locally sourced produce, Monday to Saturday from 6:00 PM to 9:00 PM.
@@ -155,7 +155,7 @@ The James I Suite suits ceremonies for up to 40. The James II Suite has its own 
 ## Flags
 
 **Coombe Abbey Hotel**
-- No spa (confirmed by Lee): the question stays with a clear No (Bianca), then moves on to the country park. No golf course, so the golf question is off (Bianca: only for hotels with a course).
+- No spa (confirmed by Lee): the question stays, in the live pages' wording (Barnett Hill): "does not have spa facilities, but" what it does have. No golf course, so the golf question is off (Bianca: only for hotels with a course).
 - Pets: no pets (confirmed by Lee). Neither site mentions assistance dogs, so they're left out.
 - Marquee capacity: 450 theatre style (confirmed by Lee with the hotel), in the business answer only.
 - CBH hotel page says the "future Queen Elizabeth I" lived there. The hotel's history page says Princess Elizabeth, daughter of James I, which is correct, so I used that. The CBH page wording needs a fix.
@@ -163,7 +163,7 @@ The James I Suite suits ceremonies for up to 40. The James II Suite has its own 
 - Parking prices and the 69p/kWh EV rate left out, as they're likely to change.
 
 **The Imperial, Tenby**
-- Spa: still pending (Lee checked with Louise), so the answer says it "does not currently have a spa", then covers the National Park, the beaches and the Coast Path. Change it to Yes once the spa opens.
+- Spa: still pending (Lee checked with Louise), so the answer says it "does not currently have spa facilities, but" covers the National Park, the beaches and the Coast Path. Change it to Yes once the spa opens.
 - No car park, so the parking answer is a No for both parking and EV charging.
 - Room count: 52, as signed off on the original GDS sales profile (the site says 51, and 44 on the rooms page icon).
 - Breakfast and dinner times left out: they conflict on the site and change from time to time.
