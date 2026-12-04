@@ -62,6 +62,11 @@ import {
   BestLovedCarousel,
   CAROUSEL_SLIDES,
 } from "./hotel-film/carousel/BestLovedCarousel";
+import { AWARD_LOOKS, AwardSeason } from "./linkedin/AwardSeason";
+import {
+  ChristmasMarketsCarousel,
+  MARKETS_SLIDES,
+} from "./hotel-film/carousel/ChristmasMarketsCarousel";
 import {
   PHANTOM_FPS,
   PHANTOM_FRAMES,
@@ -82,6 +87,12 @@ import {
   StickXmas,
 } from "./hotel-film/doodle/StickFlip";
 import { PostItList, POSTIT_FRAMES } from "./hotel-film/postit/PostItList";
+import { YearCalendar, YEAR_FRAMES } from "./hotel-film/calendar/YearCalendar";
+import { GlassBauble, BAUBLES, BAUBLE_FRAMES, BAUBLE_W, BAUBLE_H } from "./hotel-film/stings/GlassBauble";
+import { FeltOrnament, FELTS, FELT_FRAMES, FELT_W, FELT_H } from "./hotel-film/stings/FeltOrnament";
+import { BaublesReel, BAUBLES_REEL_FRAMES, BAUBLES_REEL_W, BAUBLES_REEL_H } from "./hotel-film/stings/BaublesReel";
+import { BaubleTree, BaubleTreeCheck, TREE_CHECK_FRAMES, TREE_FRAMES, TREE_W, TREE_H } from "./hotel-film/stings/BaubleTree";
+import { HatherleyChristmas, HATHERLEY_XMAS_FRAMES } from "./hotel-film/festive-stay/HatherleyChristmas";
 import {
   ScreenTime,
   SCREEN_TIME_STORY_FRAMES,
@@ -110,6 +121,9 @@ import { SketchFilm } from "./hotel-film/sketch/SketchFilm";
 import { UnwrapFilm } from "./hotel-film/unwrap/UnwrapFilm";
 import { GN_FPS, GN_HEIGHT, GN_STATS, GN_WIDTH } from "./linkedin/GNStats";
 import { GNSearchDemo, GN_SEARCH_FRAMES } from "./linkedin/GNSearchDemo";
+import { GNContactCentre, gnContactFrames } from "./linkedin/GNContactCentre";
+import { GNRevenue, GN_REVENUE_FRAMES } from "./linkedin/GNRevenue";
+import { GNWebsiteTips } from "./linkedin/GNWebsiteTips";
 import {
   AmcReel,
   AmcStory,
@@ -295,6 +309,79 @@ export const RemotionRoot: React.FC = () => {
         height={HEIGHT}
       />
       {/* a weekend calendar filling itself, each plan opening into Holdsworth House */}
+      {/* a CBH glass bauble in three.js: black glass, the gold CB, turning on its cord in gold bokeh */}
+      <Composition
+        id="cbh-glass-bauble"
+        component={GlassBauble}
+        durationInFrames={BAUBLE_FRAMES}
+        fps={FPS}
+        width={BAUBLE_W}
+        height={BAUBLE_H}
+      />
+      {Object.keys(BAUBLES).filter((k) => k !== "cb").map((k) => (
+        <Composition
+          key={k}
+          id={`cbh-glass-bauble-${k}`}
+          component={GlassBauble}
+          durationInFrames={BAUBLE_FRAMES}
+          fps={FPS}
+          width={BAUBLE_W}
+          height={BAUBLE_H}
+          defaultProps={{ variant: k }}
+        />
+      ))}
+      {/* the bauble tree: ornaments hung one a bar, the CB the star on top (for 1 Dec) */}
+      <Composition id="cbh-bauble-tree" component={BaubleTree} durationInFrames={TREE_FRAMES} fps={FPS} width={TREE_W} height={TREE_H} />
+      {/* the needle check: flat-colour masks of the tree (ornaments alone; ornaments with the needles red) */}
+      <Composition id="cbh-bauble-tree-check-o" component={BaubleTreeCheck} defaultProps={{ debug: "o" as const }} durationInFrames={TREE_CHECK_FRAMES} fps={FPS} width={TREE_W} height={TREE_H} />
+      <Composition id="cbh-bauble-tree-check-c" component={BaubleTreeCheck} defaultProps={{ debug: "c" as const }} durationInFrames={TREE_CHECK_FRAMES} fps={FPS} width={TREE_W} height={TREE_H} />
+      {/* the glass and felt ornaments in one reel, cut on the downbeat, the CB bauble last */}
+      <Composition
+        id="cbh-baubles-reel"
+        component={BaublesReel}
+        durationInFrames={BAUBLES_REEL_FRAMES}
+        fps={FPS}
+        width={BAUBLES_REEL_W}
+        height={BAUBLES_REEL_H}
+      />
+      {/* the video carousel (Scott: "start swinging if we want a video carousel"): one clip an ornament, swinging */}
+      {["cb", "manor", "key", "tea"].map((k) => (
+        <Composition key={`g-${k}`} id={`cbh-carousel-glass-${k}`} component={GlassBauble} durationInFrames={BAUBLE_FRAMES} fps={FPS} width={BAUBLE_W} height={BAUBLE_H} defaultProps={{ variant: k, swing: true }} />
+      ))}
+      {Object.keys(FELTS).map((k) => (
+        <Composition key={`f-${k}`} id={`cbh-carousel-felt-${k}`} component={FeltOrnament} durationInFrames={FELT_FRAMES} fps={FPS} width={FELT_W} height={FELT_H} defaultProps={{ variant: k, swing: true }} />
+      ))}
+      {/* the felt companions: stitched wool felt ornaments on a light background */}
+      {Object.keys(FELTS).map((k) => (
+        <Composition
+          key={k}
+          id={`cbh-felt-${k}`}
+          component={FeltOrnament}
+          durationInFrames={FELT_FRAMES}
+          fps={FPS}
+          width={FELT_W}
+          height={FELT_H}
+          defaultProps={{ variant: k }}
+        />
+      ))}
+      {/* Hatherley Manor's Christmas In The Country stay, day by day */}
+      <Composition
+        id="hatherley-christmas"
+        component={HatherleyChristmas}
+        durationInFrames={HATHERLEY_XMAS_FRAMES}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      {/* 2027 as a wall calendar, a hotel a month, each page lifting over the binding (mock-up) */}
+      <Composition
+        id="cbh-year-2027"
+        component={YearCalendar}
+        durationInFrames={YEAR_FRAMES}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
       {/* a to-do list of sticky notes, each ticked off into a hotel's footage */}
       <Composition
         id="cbh-postit-weekend"
@@ -400,6 +487,26 @@ export const RemotionRoot: React.FC = () => {
         height={HEIGHT}
       />
       {/* November Best Loved as a 4:5 carousel, a frame per slide (render each as a still) */}
+      {AWARD_LOOKS.map((look) => (
+        <Composition
+          key={look}
+          id={look === "seal" ? "cbh-award-season" : `cbh-award-season-${look}`}
+          component={AwardSeason}
+          defaultProps={{ look }}
+          durationInFrames={1}
+          fps={FPS}
+          width={1080}
+          height={1350}
+        />
+      ))}
+      <Composition
+        id="christmas-markets-carousel"
+        component={ChristmasMarketsCarousel}
+        durationInFrames={MARKETS_SLIDES}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
       <Composition
         id="november-best-loved-carousel"
         component={BestLovedCarousel}
@@ -791,6 +898,76 @@ export const RemotionRoot: React.FC = () => {
         fps={GN_FPS}
         width={GN_WIDTH}
         height={GN_HEIGHT}
+      />
+      {/* Great National Group: the Customer Contact Centre (the December front desk, who picks up?) */}
+      {(["indie", "ambition"] as const).map((track) => (
+        <Fragment key={track}>
+          <Composition
+            id={`gn-contact-centre-${track}`}
+            component={GNContactCentre}
+            durationInFrames={gnContactFrames(track)}
+            fps={GN_FPS}
+            width={GN_WIDTH}
+            height={GN_HEIGHT}
+            defaultProps={{ track, sound: true, wide: false }}
+          />
+          <Composition
+            id={`gn-contact-centre-${track}-wide`}
+            component={GNContactCentre}
+            durationInFrames={gnContactFrames(track)}
+            fps={GN_FPS}
+            width={1920}
+            height={1080}
+            defaultProps={{ track, sound: true, wide: true }}
+          />
+        </Fragment>
+      ))}
+      {/* Great National Group: Revenue Management (a calendar: December full, January set ready) */}
+      <Composition
+        id="gn-revenue"
+        component={GNRevenue}
+        durationInFrames={GN_REVENUE_FRAMES}
+        fps={GN_FPS}
+        width={GN_WIDTH}
+        height={GN_HEIGHT}
+        defaultProps={{ wide: false }}
+      />
+      {/* Great National: 5 website checks before January, a carousel (stills) */}
+      <Composition
+        id="gn-website-tips"
+        component={GNWebsiteTips}
+        durationInFrames={1}
+        fps={GN_FPS}
+        width={GN_WIDTH}
+        height={GN_HEIGHT}
+        defaultProps={{ slide: 1 }}
+      />
+      <Composition
+        id="gn-fill-january"
+        component={GNWebsiteTips}
+        durationInFrames={1}
+        fps={GN_FPS}
+        width={GN_WIDTH}
+        height={GN_HEIGHT}
+        defaultProps={{ slide: 1, set: "january" as const }}
+      />
+      <Composition
+        id="gn-revenue-wide"
+        component={GNRevenue}
+        durationInFrames={GN_REVENUE_FRAMES}
+        fps={GN_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ wide: true }}
+      />
+      <Composition
+        id="gn-contact-centre-silent"
+        component={GNContactCentre}
+        durationInFrames={gnContactFrames("indie")}
+        fps={GN_FPS}
+        width={GN_WIDTH}
+        height={GN_HEIGHT}
+        defaultProps={{ track: "indie" as const, sound: false, wide: false }}
       />
       {/* AMC 2026: the post-AMC reel, the wall come to life; one edit on each candidate track
           (`amc-2026-reel` is Light it Up Boy) */}

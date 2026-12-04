@@ -33,6 +33,29 @@ with no history and no renders:
   An end card that names a hotel and its place takes the same order (Scott, 20 Oct, Low
   Wood Bay): gold caps place, underline, then the name in cream Cormorant.
 
+- Hotel names and places (Bianca, 26 Nov: "make sure hotel name and location always match our own website"): take every
+  hotel's name and location line exactly as its classicbritishhotels.com hotel page shows them (e.g. Burleigh Court is
+  "Cotswolds (Stroud)", not Minchinhampton); never a place from a search or a map. If the page can't be checked, flag it.
+
+- B2B copy (LinkedIn, corporate, meetings and events; Bianca, 1 Dec: "tighten the tone, move away from the casual,
+  conversational style and make the copy sharper and more direct"): lead with the benefit, short firm sentences, no
+  chatty openers ("For the person who gets asked to sort it"), one message per post (split rather than combine), a
+  direct CTA to the right page (meetings go to the enquiry form, "Make an enquiry", plus meetings@ email), no 👉.
+  Gift vouchers are for overnight packages only (a spa voucher is a spa break with a stay): never "dinner, a spa
+  treatment or a round of golf" on their own.
+
+- Post links (Bianca, 2 Dec): from autumn to Christmas the posts are about purchase, so link straight to the booking or
+  offer page (gift vouchers to /gift-vouchers/, not the blog). Blogs are for the inspiration stage, around July.
+
+- LinkedIn images are landscape, 1200 x 627 (Scott, 4 Dec: 4:5 posts showed cropped in Bianca's feed). Not 4:5 or 1:1
+  for LinkedIn from now on; Instagram and Facebook keep 4:5.
+
+- Gold caps on graphics and posts (Scott, 1 Dec: "make the yellow caps wider or thicker like Lee's official artwork",
+  "remember that"): bold and solid like Lee's "LAST CHANCE TO BOOK!", not thin and widely spaced. Open Sans 700 (Lee's
+  own font if he sends it), about 31px on a 1080px wide graphic, tracking .06em, gold `#c7ab77`, a soft shadow over
+  photos; the cream Cormorant line sits under it. Always Lee's style (Scott, 2 Dec), on every graphic, carousel and post, old
+  components included (the thin 0.32em caps with a gold underline are out; the Christmas markets carousel is fixed).
+
 - CBH charcoal `#282825` (Scott, 22 Oct: "remember that charcoal colour"): the ink of CBH's 25 Years
   lockup, a house colour beside the gold `#C39E55` and black; the AMC reel's end card turns to it
   so the lockup sits in the card.
@@ -964,6 +987,30 @@ with no history and no renders:
   Gisborough Lie-in (bedroom). Re-sent 29 Oct. Region names are only in the hotel labels (Scott asked
   about adding the region; suggested leaving it to the post copy). Next: a December festive Screen time
   from the Christmas footage; a Christmas party edit (Phill, 29 Oct) once there is party footage.
+- Always tidy code (Scott, 26 Nov): any HTML, CSS or script handed over (web mock-ups for Lee, pages) is indented,
+  commented by section, CSS in its own file grouped under headings, colours named, images as named files, no inline
+  styles but content images; check the tidy version renders identical (full-page screenshots, desktop and phone).
+  Itinerary pages: `scripts/itineraries/make_lake_page.sh` (photos in `public/itineraries/lake-district/`) builds the
+  single-file mock-up, the tidy site folder and zip, and the PDF; `compare.js` checks them; `package_docx.py` turns a
+  Docs export into Lee's Word working doc. Each itinerary keeps a photo list (Scott, 26 Nov: "keep a list of all
+  the photo urls"), `public/itineraries/<region>/PHOTOS.md`: every photo, where it sits, its source URL or media
+  library name, credit and licence; add a row whenever a photo is added or swapped.
+- Lake District itinerary, round 2 (Lee's notes, 27 Nov; Scott: "draft up the mock up and assets for next round", for
+  w/c 30 Nov; Lee told it'll come next week). Changes to make in `scripts/itineraries/build_lake_page_site.py` (and
+  `lake_map.py`), then rebuild with `make_lake_page.sh`, `compare.js`, the Docs working doc, `package_docx.py`,
+  `make_email_copies.py`, PHOTOS.md:
+  - Intro (Lee found the headings competing): H1 "Your stay in the Lake District", the line "Itineraries for a one or
+    two night break, based at one of our hotels.", lose the next line, then the jump buttons, then "About the Lake
+    District" as the section heading with the intro copy full width. Hotel thumbnails in this section, each linking to
+    its CBH page.
+  - Itineraries: make "Day 1" / "Day 2" bigger, anchor like; fewer images (it felt broken up); Day 1 list on the left
+    and images on the right, reversed for Day 2, so each day's list stays together; times out, "Allow 2 hours" style
+    durations in their place. Rainy day stays (Lee liked it).
+  - Map: the key for attractions only, town names on the map itself (same site mapping is Lee's call later).
+  - Top tips: an icon on each tip (a reference point across regions).
+  - More inspiration: split into "More itineraries" and "More inspiration" (spa hotels, golf hotels etc.).
+  - Attractions: a top attractions list on the page (pages of their own later). Regional food and yearly events later.
+  - For Lee to build, note only: a CMS field for each hotel's region focused snippet; site wide mapping.
 - Tickets and post copy: no hyphens in the wording (Scott, 30 Oct: "avoid too many hyphens ... in general"):
   "screen time report", "sleeping in", "canopied bed", not "screen-time", "lie-in", "four-poster".
 - Screen time Stories `cbh-screen-time-<region>-story` (30 Oct): the top three apps (Yorkshire drops the second
@@ -1085,4 +1132,35 @@ with no history and no renders:
   every Story cut, so `out/autumn-leaves-story.mp4`, the gold one, is from before it), `autumn-leaves-story-plain` (the five hotels only, 14.0s) and `autumn-leaves-story-bare` (the reveal, the
   gold CB with no wordmark or shimmer; LeafPile `bare`). Advice given: too many logo endings this week (leaves Sun, map
   reveal Mon, firework Thu): move the map reveal later in November, a hotel post Monday.
+- `hatherley-christmas` (`festive-stay/HatherleyChristmas.tsx`, 24 Nov): Hatherley Manor's Christmas In The Country
+  stay day by day, 30s, -15.4 LUFS, now on Christmas Piano Jingle Bells Swing by pianocafe_Kumi (Pixabay 631612, same
+  109.96 BPM as the cut, from its 19.91s downbeat, faded over the last bar; it replaced AtlasAudio's Christmas Swing). Hook: the tree's red bow with "Christmas, / minus the washing up" alone for the first two seconds; the
+  house label (COTSWOLDS in gold caps, no underline, over Hatherley Manor / Hotel & Spa) top left over the lounge tree,
+  the bottom line two beats after it (staggered, Scott); end card "Spend Christmas / in the
+  Cotswolds" with the white CB, no gold logo (Scott, after Rutland's "Take root"). Copy in the Rutland Hall
+  reel's voice (two cream lines, the second italic, no eyebrow; Scott). Reel Bank clips in
+  `public/hotels/hatherley-manor/reel-bank/`, cut and graded by `scripts/hatherley-festive-clips.py`. Final sent.
+  The last shot is the green panelled bedroom (`stills/green-panelled-bedroom.jpg`, framed on the red bench and gold
+  cushions): Bianca, 24 Nov, the Superior Spa Double bed was untucked and creased; never use that photo.
+- 2026 brand palette (Scott, 25 Nov): core black #000000 and gold #c7ab77 lead with a neutral (pale #f2f0f0, light
+  beige #ebe8e4); secondaries red #a05272, green #869674, blue #779096, heather #755c78 only as a lift, one or two, never
+  leading or all together. Use it for new work (theme.ts still holds the older gold for the finished films).
+- Christmas ornaments, "AI assisted 3D render" (built in code, not AI generated; Scott, 25 Nov, after Bianca liked The
+  Relais Cooden Beach's AI baubles): `stings/GlassBauble.tsx` (black glass with the real CB, pale glass manor, green
+  glass key, red glass tea stand; `cbh-glass-bauble[-manor|-key|-tea]`) and `stings/FeltOrnament.tsx` (felt star with
+  the CB embroidered, beige manor, sage stocking, gold teapot; `cbh-felt-*`), all on one dark backdrop (`DarkBack`: no
+  branches, a few far baubles and lights; the light backdrop is kept behind `light`). `cbh-baubles-reel`: seven
+  ornaments a bar each, the CB out of the dark in the band's break, on The Last Table by the Window (OpenMindAudio,
+  Pixabay 628307, 197.85-229.89s), 32s, -15.4 LUFS. JPGs, contact sheets and MP4s in `out/`. Scott: better in motion.
+  Unused festive tracks from Scott (all Pixabay, no Content ID) in `public/music/festive/`: Vintage Christmas Swing Big
+  Band, Happy Christmas Jazz (Jingle Bells), Christmas Event Upbeat.
+- `cbh-year-2027`: Bianca's "Plan your year of micro breaks" reel for 1 Jan (a hotel a month), wall calendar mock-up;
+  waiting on hotels' content (Coombe Abbey, Jockey Club, Atholl Palace) and Scott's go.
+- `gn-contact-centre-{indie,ambition}[-wide]` / `-silent`: GN Customer Contact Centre LinkedIn video (27 Nov,
+  `src/linkedin/GNContactCentre.tsx`, timings in `gn-contact-timing.ts`, sound `scripts/gn-contact-sfx.py`): "The
+  lobby's full. / The phone's ringing." over GN receptions in a navy tint (Shannon Springs, Hotel Ballina, Speech House;
+  only hotels on GN's Our Hotels page, no stock), three incoming call cards on the rings, "Who picks up?", the handset
+  lifting on the track's hit, "We do. / In your hotel's name." (GN's dedicated dial in number), end card with the hours,
+  no rule under it (Scott: a Claude tell). 4:5 and 16:9, indie rock or Driving Ambition, ring kept low. Posted 27 Nov
+  with Shannon Springs as the cover; post copy without hashtags or triads.
 - `the-kingfisher`, `whittlebury-park-stay-dine` (+ `-story` cuts): done.

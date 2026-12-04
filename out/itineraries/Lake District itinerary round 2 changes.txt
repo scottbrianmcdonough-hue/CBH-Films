@@ -1,0 +1,48 @@
+Lake District itinerary page: round 2 changes (1 December 2026)
+
+Every fact on the page has been checked against the CBH hotel pages and each attraction's official site. All three hotels' details checked out and are unchanged.
+
+Fixed
+- Dove Cottage: it opens Tuesday to Saturday, 10am to 4pm (daily in July and August only). The opening days are now in the Dove Cottage tip, the Top attractions card and the Top tips. The tip on the one night plan's Sunday morning says what to do instead on a Sunday or Monday: walk round the village and the lake.
+- Weekend break FAQ: Sunday morning is now a walk round Grasmere village and the gingerbread shop, not Dove Cottage.
+- Derwent Pencil Museum: taken out of the rainy day section. It closed at its old site on 1 November and reopens in March 2027 at Rawnsley Hall, Keswick.
+- Hill Top: no fixed dates any more. It now says "open seasonally, check dates with the National Trust" everywhere it appears (rainy day, Top attractions, Top tips, FAQ), and that visitors arriving by car must book ahead.
+- Spelling: the jetty is Hawse End, as the Keswick Launch spells it.
+
+Softened
+- Low Wood Bay before breakfast: no set time, and it now reads "If the spa is open". The Wild Boar walk beside it loses its time too, so the two match.
+- Windermere to Bowness: now "about 1.5 miles, a short bus or taxi ride", not "30 minutes on foot".
+- Windermere Lake Cruises card: "hop on and off around the lake" (the Freedom of the Lake ticket covers more stops than three piers), and Bowness to Lakeside boats run at weekends only in January.
+- Windermere is now "England's largest natural lake" throughout.
+
+Accuracy pass (every line checked; anything that couldn't be confirmed was cut or softened)
+- Keswick Launch: sails less often in winter and not at all in some months (none in December or January last winter). There's now a tip on the Day 2 launch stop, the Catbells tip says "when the launch is running", and the attractions card says fewer sailings in winter.
+- Drive times checked live on Google Maps (1 Dec) and written per hotel: Hill Top is about 20 minutes from Low Wood Bay, and from Wild Boar about 20 minutes with the Windermere car ferry or 40 by road round the lake. Hill Top to Hawkshead is about 2 miles, a few minutes; Hawkshead to Tarn Hows about 10 minutes; Grasmere to Keswick about 20 minutes (was 25). The "around 30 minutes" lines for Wild Boar (rainy day, its card and FAQ) now say "within easy reach", since the live times differ.
+- Hawkshead: the centre is car free, so park on the edge of the village and walk in. Wordsworth's old grammar school by the church is confirmed (its museum only opens April to October, so the page doesn't suggest going in).
+- Tarn Hows: the main path is suitable for wheelchairs and pushchairs (the National Trust's wording).
+- Freedom of the Lake ticket named: 24 hours of hop on, hop off sailings.
+- Orrest Head: "look out over Windermere to the Langdale Pikes", not "the whole length of Windermere". The trainers tip is out; the path starts across the A591 from the station.
+- Bowness: "lunch by the water, where the lake cruises leave from the pier" (it no longer says "walk down", which clashed with the bus or taxi line).
+- Wild Boar: "candlelit" everywhere, not "fireside", and no "seasonal Cumbrian produce" or "wildlife" (not on the hotel's page).
+- Castle Inn: the garden "looks out to Skiddaw", not "across the lake".
+- Log fires: now "crisp walks and cosy evenings", with no claim about fires.
+- Softened: Ashness Bridge is "a favourite with photographers"; car parks "get busy in summer, so arrive early or take the bus"; the M6 "runs past Kendal and Penrith, on the park's eastern side"; Low Wood Bay's card says Ambleside, Bowness and Grasmere are "a short drive".
+- Dove Cottage: the one night FAQ says "if it's open"; the couples FAQ just says "add Grasmere".
+
+Also in this round
+- The two night plan no longer repeats the one night plan. Day 1 is Hawkshead and Beatrix Potter (Hill Top, lunch in Hawkshead, the walk round Tarn Hows), and Day 2 opens with the Loughrigg Terrace walk from Grasmere. The map key adds Hill Top, Tarn Hows and Loughrigg Terrace.
+- Elementor build notes in the working draft, matching each section to a standard Elementor widget. Sticky photos and the custom dashed line between stops are gone, so everything builds with standard widgets.
+- The hotel thumbnails under About the Lake District open the hotel's CBH page in a new tab, and so does every part of each hotel card under Where to stay: the photo, the name, Book now and Details. Book now can go to the booking engine once Lee has the link.
+- Map section: the drawn mock-up is replaced by the live Google My Map "Lake District itineraries" (anyone with the link can view): the 10 attractions as numbered pins matching the key, the three hotels in dark red. The Open in Google Maps button opens it in a new tab. For Lee: an HTML widget with the embed code, the key as an Icon List beside it. The My Map is on my Google account for now, so its header shows my name. It can be moved to a CBH marketing account: in Google Drive, share it with that account as an editor, then Transfer ownership (the embed code stays the same). If that isn't possible, a copy made from the marketing account works too, with its own embed code and view link.
+- Route maps: a live Google map of each day's drive on the two night plan, full width under the day, with a "View the route on Google Maps" link (Day 1: Hill Top, Hawkshead, Tarn Hows; Day 2: Grasmere, Keswick, Castlerigg, Castle Inn). Google's own embed codes, no API key. For Lee: an HTML widget per day (Elementor's Google Maps widget can't show a route), 16:9 with rounded corners, lazy loaded. The PDF and Word doc show the link instead of the map.
+- One more photo each on the two night Day 1 (Tarn Hows, Peter Jeffery, CC BY-SA 2.0, credited under the photo) and Day 2 (Castlerigg Stone Circle, HeritageDaily, CC BY-SA 4.0), so the photo column runs the length of each day.
+- Links at the foot of the page: all six cards now link to live CBH pages, the whole card clickable, in the same tab. More itineraries: Yorkshire, Cotswolds and Scotland go to each region's hotels page for now and say View hotels (not Coming soon); for Lee: point them at the real itinerary pages once those are built. More inspiration: Lake District hotels, Spa & Wellness (the spa breaks page) and Golf breaks (the golf breaks page). The Yorkshire, Cotswolds and Scotland card photos are all from the CBH media library.
+- Social at the foot of the page: a short line, "Tag us on your trip @classicbritishhotels", small and centred, above the CBH social icons (Facebook, Instagram, TikTok, LinkedIn, the live footer's profile links), each opening in a new tab. For Lee: Text Editor plus Social Icons; if the site footer already shows the icons straight below, the line alone is enough.
+- Polish: the foot of page tiles easier to read, the hotel comparison stacks on phones, the map key lists attractions only.
+
+Files
+- Lake District itinerary page mockup round 2.html: the page in one file, opens in any browser
+- Lake District itinerary page mockup round 2.pdf
+- Lake District itinerary page working draft round 2.docx and .pdf: the copy section by section, with notes for Lee
+- lake-district-itinerary-site.zip: the tidy code (index.html, css, images)
+- photo list.md: every photo, where it sits and its source and licence
