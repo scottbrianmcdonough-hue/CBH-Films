@@ -47,6 +47,9 @@ with no history and no renders:
 - Post links (Bianca, 2 Dec): from autumn to Christmas the posts are about purchase, so link straight to the booking or
   offer page (gift vouchers to /gift-vouchers/, not the blog). Blogs are for the inspiration stage, around July.
 
+- LinkedIn images are landscape, 1200 x 627 (Scott, 4 Dec: 4:5 posts showed cropped in Bianca's feed). Not 4:5 or 1:1
+  for LinkedIn from now on; Instagram and Facebook keep 4:5.
+
 - Gold caps on graphics and posts (Scott, 1 Dec: "make the yellow caps wider or thicker like Lee's official artwork",
   "remember that"): bold and solid like Lee's "LAST CHANCE TO BOOK!", not thin and widely spaced. Open Sans 700 (Lee's
   own font if he sends it), about 31px on a 1080px wide graphic, tracking .06em, gold `#c7ab77`, a soft shadow over
