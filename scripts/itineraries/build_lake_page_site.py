@@ -313,7 +313,7 @@ h1{{font-family:{SERIF};font-weight:300;font-size:60px;line-height:1.1;margin:14
 h2{{font-family:{SERIF};font-weight:300;font-size:36px;line-height:1.2;margin:8px 0 14px}}
 h4{{font-family:{SERIF};font-weight:400;font-size:24px;line-height:1.25;margin:0 0 4px}}
 .jump{{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:40px 0 0}}
-.jump .pill{{font-size:13px;padding:10px 22px}}
+.jump .pill{{font-size:13px;padding:10px 22px}}.pill .lower{{text-transform:none}}
 .about{{padding:80px 0 10px}}.about h2{{text-align:center}}.about p{{color:#585858}}
 .quick{{margin:26px 0 0;display:grid;grid-template-columns:120px 1fr;gap:8px 18px;font-size:15.5px;border-top:1px solid var(--line);padding-top:18px}}
 .quick dt{{color:var(--gold);font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:uppercase;padding-top:3px}}.quick dd{{margin:0;color:#585858}}
@@ -386,7 +386,7 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <div class="hero" style="background-image:url('{img("low-wood-bay-aerial")}')"></div>
 <div class="titleblock"><div class="eyebrow">Travel guide</div><h1>Lake District Itineraries: One and Two-Night Breaks</h1>
 <p class="sub">Your stay in the Lake District, with itineraries for a one or two night break based at one of our hotels.</p>
-<div class="jump"><a class="pill outline" href="#one">1 night</a><a class="pill outline" href="#two">2 nights</a><a class="pill outline" href="#rain">Rainy day</a><a class="pill outline" href="#attractions">Attractions</a><a class="pill outline" href="#stay">Where to stay</a><a class="pill outline" href="#tips">Top tips</a><a class="pill outline" href="#faqs">FAQs</a></div></div>
+<div class="jump"><a class="pill outline" href="#one">1 night</a><a class="pill outline" href="#two">2 nights</a><a class="pill outline" href="#rain">Rainy day</a><a class="pill outline" href="#attractions">Attractions</a><a class="pill outline" href="#stay">Where to stay</a><a class="pill outline" href="#tips">Top tips</a><a class="pill outline" href="#faqs">FAQ<span class="lower">s</span></a></div></div>
 <section class="about" id="about"><h2>About the Lake District</h2>
 <p>The Lake District is a UNESCO World Heritage Site, with Windermere, England's largest natural lake, at its heart, and three of our hotels to explore it from.</p>
 <p>In spring there are the daffodils that William Wordsworth (the poet behind “I Wandered Lonely as a Cloud”) wrote about, and in autumn the bracken on the fells turns russet. Winter is quieter, with emptier paths and, often, snow on the high fells.</p><p>Windermere has its own station, linked to the West Coast Main Line at Oxenholme, and the M6 runs past Kendal and Penrith, on the park's eastern side.</p>
