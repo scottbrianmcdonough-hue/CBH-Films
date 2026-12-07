@@ -58,7 +58,7 @@ SECTIONS = [  # first selector of each group -> its heading
     (".localtip", "Itineraries: stops"), (".leg", "Itineraries: travel between stops"), (".compare", "Where to stay: comparison table"), (".strip", "Photo strips"), ("figure", "Photo strips"),
     (".map", "Map"), (".mapwrap", "Map"), (".livemap", "Map"), (".maptabs", "Map"), (".maplegend", "Map"), (".key", "Map"),
     (".tag", "Itineraries: time of day"), ("#rain", "Rainy day"), (".cards", "Where to stay"), (".card", "Where to stay"),
-    (".tips", "Top tips"), (".gallery", "Gallery"), ("details", "FAQs"), (".faq", "FAQs"),
+    (".tips", "Top tips"), ("details", "FAQs"), (".faq", "FAQs"),
     (".tiles", "More inspiration"), (".tile", "More inspiration"), (".totop", "Back to top button"), (".social", "Social line and icons"), (".socials", "Social line and icons"), ("footer", "Footer"), ("@media", "Phones and tablets"),
 ]
 
@@ -173,7 +173,7 @@ def raw(node):
     return f"<{name}{attrs}>" + "".join(raw(k) for k in kids) + f"</{name}>"
 
 
-ROWS = {"jump", "gallery", "tiles", "main", "cards", "strip", "thumbs", "socials"}  # grid or flex containers
+ROWS = {"jump", "tiles", "main", "cards", "strip", "thumbs", "socials"}  # grid or flex containers
 
 
 def is_leaf(node):

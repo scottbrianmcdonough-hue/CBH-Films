@@ -25,17 +25,17 @@ Source is the original file on classicbritishhotels.com (files were renamed for 
 | low-wood-bay-from-the-water.jpg | About, hotel thumbnail; Where to stay, Low Wood Bay Resort & Spa card | https://classicbritishhotels.com/wp-content/uploads/2026/03/low-wood-bay-resort-windermere-exterior-001_web.jpg |
 | low-wood-bay-infinity-pool.jpg | 1 night, Day 1 | https://classicbritishhotels.com/wp-content/uploads/2026/03/low-wood-bay-resort-windermere-infinity-pool-001_web.jpg |
 | low-wood-bay-restaurant.jpg | 2 nights, Day 1 | https://classicbritishhotels.com/wp-content/uploads/2026/03/low-wood-bay-resort-windermere-windermere-restaurant-002_web.jpg |
-| low-wood-bay-lime-room-lake-view-bath.jpg | Gallery (the big photo) | https://classicbritishhotels.com/wp-content/uploads/2026/03/low-wood-bay-resort-windermere-lime-room-lake-view-feature-bath-002_web.jpg |
-| low-wood-bay-blue-smoke-restaurant.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/02/low-wood-bay-resort-windermere-blue-smoke-restaurant-002_web.jpg |
+| low-wood-bay-lime-room-lake-view-bath.jpg | Not used (the gallery came out, 7 Dec) | https://classicbritishhotels.com/wp-content/uploads/2026/03/low-wood-bay-resort-windermere-lime-room-lake-view-feature-bath-002_web.jpg |
+| low-wood-bay-blue-smoke-restaurant.jpg | Not used (the gallery came out, 7 Dec) | https://classicbritishhotels.com/wp-content/uploads/2026/02/low-wood-bay-resort-windermere-blue-smoke-restaurant-002_web.jpg |
 | wild-boar-exterior.jpg | About, hotel thumbnail; Where to stay, Wild Boar Estate card | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-exterior-001_web.jpg |
 | wild-boar-smokehouse.jpg | 2 nights, Day 1 | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-smokehouse-001_web.jpg |
-| wild-boar-dining.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-dining-004_web.jpg |
-| wild-boar-local-ales.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-local-ales-001_web.jpg |
+| wild-boar-dining.jpg | Not used (the gallery came out, 7 Dec) | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-dining-004_web.jpg |
+| wild-boar-local-ales.jpg | Not used (the gallery came out, 7 Dec) | https://classicbritishhotels.com/wp-content/uploads/2026/03/the-wild-boar-windermere-local-ales-001_web.jpg |
 | castle-inn-lawn.jpg | About, hotel thumbnail; Where to stay, Lake District Castle Inn Hotel & Spa card | https://classicbritishhotels.com/wp-content/uploads/2026/08/lake-district-castle-inn-hotel-keswick-exterior-008_web.jpg |
 | castle-inn-terrace-fells.jpg | 2 nights, Day 2 | https://classicbritishhotels.com/wp-content/uploads/2026/08/lake-district-castle-inn-hotel-keswick-exterior-005_web.jpg |
 | castle-inn-indoor-pool.jpg | Rainy day; More inspiration, Spa & Wellness tile | https://classicbritishhotels.com/wp-content/uploads/2026/08/lake-district-castle-inn-hotel-keswick-indoor-pool-002_web.jpg |
 | castle-inn-spa-relaxation.jpg | Rainy day | https://classicbritishhotels.com/wp-content/uploads/2026/08/lake-district-castle-inn-hotel-keswick-spa-relaxation-room-001_web.jpg |
-| castle-inn-four-poster-room.jpg | Gallery | https://classicbritishhotels.com/wp-content/uploads/2026/08/lake-district-castle-inn-hotel-keswick-four-poster-room-001_web.jpg |
+| castle-inn-four-poster-room.jpg | Not used (the gallery came out, 7 Dec) | https://classicbritishhotels.com/wp-content/uploads/2026/08/lake-district-castle-inn-hotel-keswick-four-poster-room-001_web.jpg |
 | destination-edinburgh-scotland.jpg | More itineraries, Scotland itineraries tile | https://classicbritishhotels.com/wp-content/uploads/2026/06/destination-edinburgh-scotland-002_web.jpg |
 | dalmahoy-golf-course.jpg | More inspiration, Golf breaks tile | A frame of the course from the terrace at Dalmahoy Hotel & Country Club (`public/hotels/dalmahoy/course-view.mp4`, 2s), cropped landscape |
 | cotswolds-village-aerial.jpg | More itineraries, Cotswolds itineraries tile | CBH media library (confirmed by Scott, 2 Dec): a Cotswold village from the air |
