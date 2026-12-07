@@ -62,32 +62,10 @@ def group(label, stops):
     return f'<div class="group"><div class="tag">{label}</div>{stops}</div>'
 
 
-# each day's driving route on the two night plan: Google's own embeds (Share > Embed a map, no API key) and the same
-# route as a link for the Word doc, PDFs and print (Scott, 1 Dec)
-ROUTES = {
-    "two-day1": ("Day 1 route: Hill Top, Hawkshead and Tarn Hows",
-                 "https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d37188.50549280528!2d-3.0454353302494908!3d54.36967488634996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e6!4m5!1s0x487c959e363f861d%3A0xc8b6ce5d4a11f964!2sNational%20Trust%20-%20Hill%20Top%2C%20Near%20Sawrey%2C%20Ambleside%20LA22%200LF!3m2!1d54.3517192!2d-2.9694784!4m5!1s0x487cbfcfd8b14747%3A0x4e4bff5c1a18aab0!2sHawkshead%2C%20Ambleside!3m2!1d54.375776099999996!2d-2.9994256999999998!4m5!1s0x487cbf0014865e9d%3A0x8a12d4e8b95ee18e!2sTarn%20Hows%20Car%20Park%2C%209XP6%2BMG%2C%20Ambleside%20LA21%208AG!3m2!1d54.386717499999996!2d-3.0386273!5e0!3m2!1sen!2suk!4v1796144729098!5m2!1sen!2suk",
-                 "https://www.google.com/maps/dir/?api=1&origin=Hill%20Top%2C%20Near%20Sawrey%2C%20Ambleside%20LA22%200LF&destination=Tarn%20Hows%20Car%20Park%2C%20Ambleside%20LA21%208AG&travelmode=driving&waypoints=Hawkshead%2C%20Ambleside"),
-    "two-day2": ("Day 2 route: Grasmere, Keswick, Castlerigg and Lake District Castle Inn Hotel &amp; Spa",
-                 "https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d148022.22664648533!2d-3.2846149482739557!3d54.57144304213891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e6!4m5!1s0x487cc194a9ef34f9%3A0x3d8ffdec8fb1681a!2sGrasmere%2C%20Ambleside!3m2!1d54.459734!2d-3.0243919!4m5!1s0x487cc2477a050ef9%3A0xc5fde4338572418d!2sKeswick!3m2!1d54.601276!2d-3.134706!4m5!1s0x487cdc966add2a85%3A0x3320a7342b26eeea!2sCastlerigg%20Stone%20Circle%2C%20Castle%20Ln%2C%20Keswick%20CA12%204RN!3m2!1d54.602824!2d-3.0984019999999997!4m5!1s0x487cd9bc81b7bab1%3A0xcd39510028eb1f51!2sLake%20District%20Castle%20Inn%20Hotel%20%26%20Spa%2C%20Bassenthwaite%2C%20Keswick%20CA12%204RG!3m2!1d54.6833992!2d-3.2192616!5e0!3m2!1sen!2suk!4v1796144758064!5m2!1sen!2suk",
-                 "https://www.google.com/maps/dir/?api=1&origin=Grasmere%2C%20Ambleside&destination=Lake%20District%20Castle%20Inn%20Hotel%20%26%20Spa%2C%20Bassenthwaite%2C%20Keswick%20CA12%204RG&travelmode=driving&waypoints=Keswick%7CCastlerigg%20Stone%20Circle%2C%20Castle%20Ln%2C%20Keswick%20CA12%204RN"),
-}
-
-
-def route(anchor):
-    # a live Google map of the day's drive, full width under the day, rounded like the photos, loaded only when scrolled to
-    if anchor not in ROUTES:
-        return ""
-    cap, embed, link = ROUTES[anchor]
-    return (f'<figure class="route"><div class="routemap"><iframe src="{embed}" title="{cap}" loading="lazy" '
-            f'referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'
-            f'<figcaption>{cap} · <a href="{link.replace("&", "&amp;")}" target="_blank" rel="noopener">View the route on Google Maps</a></figcaption></figure>')
-
-
 def day(anchor, n, title, groups, figs, flip=False):
     return (f'<div class="day{" flip" if flip else ""}" id="{anchor}">'
             f'<div class="dayhead"><span class="dayno">Day {n}</span><span class="daytitle">{title}</span></div>'
-            f'<div class="daybody"><div class="daylist">{groups}</div><div class="dayimgs">{figs}</div></div>{route(anchor)}</div>')
+            f'<div class="daybody"><div class="daylist">{groups}</div><div class="dayimgs">{figs}</div></div></div>')
 
 
 one_night = (
@@ -182,19 +160,15 @@ attr_html = "".join(f'<div class="attr"><h4>{n}</h4><div class="meta">{p}</div><
 
 # ------------------------------------------------------------------ FAQs
 
-faqs = [  # round 2 (Bianca, 1 Dec): twelve, more of them answering where to stay
+faqs = [  # round 3 (Bianca, 7 Dec): no overlap with the destination page's FAQs (no "best time to visit"), every hotel
+    # covered in one answer rather than Wild Boar on its own, the short walks answer broadened, fewer questions
     ("What can I do with one night in the Lake District?", "Walk up Orrest Head for a view over Windermere, take a lake cruise from Bowness to Ambleside, then spend the evening at Low Wood Bay Resort &amp; Spa on the shore of Windermere or over a candlelit dinner at Wild Boar Estate. Before heading home, stop in Grasmere for Wordsworth's Dove Cottage (check opening times)."),
     ("Is two nights enough for the Lake District?", "Yes. Two nights is enough to see both the south and north Lakes: Hill Top, Hawkshead and Tarn Hows first, then Grasmere, Keswick, Castlerigg Stone Circle and Derwentwater, with a walk up Catbells before you leave. Spend the first night near Windermere and the second near Keswick."),
-    ("Is the Lake District good for a weekend break?", "Yes. Arrive on Friday evening, spend Saturday around Windermere and Ambleside, and on Sunday morning walk round Grasmere village and pick up Grasmere Gingerbread before the drive home. Windermere station links to the West Coast Main Line at Oxenholme, and the M6 runs along the edge of the national park."),
-    ("Where is the best place to stay for exploring Windermere?", "Low Wood Bay Resort &amp; Spa sits on the shore of Windermere, with a spa rated 5 Bubbles and lake view infinity pools. Wild Boar Estate is a traditional inn under 10 minutes from Bowness, with ancient woodland behind it. Both put Bowness, Ambleside and Grasmere within easy reach."),
-    ("What is the best base for visiting Keswick and Derwentwater?", "Lake District Castle Inn Hotel &amp; Spa, near Bassenthwaite Lake and less than 15 minutes from Keswick. Derwentwater, Catbells, Castlerigg Stone Circle and Whinlatter Forest are all close by."),
-    ("Can you explore the Lake District from one hotel?", "You can see a lot from one base, but the Lakes are bigger than they look on a map. For both the south and the north, split two nights between a hotel near Windermere and Lake District Castle Inn Hotel &amp; Spa near Keswick, so neither day starts with a long drive."),
+    ("Where should I stay in the Lake District?", "It depends which part you want to see. For Windermere and the south Lakes, Low Wood Bay Resort &amp; Spa sits on the shore of Windermere, and Wild Boar Estate is a traditional inn under 10 minutes from Bowness. For Keswick and the north Lakes, Lake District Castle Inn Hotel &amp; Spa is by Bassenthwaite Lake, under 15 minutes from Keswick. With two nights, split them between the two."),
     ("Which Lake District hotels have spa facilities?", "Low Wood Bay Resort &amp; Spa has a spa rated 5 Bubbles by the Good Spa Guide, with lake view infinity pools and a fellside sauna. Lake District Castle Inn Hotel &amp; Spa has an indoor pool, sauna, steam room and hot tub, with Thalgo treatments."),
     ("What is the best Lake District itinerary for couples?", "A night by Windermere: Orrest Head in the morning, lunch in Bowness, a lake cruise to Ambleside, then the spa and dinner at Low Wood Bay Resort &amp; Spa, or a candlelit dinner at Wild Boar Estate. Add Grasmere the next morning."),
-    ("Where is Wild Boar Estate in the Lake District?", "Wild Boar Estate is near Windermere, under 10 minutes from Bowness, with ancient woodland and a tarn behind it. It has its own microbrewery and the Grill &amp; Smokehouse restaurant, and Beatrix Potter's Hill Top and Dove Cottage are both within easy reach."),
     ("What can I do in the Lake District when it rains?", "Spend the day in a spa, such as the thermal spa at Low Wood Bay, or visit Windermere Jetty Museum. Beatrix Potter's Hill Top is another option (check opening times)."),
-    ("When is the best time to visit the Lake District?", "Any time of year. Spring and summer bring the longest days for walks and boat trips. Autumn and winter are quieter, with emptier paths."),
-    ("What is the best short walk in the Lake District?", "Orrest Head, about 20 minutes up from Windermere village, looks out over Windermere. For something bigger, climb Catbells above Derwentwater."),
+    ("What are the best short walks in the Lake District?", "It depends what you're after. For a lake view with a short climb, Orrest Head is about 20 minutes up from Windermere village. For a flatter walk, the main path round Tarn Hows is suitable for wheelchairs and pushchairs, and Friar's Crag is a level 10 minute walk from Keswick's lakeside car park. For mountain views and a proper climb, Catbells rises above Derwentwater."),
 ]
 faq_html = "".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(faqs))
 
@@ -248,6 +222,11 @@ ICONS = {
     "rain": "M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9zM12 12v6a2 2 0 0 0 4 0",
     "dinner": "M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10",
     "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+    "ferry": "M3 14h18l-2 5H5zM7 14V9h10v5M12 9V5M3 21c3 0 3-1.5 6-1.5s3 1.5 6 1.5 3-1.5 6-1.5",
+    "car": "M5 16V11l2-5h10l2 5v5zM5 16v3M19 16v3M5 11h14M8 13.5h.01M16 13.5h.01",
+    "view": "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+    "market": "M4 10h16M5 10l1.5-5h11L19 10M6 10v9h12v-9M10 19v-5h4v5",
+    "mountain": "M3 19l6-10 4 6 2-3 6 7zM9 9l1.5 2.5",
     "swim": "M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 21c3 0 3-2 6-2s3 2 6 2 3-2 6-2M15 7a2 2 0 1 0 0-.01M8 13l4-5 3 3",
 }
 
@@ -257,12 +236,13 @@ def icon(name):
             f'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
-tips = [
-    ("ticket", "Dove Cottage visits are by timed ticket, so booking ahead helps in summer and the school holidays."),
-    ("bus", "Car parks in Bowness, Ambleside and Keswick get busy in summer. The 555 bus links Windermere, Ambleside, Grasmere and Keswick, and the boats link Bowness and Ambleside."),
-    ("rain", "The weather on the fells turns quickly, so waterproofs and walking boots come in handy, even on short walks."),
-    ("dinner", "Dinner can be booked with your room, which helps at weekends."),
-    ("calendar", "Opening days at Hill Top and Dove Cottage change through the year, so it's best to check before you go."),
+tips = [  # local knowledge, each from an official source (round 3, 7 Dec: Bianca wanted fewer general tips)
+    ("ferry", "Staying near Bowness and heading to Hill Top? The Windermere car ferry crosses from Ferry Nab, just south of Bowness, to Far Sawrey in about 10 minutes, roughly every 20 minutes, and saves the long drive round the lake. It doesn't run on Christmas Day or Boxing Day."),
+    ("bus", "In summer you can leave the car behind: the Cross Lakes Experience pairs a boat from Bowness with a bus on to Hill Top and Hawkshead."),
+    ("car", "Car parks in Bowness, Ambleside and Keswick fill early in summer. National Trust members park free at Trust car parks such as Tarn Hows, by scanning their card at the machine."),
+    ("view", "For the classic view of Derwentwater, walk about 10 minutes on a level path from Keswick's lakeside car park, past the Theatre by the Lake, to Friar's Crag."),
+    ("market", "Keswick's market fills the Market Square every Saturday, and on Thursdays too from February to December."),
+    ("mountain", "Heading up a fell? Check Weatherline, the National Park's daily forecast. From December to April its fell top assessors report conditions from the summit of Helvellyn every day."),
     ("swim", "Fancy a wild swim in Bassenthwaite Lake? Licences are available at Castle Inn reception."),
 ]
 tip_html = "".join(f'<li class="tip">{icon(i)}<span>{t}</span></li>' for i, t in tips)
@@ -356,7 +336,7 @@ section.itin{{padding:80px 0 20px}}section.itin .head{{text-align:center;max-wid
 .when{{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--grey);margin-top:2px}}
 .stop p.localtip{{font-size:15px;margin-top:8px}}.localtip b{{color:var(--gold);font-weight:600;text-transform:uppercase;font-size:12.5px;margin-right:6px}}
 .leg{{font-size:14px;font-style:italic;color:var(--grey);padding:6px 0 2px}}
-.route{{margin-top:40px}}.routemap{{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#e9eee4}}.routemap iframe{{width:100%;height:100%;border:0;display:block}}
+
 .compare{{width:100%;border-collapse:collapse;margin:30px 0 8px;font-size:15.5px}}.compare th{{text-align:left;color:var(--gold);font-size:12.5px;font-weight:600;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--ink)}}.compare td{{padding:14px 12px;border-bottom:1px solid var(--line);color:#585858;vertical-align:top}}.compare td:first-child{{font-family:{SERIF};font-size:20px;color:var(--ink)}}
 figure{{margin:0}}figure img{{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:12px}}figcaption{{font-size:14px;font-style:italic;color:var(--grey);padding-top:8px}}.credit{{display:block;font-style:normal;font-size:11.5px;color:#9a9a9a;margin-top:2px}}
 .cta{{text-align:center;margin-top:44px}}
@@ -386,7 +366,7 @@ footer{{margin-top:90px;background:var(--ink);color:#bdbdbd;text-align:center;pa
 @media(max-width:900px){{header{{padding:10px 16px}}.search,nav.main{{display:none}}header .pill{{margin-left:auto}}.wrap{{padding:0 16px}}.hero{{height:380px}}h1{{font-size:42px}}
 .split,.cards,.tiles,.thumbs,.daybody{{grid-template-columns:1fr;gap:24px}}.day.flip .daylist{{order:1}}.day.flip .dayimgs{{order:2}}.dayimgs{{padding-top:0}}.dayno{{font-size:44px}}
 .attractions{{grid-template-columns:1fr 1fr}}.compare thead{{display:none}}.compare tr{{display:block;padding:16px 0;border-bottom:1px solid var(--line)}}.compare td{{display:block;padding:2px 0;border:0}}.compare td:first-child{{margin-bottom:6px}}.compare td:nth-child(2)::before,.compare td:nth-child(3)::before{{display:block;color:var(--gold);font-size:11.5px;font-weight:600;text-transform:uppercase;margin:8px 0 2px}}.compare td:nth-child(2)::before{{content:"Best suited to"}}.compare td:nth-child(3)::before{{content:"Your base for"}}.tips ul{{grid-template-columns:1fr}}.gallery{{grid-template-columns:1fr 1fr}}}}
-@media print{{.routemap,.livemap{{display:none}}.route{{margin-top:24px}}#map .mapwrap{{grid-template-columns:1fr}}}}
+@media print{{.livemap{{display:none}}#map .mapwrap{{grid-template-columns:1fr}}}}
 """
 
 html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -406,7 +386,7 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <div class="hero" style="background-image:url('{img("low-wood-bay-aerial")}')"></div>
 <div class="titleblock"><div class="eyebrow">Travel guide</div><h1>Lake District Itineraries: One and Two-Night Breaks</h1>
 <p class="sub">Your stay in the Lake District, with itineraries for a one or two night break based at one of our hotels.</p>
-<div class="jump"><a class="pill outline" href="#one">1 night</a><a class="pill outline" href="#two">2 nights</a><a class="pill outline" href="#rain">Rainy day</a><a class="pill outline" href="#attractions">Attractions</a><a class="pill outline" href="#map">Map</a><a class="pill outline" href="#stay">Where to stay</a><a class="pill outline" href="#tips">Top tips</a><a class="pill outline" href="#faqs">FAQs</a></div></div>
+<div class="jump"><a class="pill outline" href="#one">1 night</a><a class="pill outline" href="#two">2 nights</a><a class="pill outline" href="#rain">Rainy day</a><a class="pill outline" href="#attractions">Attractions</a><a class="pill outline" href="#stay">Where to stay</a><a class="pill outline" href="#tips">Top tips</a><a class="pill outline" href="#faqs">FAQs</a></div></div>
 <section class="about" id="about"><h2>About the Lake District</h2>
 <p>The Lake District is a UNESCO World Heritage Site, with Windermere, England's largest natural lake, at its heart, and three of our hotels to explore it from.</p>
 <p>In spring there are the daffodils that William Wordsworth (the poet behind “I Wandered Lonely as a Cloud”) wrote about, and in autumn the bracken on the fells turns russet. Winter is quieter, with emptier paths and, often, snow on the high fells.</p><p>Windermere has its own station, linked to the West Coast Main Line at Oxenholme, and the M6 runs past Kendal and Penrith, on the park's eastern side.</p>

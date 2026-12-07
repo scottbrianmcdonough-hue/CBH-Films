@@ -55,7 +55,7 @@ SECTIONS = [  # first selector of each group -> its heading
     (".day", "Itineraries"), (".dayhead", "Itineraries"), (".group", "Itineraries: time of day"), 
     (".attractions", "Top attractions"), (".attr", "Top attractions"), (".tip", "Top tips"),
     (".stop", "Itineraries: stops"), (".when", "Itineraries: stops"), (".fit", "Itineraries"),
-    (".localtip", "Itineraries: stops"), (".route", "Itineraries: day route maps"), (".routemap", "Itineraries: day route maps"), (".leg", "Itineraries: travel between stops"), (".compare", "Where to stay: comparison table"), (".strip", "Photo strips"), ("figure", "Photo strips"),
+    (".localtip", "Itineraries: stops"), (".leg", "Itineraries: travel between stops"), (".compare", "Where to stay: comparison table"), (".strip", "Photo strips"), ("figure", "Photo strips"),
     (".map", "Map"), (".mapwrap", "Map"), (".livemap", "Map"), (".maptabs", "Map"), (".maplegend", "Map"), (".key", "Map"),
     (".tag", "Itineraries: time of day"), ("#rain", "Rainy day"), (".cards", "Where to stay"), (".card", "Where to stay"),
     (".tips", "Top tips"), (".gallery", "Gallery"), ("details", "FAQs"), (".faq", "FAQs"),
