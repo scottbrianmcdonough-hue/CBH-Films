@@ -59,7 +59,7 @@ SECTIONS = [  # first selector of each group -> its heading
     (".map", "Map"), (".mapwrap", "Map"), (".livemap", "Map"), (".maptabs", "Map"), (".maplegend", "Map"), (".key", "Map"),
     (".tag", "Itineraries: time of day"), ("#rain", "Rainy day"), (".cards", "Where to stay"), (".card", "Where to stay"),
     (".tips", "Top tips"), (".gallery", "Gallery"), ("details", "FAQs"), (".faq", "FAQs"),
-    (".tiles", "More inspiration"), (".tile", "More inspiration"), (".social", "Social line and icons"), (".socials", "Social line and icons"), ("footer", "Footer"), ("@media", "Phones and tablets"),
+    (".tiles", "More inspiration"), (".tile", "More inspiration"), (".totop", "Back to top button"), (".social", "Social line and icons"), (".socials", "Social line and icons"), ("footer", "Footer"), ("@media", "Phones and tablets"),
 ]
 
 

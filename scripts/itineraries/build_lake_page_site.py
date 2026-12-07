@@ -361,12 +361,12 @@ summary::-webkit-details-marker{{display:none}}summary::after{{content:"+";font-
 .tile::after{{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.25) 55%,rgba(0,0,0,0) 80%)}}
 .tile span{{position:relative;z-index:1;color:#fff;font-family:{SERIF};font-size:28px;font-weight:400;text-align:center;padding:0 16px 22px;line-height:1.15;text-shadow:0 1px 10px rgba(0,0,0,.35)}}.tile small{{display:block;font-family:{SANS};font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:8px;color:var(--gold)}}
 section.block{{padding:70px 0 10px}}
-.social{{text-align:center;margin-top:70px}}.social p{{font-size:15px;color:var(--grey);margin:0 0 14px}}.socials{{display:flex;justify-content:center;gap:12px}}.socials a{{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}}.socials svg{{width:20px;height:20px;fill:currentColor}}
+.totop{{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:50}}.totop svg{{width:20px;height:20px}}.social{{text-align:center;margin-top:70px}}.social p{{font-size:15px;color:var(--grey);margin:0 0 14px}}.socials{{display:flex;justify-content:center;gap:12px}}.socials a{{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}}.socials svg{{width:20px;height:20px;fill:currentColor}}
 footer{{margin-top:90px;background:var(--ink);color:#bdbdbd;text-align:center;padding:40px;font-size:14px}}
 @media(max-width:900px){{header{{padding:10px 16px}}.search,nav.main{{display:none}}header .pill{{margin-left:auto}}.wrap{{padding:0 16px}}.hero{{height:380px}}h1{{font-size:42px}}
 .split,.cards,.tiles,.thumbs,.daybody{{grid-template-columns:1fr;gap:24px}}.day.flip .daylist{{order:1}}.day.flip .dayimgs{{order:2}}.dayimgs{{padding-top:0}}.dayno{{font-size:44px}}
 .attractions{{grid-template-columns:1fr 1fr}}.compare thead{{display:none}}.compare tr{{display:block;padding:16px 0;border-bottom:1px solid var(--line)}}.compare td{{display:block;padding:2px 0;border:0}}.compare td:first-child{{margin-bottom:6px}}.compare td:nth-child(2)::before,.compare td:nth-child(3)::before{{display:block;color:var(--gold);font-size:11.5px;font-weight:600;text-transform:uppercase;margin:8px 0 2px}}.compare td:nth-child(2)::before{{content:"Best suited to"}}.compare td:nth-child(3)::before{{content:"Your base for"}}.tips ul{{grid-template-columns:1fr}}.gallery{{grid-template-columns:1fr 1fr}}}}
-@media print{{.livemap{{display:none}}#map .mapwrap{{grid-template-columns:1fr}}}}
+@media print{{.livemap,.totop{{display:none}}#map .mapwrap{{grid-template-columns:1fr}}}}
 """
 
 html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -375,7 +375,7 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <meta property="og:type" content="article"><meta property="og:site_name" content="Classic British Hotels"><meta property="og:title" content="Lake District Itineraries: One and Two-Night Breaks"><meta property="og:description" content="Discover our Lake District itineraries for one or two nights. Explore Windermere, Grasmere and Keswick, and choose the ideal hotel base for your stay."><meta property="og:image" content="https://classicbritishhotels.com/wp-content/uploads/2026/03/low-wood-bay-resort-windermere-aerial-view-001_web.jpg">
 <script type="application/ld+json">{faq_schema}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400;700&display=swap">
-<style>{css}</style><style>{lake_map.CSS}</style></head><body>
+<style>{css}</style><style>{lake_map.CSS}</style></head><body id="top">
 <div class="note">Working draft of the Lake District itinerary page for review, round 2 (Lee and Bianca's notes, facts checked): layout and copy draft, not live. Credited photos are Creative Commons placeholders.</div>
 <header><a class="logo" href="#"><img src="{logo}" alt="Classic British Hotels &amp; Resorts"></a>
 <div class="search">Search hotels <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>
@@ -405,6 +405,6 @@ html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <section class="block"><div class="center"><div class="eyebrow">Plan your next break</div><h2>More itineraries</h2></div><div class="tiles">{itin_tiles}</div></section>
 <section class="block"><div class="center"><div class="eyebrow">Ideas for your stay</div><h2>More inspiration</h2></div><div class="tiles">{insp_tiles}</div></section>
 </div>{social_html}
-<footer>Classic British Hotels &amp; Resorts · draft for review</footer></body></html>"""
+<footer>Classic British Hotels &amp; Resorts · draft for review</footer><a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></body></html>"""
 OUT.write_text(html)
 print(OUT, len(html) // 1024, "KB")
