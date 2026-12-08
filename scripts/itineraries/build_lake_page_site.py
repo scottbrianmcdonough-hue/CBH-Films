@@ -160,15 +160,15 @@ attr_html = "".join(f'<div class="attr"><h4>{n}</h4><div class="meta">{p}</div><
 
 # ------------------------------------------------------------------ FAQs
 
-faqs = [  # round 3: no overlap with the destination page's FAQs, every hotel in one answer, the walks broadened (Bianca,
-    # 7 Dec); then (Scott, 8 Dec: "a lot of info ... it gets confusing") each answer leads with the answer in two or three
-    # short sentences, the detail left to the itineraries and tips. Every fact as checked for rounds 2 and 3.
+faqs = [  # round 3: short answers that lead with the answer (Scott, 8 Dec), and none repeating the Lake District destination
+    # page's own six FAQs (best time and packing, best places, food and drink, do I need a car, where to stay, why book
+    # with us; Scott pasted them, 8 Dec): those three became itinerary questions. Every fact as checked for rounds 2 and 3.
     ("Is one night enough for the Lake District?", "Yes, for a taste of the south Lakes. Walk up Orrest Head for the view over Windermere, take a lake cruise from Bowness to Ambleside, then spend the evening at Low Wood Bay Resort &amp; Spa or Wild Boar Estate. On the way home, stop in Grasmere for Dove Cottage (book ahead)."),
-    ("Is two nights enough for the Lake District?", "Yes, it's enough for both the south and the north. Spend the first night near Windermere for Hill Top, Hawkshead and Tarn Hows, and the second near Keswick for Derwentwater, Castlerigg Stone Circle and Catbells."),
-    ("Where should I stay in the Lake District?", "It depends which part you want to see. For Windermere, stay at Low Wood Bay Resort &amp; Spa on the lake shore, or Wild Boar Estate, a traditional inn near Bowness. For Keswick and the north, stay at Lake District Castle Inn Hotel &amp; Spa by Bassenthwaite Lake."),
-    ("Which Lake District hotels have spa facilities?", "Low Wood Bay Resort &amp; Spa has a spa rated 5 Bubbles by the Good Spa Guide, with lake view infinity pools and a fellside sauna. Lake District Castle Inn Hotel &amp; Spa has an indoor pool, sauna, steam room and hot tub."),
+    ("Is two nights enough for the Lake District?", "Yes, it's enough for both the south and the north: Hill Top, Hawkshead and Tarn Hows on the first day, then Grasmere, Keswick, Castlerigg Stone Circle and Derwentwater on the second, with Catbells before you leave."),
+    ("Can I do these itineraries from one hotel?", "The one night plan works from Low Wood Bay Resort &amp; Spa or Wild Boar Estate, both close to Windermere. For the two night plan, split your stay: the first night near Windermere, the second at Lake District Castle Inn Hotel &amp; Spa near Keswick, so neither day starts with a long drive."),
+    ("Do I need to book Dove Cottage and Hill Top in advance?", "It's a good idea. Dove Cottage visits are by timed ticket, and it opens Tuesday to Saturday (daily in July and August). Hill Top opens seasonally, and if you're arriving by car you'll need to book a timed ticket ahead, members included."),
     ("What are the most romantic things to do in the Lake District?", "Walk up Orrest Head for the view, take a lake cruise from Bowness to Ambleside, then spend the evening in the spa at Low Wood Bay Resort &amp; Spa or over a candlelit dinner at Wild Boar Estate."),
-    ("How can I get around the Lake District without a car?", "By train, bus and boat. Trains run to Windermere via Oxenholme on the West Coast Main Line, the 555 bus links Windermere, Ambleside, Grasmere and Keswick, and lake cruises connect Bowness and Ambleside."),
+    ("Can I follow these itineraries without a car?", "The one night plan, yes: Orrest Head starts across the road from Windermere station, a bus or taxi takes you to Bowness, lake cruises run on to Ambleside, and the 555 bus reaches Grasmere. The two night plan is easier by car, though in summer the Cross Lakes Experience links Bowness with Hill Top and Hawkshead by boat and bus."),
     ("What can I do in the Lake District when it rains?", "Spend the day in a spa, at Low Wood Bay Resort &amp; Spa or Lake District Castle Inn Hotel &amp; Spa. Windermere Jetty Museum in Bowness is a good choice on a wet day too."),
     ("What are the best short walks in the Lake District?", "For a lake view, Orrest Head, about 20 minutes up from Windermere. For an easy, level walk, Tarn Hows, whose main path suits wheelchairs and pushchairs, or Friar's Crag in Keswick. For a proper climb, Catbells above Derwentwater."),
 ]
