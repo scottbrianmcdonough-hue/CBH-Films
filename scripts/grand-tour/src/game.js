@@ -368,6 +368,9 @@
   /* the gold meter: every key fills it, a crash empties it; full, it starts a gold run */
   const GOLD_KEYS = 50,
     GOLD_TIME = 5;
+  /* points for each heart left when you reach Pitlochry */
+  const HEART_BONUS = 250,
+    HEART_CASH = { at: 0.6, every: 0.55 }; // seconds after parking: the first heart cashes in, then one each
 
   /* ========== Sound: blips and the soundtrack ========== */
   /* Retro sound: short square-wave blips, only after a click */
@@ -577,7 +580,9 @@
       stage: 0,
       banner: 2.2,
       done: false,
-      park: 0,
+      park: 0, // time since reaching Pitlochry
+      paid: 0, // hearts cashed in there, HEART_BONUS each
+      tip: 0, // the hearts tip, shown after the Highlands banner
       stop: -1,
       pause: 0,
       stopsDone: 0,
@@ -816,10 +821,12 @@
       S.rain = false;
       S.evtN = 0;
       mStep = 0; // the new region's tune from its first bar
+      if (st === STAGES.length - 1) S.tip = 2.8; // the last region: say what hearts are worth at the end
       blip(659, 0.1);
       setTimeout(() => blip(880, 0.14), 100);
     }
     S.banner = Math.max(0, S.banner - dt);
+    if (S.banner <= 0) S.tip = Math.max(0, S.tip - dt);
     if (S.x >= total && !S.done) {
       S.done = true;
       S.items = S.items.filter(i => i.x < S.x + 40);
@@ -827,7 +834,14 @@
     if (S.done) {
       S.park += dt;
       target = LANES[1];
-      if (S.park > 2.2) return finish(true);
+      /* parked: each heart left cashes in, one at a time */
+      if (S.paid < S.lives && S.park >= HEART_CASH.at + S.paid * HEART_CASH.every) {
+        S.paid++;
+        S.score += HEART_BONUS;
+        pop('+' + HEART_BONUS, COL.gold, true);
+        blip(784 + S.paid * 120, 0.12);
+      }
+      if (S.park > Math.max(2.2, HEART_CASH.at + S.lives * HEART_CASH.every + 0.8)) return finish(true);
     } else if (
       S.pause <= 0 &&
       S.x > S.next &&
@@ -953,8 +967,9 @@
   function burst(x, y, c) {
     for (let i = 0; i < 8; i++) S.parts.push({ x: x + 3, y, vx: (rnd() - 0.5) * 90, vy: -rnd() * 90, l: 0.5, c });
   }
-  function pop(t, c) {
-    S.pops.push({ t, c, l: 1.1 });
+  /* a word that floats up the middle of the screen; a boxed one (the hearts cashing in) gets a dark box and a heart */
+  function pop(t, c, box) {
+    S.pops.push({ t, c, box, l: 1.1 });
     if (S.pops.length > 3) S.pops.shift();
   }
   /* the combo: x2, x3, x4 at 10, 20 and 30 keys in a row */
@@ -998,8 +1013,8 @@
     S.won = win;
     S.overT = 0;
     $('pause').textContent = 'PAUSE';
-    const bonus = win ? S.lives * 250 : 0,
-      score = Math.floor(S.score) + bonus;
+    const bonus = win ? S.paid * HEART_BONUS : 0, // already in the score, cashed in at the finish
+      score = Math.floor(S.score);
     if (score > best) {
       best = score;
       try {
@@ -1008,15 +1023,19 @@
     }
     $('best').textContent = best;
     $('oTitle').textContent = win ? "YOU'VE ARRIVED" : 'GAME OVER';
+    /* the result: the drive's score, then on a win the hearts left (250 each, HEART_BONUS) and the total */
+    const hearts = [0, 1, 2].map(k => HEART_SVG.replace('FILL', k < S.paid ? COL.red : COL.heartOff)).join('');
     $('oText').innerHTML =
       (win ? '<span>ATHOLL PALACE HOTEL</span><br>PITLOCHRY<br>' : '') +
       'SCORE <span>' +
-      score +
+      (score - bonus) +
       '</span> · KEYS <span>' +
       S.keys +
       '</span>' +
       (S.top > 1 ? ' · COMBO <span>x' + S.top + '</span>' : '') +
-      (win ? '<br>LIVES BONUS <span>' + bonus + '</span>' : '<br>REACHED <span>' + STAGES[S.stage].name + '</span>');
+      (win
+        ? '<br>HEARTS LEFT ' + hearts + ' <span>+' + bonus + '</span><br>TOTAL <span>' + score + '</span>'
+        : '<br>REACHED <span>' + STAGES[S.stage].name + '</span>');
     $('over').hidden = false;
     win
       ? [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, 0.16), i * 120))
@@ -1722,7 +1741,12 @@
       }
       S.pops.forEach((p, i) => {
         const y = Math.round(84 - (S.pops.length - 1 - i) * 12 - (1.1 - p.l) * 14),
-          x = Math.round((W - p.t.length * 8) / 2);
+          x = Math.round((W - p.t.length * 8 + (p.box ? 10 : 0)) / 2);
+        if (p.box) {
+          g.fillStyle = COL.panel;
+          g.fillRect(x - 15, y - 10, p.t.length * 8 + 19, 12);
+          g.drawImage(sprite('heart'), x - 11, y - 7);
+        }
         g.fillStyle = COL.ink;
         g.fillText(p.t, x + 1, y + 1);
         g.fillStyle = p.c;
@@ -1734,9 +1758,15 @@
     /* the finish: Atholl Palace's postcard behind the result */
     if (mode === 'over' && S.won) postcard(FINISH.card, S.overT, 1);
     /* stage banner */
-    if (mode === 'play' && S.pause <= 0 && (S.warn > 0 || S.banner > 0)) {
+    if (mode === 'play' && S.pause <= 0 && (S.warn > 0 || S.banner > 0 || S.tip > 0)) {
       const w = S.warn > 0,
-        t = w ? EVENTS[S.stage] : (W < 300 ? '' : 'NOW ENTERING ') + st.name;
+        t = w
+          ? EVENTS[S.stage]
+          : S.banner > 0
+            ? (W < 300 ? '' : 'NOW ENTERING ') + st.name
+            : W < 300
+              ? 'HEARTS LEFT: +' + HEART_BONUS + ' EACH'
+              : 'HEARTS LEFT AT PITLOCHRY: +' + HEART_BONUS + ' EACH';
       g.fillStyle = w ? COL.warn : COL.shade;
       g.fillRect(0, 34, W, 26);
       if (w) {

@@ -34,7 +34,7 @@ body {
   background: var(--bg);
   color: var(--pale);
   font:
-    16px/1.5 "Press Start 2P",
+    16px/1.5 'Press Start 2P',
     monospace;
   overflow-x: clip;
   display: flex;
@@ -74,7 +74,9 @@ body {
   font-weight: 400;
 }
 /* the pixel hearts */
-.hud svg {
+/* the pixel hearts, in the HUD and on the result */
+.hud svg,
+.big svg {
   height: 1.1em;
   width: auto;
   vertical-align: -0.15em;
@@ -130,7 +132,7 @@ canvas {
 }
 .sub {
   font:
-    italic 500 clamp(15px, 2.4vw, 24px)/1.2 "Cormorant Garamond",
+    italic 500 clamp(15px, 2.4vw, 24px)/1.2 'Cormorant Garamond',
     Georgia,
     serif;
   color: var(--pale);
@@ -214,7 +216,7 @@ button:focus-visible,
 .foot {
   margin-top: 14px;
   font:
-    500 15px/1.4 "Cormorant Garamond",
+    500 15px/1.4 'Cormorant Garamond',
     Georgia,
     serif;
   color: var(--dim);
