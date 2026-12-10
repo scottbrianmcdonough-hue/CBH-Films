@@ -177,6 +177,9 @@ canvas {
 .best span {
   color: var(--gold);
 }
+.best span.keys {
+  color: var(--pale); /* the N hint in tour mode, keyboards only */
+}
 .big {
   font-size: clamp(12px, 2.2vw, 20px);
   color: var(--pale);
@@ -320,7 +323,7 @@ button:focus-visible,
         <div class="sub">Moors to Highlands, one key at a time</div>
         <div class="blink"><span class="keys">CLICK</span><span class="touch">TAP</span> TO START</div>
         <div class="best" id="tBest" hidden>BEST SCORE <span id="tBestN">0</span></div>
-        <div class="best" id="tTour" hidden>TOUR MODE: <span>NO CRASHES</span>, N SKIPS AHEAD</div>
+        <div class="best" id="tTour" hidden>TOUR MODE: <span>NO CRASHES</span><span class="keys">, N SKIPS AHEAD</span></div>
       </div>
 
       <div class="ov" id="over" hidden>
@@ -903,7 +906,7 @@ button:focus-visible,
   }
 
   /* ========== Tour mode: see the whole tour ==========
-     Typing C B H on the title screen turns it on (build.py's the-grand-tour-test.html starts with it on).
+     Typing C B H at any time turns it on, mid run included (build.py's the-grand-tour-test.html starts with it on).
      invincible: crashes bump you but cost nothing, so a run reaches Pitlochry; N skips to the next stop or the end.
      Scores in tour mode never count as a best. */
   const TEST = Object.assign({}, window.GRAND_TOUR_TEST),
@@ -917,6 +920,7 @@ button:focus-visible,
     if (typed !== CODE || TEST.invincible) return;
     TEST.invincible = true;
     showTour();
+    if (mode === 'play' || mode === 'paused') pop('TOUR MODE ON', COL.gold);
     [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, 0.12), i * 80));
   }
 
@@ -2306,6 +2310,7 @@ button:focus-visible,
     aim(e);
   });
   addEventListener('keydown', e => {
+    if (/^Key[A-Z]$/.test(e.code)) tourCode(e.code[3]);
     if (['ArrowUp', 'KeyW'].includes(e.code)) {
       e.preventDefault();
       keyDir = -1;
@@ -2334,8 +2339,6 @@ button:focus-visible,
     } else if (e.code === 'KeyP' || e.code === 'Escape') {
       e.preventDefault();
       togglePause();
-    } else if (mode === 'title' && /^Key[A-Z]$/.test(e.code)) {
-      tourCode(e.code[3]);
     }
   });
   addEventListener('keyup', e => {

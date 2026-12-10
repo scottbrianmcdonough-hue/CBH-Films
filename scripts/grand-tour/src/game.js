@@ -552,7 +552,7 @@
   }
 
   /* ========== Tour mode: see the whole tour ==========
-     Typing C B H on the title screen turns it on (build.py's the-grand-tour-test.html starts with it on).
+     Typing C B H at any time turns it on, mid run included (build.py's the-grand-tour-test.html starts with it on).
      invincible: crashes bump you but cost nothing, so a run reaches Pitlochry; N skips to the next stop or the end.
      Scores in tour mode never count as a best. */
   const TEST = Object.assign({}, window.GRAND_TOUR_TEST),
@@ -566,6 +566,7 @@
     if (typed !== CODE || TEST.invincible) return;
     TEST.invincible = true;
     showTour();
+    if (mode === 'play' || mode === 'paused') pop('TOUR MODE ON', COL.gold);
     [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, 0.12), i * 80));
   }
 
@@ -1955,6 +1956,7 @@
     aim(e);
   });
   addEventListener('keydown', e => {
+    if (/^Key[A-Z]$/.test(e.code)) tourCode(e.code[3]);
     if (['ArrowUp', 'KeyW'].includes(e.code)) {
       e.preventDefault();
       keyDir = -1;
@@ -1983,8 +1985,6 @@
     } else if (e.code === 'KeyP' || e.code === 'Escape') {
       e.preventDefault();
       togglePause();
-    } else if (mode === 'title' && /^Key[A-Z]$/.test(e.code)) {
-      tourCode(e.code[3]);
     }
   });
   addEventListener('keyup', e => {
