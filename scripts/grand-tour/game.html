@@ -94,7 +94,8 @@ heart:[".rr.rr.","rrrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."],
 /* each region's own hazards */
 pony:["..kk..........",".knnk.........","knnnnnnnnnnn.k",".nnnnnnnnnnnnk","..nnnnnnnnnnk.","..nnnnnnnnnn..","..n.n....n.n..","..n.n....n.n..","..k.k....k.k.."],
 boulder:["...SSSS.....","..SSSSSSS...",".SSssSSSSS..","SSssssSSsSS.","ssssssssssss","dddddddddddd"],
-bale:["..yyyyyy..",".yGyyyyGy.","yyyyGyyyyy","yGyyyyyGyy","yyyyyGyyyy","yyGyyyyyGy",".yyyyGyyy.","..yyyyyy.."],
+/* a square hay bale tied with twine (round ones looked like gold coins) */
+bale:["yyyynyyyynyyyy","yGyynyGyynyGyy","yyyGnyyyGnyyyy","yyyynyyyynyGyy","yGyynyyGynyyyy","yyyynGyyynyyGy","GGGGnGGGGnGGGG","NNNNNNNNNNNNNN"],
 tractor:["......kkkk..........","......kwwk..........","......kwwk..........","......kkkkk.........","..vvvvvvvvvvvvvv....","..vvvvvvvvvvvvvvvv..",".kkkkvvvvvvvvvvvvv..","kkddkkVVVVVVVVkkkk..","kdddddkVVVVVVkkddkk.","kddwddk.....kkdwdkk.","kdddddk......kddkk..",".kkkkk........kk...."],
 pheasant:[".rr........","rkpp.......",".pppppp....","..pppppppNN","..ppppppp.N","...n..n....","...n..n...."],
 herdwick:["..SSSSSSS...",".SSSSSSSSSww","SSSSSSSSSwww","SSSSSSSSSSww","SSSSSSSSSS..",".dddddddd...","..k.k..k.k..","..k.k..k.k.."],
@@ -117,7 +118,11 @@ const STAGES=[
  {name:'COTSWOLDS',sky:['#4f7fa0','#7aa4bd','#a9c7d4','#d9e4df'],far:'#869674',near:'#5f7a4c',mid:'cottage'},
  {name:'LAKE DISTRICT',sky:['#3b2f4a','#7a4f63','#c0786a','#e9b07a'],far:'#4c4660',near:'#3f5a4a',mid:'lake'},
  {name:'HIGHLANDS',sky:['#05070d','#0d1424','#18243a','#24344f'],far:'#1d2638',near:'#263428',mid:'castle'}];
-const MILES=480;
+/* real road miles for each leg, so the counter is right at every stop (rounded, by the motorways):
+   a stretch of Dartmoor to Ilsington, Ilsington to Hatherley Manor (about 125), Hatherley Manor to Low Wood Bay
+   (about 200), Low Wood Bay to Atholl Palace, Pitlochry (about 210) */
+const LEGS=[20,125,200,210];
+function milesLeft(x){let m=0;LEGS.forEach((l,k)=>{m+=l*(1-Math.max(0,Math.min(1,(x-k*STAGE_LEN)/STAGE_LEN)))});return Math.max(0,Math.round(m))}
 /* what each region throws at you, and how hard it pushes: speed through the region, the gap between waves (seconds),
    how often two lanes are blocked, how often a moving hazard comes, how often a second wave follows close behind */
 const HAZ=[
@@ -293,7 +298,7 @@ function hud(){
   $('hKeys').textContent=String(S.keys).padStart(2,'0');
   $('hLives').textContent='♥'.repeat(Math.min(3,Math.max(0,S.lives)))+'·'.repeat(Math.max(0,3-S.lives));
   $('hStage').textContent=STAGES[S.stage].name;
-  $('hMiles').textContent=Math.max(0,Math.round(MILES*(1-S.x/(STAGE_LEN*STAGES.length))));
+  $('hMiles').textContent=milesLeft(S.x);
 }
 
 /* Drawing */
@@ -402,12 +407,13 @@ function draw(){
   /* the overnight stop panel */
   if(S.pause>0){const sp=STOPS[S.stop],pw=Math.min(W-12,300),px=Math.round((W-pw)/2),max=Math.floor((pw-8)/8);
     const wrap=t=>t.split(' ').reduce((a,w)=>{const l=a[a.length-1];if(l&&(l+' '+w).length<=max)a[a.length-1]=l+' '+w;else a.push(w);return a},[]);
-    const name=wrap(sp.name),treat=wrap(sp.treat),ph=28+name.length*11+treat.length*11+14;
+    const name=wrap(sp.name),treat=wrap(sp.treat),ph=28+name.length*11+treat.length*11+25;
     g.fillStyle='rgba(0,0,0,.8)';g.fillRect(px,8,pw,ph);g.fillStyle='#c7ab77';g.fillRect(px,8,pw,1);g.fillRect(px,8+ph-1,pw,1);
     g.font='8px "Press Start 2P"';const c=t=>Math.round((W-t.length*8)/2);let y=22;
     g.fillStyle='#c7ab77';g.fillText('OVERNIGHT STOP',c('OVERNIGHT STOP'),y);y+=14;
     g.fillStyle='#f2f0f0';for(const l of name){g.fillText(l,c(l),y);y+=11}y+=4;
     g.fillStyle='#a9a397';for(const l of treat){g.fillText(l,c(l),y);y+=11}
+    const ml=milesLeft(S.x)+' MI TO PITLOCHRY';g.fillStyle='#c7ab77';g.fillText(ml,c(ml),y);y+=11;
     for(let k=0;k<3;k++){const hx=Math.round(W/2-16+k*12);if(k<S.lives)g.drawImage(sprite('heart'),hx,y-6);else{g.fillStyle='#444';g.fillRect(hx+2,y-4,3,2)}}}
   /* stage banner */
   if(mode==='play'&&S.pause<=0&&(S.warn>0||S.banner>0)){const w=S.warn>0,t=w?EVENTS[S.stage]:(W<300?'':'NOW ENTERING ')+st.name;
