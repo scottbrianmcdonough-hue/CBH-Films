@@ -5,7 +5,10 @@ Steer a vintage car from Dartmoor to Pitlochry, collect gold keys, stop overnigh
 Low Wood Bay (lives restored), finish at Atholl Palace. Hotel names to check against classicbritishhotels.com.
 
 - `src/`: the tidy source, the one to edit: `index.html`, `style.css` (grouped under headings, colours named),
-  `game.js` (sections marked, colours in `COL`, sprites as pixel strings) and `images/cb-monogram.svg`.
+  `game.js` (sections marked, colours in `COL`, sprites as pixel strings) `images/cb-monogram.svg` and the hotel postcards `images/postcard-*.png`.
+- `python3 make_postcards.py` makes the postcards (each hotel's own photo from `public/`, cropped, cut to 160 x 90,
+  48 colours; the game draws them at 2x, sharpening from big blocks). They show at each overnight stop (place,
+  name, treat, miles, hearts; a tap or Space moves on after a second) and behind the result at Atholl Palace.
 - `python3 build.py` builds from `src/`: `game.html` (the published Artifact page, and what mkrec.py copies),
   `out/grand-tour/the-grand-tour.html` (one standalone file to send round) and `out/grand-tour/site/` + its zip (the
   tidy folder for Lee to host). Never edit `game.html` by hand.

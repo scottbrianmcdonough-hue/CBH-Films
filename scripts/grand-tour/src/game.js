@@ -345,15 +345,17 @@
       dbl: 0.45,
     },
   ];
-  /* an overnight stop at the end of each region: a hotel by the road, a treat, lives back to full
-     (each hotel is drawn by BUILD, below) */
-  /* names as on the collection's own pages: check against classicbritishhotels.com before it goes out */
+  /* an overnight stop at the end of each region: a hotel by the road (drawn by BUILD, below), then its
+     postcard (the hotel's own photo, from images/), a treat, and lives back to full */
+  /* names and places as on the collection's own pages: check against classicbritishhotels.com before it goes out */
   const STOPS = [
-    { name: 'ILSINGTON COUNTRY HOUSE HOTEL', treat: 'CREAM TEA BY THE FIRE' },
-    { name: 'HATHERLEY MANOR HOTEL & SPA', treat: 'AN AFTERNOON AT THE SPA' },
-    { name: 'LOW WOOD BAY RESORT & SPA', treat: 'DINNER WITH A LAKE VIEW' },
+    { place: 'DARTMOOR', name: 'ILSINGTON COUNTRY HOUSE HOTEL', treat: 'CREAM TEA BY THE FIRE', card: 'ilsington' },
+    { place: 'COTSWOLDS', name: 'HATHERLEY MANOR HOTEL & SPA', treat: 'AN AFTERNOON AT THE SPA', card: 'hatherley' },
+    { place: 'WINDERMERE', name: 'LOW WOOD BAY RESORT & SPA', treat: 'DINNER WITH A LAKE VIEW', card: 'lowWood' },
   ];
-  const STOP_TIME = 3;
+  const STOP_TIME = 5.5; // seconds at each stop; a tap or Space moves on after the first second
+  /* the postcard's timing, in seconds from the stop: the photo sharpens, then the words, then the hearts */
+  const CARD = { sharp: 0.9, name: 1.1, treat: 1.4, miles: 1.6, hearts: 1.8, heartEvery: 0.4, skip: 1, out: 0.4 };
   /* each region's set piece, played twice: a warning, then a run of hazards to thread */
   const EVENTS = ['PONIES ON THE ROAD!', 'TRACTOR CONVOY!', 'HERE COMES THE RAIN!', 'STAMPEDE!'];
   const EVENT_AT = [0.3, 0.68]; // how far through the region each one comes
@@ -593,6 +595,8 @@
       evtN: 0, // set pieces played in this region
       warn: 0,
       rain: false,
+      won: false,
+      overT: 0, // time since the run ended
     };
     seed = 7 + Math.floor(Math.random() * 1e5);
     target = LANES[1];
@@ -751,6 +755,10 @@
       S.y = LANES[1] + Math.round(Math.sin(S.x * 0.03) * 10);
       return;
     }
+    if (mode === 'over') {
+      S.overT += dt; // the finish postcard sharpens behind the result
+      return;
+    }
     if (mode !== 'play') return;
     S.t += dt;
     S.warn = Math.max(0, S.warn - dt);
@@ -769,13 +777,15 @@
     if (S.pause > 0) {
       S.pause -= dt;
       target = LANES[1];
-      /* hearts come back one at a time */
-      const want = Math.min(3, S.restoreFrom + Math.floor((STOP_TIME - S.pause) / 0.4));
+      /* hearts come back one at a time, once the postcard is up */
+      const t = STOP_TIME - S.pause,
+        want = t < CARD.hearts ? 0 : Math.min(3, S.restoreFrom + 1 + Math.floor((t - CARD.hearts) / CARD.heartEvery));
       if (want > S.lives) {
         S.lives = want;
         blip(784 + S.lives * 120, 0.1);
       }
       if (S.pause <= 0) {
+        S.lives = 3;
         S.stopsDone++;
         S.stop = -1;
         S.next = S.x + 40;
@@ -974,9 +984,19 @@
     setTimeout(() => blip(P.f * 1.5, 0.12), 90);
   }
 
+  /* a tap or Space at a stop: lives to full and on with the drive */
+  function skipStop() {
+    if (STOP_TIME - S.pause < CARD.skip || S.pause <= CARD.out) return;
+    S.pause = CARD.out;
+    S.lives = 3;
+    blip(988, 0.06);
+  }
+
   /* ========== The end of a run ========== */
   function finish(win) {
     mode = 'over';
+    S.won = win;
+    S.overT = 0;
     $('pause').textContent = 'PAUSE';
     const bonus = win ? S.lives * 250 : 0,
       score = Math.floor(S.score) + bonus;
@@ -1382,6 +1402,124 @@
       }
     }
   }
+  /* ---------- the postcards ---------- */
+  /* each hotel's photo, cut to 160 x 90 and drawn at twice that, so it reads as pixel art (make_postcards.py) */
+  const CARDS = {
+    ilsington: 'images/postcard-ilsington.png',
+    hatherley: 'images/postcard-hatherley-manor.png',
+    lowWood: 'images/postcard-low-wood-bay.png',
+    atholl: 'images/postcard-atholl-palace.png',
+  };
+  for (const k in CARDS) {
+    const im = new Image();
+    im.src = CARDS[k];
+    CARDS[k] = im;
+  }
+  const FINISH = { card: 'atholl' };
+  const BLOCKS = [16, 8, 4, 2, 1]; // the photo's pixels at each step of its reveal, chunky to sharp
+  const pcv = document.createElement('canvas'),
+    pg = pcv.getContext('2d');
+  let pcKey = '';
+  /* the photo, from big blocks to sharp over CARD.sharp seconds; centred, so a phone sees its middle */
+  function postcard(key, t, alpha) {
+    const im = CARDS[key];
+    if (!im.complete || !im.naturalWidth) return false;
+    const b = BLOCKS[Math.max(0, Math.min(BLOCKS.length - 1, Math.floor((t / CARD.sharp) * BLOCKS.length)))],
+      w = 160 / b,
+      h = Math.ceil(90 / b);
+    if (pcKey !== key + b) {
+      pcKey = key + b;
+      pcv.width = w;
+      pcv.height = h;
+      pg.imageSmoothingQuality = 'high';
+      pg.drawImage(im, 0, 0, 160, 90, 0, 0, w, 90 / b);
+    }
+    const ox = Math.round((W - 320) / 2);
+    g.save();
+    g.globalAlpha = alpha;
+    g.imageSmoothingEnabled = false;
+    g.drawImage(pcv, 0, 0, w, h, ox, 0, w * b * 2, h * b * 2);
+    /* the gold frame */
+    g.fillStyle = COL.gold;
+    g.fillRect(3, 3, W - 6, 1);
+    g.fillRect(3, H - 4, W - 6, 1);
+    g.fillRect(3, 3, 1, H - 6);
+    g.fillRect(W - 4, 3, 1, H - 6);
+    g.restore();
+    return true;
+  }
+  /* words wrapped to the screen's width, in 8px characters, with the lines evened out (no word left on its own) */
+  function fill(t, max) {
+    return t.split(' ').reduce((a, w) => {
+      const l = a[a.length - 1];
+      if (l && (l + ' ' + w).length <= max) a[a.length - 1] = l + ' ' + w;
+      else a.push(w);
+      return a;
+    }, []);
+  }
+  function wrap(t) {
+    let max = Math.floor((W - 16) / 8);
+    const n = fill(t, max).length;
+    while (n > 1 && fill(t, max - 1).length === n) max--;
+    return fill(t, max);
+  }
+  /* a stop's postcard: the photo, the place in gold caps over its underline, the hotel's name, then the
+     treat, the miles to Pitlochry and the hearts coming back; it pixelates away as the car pulls off */
+  function stopCard(sp, t) {
+    const left = STOP_TIME - t,
+      fadeIn = Math.min(1, t / 0.25),
+      outT = left < CARD.out ? CARD.sharp * (left / CARD.out) : t;
+    if (!postcard(sp.card, outT, Math.min(fadeIn, left < CARD.out ? left / CARD.out + 0.2 : 1))) return;
+    if (t < CARD.sharp || left < CARD.out) return;
+    const c = s => Math.round((W - s.length * 8) / 2);
+    g.font = '8px "Press Start 2P"';
+    /* the top band: place and name */
+    const name = wrap(sp.name),
+      topH = 30 + name.length * 11;
+    g.fillStyle = COL.panel;
+    g.fillRect(4, 4, W - 8, topH - 4);
+    g.fillStyle = COL.gold;
+    g.fillText(sp.place, c(sp.place), 18);
+    g.fillRect(c(sp.place), 21, sp.place.length * 8, 1);
+    if (t >= CARD.name) {
+      g.fillStyle = COL.pale;
+      name.forEach((l, i) => g.fillText(l, c(l), 34 + i * 11));
+    }
+    /* the bottom band: the treat, then the miles and the hearts */
+    const treat = wrap(sp.treat),
+      botH = 14 + treat.length * 11 + 11,
+      by = H - 4 - botH;
+    g.fillStyle = COL.panel;
+    g.fillRect(4, by, W - 8, botH);
+    let y = by + 14;
+    if (t >= CARD.treat) {
+      g.fillStyle = COL.panelDim;
+      for (const l of treat) {
+        g.fillText(l, c(l), y);
+        y += 11;
+      }
+    } else y += treat.length * 11;
+    if (t >= CARD.miles) {
+      const ml = milesLeft(S.x) + ' MI TO PITLOCHRY',
+        x0 = Math.round((W - ml.length * 8 - 8 - 34) / 2);
+      g.fillStyle = COL.gold;
+      g.fillText(ml, x0, y);
+      for (let k = 0; k < 3; k++) {
+        const hx = x0 + ml.length * 8 + 8 + k * 12;
+        if (k < S.lives) g.drawImage(sprite('heart'), hx, y - 7);
+        else {
+          g.fillStyle = COL.lifeLost;
+          g.fillRect(hx + 2, y - 5, 3, 2);
+        }
+      }
+    }
+    /* once it can be skipped: a small blinking arrow in the top band's corner */
+    if (t >= CARD.skip + 1 && Math.floor(t * 2.5) % 2) {
+      g.fillStyle = COL.gold;
+      for (let i = 0; i < 4; i++) g.fillRect(W - 14 + i, 9 + i, 1, 7 - i * 2);
+    }
+  }
+
   function draw() {
     const st = STAGES[S.stage],
       sh = S.shake > 0 ? Math.round((rnd() - 0.5) * 4) : 0;
@@ -1591,57 +1729,10 @@
         g.fillText(p.t, x, y);
       });
     }
-    /* the overnight stop panel */
-    if (S.pause > 0) {
-      const sp = STOPS[S.stop],
-        pw = Math.min(W - 12, 300),
-        px = Math.round((W - pw) / 2),
-        max = Math.floor((pw - 8) / 8);
-      const wrap = t =>
-        t.split(' ').reduce((a, w) => {
-          const l = a[a.length - 1];
-          if (l && (l + ' ' + w).length <= max) a[a.length - 1] = l + ' ' + w;
-          else a.push(w);
-          return a;
-        }, []);
-      const name = wrap(sp.name),
-        treat = wrap(sp.treat),
-        ph = 28 + name.length * 11 + treat.length * 11 + 25;
-      g.fillStyle = COL.panel;
-      g.fillRect(px, 8, pw, ph);
-      g.fillStyle = COL.gold;
-      g.fillRect(px, 8, pw, 1);
-      g.fillRect(px, 8 + ph - 1, pw, 1);
-      g.font = '8px "Press Start 2P"';
-      const c = t => Math.round((W - t.length * 8) / 2);
-      let y = 22;
-      g.fillStyle = COL.gold;
-      g.fillText('OVERNIGHT STOP', c('OVERNIGHT STOP'), y);
-      y += 14;
-      g.fillStyle = COL.pale;
-      for (const l of name) {
-        g.fillText(l, c(l), y);
-        y += 11;
-      }
-      y += 4;
-      g.fillStyle = COL.panelDim;
-      for (const l of treat) {
-        g.fillText(l, c(l), y);
-        y += 11;
-      }
-      const ml = milesLeft(S.x) + ' MI TO PITLOCHRY';
-      g.fillStyle = COL.gold;
-      g.fillText(ml, c(ml), y);
-      y += 11;
-      for (let k = 0; k < 3; k++) {
-        const hx = Math.round(W / 2 - 16 + k * 12);
-        if (k < S.lives) g.drawImage(sprite('heart'), hx, y - 6);
-        else {
-          g.fillStyle = COL.lifeLost;
-          g.fillRect(hx + 2, y - 4, 3, 2);
-        }
-      }
-    }
+    /* the overnight stop: the hotel's postcard */
+    if (S.pause > 0) stopCard(STOPS[S.stop], STOP_TIME - S.pause);
+    /* the finish: Atholl Palace's postcard behind the result */
+    if (mode === 'over' && S.won) postcard(FINISH.card, S.overT, 1);
     /* stage banner */
     if (mode === 'play' && S.pause <= 0 && (S.warn > 0 || S.banner > 0)) {
       const w = S.warn > 0,
@@ -1700,6 +1791,7 @@
       return;
     }
     if (mode === 'title') start();
+    else if (mode === 'play' && S.pause > 0) skipStop();
     aim(e);
   });
   addEventListener('keydown', e => {
@@ -1713,6 +1805,7 @@
       if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A') return;
       e.preventDefault();
       if (mode === 'paused') togglePause();
+      else if (mode === 'play' && S.pause > 0) skipStop();
       else if (mode !== 'play') start();
     } else if (e.code === 'KeyP' || e.code === 'Escape') {
       e.preventDefault();

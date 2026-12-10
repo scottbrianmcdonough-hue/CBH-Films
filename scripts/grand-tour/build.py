@@ -1,4 +1,5 @@
 """Build The Grand Tour from its tidy source in src/ (index.html, style.css, game.js, images/).
+The postcards in images/ come from make_postcards.py.
 
 Writes:
   game.html                          one file for the Artifact page (and for mkrec.py's recording copy)
@@ -6,6 +7,7 @@ Writes:
   out/grand-tour/site/ + site.zip    the tidy folder as it is, for Lee to host
 Run from anywhere: python3 scripts/grand-tour/build.py
 """
+import base64
 import os
 import re
 import shutil
@@ -28,7 +30,16 @@ paths = ''.join(re.findall(r'<path[^>]*/>', svg))
 mark = '<svg class="mark" viewBox="0 0 534.25 470" aria-hidden="true">' + paths + '</svg>'
 single = re.sub(r'<img class="mark"[^>]*>', mark, html)
 single = single.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css + '</style>')
-single = single.replace('<script src="game.js"></script>', '<script>\n' + js + '</script>')
+
+
+# the postcards' photos go in as data URIs for the same reason
+def inline_png(m):
+    with open(os.path.join(SRC, m.group(1)), 'rb') as f:
+        return "'data:image/png;base64," + base64.b64encode(f.read()).decode() + "'"
+
+
+js_single = re.sub(r"'(images/postcard-[a-z-]+\.png)'", inline_png, js)
+single = single.replace('<script src="game.js"></script>', '<script>\n' + js_single + '</script>')
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'the-grand-tour.html'), 'w') as f:
     f.write(single)
