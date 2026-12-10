@@ -579,15 +579,13 @@
     if (typed !== CODE) return;
     tourOn();
   }
-  /* on a phone: five quick taps on the CB on the title screen */
+  /* on a phone: five quick taps on the CB on the title screen (its tap zone reaches round the letters) */
   let taps = [];
-  $('title')
-    .querySelector('.mark')
-    .addEventListener('pointerdown', e => {
-      e.stopPropagation(); // a tap on the CB doesn't start the game
-      taps = [...taps, performance.now()].filter(t => performance.now() - t < 2000);
-      if (taps.length >= 5) tourOn();
-    });
+  $('tourTap').addEventListener('pointerdown', e => {
+    e.stopPropagation(); // a tap on the CB doesn't start the game
+    taps = [...taps, performance.now()].filter(t => performance.now() - t < 2000);
+    if (taps.length >= 5) tourOn();
+  });
   function tourOn() {
     if (TEST.invincible) return;
     TEST.invincible = true;
