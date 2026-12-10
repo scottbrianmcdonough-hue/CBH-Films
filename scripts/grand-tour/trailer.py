@@ -59,7 +59,8 @@ def cabinet(img, d, gf, dim=1.0):
     d.text((GX + 440, GY - 58), 'KEYS', font=F[28], fill=GOLD)
     d.text((GX + 560, GY - 58), f"{s['keys']:02d}", font=F[28], fill=PALE)
     for k in range(3): heart(d, GX + 880 + k * 50, GY - 60, k < s['lives'])
-    miles = max(0, round(480 * (1 - s['x'] / 10400)))
+    # real road miles a leg, as the game counts them
+    miles = round(sum(l * (1 - max(0, min(1, (s['x'] - k * 2600) / 2600))) for k, l in enumerate([20, 125, 200, 210])))
     d.text((GX + 8, GY + 900 + 30), STAGES[s['stage']], font=F[28], fill=GOLD)
     m = f'{miles} MI'; d.text((GX + 1042 - d.textlength(m, font=F[28]), GY + 900 + 30), m, font=F[28], fill=PALE)
 
