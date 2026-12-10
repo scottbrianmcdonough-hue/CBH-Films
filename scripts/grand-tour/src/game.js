@@ -737,6 +737,11 @@
         end = x + 40;
       }
     }
+    if (k === 3 && S.evtN === EVENT_AT.length) {
+      /* the last set piece before Pitlochry, the hardest: a spa robe (slow motion) on every lane as the warning
+         shows, so no one can miss it */
+      for (let l = 0; l < 3; l++) S.items.push({ t: 'robe', x: S.x + W + 10, y: LANES[l], quiet: l > 0 }); // one label
+    }
     if (k === 3) {
       /* Highland cows on the run, coming straight at you */
       for (let c = 0; c < 5; c++) {
@@ -1678,8 +1683,8 @@
             const a = S.t * 3 + k * 2.1;
             g.fillRect(Math.round(bx + Math.cos(a) * (r + 3)), Math.round(by + Math.sin(a) * (r + 3)), 1, 1);
           }
-          /* the label, but not under the title, where it ran through the words */
-          if (mode !== 'title') {
+          /* the label, but not under the title, where it ran through the words, nor on a stacked robe */
+          if (mode !== 'title' && !it.quiet) {
             const tag = POWER[it.t].tag,
               tx = Math.round(bx - (tag.length * 8) / 2),
               ty = by - r - 3;
