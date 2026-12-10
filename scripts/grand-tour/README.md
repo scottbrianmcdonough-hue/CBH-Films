@@ -15,7 +15,8 @@ Low Wood Bay (lives restored), finish at Atholl Palace. Hotel names to check aga
   sits behind the result at the end.
 - The hosted folder (`site/`, for Netlify or Lee) opens on a code screen, code GRANDTOUR (set in build.py), remembered
   in the browser once right, and asks search engines not to list it. The single files have no code.
-- Tour mode: type CBH at any time; crashes cost nothing, N skips to the next stop, and its scores never count as a
+- Tour mode: type CBH at any time, or tap the title's CB five times quickly on a phone; crashes cost nothing, N (or the SKIP
+  button by PAUSE) skips to the next stop, and its scores never count as a
   best. `the-grand-tour-test.html` starts with it on.
 - `python3 build.py` builds from `src/`: `game.html` (the published Artifact page, and what mkrec.py copies),
   `out/grand-tour/the-grand-tour.html` (one standalone file to send round) and `out/grand-tour/site/` + its zip (the

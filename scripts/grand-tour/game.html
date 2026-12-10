@@ -213,6 +213,9 @@ button,
   display: inline-flex;
   align-items: center;
 }
+button[hidden] {
+  display: none; /* the SKIP button, until tour mode is on */
+}
 button:hover,
 .cta:hover {
   background: var(--gold);
@@ -490,6 +493,7 @@ button:focus-visible,
       <span class="keys">MOVE YOUR CURSOR UP AND DOWN TO STEER · ARROW KEYS WORK TOO</span>
       <span class="touch">DRAG UP AND DOWN TO STEER</span>
       <span class="btns">
+        <button id="skip" type="button" hidden>SKIP</button>
         <button id="pause" type="button">PAUSE</button>
         <button id="mute" type="button" aria-pressed="false">SOUND ON</button>
       </span>
@@ -1066,18 +1070,33 @@ button:focus-visible,
   }
 
   /* ========== Tour mode: see the whole tour ==========
-     Typing C B H at any time turns it on, mid run included (build.py's the-grand-tour-test.html starts with it on).
-     invincible: crashes bump you but cost nothing, so a run reaches Pitlochry; N skips to the next stop or the end.
+     Typing C B H at any time turns it on, mid run included, or on a phone five quick taps on the title's CB
+     (build.py's the-grand-tour-test.html starts with it on).
+     invincible: crashes bump you but cost nothing, so a run reaches Pitlochry; N (or SKIP) skips to the next stop or the end.
      Scores in tour mode never count as a best. */
   const TEST = Object.assign({}, window.GRAND_TOUR_TEST),
     CODE = 'CBH';
   let typed = '';
   function showTour() {
     $('tTour').hidden = !TEST.invincible;
+    $('skip').hidden = !TEST.invincible; // the SKIP button does N's job on a phone
   }
   function tourCode(ch) {
     typed = (typed + ch).slice(-CODE.length);
-    if (typed !== CODE || TEST.invincible) return;
+    if (typed !== CODE) return;
+    tourOn();
+  }
+  /* on a phone: five quick taps on the CB on the title screen */
+  let taps = [];
+  $('title')
+    .querySelector('.mark')
+    .addEventListener('pointerdown', e => {
+      e.stopPropagation(); // a tap on the CB doesn't start the game
+      taps = [...taps, performance.now()].filter(t => performance.now() - t < 2000);
+      if (taps.length >= 5) tourOn();
+    });
+  function tourOn() {
+    if (TEST.invincible) return;
     TEST.invincible = true;
     showTour();
     if (mode === 'play' || mode === 'paused') pop('TOUR MODE ON', COL.gold);
@@ -1570,6 +1589,20 @@ button:focus-visible,
     pop(P.say, COL.gold);
     blip(P.f, 0.1, 'square', 1.5);
     setTimeout(() => blip(P.f * 1.5, 0.12), 90);
+  }
+
+  /* tour mode's N key or SKIP button: on from a stop at once, or on to just before the next stop (or the end) */
+  function skipAhead() {
+    if (!TEST.invincible || mode !== 'play') return;
+    if (S.pause > 0) {
+      S.pause = Math.min(S.pause, STOP_TIME - CARD.skip);
+      return skipStop();
+    }
+    if (S.done) return;
+    const to = S.stopsDone < STOPS.length ? (S.stopsDone + 1) * STAGE_LEN : STAGE_LEN * STAGES.length;
+    S.x = Math.max(S.x, to - 300);
+    S.next = S.x + 40;
+    S.items = [];
   }
 
   /* the stop's START LEVEL button, or Space: lives to full and on with the drive */
@@ -2496,16 +2529,8 @@ button:focus-visible,
       else if (mode === 'play' && S.pause > 0) skipStop();
       else if (tallying()) S.overT = S.R.at.end;
       else if (mode !== 'play') start();
-    } else if (TEST.invincible && e.code === 'KeyN' && mode === 'play' && S.pause > 0) {
-      /* tour mode: N moves on from a stop at once */
-      S.pause = Math.min(S.pause, STOP_TIME - CARD.skip);
-      skipStop();
-    } else if (TEST.invincible && e.code === 'KeyN' && mode === 'play' && !S.done) {
-      /* test copy: jump to just before the next hotel stop, or the end */
-      const to = S.stopsDone < STOPS.length ? (S.stopsDone + 1) * STAGE_LEN : STAGE_LEN * STAGES.length;
-      S.x = Math.max(S.x, to - 300);
-      S.next = S.x + 40;
-      S.items = [];
+    } else if (e.code === 'KeyN') {
+      skipAhead();
     } else if (e.code === 'KeyP' || e.code === 'Escape') {
       e.preventDefault();
       togglePause();
@@ -2532,6 +2557,7 @@ button:focus-visible,
   }
   $('pause').addEventListener('click', togglePause);
   $('sGo').addEventListener('click', skipStop);
+  $('skip').addEventListener('click', skipAhead);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && mode === 'play') togglePause();
   });

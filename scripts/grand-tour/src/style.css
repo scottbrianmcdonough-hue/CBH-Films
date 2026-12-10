@@ -209,6 +209,9 @@ button,
   display: inline-flex;
   align-items: center;
 }
+button[hidden] {
+  display: none; /* the SKIP button, until tour mode is on */
+}
 button:hover,
 .cta:hover {
   background: var(--gold);
