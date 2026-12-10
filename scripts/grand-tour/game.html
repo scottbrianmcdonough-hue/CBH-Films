@@ -1,5 +1,5 @@
 <title>The Grand Tour</title>
-<meta name="claude:search" content="A retro pixel arcade game: drive a vintage car across Britain from the moors to the Highlands, steering round each region's own hazards (sheep, ponies, tractors, pheasants, oncoming cars, Highland cows, stags) while collecting gold keys. Keys in a row build a combo multiplier, close shaves score, and power ups help: a cup of tea is a shield, champagne pulls in keys, a spa robe slows time. Each region has a set piece (ponies on the road, a tractor convoy, Lakeland rain, a Highland cow stampede on slippery snow), a chiptune soundtrack that quickens region by region, and a pause button. Four stages with an overnight stop at a real Classic British hotel, drawn in pixels from its own photo, ending in Pitlochry. Looks like an 8-bit cabinet in black and gold. Also an endless runner, car game, road trip game.">
+<meta name="claude:search" content="A retro pixel arcade game: drive a vintage car across Britain from the moors to the Highlands, steering round each region's own hazards (sheep, ponies, tractors, pheasants, oncoming cars, Highland cows, stags) while collecting gold keys. Keys in a row build a combo multiplier, close shaves score, and 30 keys in a row starts a gold run (a few seconds untouchable, smashing through hazards for points), and power ups help: a cup of tea is a shield, champagne pulls in keys, a spa robe slows time. Each region has a set piece (ponies on the road, a tractor convoy, Lakeland rain, a Highland cow stampede on slippery snow), a chiptune soundtrack that quickens region by region, and a pause button. Four stages with an overnight stop at a real Classic British hotel, drawn in pixels from its own photo, ending in Pitlochry. Looks like an 8-bit cabinet in black and gold. Also an endless runner, car game, road trip game.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@ button:focus-visible,.cta:focus-visible{outline:2px solid var(--pale);outline-of
     <span class="btns"><button id="pause" type="button">PAUSE</button><button id="mute" type="button" aria-pressed="false">SOUND ON</button></span>
   </div>
 </div>
-<div class="foot">Keys in a row build your combo. Tea is a shield, champagne pulls in keys, a spa robe slows time. Best score: <span id="best">0</span></div>
+<div class="foot">Keys in a row build your combo, and 30 in a row starts a gold run. Tea is a shield, champagne pulls in keys, a spa robe slows time. Best score: <span id="best">0</span></div>
 
 <script>
 {
@@ -166,7 +166,7 @@ $('best').textContent=best;
 /* Game state */
 let S,mode='title',last=0,seed=7,target=LANES[1],keyDir=0;
 const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-function reset(){S={x:0,speed:92,y:LANES[1],lives:3,keys:0,score:0,inv:0,shake:0,items:[],next:200,parts:[],stage:0,banner:2.2,done:false,park:0,stop:-1,pause:0,stopsDone:0,t:0,streak:0,mult:1,top:1,shield:0,mag:0,slow:0,pops:[],evtDone:-1,warn:0,rain:false};seed=7+Math.floor(Math.random()*1e5);target=LANES[1];hud()}
+function reset(){S={x:0,speed:92,y:LANES[1],lives:3,keys:0,score:0,inv:0,shake:0,items:[],next:200,parts:[],stage:0,banner:2.2,done:false,park:0,stop:-1,pause:0,stopsDone:0,t:0,streak:0,mult:1,top:1,shield:0,mag:0,slow:0,gold:0,pops:[],evtDone:-1,warn:0,rain:false};seed=7+Math.floor(Math.random()*1e5);target=LANES[1];hud()}
 reset();
 /* the title screen's posed moment: keys weaving between a sheep and a cone */
 S.items=[{t:'sheep',x:150,y:LANES[1]},{t:'key',x:110,y:LANES[1]},{t:'key',x:124,y:LANES[0]+4},{t:'key',x:138,y:LANES[0]},{t:'key',x:152,y:LANES[0]},{t:'cone',x:200,y:LANES[2]},{t:'tea',x:240,y:LANES[0]}];
@@ -225,7 +225,7 @@ function start(){if(mode==='play'||mode==='paused')return;reset();mStep=0;mode='
 function update(dt){
   if(mode==='title'){S.x+=40*dt;S.y=LANES[1]+Math.round(Math.sin(S.x*.03)*10);return}
   if(mode!=='play')return;
-  S.t+=dt;S.warn=Math.max(0,S.warn-dt);if(S.pause<=0){S.mag=Math.max(0,S.mag-dt);S.slow=Math.max(0,S.slow-dt)}
+  S.t+=dt;S.warn=Math.max(0,S.warn-dt);if(S.pause<=0){S.mag=Math.max(0,S.mag-dt);S.slow=Math.max(0,S.slow-dt);S.gold=Math.max(0,S.gold-dt)}
   for(const p of S.pops)p.l-=dt;S.pops=S.pops.filter(p=>p.l>0);
   /* the spa robe slows the world, not your steering */
   const wdt=S.slow>0?dt*.6:dt;
@@ -265,8 +265,10 @@ function update(dt){
     if(S.pause>0)continue;
     if(!(cx+22>it.x+2&&cx+2<it.x+w-2))continue;
     if(Math.abs(S.y-it.y)>(pick?8:6))continue;
-    if(it.t==='key'){it.gone=true;S.keys++;S.streak++;setMult();S.score+=10*S.mult;blip(988+(S.mult-1)*120,.07,'square',1.2);burst(it.x-S.x,it.y-4,'#c7ab77')}
+    if(it.t==='key'){it.gone=true;S.keys++;S.streak++;setMult();if(S.streak>=30&&S.streak%10===0)goldRun();S.score+=10*S.mult;blip(988+(S.mult-1)*120,.07,'square',1.2);burst(it.x-S.x,it.y-4,'#c7ab77')}
     else if(pick){it.gone=true;S.score+=50;power(it.t);burst(it.x-S.x,it.y-4,'#f2f0f0')}
+    /* gold run: you are untouchable, and anything in the way is knocked aside for points */
+    else if(S.gold>0){it.hit=true;it.gone=true;S.score+=25*S.mult;pop('+'+25*S.mult,'#c7ab77');burst(it.x-S.x,it.y-4,'#c7ab77');blip(520,.06,'square',1.6)}
     else if(S.inv<=0){it.hit=true;it.gone=!it.w;
       if(S.shield){S.shield=0;S.inv=1;S.shake=.15;blip(330,.15,'square',.5);pop('SHIELD SAVED YOU','#f2f0f0');continue}
       S.lives--;S.inv=1.6;S.shake=.35;S.streak=0;setMult();blip(140,.3,'sawtooth',.5);if(S.lives<=0)return finish(false)}
@@ -280,6 +282,8 @@ function burst(x,y,c){for(let i=0;i<8;i++)S.parts.push({x:x+3,y,vx:(rnd()-.5)*90
 function pop(t,c){S.pops.push({t,c,l:1.1});if(S.pops.length>3)S.pops.shift()}
 /* the combo: x2, x3, x4 at 10, 20, 30 keys in a row */
 function setMult(){const m=Math.min(4,1+Math.floor(S.streak/10));if(m>S.mult){pop('COMBO x'+m,'#c7ab77');[784,988,1175].forEach((f,i)=>setTimeout(()=>blip(f,.07),i*70))}S.mult=m;S.top=Math.max(S.top,m)}
+/* 30 keys in a row (and every 10 after): six seconds of gold run */
+function goldRun(){S.gold=6;pop('GOLD RUN!','#c7ab77');[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>blip(f,.09),i*60))}
 function power(t){const P=POWER[t];if(t==='tea')S.shield=1;if(t==='fizz')S.mag=8;if(t==='robe')S.slow=5;pop(P.say,'#c7ab77');blip(P.f,.1,'square',1.5);setTimeout(()=>blip(P.f*1.5,.12),90)}
 
 function finish(win){
@@ -387,6 +391,8 @@ function draw(){
   list.sort((a,b)=>a.y-b.y);
   for(const o of list){
     if(o.car){const cy=Math.round(S.y)-11;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(41,cy+10,23,2);g.drawImage(sprite('car'),40,cy);
+      /* gold run: the car glows gold and leaves a trail of sparks */
+      if(S.gold>0){g.fillStyle='rgba(199,171,119,'+(.25+.15*Math.sin(S.t*20))+')';g.fillRect(38,cy-1,28,13);g.fillStyle='#c7ab77';for(let i=0;i<6;i++){const tx=36-((S.t*90+i*9)%40),ty=cy+3+((i*5+Math.floor(S.t*30))%8);g.fillRect(Math.round(tx),ty,1,1)}}
       /* the tea shield: a dotted ring round the car */
       if(S.shield){g.fillStyle=Math.floor(S.t*8)%2?'#f2f0f0':'#c7ab77';for(let i=0;i<30;i+=3){g.fillRect(37+i,cy-3,1,1);g.fillRect(37+i,cy+13,1,1)}for(let j=0;j<16;j+=3){g.fillRect(36,cy-3+j,1,1);g.fillRect(67,cy-3+j,1,1)}}if(mode==='play'&&!S.done){g.fillStyle='#666';g.fillRect(36-(Math.floor(S.x/4)%3),cy+8,2,1)}continue}
     const it=o.it,x=Math.round(it.x-S.x);if(x<-30||x>W+30)continue;
@@ -402,7 +408,7 @@ function draw(){
   if(mode==='play'||mode==='paused'){g.font='8px "Press Start 2P"';
     if(S.pause<=0){let ix=4;
       if(S.mult>1){g.fillStyle='#000';g.fillText('x'+S.mult,ix+1,13);g.fillStyle='#c7ab77';g.fillText('x'+S.mult,ix,12);ix+=22}
-      [['tea',S.shield,1],['fizz',S.mag,8],['robe',S.slow,5]].forEach(([n,v,m])=>{if(v<=0)return;const sp=sprite(n);g.drawImage(sp,ix,4);if(n!=='tea'){g.fillStyle='#333';g.fillRect(ix,15,10,2);g.fillStyle='#c7ab77';g.fillRect(ix,15,Math.ceil(10*v/m),2)}ix+=Math.max(sp.width,10)+5})}
+      [['key',S.gold,6],['tea',S.shield,1],['fizz',S.mag,8],['robe',S.slow,5]].forEach(([n,v,m])=>{if(v<=0)return;const sp=sprite(n);g.drawImage(sp,ix,4);if(n!=='tea'){const by=n==='key'?9:15;g.fillStyle='#333';g.fillRect(ix,by,10,2);g.fillStyle='#c7ab77';g.fillRect(ix,by,Math.ceil(10*v/m),2)}ix+=Math.max(sp.width,10)+5})}
     S.pops.forEach((p,i)=>{const y=Math.round(84-(S.pops.length-1-i)*12-(1.1-p.l)*14),x=Math.round((W-p.t.length*8)/2);g.fillStyle='#000';g.fillText(p.t,x+1,y+1);g.fillStyle=p.c;g.fillText(p.t,x,y)})}
   /* the overnight stop panel */
   if(S.pause>0){const sp=STOPS[S.stop],pw=Math.min(W-12,300),px=Math.round((W-pw)/2),max=Math.floor((pw-8)/8);
