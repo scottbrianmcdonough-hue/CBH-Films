@@ -1,7 +1,6 @@
 /* The Grand Tour: a retro road trip game for Classic British Hotels.
    Everything sits in one block so nothing leaks into the page. */
 {
-
   /* ========== Setup: the canvas, its size and the road ========== */
   const cv = document.getElementById('c'),
     g = cv.getContext('2d');
@@ -72,6 +71,23 @@
     castle: '#0f1520', // the Highlands at night
     moon: '#e9e2c8',
     sunsetSun: '#f4c27a',
+    // the parallax: clouds, far mountains, birds, the aurora and the near trees
+    cloud: '#f2f0f0',
+    cloudMoor: '#c9cfd0', // Dartmoor's greyer sky
+    cloudSunset: '#eab89c', // the Lakes at sunset
+    snowcap: '#e4e6e8',
+    snowcapNight: '#8d97ab',
+    bird: '#2b2f33',
+    auroraGreen: 'rgba(134,150,116,.38)', // 2026 palette green, see-through
+    auroraPale: 'rgba(169,199,180,.16)',
+    gorse: '#3e5233', // Dartmoor's gorse
+    gorseFlower: '#e0c070',
+    granite: '#6f746f',
+    hedge: '#40552f', // Cotswold hedgerows and oaks
+    oak: '#4f6b3a',
+    oakLight: '#6a8a4c',
+    trunk: '#4a3524',
+    pineNight: '#101814',
   };
 
   /* ========== Sprites ========== */
@@ -341,12 +357,15 @@
   /* each region's set piece, played twice: a warning, then a run of hazards to thread */
   const EVENTS = ['PONIES ON THE ROAD!', 'TRACTOR CONVOY!', 'HERE COMES THE RAIN!', 'STAMPEDE!'];
   const EVENT_AT = [0.3, 0.68]; // how far through the region each one comes
-  /* power ups: what each one says when you get it, and its sound */
+  /* power ups: the label they carry on the road, what they say when you get one, and its sound */
   const POWER = {
-    tea: { say: 'SHIELD!', f: 660 },
-    fizz: { say: 'KEY MAGNET!', f: 880 },
-    robe: { say: 'SLOW MO!', f: 440 },
+    tea: { tag: 'SHIELD', say: 'SHIELD!', f: 660 },
+    fizz: { tag: 'MAGNET', say: 'KEY MAGNET!', f: 880 },
+    robe: { tag: 'SLOW MO', say: 'SLOW MO!', f: 440 },
   };
+  /* the gold meter: every key fills it, a crash empties it; full, it starts a gold run */
+  const GOLD_KEYS = 50,
+    GOLD_TIME = 5;
 
   /* ========== Sound: blips and the soundtrack ========== */
   /* Retro sound: short square-wave blips, only after a click */
@@ -369,16 +388,83 @@
       o.stop(t + d);
     } catch (e) {}
   }
-  /* The soundtrack: a four bar chiptune loop, scheduled a little ahead; each region is faster and in a new key */
-  const LEAD = [
-    72, 0, 76, 0, 79, 0, 76, 0, 72, 0, 74, 76, 0, 0, 0, 0, 69, 0, 72, 0, 76, 0, 72, 0, 69, 0, 71, 72, 0, 0, 0, 0, 65, 0,
-    69, 0, 72, 0, 77, 0, 76, 0, 74, 72, 0, 0, 74, 0, 71, 0, 74, 0, 79, 0, 77, 0, 76, 0, 74, 0, 71, 0, 74, 0,
+  /* The soundtrack: an original 8-bit tune for each region, made live (no music file), scheduled a little ahead.
+     Each tune is eight bars: the lead in eighth notes ('.' holds the note before, '-' is a rest), a bass note a bar
+     and a bass style, a lead voice, and drums. The overnight stops drop to the bass; a gold run lifts the tune an octave. */
+  const SONGS = [
+    {
+      // Dartmoor: bouncy, C major
+      tempo: 132,
+      voice: 'square',
+      vol: 0.022,
+      bass: 'bounce',
+      roots: 'C3 G2 A2 F2 C3 G2 F2 C3',
+      lead:
+        'E5 G5 C6 G5 E5 G5 C6 -  D5 G5 B5 G5 D5 G5 B5 -  C5 E5 A5 E5 C5 E5 A5 B5  C6 A5 F5 A5 C6 . - - ' +
+        'E5 . G5 E5 C5 . E5 G5  B4 . D5 G5 B5 . A5 G5  A5 . C6 A5 G5 F5 E5 D5  C5 . E5 G5 C6 . - -',
+    },
+    {
+      // the Cotswolds: jaunty, F major, an oom-pah bass
+      tempo: 140,
+      voice: 'square',
+      vol: 0.022,
+      bass: 'oompah',
+      roots: 'F2 Bb2 C3 F2 D3 G2 C3 F2',
+      lead:
+        'C5 F5 A5 F5 C6 A5 F5 A5  D5 F5 Bb5 F5 D6 Bb5 F5 D5  E5 G5 C6 G5 E5 G5 Bb5 G5  A5 . F5 . C5 . - - ' +
+        'D5 F5 A5 D6 A5 F5 D5 F5  G5 Bb5 D6 Bb5 G5 D5 G5 A5  Bb5 A5 G5 F5 E5 D5 C5 E5  F5 . A5 . F5 . - -',
+    },
+    {
+      // the Lake District: moodier, A minor, a walking bass and a softer voice
+      tempo: 144,
+      voice: 'triangle',
+      vol: 0.07,
+      bass: 'walk',
+      roots: 'A2 F2 C3 G2 A2 F2 E2 E2',
+      lead:
+        'A4 . C5 E5 A5 . G5 E5  F5 . E5 C5 A4 . C5 .  G5 . E5 C5 G4 . C5 E5  D5 . B4 G4 D5 . G5 . ' +
+        'A5 . G5 . E5 . C5 E5  F5 . A5 . C6 . A5 F5  E5 . G#5 B5 E6 . D6 B5  G#5 . E5 . B4 . - -',
+    },
+    {
+      // the Highlands: a fast reel on a drone, D, with a reedy voice like pipes
+      tempo: 156,
+      voice: 'sawtooth',
+      vol: 0.014,
+      bass: 'drone',
+      roots: 'D3 C3 D3 A2 D3 G2 A2 D3',
+      lead:
+        'D5 F#5 A5 F#5 D5 F#5 A5 B5  C6 A5 G5 E5 C5 E5 G5 A5  D6 A5 F#5 A5 D6 A5 F#5 E5  E5 A5 C#6 A5 E5 . - - ' +
+        'F#5 A5 D6 . B5 A5 F#5 A5  G5 B5 D6 . B5 G5 D5 G5  A5 . C#6 . E6 . C#6 A5  D6 . A5 F#5 D5 . - -',
+    },
   ];
-  const BASS = [48, 45, 41, 43],
-    TEMPO = [120, 128, 138, 150],
-    SHIFT = [0, 2, 5, -3];
+  /* note names to MIDI numbers: C4 is 60 */
+  const midi = n => {
+    const m = /^([A-G])([#b]?)(\d)$/.exec(n);
+    return (
+      12 * (+m[3] + 1) +
+      { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] +
+      (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0)
+    );
+  };
+  /* each tune's lead as notes on the 16th note grid: { at step: [midi, length in steps] } */
+  for (const song of SONGS) {
+    const tokens = song.lead.trim().split(/\s+/);
+    song.notes = {};
+    let lastAt = -1;
+    tokens.forEach((t, i) => {
+      if (t === '.') {
+        if (lastAt >= 0) song.notes[lastAt][1] += 2;
+      } else if (t === '-') lastAt = -1;
+      else {
+        song.notes[i * 2] = [midi(t), 2];
+        lastAt = i * 2;
+      }
+    });
+    song.rootMidi = song.roots.split(' ').map(midi);
+  }
   let mStep = 0,
-    mNext = 0;
+    mNext = 0,
+    noise = null;
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   function note(f, t, d, type, vol) {
     const o = ac.createOscillator(),
@@ -391,17 +477,68 @@
     o.start(t);
     o.stop(t + d + 0.02);
   }
+  /* drums: a kick (a falling sine), a snare and a hi-hat (filtered noise) */
+  function drum(kind, t) {
+    if (kind === 'kick') {
+      const o = ac.createOscillator(),
+        v = ac.createGain();
+      o.frequency.setValueAtTime(130, t);
+      o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      v.gain.setValueAtTime(0.13, t);
+      v.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      o.connect(v).connect(ac.destination);
+      o.start(t);
+      o.stop(t + 0.15);
+      return;
+    }
+    if (!noise) {
+      noise = ac.createBuffer(1, ac.sampleRate * 0.3, ac.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const src = ac.createBufferSource(),
+      f = ac.createBiquadFilter(),
+      v = ac.createGain(),
+      hat = kind === 'hat',
+      len = hat ? 0.03 : 0.12;
+    src.buffer = noise;
+    f.type = hat ? 'highpass' : 'bandpass';
+    f.frequency.value = hat ? 7000 : 1800;
+    v.gain.setValueAtTime(hat ? 0.025 : 0.05, t);
+    v.gain.exponentialRampToValueAtTime(0.001, t + len);
+    src.connect(f).connect(v).connect(ac.destination);
+    src.start(t);
+    src.stop(t + len + 0.01);
+  }
   function tick() {
     if (!ac || muted || mode !== 'play' || !S) return;
-    const step = 60 / (TEMPO[S.stage] * (S.slow > 0 ? 0.75 : 1)) / 4,
-      sh = SHIFT[S.stage];
+    const song = SONGS[S.stage],
+      step = 60 / (song.tempo * (S.slow > 0 ? 0.75 : 1)) / 4,
+      calm = S.pause > 0;
     if (mNext < ac.currentTime) mNext = ac.currentTime + 0.05;
     while (mNext < ac.currentTime + 0.12) {
-      const i = mStep % 64,
-        bar = Math.floor(i / 16);
-      if (i % 2 === 0) note(hz(BASS[bar] + sh + (i % 4 ? 12 : 0)), mNext, step * 1.6, 'triangle', 0.09);
-      /* the tune drops out at the overnight stops, the bass keeps going */
-      if (LEAD[i] && S.pause <= 0) note(hz(LEAD[i] + sh), mNext, step * 1.8, 'square', 0.022);
+      const i = mStep % 128,
+        bar = Math.floor(i / 16),
+        b = i % 16,
+        root = song.rootMidi[bar];
+      /* the bass, in the region's style */
+      if (song.bass === 'bounce' && b % 2 === 0) note(hz(root + (b % 4 ? 12 : 0)), mNext, step * 1.6, 'triangle', 0.09);
+      if (song.bass === 'oompah' && b % 2 === 0) note(hz(root + (b % 4 ? 7 : 0)), mNext, step * 1.4, 'triangle', 0.09);
+      if (song.bass === 'walk' && b % 4 === 0)
+        note(hz(root + [0, 7, 12, 7][b / 4]), mNext, step * 3.4, 'triangle', 0.1);
+      if (song.bass === 'drone') {
+        if (b === 0) note(hz(root - 12), mNext, step * 15, 'triangle', 0.06);
+        if (b % 2 === 0) note(hz(root + (b % 4 ? 7 : 0)), mNext, step * 1.6, 'triangle', 0.07);
+      }
+      if (!calm) {
+        /* the tune, an octave up in a gold run */
+        const n = song.notes[i];
+        if (n) note(hz(n[0] + (S.gold > 0 ? 12 : 0)), mNext, step * (n[1] - 0.2), song.voice, song.vol);
+        /* drums: kick on one and three, snare on two and four, hats on the eighths (every 16th in a gold run) */
+        if (b === 0 || b === 8) drum('kick', mNext);
+        if (b === 4 || b === 12) drum('snare', mNext);
+        if (b % 2 === 0 || S.gold > 0) drum('hat', mNext);
+      }
       mStep++;
       mNext += step;
     }
@@ -451,6 +588,7 @@
       mag: 0,
       slow: 0,
       gold: 0,
+      meter: 0, // keys towards the next gold run
       pops: [],
       evtN: 0, // set pieces played in this region
       warn: 0,
@@ -667,6 +805,7 @@
       S.banner = 2.2;
       S.rain = false;
       S.evtN = 0;
+      mStep = 0; // the new region's tune from its first bar
       blip(659, 0.1);
       setTimeout(() => blip(880, 0.14), 100);
     }
@@ -749,7 +888,11 @@
         S.keys++;
         S.streak++;
         setMult();
-        if (S.streak >= 50 && S.streak % 50 === 0) goldRun();
+        if (S.gold <= 0) {
+          S.meter++;
+          if (S.meter === GOLD_KEYS - 10) pop('10 MORE: GOLD RUN', COL.gold);
+          if (S.meter >= GOLD_KEYS) goldRun();
+        }
         S.score += 10 * S.mult;
         blip(988 + (S.mult - 1) * 120, 0.07, 'square', 1.2);
         burst(it.x - S.x, it.y - 4, COL.gold);
@@ -781,6 +924,7 @@
         S.inv = 1.6;
         S.shake = 0.35;
         S.streak = 0;
+        S.meter = 0;
         setMult();
         blip(140, 0.3, 'sawtooth', 0.5);
         if (S.lives <= 0) return finish(false);
@@ -813,9 +957,10 @@
     S.mult = m;
     S.top = Math.max(S.top, m);
   }
-  /* 50 keys in a row without missing one (and every 50 after): five seconds of gold run */
+  /* the gold meter is full: a gold run, five seconds untouchable */
   function goldRun() {
-    S.gold = 5;
+    S.gold = GOLD_TIME;
+    S.meter = 0;
     pop('GOLD RUN!', COL.gold);
     [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => blip(f, 0.09), i * 60));
   }
@@ -1035,6 +1180,147 @@
       g.fillRect(x, Math.round(base - h), 2, H);
     }
   }
+  /* ---------- the parallax: layers further off move slower ----------
+     sky (still) > clouds or the aurora > far mountains > far hills > birds > the middle distance > near hills
+     > the near trees and hedges > the road (full speed) */
+  const hash = n => (Math.abs(n * 9301 + 49297) % 233) / 233; // a steady random number for each slot
+  const tri = t => 1 - Math.abs((((t % 2) + 2) % 2) - 1); // a triangle wave, 0 to 1
+  /* how each region's far mountains look: a low moor, a long wold, high fells, snow topped Highland peaks */
+  const RIDGE = {
+    tor: { base: 82, amp: 16, f: 0.011, sharp: false, snow: false },
+    cottage: { base: 84, amp: 10, f: 0.007, sharp: false, snow: false },
+    lake: { base: 86, amp: 32, f: 0.015, sharp: true, snow: true },
+    castle: { base: 88, amp: 42, f: 0.013, sharp: true, snow: true },
+  };
+  /* blend two colours: t 0 is a, t 1 is b (for the haze on the far mountains) */
+  function mix(a, b, t) {
+    const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+    const A = p(a),
+      B = p(b);
+    return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')';
+  }
+  function clouds(stage, off) {
+    const period = 150;
+    g.fillStyle = stage.mid === 'lake' ? COL.cloudSunset : stage.mid === 'tor' ? COL.cloudMoor : COL.cloud;
+    g.globalAlpha = 0.85;
+    for (let n = Math.floor(off / period) - 1; n <= Math.floor((off + W) / period) + 1; n++) {
+      const v = hash(n * 7 + 3);
+      if (v < 0.3) continue;
+      const w = Math.round(18 + v * 26),
+        x = Math.round(n * period - off + v * 40),
+        y = Math.round(10 + v * 34);
+      g.fillRect(x, y, w, 5);
+      g.fillRect(x + Math.round(w * 0.2), y - 3, Math.round(w * 0.45), 3);
+      g.fillRect(x + Math.round(w * 0.5), y - 2, Math.round(w * 0.3), 2);
+      g.fillRect(x - 3, y + 2, w + 6, 3);
+    }
+    g.globalAlpha = 1;
+  }
+  function aurora() {
+    for (let x = 0; x < W; x += 2) {
+      const y0 = Math.round(14 + Math.sin(x * 0.03 + S.t * 0.5 + S.x * 0.001) * 7),
+        h = Math.round(16 + Math.sin(x * 0.05 + S.t * 0.9) * 7);
+      g.fillStyle = COL.auroraGreen;
+      g.fillRect(x, y0, 2, h);
+      g.fillStyle = COL.auroraPale;
+      g.fillRect(x, y0 - 5, 2, 5);
+    }
+  }
+  function ridge(stage, off) {
+    const R = RIDGE[stage.mid],
+      seed = S.stage * 1.7 + 0.3,
+      col = mix(stage.sky[3], stage.far, 0.45),
+      snow = stage.mid === 'castle' ? COL.snowcapNight : COL.snowcap;
+    for (let x = 0; x < W; x++) {
+      const wx = (x + off) * R.f;
+      const v = R.sharp
+        ? tri(wx + seed) * 0.6 + tri(wx * 2.3 + seed * 1.7) * 0.28 + tri(wx * 5.1) * 0.12
+        : (Math.sin(wx * 3.14 + seed) + 1) * 0.35 + (Math.sin(wx * 7.2 + seed * 2) + 1) * 0.15;
+      const top = Math.round(R.base - v * R.amp);
+      g.fillStyle = col;
+      g.fillRect(x, top, 1, R.base + 20 - top);
+      if (R.snow && v > 0.74) {
+        g.fillStyle = snow;
+        g.fillRect(x, top, 1, Math.round((v - 0.74) * R.amp * 1.4));
+      }
+    }
+  }
+  function birds(off) {
+    const span = W + 260,
+      fx = W + 40 - ((((off + S.t * 22) % span) + span) % span),
+      flap = Math.floor(S.t * 6 + S.x * 0.05) % 2;
+    g.fillStyle = COL.bird;
+    [
+      [0, 0],
+      [7, 3],
+      [14, 6],
+      [-7, 3],
+      [-12, 7],
+    ].forEach(([dx, dy]) => {
+      const bx = Math.round(fx + dx),
+        by = Math.round(46 + dy + Math.sin(S.t * 2 + dx) * 2);
+      g.fillRect(bx - 2, by - 1 - flap, 1, 1);
+      g.fillRect(bx - 1, by, 1, 1);
+      g.fillRect(bx + 1, by, 1, 1);
+      g.fillRect(bx + 2, by - 1 - flap, 1, 1);
+    });
+  }
+  /* a pine: a stepped triangle on a short trunk */
+  function pine(x, base, h, c) {
+    g.fillStyle = c;
+    for (let i = 0; i < h; i++) {
+      const w = Math.round(1 + i * 0.42) - (i % 4 === 3 ? 1 : 0);
+      g.fillRect(x - w, base - h - 2 + i, w * 2 + 1, 1);
+    }
+    g.fillRect(x, base - 2, 1, 2);
+  }
+  /* the near layer, just above the road: gorse, hedgerows and oaks, Lakeland pines, Highland pines */
+  function near(stage, off) {
+    const k = stage.mid,
+      base = TOP - 1,
+      period = 46;
+    if (k === 'cottage') {
+      g.fillStyle = COL.hedge;
+      for (let x = 0; x < W; x += 2) {
+        const h = 4 + Math.round(Math.sin((x + off) * 0.21) + Math.sin((x + off) * 0.07) * 1.5);
+        g.fillRect(x, base - h, 2, h);
+      }
+    }
+    for (let n = Math.floor(off / period) - 1; n <= Math.floor((off + W) / period) + 1; n++) {
+      const v = hash(n * 13 + 5),
+        x = Math.round(n * period - off + v * 20);
+      if (k === 'tor' && v > 0.35) {
+        g.fillStyle = COL.gorse;
+        g.fillRect(x, base - 4, 11, 4);
+        g.fillRect(x + 2, base - 6, 7, 2);
+        g.fillStyle = COL.gorseFlower;
+        [
+          [2, 5],
+          [5, 3],
+          [8, 4],
+          [4, 6],
+        ].forEach(([dx, dy]) => g.fillRect(x + dx, base - dy, 1, 1));
+        if (v > 0.8) {
+          g.fillStyle = COL.granite;
+          g.fillRect(x + 20, base - 7, 3, 7);
+        }
+      }
+      if (k === 'cottage' && v > 0.55) {
+        g.fillStyle = COL.trunk;
+        g.fillRect(x + 6, base - 12, 2, 10);
+        disc(x + 7, base - 16, 7, COL.oak);
+        disc(x + 5, base - 18, 3, COL.oakLight);
+      }
+      if (k === 'lake' && v > 0.25) {
+        pine(x, base, 10 + Math.round(v * 9), COL.pine);
+        if (v > 0.6) pine(x + 7, base, 8 + Math.round(v * 5), COL.pine);
+      }
+      if (k === 'castle' && v > 0.2) {
+        pine(x, base, 12 + Math.round(v * 11), COL.pineNight);
+        if (v > 0.5) pine(x + 8, base, 9 + Math.round(v * 7), COL.pineNight);
+      }
+    }
+  }
   function mid(stage, off) {
     const k = stage.mid,
       period = 160;
@@ -1109,18 +1395,27 @@
     g.fillStyle = st.sky[3];
     g.fillRect(0, 96, W, 30);
     if (st.mid === 'castle') {
+      /* the Highland night: twinkling stars, the northern lights, the moon */
       g.fillStyle = COL.pale;
       for (let i = 0; i < 40; i++) {
         const sx = (i * 73 + ((i * i) % 97)) % W,
           sy = (i * 37) % 80;
-        g.fillRect(sx, sy, 1, 1);
+        if ((i + Math.floor(S.t * 3)) % 7) g.fillRect(sx, sy, 1, 1);
       }
       disc(W - 64, 22, 7, COL.moon);
       disc(W - 60, 20, 6, st.sky[0]);
-    } else disc(W - 64, 26, 8, st.mid === 'lake' ? COL.sunsetSun : COL.pale);
+      aurora(); // after the moon, so the crescent's dark side doesn't cut into it
+    } else {
+      disc(W - 64, 26, 8, st.mid === 'lake' ? COL.sunsetSun : COL.pale);
+      clouds(st, S.x * 0.04 + S.t * 3);
+    }
+    /* the layers, back to front, each slower the further off it is */
+    ridge(st, S.x * 0.07);
     hills(S.x * 0.15, 92, 12, 0.02, st.far, S.stage * 3);
+    if (st.mid !== 'castle') birds(S.x * 0.25);
     mid(st, S.x * 0.4);
     hills(S.x * 0.55, 116, 5, 0.045, st.near, S.stage * 5 + 1);
+    near(st, S.x * 0.8);
     /* road: three lanes, verge on top, dashed lane lines */
     g.fillStyle = COL.road;
     g.fillRect(0, TOP, W, H);
@@ -1193,8 +1488,34 @@
         g.fillRect(x + 3, it.y - (sn ? 5 : 3), 5, 1);
       } else {
         const sp = sprite(it.t),
-          bob = it.t === 'key' || POWER[it.t] ? Math.round(Math.sin((S.x + it.x) * 0.08)) - 3 : 0;
-        g.drawImage(sp, x, it.y - sp.height + bob);
+          bob = it.t === 'key' || POWER[it.t] ? Math.round(Math.sin((S.x + it.x) * 0.08)) - 3 : 0,
+          top = it.y - sp.height + bob;
+        /* power ups float in a pulsing gold bubble with sparkles and say what they do, so they read as good things */
+        if (POWER[it.t]) {
+          const bx = x + Math.floor(sp.width / 2),
+            by = top + Math.floor(sp.height / 2),
+            r = 8 + Math.round(Math.sin(S.t * 6 + it.x));
+          g.globalAlpha = 0.28;
+          disc(bx, by, r, COL.gold);
+          g.globalAlpha = 1;
+          g.fillStyle = COL.gold;
+          for (let a = 0; a < 6.28; a += 0.4)
+            g.fillRect(Math.round(bx + Math.cos(a) * r), Math.round(by + Math.sin(a) * r), 1, 1);
+          g.fillStyle = COL.pale;
+          for (let k = 0; k < 3; k++) {
+            const a = S.t * 3 + k * 2.1;
+            g.fillRect(Math.round(bx + Math.cos(a) * (r + 3)), Math.round(by + Math.sin(a) * (r + 3)), 1, 1);
+          }
+          const tag = POWER[it.t].tag,
+            tx = Math.round(bx - (tag.length * 8) / 2),
+            ty = by - r - 3;
+          g.font = '8px "Press Start 2P"';
+          g.fillStyle = COL.ink;
+          g.fillText(tag, tx + 1, ty + 1);
+          g.fillStyle = COL.gold;
+          g.fillText(tag, tx, ty);
+        }
+        g.drawImage(sp, x, top);
       }
     }
     for (const p of S.parts) {
@@ -1229,6 +1550,14 @@
       g.font = '8px "Press Start 2P"';
       if (S.pause <= 0) {
         let ix = 4;
+        /* the gold meter: a key and a bar that fills with keys, then drains through the gold run */
+        const fill = S.gold > 0 ? S.gold / GOLD_TIME : S.meter / GOLD_KEYS;
+        g.drawImage(sprite('key'), ix, 5);
+        g.fillStyle = COL.barTrack;
+        g.fillRect(ix + 10, 5, 30, 3);
+        g.fillStyle = S.gold > 0 && Math.floor(S.t * 8) % 2 ? COL.pale : COL.gold;
+        g.fillRect(ix + 10, 5, Math.ceil(30 * fill), 3);
+        ix += 46;
         if (S.mult > 1) {
           g.fillStyle = COL.ink;
           g.fillText('x' + S.mult, ix + 1, 13);
@@ -1237,7 +1566,6 @@
           ix += 22;
         }
         [
-          ['key', S.gold, 5],
           ['tea', S.shield, 1],
           ['fizz', S.mag, 8],
           ['robe', S.slow, 5],
@@ -1246,11 +1574,10 @@
           const sp = sprite(n);
           g.drawImage(sp, ix, 4);
           if (n !== 'tea') {
-            const by = n === 'key' ? 9 : 15;
             g.fillStyle = COL.barTrack;
-            g.fillRect(ix, by, 10, 2);
+            g.fillRect(ix, 15, 10, 2);
             g.fillStyle = COL.gold;
-            g.fillRect(ix, by, Math.ceil((10 * v) / m), 2);
+            g.fillRect(ix, 15, Math.ceil((10 * v) / m), 2);
           }
           ix += Math.max(sp.width, 10) + 5;
         });
