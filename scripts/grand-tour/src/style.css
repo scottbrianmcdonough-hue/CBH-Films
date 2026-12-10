@@ -238,6 +238,12 @@ button:focus-visible,
 .big span.r {
   color: var(--pale); /* a tallied line: only its numbers in gold */
 }
+.big .hero {
+  font-size: 1.6em; /* the score, the number that counts */
+}
+.big .small {
+  font-size: 0.75em;
+}
 .pop,
 .big .n {
   display: inline-block;
