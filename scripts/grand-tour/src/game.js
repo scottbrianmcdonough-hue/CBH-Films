@@ -1663,14 +1663,17 @@
             const a = S.t * 3 + k * 2.1;
             g.fillRect(Math.round(bx + Math.cos(a) * (r + 3)), Math.round(by + Math.sin(a) * (r + 3)), 1, 1);
           }
-          const tag = POWER[it.t].tag,
-            tx = Math.round(bx - (tag.length * 8) / 2),
-            ty = by - r - 3;
-          g.font = '8px "Press Start 2P"';
-          g.fillStyle = COL.ink;
-          g.fillText(tag, tx + 1, ty + 1);
-          g.fillStyle = COL.gold;
-          g.fillText(tag, tx, ty);
+          /* the label, but not under the title, where it ran through the words */
+          if (mode !== 'title') {
+            const tag = POWER[it.t].tag,
+              tx = Math.round(bx - (tag.length * 8) / 2),
+              ty = by - r - 3;
+            g.font = '8px "Press Start 2P"';
+            g.fillStyle = COL.ink;
+            g.fillText(tag, tx + 1, ty + 1);
+            g.fillStyle = COL.gold;
+            g.fillText(tag, tx, ty);
+          }
         }
         g.drawImage(sp, x, top);
       }

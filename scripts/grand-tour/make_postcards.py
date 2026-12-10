@@ -17,13 +17,16 @@ OUT = os.path.join(HERE, 'src', 'images')
 # hotel: (photo or clip in public/, crop centre x and y as a share of the picture, crop width as a share of it,
 #         options). Each crop keeps the hotel in the middle band, clear of the postcard's top and bottom panels.
 # options: t = the clip's frame in seconds; colours (48 unless given); punch = the bright, green, 16 colour 8-bit
-# look for a photo that comes out muddy (Ilsington's spring aerial: olive trees, soft light)
+# look for a photo that comes out muddy (Ilsington's spring aerial: olive trees, soft light); crisp = (contrast,
+# saturation, brightness) for a hazy photo, sharpened, so it reads as flat blocks of colour
 CARDS = {
     'ilsington': ('campaigns/departures/hotels/ilsington-aerial.mp4', 0.66, 0.635, 0.66,
                   {'t': 1.0, 'colours': 16, 'punch': True}),
     'hatherley-manor': ('hotels/hatherley-manor/stills/exterior-lawn.jpg', 0.52, 0.4, 0.62, {}),
-    'low-wood-bay': ('itineraries/lake-district/low-wood-bay-aerial.jpg', 0.36, 0.64, 0.66, {}),
-    'atholl-palace': ('campaigns/journey-new/atholl-palace-mountains.webp', 0.36, 0.62, 0.85, {}),
+    'low-wood-bay': ('itineraries/lake-district/low-wood-bay-aerial.jpg', 0.36, 0.64, 0.66,
+                     {'colours': 20, 'crisp': (1.3, 1.15, 1.0)}),
+    'atholl-palace': ('campaigns/journey-new/atholl-palace-mountains.webp', 0.36, 0.62, 0.85,
+                      {'colours': 20, 'crisp': (1.2, 1.2, 1.08)}),
 }
 
 
@@ -52,6 +55,14 @@ def punch(card):
     return card.filter(ImageFilter.UnsharpMask(1, 60, 3))
 
 
+def crisp(card, contrast, saturation, brightness):
+    """More contrast and colour for a hazy photo, then sharpened."""
+    card = ImageEnhance.Contrast(card).enhance(contrast)
+    card = ImageEnhance.Color(card).enhance(saturation)
+    card = ImageEnhance.Brightness(card).enhance(brightness)
+    return card.filter(ImageFilter.UnsharpMask(1, 60, 3))
+
+
 for name, (path, cx, cy, cw, opt) in CARDS.items():
     im = load(os.path.join(PUBLIC, path), opt.get('t', 0))
     w, h = im.size
@@ -65,7 +76,9 @@ for name, (path, cx, cy, cw, opt) in CARDS.items():
     card = im.crop((round(x0), round(y0), round(x0 + cw_px), round(y0 + ch_px))).resize((160, 90), Image.LANCZOS)
     if opt.get('punch'):
         card = punch(card)
+    if opt.get('crisp'):
+        card = crisp(card, *opt['crisp'])
     card = card.quantize(colors=opt.get('colours', 48), method=Image.Quantize.MAXCOVERAGE,
-                         kmeans=4 if opt.get('punch') else 3, dither=Image.Dither.NONE)
+                         kmeans=4 if opt.get('punch') or opt.get('crisp') else 3, dither=Image.Dither.NONE)
     card.convert('RGB').save(os.path.join(OUT, 'postcard-' + name + '.png'), optimize=True)
     print('postcard-' + name + '.png')
