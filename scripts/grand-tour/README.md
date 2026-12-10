@@ -5,10 +5,16 @@ Steer a vintage car from Dartmoor to Pitlochry, collect gold keys, stop overnigh
 Low Wood Bay (lives restored), finish at Atholl Palace. Hotel names to check against classicbritishhotels.com.
 
 - `src/`: the tidy source, the one to edit: `index.html`, `style.css` (grouped under headings, colours named),
-  `game.js` (sections marked, colours in `COL`, sprites as pixel strings) `images/cb-monogram.svg` and the hotel postcards `images/postcard-*.png`.
-- `python3 make_postcards.py` makes the postcards (each hotel's own photo from `public/`, cropped, cut to 160 x 90,
-  48 colours; the game draws them at 2x, sharpening from big blocks). They show at each overnight stop (place,
-  name, treat, miles, hearts; a tap or Space moves on after a second) and behind the result at Atholl Palace.
+  `game.js` (sections marked, colours in `COL`, sprites as pixel strings), `images/cb-monogram.svg`, the hotels'
+  photos `images/photo-*.jpg` and the fonts `fonts/*.woff2` (Press Start 2P, Cormorant Garamond, OFL; carried so the
+  text never falls back to a serif when Google Fonts is blocked).
+- `python3 make_postcards.py` makes the hotel photos (each hotel's own photo from `public/`, cropped to 16:9, up to
+  1280 wide; `photo-*.jpg`) and the older pixel postcards (`postcard-*.png`, 160 x 90, no longer in the game). At each
+  overnight stop an HTML card (`#stop`) shows the real photo developing from blocks to sharp, then place, name,
+  treat, miles and hearts, and waits for its START LEVEL button (or Space; Bianca, 10 Dec). Atholl Palace's photo
+  sits behind the result at the end.
+- Tour mode: type CBH at any time; crashes cost nothing, N skips to the next stop, and its scores never count as a
+  best. `the-grand-tour-test.html` starts with it on.
 - `python3 build.py` builds from `src/`: `game.html` (the published Artifact page, and what mkrec.py copies),
   `out/grand-tour/the-grand-tour.html` (one standalone file to send round) and `out/grand-tour/site/` + its zip (the
   tidy folder for Lee to host). Never edit `game.html` by hand.

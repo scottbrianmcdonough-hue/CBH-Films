@@ -815,6 +815,8 @@
       stopAt = k < STOPS.length ? (k + 1) * STAGE_LEN - 1 : Infinity;
     if (S.pause > 0) {
       S.pause -= dt;
+      /* the card waits for the START LEVEL button (Bianca: the game drove on before she chose to) */
+      if (!S.go) S.pause = Math.max(S.pause, CARD.out + 0.001);
       target = LANES[1];
       /* hearts come back one at a time, once the postcard is up */
       const t = STOP_TIME - S.pause,
@@ -842,6 +844,7 @@
       if (S.x >= stopAt) {
         S.stop = k;
         S.pause = STOP_TIME;
+        S.go = false;
         S.restoreFrom = S.lives;
         S.inv = 0;
         S.score += 100;
@@ -1033,10 +1036,11 @@
     setTimeout(() => blip(P.f * 1.5, 0.12), 90);
   }
 
-  /* a tap or Space at a stop: lives to full and on with the drive */
+  /* the stop's START LEVEL button, or Space: lives to full and on with the drive */
   function skipStop() {
-    if (STOP_TIME - S.pause < CARD.skip || S.pause <= CARD.out) return;
-    S.pause = CARD.out;
+    if (mode !== 'play' || S.pause <= 0 || STOP_TIME - S.pause < CARD.skip || S.go) return;
+    S.go = true;
+    S.pause = Math.min(S.pause, CARD.out);
     S.lives = 3;
     blip(988, 0.06);
   }
@@ -1529,13 +1533,15 @@
       }
     }
   }
-  /* ---------- the postcards ---------- */
-  /* each hotel's photo, cut to 160 x 90 and drawn at twice that, so it reads as pixel art (make_postcards.py) */
+  /* ---------- the overnight stop ----------
+     An HTML card over the game (#stop), so the hotel's real photo shows sharp at any size (Bianca, 10 Dec: the pixel
+     postcards read as blurry): the photo develops from big blocks to sharp, then the place in gold caps, the hotel's
+     name, the treat, the miles and the hearts coming back, and a button for the next level. The game waits for it. */
   const CARDS = {
-    ilsington: 'images/postcard-ilsington.png',
-    hatherley: 'images/postcard-hatherley-manor.png',
-    lowWood: 'images/postcard-low-wood-bay.png',
-    atholl: 'images/postcard-atholl-palace.png',
+    ilsington: 'images/photo-ilsington.jpg',
+    hatherley: 'images/photo-hatherley-manor.jpg',
+    lowWood: 'images/photo-low-wood-bay.jpg',
+    atholl: 'images/photo-atholl-palace.jpg',
   };
   for (const k in CARDS) {
     const im = new Image();
@@ -1543,110 +1549,96 @@
     CARDS[k] = im;
   }
   const FINISH = { card: 'atholl' };
-  const BLOCKS = [16, 8, 4, 2, 1]; // the photo's pixels at each step of its reveal, chunky to sharp
-  const pcv = document.createElement('canvas'),
-    pg = pcv.getContext('2d');
-  let pcKey = '';
-  /* the photo, from big blocks to sharp over CARD.sharp seconds; centred, so a phone sees its middle */
-  function postcard(key, t, alpha) {
+  const COLS = [10, 20, 40, 80]; // the photo's columns of blocks at each step of its reveal, then sharp
+  const stopEl = $('stop'),
+    photoCv = $('sPhoto'),
+    ph = photoCv.getContext('2d'),
+    blk = document.createElement('canvas'),
+    bg = blk.getContext('2d');
+  let photoAt = '',
+    cardFor = -1,
+    heartsShown = -1;
+
+  /* the photo at step t of its reveal (0 = big blocks, CARD.sharp = sharp), cropped to fill the screen */
+  function photo(key, t) {
     const im = CARDS[key];
-    if (!im.complete || !im.naturalWidth) return false;
-    const b = BLOCKS[Math.max(0, Math.min(BLOCKS.length - 1, Math.floor((t / CARD.sharp) * BLOCKS.length)))],
-      w = 160 / b,
-      h = Math.ceil(90 / b);
-    if (pcKey !== key + b) {
-      pcKey = key + b;
-      pcv.width = w;
-      pcv.height = h;
-      pg.imageSmoothingQuality = 'high';
-      pg.drawImage(im, 0, 0, 160, 90, 0, 0, w, 90 / b);
+    if (!im.complete || !im.naturalWidth) return;
+    const r = Math.min(2, devicePixelRatio || 1),
+      w = Math.round(photoCv.clientWidth * r),
+      h = Math.round(photoCv.clientHeight * r),
+      step = Math.max(0, Math.min(COLS.length, Math.floor((t / CARD.sharp) * (COLS.length + 1)))),
+      at = key + step + 'x' + w;
+    if (!w || at === photoAt) return;
+    photoAt = at;
+    photoCv.width = w;
+    photoCv.height = h;
+    const k = Math.max(w / im.naturalWidth, h / im.naturalHeight),
+      sw = w / k,
+      sh = h / k,
+      sx = (im.naturalWidth - sw) / 2,
+      sy = (im.naturalHeight - sh) / 2;
+    if (step === COLS.length) {
+      ph.imageSmoothingEnabled = true;
+      ph.imageSmoothingQuality = 'high';
+      ph.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
+      return;
     }
-    const ox = Math.round((W - 320) / 2);
-    g.save();
-    g.globalAlpha = alpha;
-    g.imageSmoothingEnabled = false;
-    g.drawImage(pcv, 0, 0, w, h, ox, 0, w * b * 2, h * b * 2);
-    /* the gold frame */
-    g.fillStyle = COL.gold;
-    g.fillRect(3, 3, W - 6, 1);
-    g.fillRect(3, H - 4, W - 6, 1);
-    g.fillRect(3, 3, 1, H - 6);
-    g.fillRect(W - 4, 3, 1, H - 6);
-    g.restore();
-    return true;
+    const cols = COLS[step],
+      rows = Math.max(1, Math.round((cols * h) / w));
+    blk.width = cols;
+    blk.height = rows;
+    bg.imageSmoothingQuality = 'high';
+    bg.drawImage(im, sx, sy, sw, sh, 0, 0, cols, rows);
+    ph.imageSmoothingEnabled = false;
+    ph.drawImage(blk, 0, 0, cols, rows, 0, 0, w, h);
   }
-  /* words wrapped to the screen's width, in 8px characters, with the lines evened out (no word left on its own) */
-  function fill(t, max) {
-    return t.split(' ').reduce((a, w) => {
-      const l = a[a.length - 1];
-      if (l && (l + ' ' + w).length <= max) a[a.length - 1] = l + ' ' + w;
-      else a.push(w);
-      return a;
-    }, []);
+
+  /* the card's words, set once as the car pulls in */
+  function fillCard(k) {
+    const sp = STOPS[k];
+    $('sPlace').textContent = sp.place;
+    $('sName').textContent = sp.name;
+    $('sTreat').textContent = sp.treat;
+    $('sMiles').textContent = milesLeft(S.x) + ' MI TO PITLOCHRY';
+    $('sGo').textContent = 'START LEVEL ' + (k + 2);
+    $('sGo').setAttribute('aria-label', 'Start level ' + (k + 2) + ', ' + STAGES[k + 1].name.toLowerCase());
+    cardFor = k;
+    heartsShown = -1;
   }
-  function wrap(t) {
-    let max = Math.floor((W - 16) / 8);
-    const n = fill(t, max).length;
-    while (n > 1 && fill(t, max - 1).length === n) max--;
-    return fill(t, max);
-  }
-  /* a stop's postcard: the photo, the place in gold caps (no underline, as in Lee's style), the hotel's name, then the
-     treat, the miles to Pitlochry and the hearts coming back; it pixelates away as the car pulls off */
-  function stopCard(sp, t) {
-    const left = STOP_TIME - t,
-      fadeIn = Math.min(1, t / 0.25),
-      outT = left < CARD.out ? CARD.sharp * (left / CARD.out) : t;
-    if (!postcard(sp.card, outT, Math.min(fadeIn, left < CARD.out ? left / CARD.out + 0.2 : 1))) return;
-    if (t < CARD.sharp || left < CARD.out) return;
-    const c = s => Math.round((W - s.length * 8) / 2);
-    g.font = '8px "Press Start 2P"';
-    /* the top band: place and name */
-    const name = wrap(sp.name),
-      topH = 27 + name.length * 11;
-    g.fillStyle = COL.panel;
-    g.fillRect(4, 4, W - 8, topH - 4);
-    g.fillStyle = COL.gold;
-    g.fillText(sp.place, c(sp.place), 18);
-    if (t >= CARD.name) {
-      g.fillStyle = COL.pale;
-      name.forEach((l, i) => g.fillText(l, c(l), 31 + i * 11));
+
+  /* each frame: show the stop card, or the finish photo behind the results, or neither */
+  function stopCard() {
+    const atStop = mode === 'play' && S.pause > 0,
+      atEnd = mode === 'over' && S.won;
+    stopEl.hidden = !atStop && !atEnd;
+    stopEl.classList.toggle('bare', atEnd);
+    if (atEnd) {
+      stopEl.style.opacity = 1;
+      return photo(FINISH.card, S.overT);
     }
-    /* the bottom band: the treat, then the miles and the hearts */
-    const treat = wrap(sp.treat),
-      botH = 14 + treat.length * 11 + 11,
-      by = H - 4 - botH;
-    g.fillStyle = COL.panel;
-    g.fillRect(4, by, W - 8, botH);
-    let y = by + 14;
-    if (t >= CARD.treat) {
-      g.fillStyle = COL.panelDim;
-      for (const l of treat) {
-        g.fillText(l, c(l), y);
-        y += 11;
-      }
-    } else y += treat.length * 11;
-    if (t >= CARD.miles) {
-      const ml = milesLeft(S.x) + ' MI TO PITLOCHRY',
-        x0 = Math.round((W - ml.length * 8 - 8 - 34) / 2);
-      g.fillStyle = COL.gold;
-      g.fillText(ml, x0, y);
-      for (let k = 0; k < 3; k++) {
-        const hx = x0 + ml.length * 8 + 8 + k * 12;
-        if (k < S.lives) g.drawImage(sprite('heart'), hx, y - 7);
-        else {
-          g.fillStyle = COL.lifeLost;
-          g.fillRect(hx + 2, y - 5, 3, 2);
-        }
-      }
-    }
-    /* once it can be skipped: a small blinking arrow in the top band's corner */
-    if (t >= CARD.skip + 1 && Math.floor(t * 2.5) % 2) {
-      g.fillStyle = COL.gold;
-      for (let i = 0; i < 4; i++) g.fillRect(W - 14 + i, 9 + i, 1, 7 - i * 2);
+    if (!atStop) return (cardFor = -1);
+    if (cardFor !== S.stop) fillCard(S.stop);
+    const t = STOP_TIME - S.pause,
+      leaving = S.go ? S.pause / CARD.out : 1;
+    /* it fades in, and as the car pulls off it goes back to blocks and fades */
+    stopEl.style.opacity = Math.min(1, t / 0.25, leaving + 0.2);
+    photo(STOPS[S.stop].card, S.go ? CARD.sharp * leaving : t);
+    const on = (c, v) => stopEl.classList.toggle(c, v);
+    on('in', t >= CARD.sharp && !S.go);
+    on('in-name', t >= CARD.name);
+    on('in-treat', t >= CARD.treat);
+    on('in-miles', t >= CARD.miles);
+    on('in-go', t >= CARD.skip + 0.6);
+    if (heartsShown !== S.lives) {
+      heartsShown = S.lives;
+      $('sHearts').innerHTML = [0, 1, 2]
+        .map(i => HEART_SVG.replace('FILL', i < S.lives ? COL.red : COL.heartOff))
+        .join('');
     }
   }
 
   function draw() {
+    stopCard();
     const st = STAGES[S.stage],
       sh = S.shake > 0 ? Math.round((rnd() - 0.5) * 4) : 0;
     g.save();
@@ -1875,9 +1867,7 @@
       });
     }
     /* the overnight stop: the hotel's postcard */
-    if (S.pause > 0) stopCard(STOPS[S.stop], STOP_TIME - S.pause);
     /* the finish: Atholl Palace's postcard behind the result */
-    if (mode === 'over' && S.won) postcard(FINISH.card, S.overT, 1);
     /* stage banner */
     if (mode === 'play' && S.pause <= 0 && (S.warn > 0 || S.banner > 0 || S.tip > 0)) {
       const w = S.warn > 0,
@@ -1952,7 +1942,6 @@
       return;
     }
     if (mode === 'title') start();
-    else if (mode === 'play' && S.pause > 0) skipStop();
     aim(e);
   });
   addEventListener('keydown', e => {
@@ -1971,11 +1960,9 @@
       else if (tallying()) S.overT = S.R.at.end;
       else if (mode !== 'play') start();
     } else if (TEST.invincible && e.code === 'KeyN' && mode === 'play' && S.pause > 0) {
-      /* test copy: N moves on from a postcard at once */
-      if (S.pause > CARD.out) {
-        S.pause = CARD.out;
-        S.lives = 3;
-      }
+      /* tour mode: N moves on from a stop at once */
+      S.pause = Math.min(S.pause, STOP_TIME - CARD.skip);
+      skipStop();
     } else if (TEST.invincible && e.code === 'KeyN' && mode === 'play' && !S.done) {
       /* test copy: jump to just before the next hotel stop, or the end */
       const to = S.stopsDone < STOPS.length ? (S.stopsDone + 1) * STAGE_LEN : STAGE_LEN * STAGES.length;
@@ -2007,6 +1994,7 @@
     }
   }
   $('pause').addEventListener('click', togglePause);
+  $('sGo').addEventListener('click', skipStop);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && mode === 'play') togglePause();
   });

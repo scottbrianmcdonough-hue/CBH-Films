@@ -39,13 +39,14 @@ css_single = re.sub(r'url\((fonts/[a-z0-9-]+\.woff2)\)', inline_font, css)
 single = single.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css_single + '</style>')
 
 
-# the postcards' photos go in as data URIs for the same reason
-def inline_png(m):
+# the hotels' photos go in as data URIs for the same reason
+def inline_image(m):
+    kind = 'jpeg' if m.group(1).endswith('.jpg') else 'png'
     with open(os.path.join(SRC, m.group(1)), 'rb') as f:
-        return "'data:image/png;base64," + base64.b64encode(f.read()).decode() + "'"
+        return "'data:image/" + kind + ";base64," + base64.b64encode(f.read()).decode() + "'"
 
 
-js_single = re.sub(r"'(images/postcard-[a-z-]+\.png)'", inline_png, js)
+js_single = re.sub(r"'(images/(?:postcard|photo)-[a-z-]+\.(?:png|jpg))'", inline_image, js)
 single = single.replace('<script src="game.js"></script>', '<script>\n' + js_single + '</script>')
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'the-grand-tour.html'), 'w') as f:

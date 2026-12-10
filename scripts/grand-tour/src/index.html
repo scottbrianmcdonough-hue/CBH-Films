@@ -31,6 +31,23 @@
         <div class="best" id="tTour" hidden>TOUR MODE: <span>NO CRASHES</span><span class="keys">, N SKIPS AHEAD</span></div>
       </div>
 
+      <!-- The overnight stop: the hotel's own photo develops from blocks to sharp, then its name, the treat, the hearts
+           coming back and a button for the next level, which the game waits for (game.js, stopCard) -->
+      <div class="stop" id="stop" hidden>
+        <canvas class="photo" id="sPhoto" aria-hidden="true"></canvas>
+        <div class="band top">
+          <div class="place" id="sPlace"></div>
+          <div class="name" id="sName"></div>
+        </div>
+        <div class="band bottom">
+          <div class="info">
+            <div class="treat" id="sTreat"></div>
+            <div class="miles"><span id="sMiles"></span> <span class="hearts" id="sHearts"></span></div>
+          </div>
+          <button id="sGo" type="button">START LEVEL 2</button>
+        </div>
+      </div>
+
       <div class="ov" id="over" hidden>
         <div class="ttl" id="oTitle">GAME OVER</div>
         <div class="big" id="oText"></div>

@@ -42,6 +42,8 @@
   --cabinet-rim: #2a251c; /* the inner rim round the cabinet */
   --title-shadow: #3a2f1c; /* the drop shadow on the big titles */
   --veil: rgba(0, 0, 0, 0.55); /* behind the title and game over screens */
+  --band: rgba(0, 0, 0, 0.8); /* the stop card's bands over the photo */
+  --dim-pale: #a9a397; /* the treat on the stop card */
 }
 
 /* ========== Page ========== */
@@ -216,6 +218,93 @@ button:focus-visible,
 .cta:focus-visible {
   outline: 2px solid var(--pale);
   outline-offset: 2px;
+}
+
+/* ========== The overnight stop: the hotel's photo, its name and the next level ========== */
+.stop {
+  position: absolute;
+  inset: 0;
+  font-size: clamp(8px, 1.5vw, 14px);
+  line-height: 1.5;
+}
+.stop[hidden] {
+  display: none;
+}
+.stop .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* the gold frame round the card */
+.stop::after {
+  content: '';
+  position: absolute;
+  inset: clamp(3px, 0.9%, 8px);
+  border: 1px solid var(--gold);
+  pointer-events: none;
+}
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--band);
+  padding: clamp(6px, 1.6vw, 16px) clamp(10px, 3vw, 28px);
+  visibility: hidden;
+}
+.band.top {
+  top: 0;
+  text-align: center;
+}
+.band div {
+  text-wrap: balance; /* no word left on a line of its own */
+}
+.band.bottom {
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.stop .place {
+  color: var(--gold);
+}
+.stop .name {
+  color: var(--pale);
+}
+.stop .treat {
+  color: var(--dim-pale);
+}
+.stop .miles {
+  color: var(--gold);
+}
+.stop .hearts svg {
+  width: 1.1em;
+  height: auto;
+  margin-left: 0.2em;
+  vertical-align: -0.1em;
+}
+.stop #sGo {
+  flex: none;
+}
+/* each part shows in its turn (classes set by game.js); the finish shows the photo alone */
+.stop.in .band {
+  visibility: visible;
+}
+.stop .name,
+.stop .treat,
+.stop .miles,
+.stop #sGo {
+  visibility: hidden;
+}
+.stop.in.in-name .name,
+.stop.in.in-treat .treat,
+.stop.in.in-miles .miles,
+.stop.in.in-go #sGo {
+  visibility: visible;
+}
+.stop.bare .band {
+  display: none;
 }
 
 /* ========== Controls: the steering hint, pause and sound ========== */

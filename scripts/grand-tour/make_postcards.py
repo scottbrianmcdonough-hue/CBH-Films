@@ -1,7 +1,9 @@
 """Make the hotel postcards for The Grand Tour: each hotel's own photo (or a frame of its own footage), cropped to
-16:9, cut to 160 x 90 and reduced to a few colours, so the game can draw it at twice the size as pixel art.
+16:9. The game shows the real photo at each stop (Bianca, 10 Dec: the pixel ones read as blurry), developing from
+big blocks to sharp; the 160 x 90 pixel versions are kept for the trailer and the title.
 
-Writes src/images/postcard-<hotel>.png. Run from anywhere: python3 scripts/grand-tour/make_postcards.py
+Writes src/images/photo-<hotel>.jpg (up to 1280 x 720) and src/images/postcard-<hotel>.png.
+Run from anywhere: python3 scripts/grand-tour/make_postcards.py
 """
 import os
 import subprocess
@@ -16,17 +18,18 @@ OUT = os.path.join(HERE, 'src', 'images')
 
 # hotel: (photo or clip in public/, crop centre x and y as a share of the picture, crop width as a share of it,
 #         options). Each crop keeps the hotel in the middle band, clear of the postcard's top and bottom panels.
-# options: t = the clip's frame in seconds; colours (48 unless given); punch = the bright, green, 16 colour 8-bit
+# options: t = the clip's frame in seconds; photo = (contrast, saturation, brightness) for the real photo;
+# frame = (centre x, centre y, width) for the real photo where it needs its own crop (the hotel clear of the bands); colours (48 unless given); punch = the bright, green, 16 colour 8-bit
 # look for a photo that comes out muddy (Ilsington's spring aerial: olive trees, soft light); crisp = (contrast,
 # saturation, brightness) for a hazy photo, sharpened, so it reads as flat blocks of colour
 CARDS = {
     'ilsington': ('campaigns/departures/hotels/ilsington-aerial.mp4', 0.66, 0.635, 0.66,
-                  {'t': 1.0, 'colours': 16, 'punch': True}),
+                  {'t': 1.0, 'colours': 16, 'punch': True, 'photo': (1.1, 1.15, 1.04)}),
     'hatherley-manor': ('hotels/hatherley-manor/stills/exterior-lawn.jpg', 0.52, 0.4, 0.62, {}),
     'low-wood-bay': ('itineraries/lake-district/low-wood-bay-aerial.jpg', 0.36, 0.64, 0.66,
                      {'colours': 20, 'crisp': (1.3, 1.15, 1.0)}),
     'atholl-palace': ('campaigns/journey-new/atholl-palace-mountains.webp', 0.36, 0.62, 0.85,
-                      {'colours': 20, 'crisp': (1.2, 1.2, 1.08)}),
+                      {'colours': 20, 'crisp': (1.2, 1.2, 1.08), 'frame': (0.36, 0.8, 0.6)}),
 }
 
 
@@ -63,8 +66,8 @@ def crisp(card, contrast, saturation, brightness):
     return card.filter(ImageFilter.UnsharpMask(1, 60, 3))
 
 
-for name, (path, cx, cy, cw, opt) in CARDS.items():
-    im = load(os.path.join(PUBLIC, path), opt.get('t', 0))
+def cut(im, cx, cy, cw):
+    """A 16:9 crop centred on (cx, cy), cw of the picture wide, kept inside the picture."""
     w, h = im.size
     cw_px = w * cw
     ch_px = cw_px * 9 / 16
@@ -73,7 +76,20 @@ for name, (path, cx, cy, cw, opt) in CARDS.items():
         cw_px = ch_px * 16 / 9
     x0 = min(max(0, cx * w - cw_px / 2), w - cw_px)
     y0 = min(max(0, cy * h - ch_px / 2), h - ch_px)
-    card = im.crop((round(x0), round(y0), round(x0 + cw_px), round(y0 + ch_px))).resize((160, 90), Image.LANCZOS)
+    return im.crop((round(x0), round(y0), round(x0 + cw_px), round(y0 + ch_px)))
+
+
+for name, (path, cx, cy, cw, opt) in CARDS.items():
+    im = load(os.path.join(PUBLIC, path), opt.get('t', 0))
+    crop = cut(im, cx, cy, cw)
+    shot = cut(im, *opt['frame']) if 'frame' in opt else crop
+    # the real photo, as the game shows it at the stop
+    photo = shot.resize((min(1280, shot.width), round(min(1280, shot.width) * 9 / 16)), Image.LANCZOS)
+    if opt.get('photo'):
+        photo = crisp(photo, *opt['photo'])
+    photo.save(os.path.join(OUT, 'photo-' + name + '.jpg'), quality=80, optimize=True, progressive=True)
+    print('photo-' + name + '.jpg', photo.size)
+    card = crop.resize((160, 90), Image.LANCZOS)
     if opt.get('punch'):
         card = punch(card)
     if opt.get('crisp'):
