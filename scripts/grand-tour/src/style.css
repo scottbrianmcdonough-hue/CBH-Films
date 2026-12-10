@@ -231,13 +231,36 @@ button:focus-visible,
 }
 
 /* ========== Motion ========== */
+/* the result's lines wait their turn in the tally, then pop in */
+.later {
+  visibility: hidden;
+}
+.big span.r {
+  color: var(--pale); /* a tallied line: only its numbers in gold */
+}
+.pop,
+.big .n {
+  display: inline-block;
+}
+.pop {
+  animation: pop 0.3s steps(3);
+}
+@keyframes pop {
+  0% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 @keyframes blink {
   50% {
     opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .blink {
+  .blink,
+  .pop {
     animation: none;
   }
 }

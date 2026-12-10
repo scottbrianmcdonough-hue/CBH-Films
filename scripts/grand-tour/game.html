@@ -238,13 +238,36 @@ button:focus-visible,
 }
 
 /* ========== Motion ========== */
+/* the result's lines wait their turn in the tally, then pop in */
+.later {
+  visibility: hidden;
+}
+.big span.r {
+  color: var(--pale); /* a tallied line: only its numbers in gold */
+}
+.pop,
+.big .n {
+  display: inline-block;
+}
+.pop {
+  animation: pop 0.3s steps(3);
+}
+@keyframes pop {
+  0% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 @keyframes blink {
   50% {
     opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .blink {
+  .blink,
+  .pop {
     animation: none;
   }
 }
@@ -1076,7 +1099,8 @@ button:focus-visible,
       return;
     }
     if (mode === 'over') {
-      S.overT += dt; // the finish postcard sharpens behind the result
+      S.overT += dt; // the finish postcard sharpens behind the result, and the result tallies up
+      tally();
       return;
     }
     if (mode !== 'play') return;
@@ -1339,28 +1363,89 @@ button:focus-visible,
       } catch (e) {}
     }
     showBest();
-    const bestNote = isBest ? '<span>NEW BEST!</span>' : 'BEST <span>' + best + '</span>';
     $('oTitle').textContent = win ? "YOU'VE ARRIVED" : 'GAME OVER';
-    /* the result in three short lines: keys and combo, the hearts cashed in (or how far you got), then the score
-       (hearts included, as in the HUD) beside the best */
-    const hearts = [0, 1, 2].map(k => HEART_SVG.replace('FILL', k < S.paid ? COL.red : COL.heartOff)).join('');
+    /* the result, tallied up line by line (see tally): keys and combo, the hearts cashed in (or how far you got),
+       then the score (hearts included, as in the HUD) beside the best */
+    const hidden = (id, html) => '<span class="r later" id="' + id + '">' + html + '</span>';
     $('oText').innerHTML =
       (win ? '<span>ATHOLL PALACE HOTEL</span><br>PITLOCHRY<br>' : '') +
-      'KEYS <span>' +
-      S.keys +
-      '</span>' +
-      (S.top > 1 ? ' · COMBO <span>x' + S.top + '</span>' : '') +
+      'KEYS <span class="n" id="rKeys">0</span>' +
+      (S.top > 1 ? hidden('rCombo', '&nbsp;· COMBO <span>x' + S.top + '</span>') : '') +
+      '<br>' +
       (win
-        ? '<br>HEARTS LEFT ' + hearts + ' <span>+' + bonus + '</span>'
-        : '<br>REACHED <span>' + STAGES[S.stage].name + '</span>') +
-      '<br>SCORE <span>' +
-      score +
-      '</span> · ' +
-      bestNote;
+        ? hidden('rHeartRow', 'HEARTS LEFT <i id="rHearts"></i> <span class="n" id="rBonus">+0</span>')
+        : hidden('rReached', 'REACHED <span>' + STAGES[S.stage].name + '</span>')) +
+      '<br>' +
+      hidden('rScoreRow', 'SCORE <span class="n" id="rScore">0</span>&nbsp;·&nbsp;') +
+      hidden('rBest', isBest ? '<span>NEW BEST!</span>' : 'BEST <span>' + best + '</span>');
+    S.R = { win, keys: S.keys, top: S.top, paid: win ? S.paid : 0, score, isBest, done: {}, tick: 0, lit: -1 };
+    if (win) heartsLit(-1);
     $('over').hidden = false;
+    /* anyone who has asked their device for less motion gets the result at once */
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) S.overT = TALLY.end;
     win
       ? [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, 0.16), i * 120))
       : blip(196, 0.5, 'square', 0.5);
+  }
+
+  /* ---------- the tally: the result counts up, a line at a time, with a tick for each step ---------- */
+  /* seconds after the run ends: keys count up, the combo, each heart, the score counts up, then the best */
+  const TALLY = { keys: [0.5, 1.6], combo: 1.75, hearts: 2.1, heartEvery: 0.4, score: [3.4, 4.6], best: 4.8, end: 5 };
+  function heartsLit(k) {
+    $('rHearts').innerHTML = [0, 1, 2].map(i => HEART_SVG.replace('FILL', i <= k ? COL.red : COL.heartOff)).join('');
+  }
+  function reveal(id, sound) {
+    const R = S.R;
+    if (R.done[id] || !$(id)) return;
+    R.done[id] = true;
+    $(id).classList.remove('later');
+    $(id).classList.add('pop');
+    if (sound) sound();
+  }
+  /* a count from 0 to n between two times, quick then easing, ticking as it goes */
+  function count(id, n, [a, b], f) {
+    const T = S.overT,
+      p = Math.max(0, Math.min(1, (T - a) / (b - a))),
+      v = Math.round(n * (1 - Math.pow(1 - p, 3)));
+    if ($(id).textContent !== String(v)) {
+      $(id).textContent = v;
+      if (p < 1 && T - S.R.tick > 0.05) {
+        S.R.tick = T;
+        blip(f + p * 500, 0.03, 'square', 0.6);
+      }
+    }
+  }
+  function tally() {
+    const R = S.R,
+      T = S.overT;
+    if (!R) return;
+    count('rKeys', R.keys, TALLY.keys, 660);
+    if (T >= TALLY.combo) reveal('rCombo', () => blip(988, 0.1));
+    if (R.win) {
+      if (T >= TALLY.hearts) reveal('rHeartRow');
+      const k = Math.min(R.paid, Math.floor((T - TALLY.hearts) / TALLY.heartEvery + 1)) - 1;
+      if (T >= TALLY.hearts && k > R.lit) {
+        R.lit = k;
+        heartsLit(k);
+        $('rBonus').textContent = '+' + (k + 1) * HEART_BONUS;
+        $('rBonus').classList.remove('pop');
+        void $('rBonus').offsetWidth; // restart the pop
+        $('rBonus').classList.add('pop');
+        blip(784 + k * 120, 0.12);
+      }
+    } else if (T >= TALLY.hearts) reveal('rReached', () => blip(330, 0.1));
+    if (T >= TALLY.score[0]) {
+      reveal('rScoreRow');
+      count('rScore', R.score, TALLY.score, 523);
+    }
+    if (T >= TALLY.best)
+      reveal('rBest', () =>
+        R.isBest ? [784, 988, 1175, 1568].forEach((f, i) => setTimeout(() => blip(f, 0.14), i * 90)) : blip(659, 0.1),
+      );
+  }
+  /* a tap, a click or Space during the tally jumps to its end */
+  function tallying() {
+    return mode === 'over' && S.R && S.overT < TALLY.end;
   }
 
   /* ========== The HUD above the screen ========== */
@@ -2138,6 +2223,7 @@ button:focus-visible,
     if (mode === 'play') aim(e);
   });
   $('screen').addEventListener('pointerdown', e => {
+    if (tallying()) S.overT = TALLY.end;
     if (mode === 'over') return;
     if (mode === 'paused') {
       togglePause();
@@ -2159,6 +2245,7 @@ button:focus-visible,
       e.preventDefault();
       if (mode === 'paused') togglePause();
       else if (mode === 'play' && S.pause > 0) skipStop();
+      else if (tallying()) S.overT = TALLY.end;
       else if (mode !== 'play') start();
     } else if (TEST.invincible && e.code === 'KeyN' && mode === 'play' && S.pause > 0) {
       /* test copy: N moves on from a postcard at once */
