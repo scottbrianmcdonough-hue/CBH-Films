@@ -849,6 +849,10 @@ button:focus-visible,
     }
   }
 
+  /* ========== Test copy: build.py's the-grand-tour-test.html sets this; the real game leaves it empty ========== */
+  /* invincible: crashes bump you but cost nothing (so a run reaches Pitlochry); N skips to the next stop or the end */
+  const TEST = window.GRAND_TOUR_TEST || {};
+
   /* ========== Best score, kept in this browser ========== */
   let best = 0;
   try {
@@ -1242,12 +1246,12 @@ button:focus-visible,
       } else if (S.inv <= 0) {
         it.hit = true;
         it.gone = !it.w;
-        if (S.shield) {
-          S.shield = 0;
+        if (S.shield || TEST.invincible) {
+          if (!TEST.invincible) S.shield = 0;
           S.inv = 1;
           S.shake = 0.15;
           blip(330, 0.15, 'square', 0.5);
-          pop('SHIELD SAVED YOU', COL.pale);
+          pop(TEST.invincible ? 'TEST: NO CRASH' : 'SHIELD SAVED YOU', COL.pale);
           continue;
         }
         S.lives--;
@@ -2152,6 +2156,14 @@ button:focus-visible,
       if (mode === 'paused') togglePause();
       else if (mode === 'play' && S.pause > 0) skipStop();
       else if (mode !== 'play') start();
+    } else if (TEST.invincible && e.code === 'KeyN' && mode === 'play' && S.pause > 0) {
+      skipStop(); // test copy: N moves on from a postcard too
+    } else if (TEST.invincible && e.code === 'KeyN' && mode === 'play' && !S.done) {
+      /* test copy: jump to just before the next hotel stop, or the end */
+      const to = S.stopsDone < STOPS.length ? (S.stopsDone + 1) * STAGE_LEN : STAGE_LEN * STAGES.length;
+      S.x = Math.max(S.x, to - 300);
+      S.next = S.x + 40;
+      S.items = [];
     } else if (e.code === 'KeyP' || e.code === 'Escape') {
       e.preventDefault();
       togglePause();

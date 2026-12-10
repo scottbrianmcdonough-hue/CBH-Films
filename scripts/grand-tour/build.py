@@ -44,6 +44,12 @@ os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'the-grand-tour.html'), 'w') as f:
     f.write(single)
 
+# a test copy for seeing the whole tour: no crashes count, N skips to the next stop (see TEST in game.js)
+test = single.replace('<script>\n', '<script>\nwindow.GRAND_TOUR_TEST = { invincible: true };\n</script>\n<script>\n', 1)
+test = test.replace('<div class="foot">', '<div class="foot">TEST COPY: crashes cost nothing, N skips ahead. ', 1)
+with open(os.path.join(OUT, 'the-grand-tour-test.html'), 'w') as f:
+    f.write(test)
+
 # the Artifact page: its head and body without the document skeleton, which the host adds
 desc = re.search(r'<meta name="description" content="([^"]*)">', single).group(1)
 head = re.search(r'<head>(.*?)</head>', single, re.S).group(1)
