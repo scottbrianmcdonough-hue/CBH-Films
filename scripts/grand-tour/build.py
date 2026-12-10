@@ -29,7 +29,14 @@ svg = read('images', 'cb-monogram.svg')
 paths = ''.join(re.findall(r'<path[^>]*/>', svg))
 mark = '<svg class="mark" viewBox="0 0 534.25 470" aria-hidden="true">' + paths + '</svg>'
 single = re.sub(r'<img class="mark"[^>]*>', mark, html)
-single = single.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css + '</style>')
+# the fonts go in as data URIs too
+def inline_font(m):
+    with open(os.path.join(SRC, m.group(1)), 'rb') as f:
+        return 'url(data:font/woff2;base64,' + base64.b64encode(f.read()).decode() + ')'
+
+
+css_single = re.sub(r'url\((fonts/[a-z0-9-]+\.woff2)\)', inline_font, css)
+single = single.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css_single + '</style>')
 
 
 # the postcards' photos go in as data URIs for the same reason

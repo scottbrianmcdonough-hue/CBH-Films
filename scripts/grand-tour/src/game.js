@@ -94,6 +94,7 @@
   /* Sprites: one character a pixel, colour by key */
   const PAL = {
     g: '#c7ab77', // gold
+    h: '#f3dc9f', // bright gold: the shine on the keys
     k: '#111', // outline black
     w: '#f2f0f0', // pale
     W: '#c9c4bd', // pale in shadow
@@ -138,7 +139,8 @@
       '..k.k..k.k..',
     ],
     cone: ['..oo..', '..ww..', '.oooo.', '.wwww.', 'oooooo', 'ssssss'],
-    key: ['gg.....', 'g.ggggg', 'gg..g.g'],
+    /* a key with a round bow, lit along the top so it shines against the road */
+    key: ['.hh......', 'h..h.....', 'h..hhhhhh', 'g..g..g.g', '.gg...g..'],
     tea: ['.wwwww..', 'wwrwwww.w', 'wwwwwwww', 'wwwwwww.', '.wwwww..', 'WWWWWWW.'],
     heart: ['.rr.rr.', 'rrrrrrr', 'rrrrrrr', '.rrrrr.', '..rrr..', '...r...'],
     /* each region's own hazards */
@@ -154,16 +156,16 @@
       '..k.k....k.k..',
     ],
     boulder: ['...SSSS.....', '..SSSSSSS...', '.SSssSSSSS..', 'SSssssSSsSS.', 'ssssssssssss', 'dddddddddddd'],
-    /* a square hay bale tied with twine (round ones looked like gold coins) */
+    /* a square bale wrapped in sage (straw ones were the keys' gold, and round ones looked like gold coins) */
     bale: [
-      'yyyynyyyynyyyy',
-      'yGyynyGyynyGyy',
-      'yyyGnyyyGnyyyy',
-      'yyyynyyyynyGyy',
-      'yGyynyyGynyyyy',
-      'yyyynGyyynyyGy',
-      'GGGGnGGGGnGGGG',
-      'NNNNNNNNNNNNNN',
+      'vvvvVvvvvVvvvv',
+      'vwvvVvvvvVvvvv',
+      'vvvvVvvvvVvvvv',
+      'vvvvVvvvvVvvvv',
+      'vvvvVvvvvVvvvv',
+      'vvvvVvvvvVvvvv',
+      'VVVVVVVVVVVVVV',
+      'dddddddddddddd',
     ],
     tractor: [
       '......kkkk..........',
@@ -549,9 +551,23 @@
     }
   }
 
-  /* ========== Test copy: build.py's the-grand-tour-test.html sets this; the real game leaves it empty ========== */
-  /* invincible: crashes bump you but cost nothing (so a run reaches Pitlochry); N skips to the next stop or the end */
-  const TEST = window.GRAND_TOUR_TEST || {};
+  /* ========== Tour mode: see the whole tour ==========
+     Typing C B H on the title screen turns it on (build.py's the-grand-tour-test.html starts with it on).
+     invincible: crashes bump you but cost nothing, so a run reaches Pitlochry; N skips to the next stop or the end.
+     Scores in tour mode never count as a best. */
+  const TEST = Object.assign({}, window.GRAND_TOUR_TEST),
+    CODE = 'CBH';
+  let typed = '';
+  function showTour() {
+    $('tTour').hidden = !TEST.invincible;
+  }
+  function tourCode(ch) {
+    typed = (typed + ch).slice(-CODE.length);
+    if (typed !== CODE || TEST.invincible) return;
+    TEST.invincible = true;
+    showTour();
+    [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, 0.12), i * 80));
+  }
 
   /* ========== Best score, kept in this browser ========== */
   let best = 0;
@@ -565,6 +581,7 @@
     $('tBest').hidden = !best;
   }
   showBest();
+  showTour();
 
   /* ========== Game state ========== */
   let S,
@@ -1032,7 +1049,7 @@
     $('pause').textContent = 'PAUSE';
     const bonus = win ? S.paid * HEART_BONUS : 0, // already in the score, cashed in at the finish
       score = Math.floor(S.score),
-      isBest = score > best;
+      isBest = !TEST.invincible && score > best;
     if (isBest) {
       best = score;
       try {
@@ -1052,7 +1069,11 @@
       '<br>' +
       later('rScoreRow', 'SCORE <span class="n" id="rScore">0</span>', 'hero') +
       '<br>' +
-      later('rBest', isBest ? '<span>NEW BEST!</span>' : 'BEST <span>' + best + '</span>', 'small');
+      later(
+        'rBest',
+        TEST.invincible ? 'TOUR MODE' : isBest ? '<span>NEW BEST!</span>' : 'BEST <span>' + best + '</span>',
+        'small',
+      );
     S.R = { win, keys: S.keys, paid: win ? S.paid : 0, score, isBest, done: {}, tick: 0, lit: -1 };
     S.R.at = win ? TALLY.win : TALLY.lose;
     if (win) heartsLit(-1);
@@ -1760,7 +1781,18 @@
             g.fillText(tag, tx, ty);
           }
         }
+        /* keys glow and twinkle, so they never read as part of the road or the hazards */
+        if (it.t === 'key') {
+          g.globalAlpha = 0.18;
+          disc(x + 4, top + 2, 6, COL.gold);
+          g.globalAlpha = 1;
+        }
         g.drawImage(sp, x, top);
+        if (it.t === 'key' && (Math.floor(S.t * 6) + Math.floor(it.x / 7)) % 9 === 0) {
+          g.fillStyle = COL.pale;
+          g.fillRect(x + 1, top - 2, 1, 3);
+          g.fillRect(x, top - 1, 3, 1);
+        }
       }
     }
     for (const p of S.parts) {
@@ -1870,13 +1902,22 @@
     if (mode === 'paused') {
       g.fillStyle = COL.shade;
       g.fillRect(0, 0, W, H);
-      g.font = '8px "Press Start 2P"';
       const a = 'PAUSED',
         b = (matchMedia('(pointer:coarse)').matches ? 'TAP' : 'P OR CLICK') + ' TO RESUME';
+      /* a black panel with a gold frame, the title at double size over the line */
+      const bw = Math.max(a.length * 16, b.length * 8) + 32,
+        bx = Math.round((W - bw) / 2);
+      g.fillStyle = COL.panel;
+      g.fillRect(bx, 66, bw, 52);
+      g.strokeStyle = COL.gold;
+      g.lineWidth = 1;
+      g.strokeRect(bx + 2.5, 68.5, bw - 5, 47);
       g.fillStyle = COL.gold;
-      g.fillText(a, Math.round((W - a.length * 8) / 2), 84);
+      g.font = '16px "Press Start 2P"';
+      g.fillText(a, Math.round((W - a.length * 16) / 2), 94);
       g.fillStyle = COL.pale;
-      g.fillText(b, Math.round((W - b.length * 8) / 2), 100);
+      g.font = '8px "Press Start 2P"';
+      g.fillText(b, Math.round((W - b.length * 8) / 2), 108);
     }
     g.restore();
   }
@@ -1942,6 +1983,8 @@
     } else if (e.code === 'KeyP' || e.code === 'Escape') {
       e.preventDefault();
       togglePause();
+    } else if (mode === 'title' && /^Key[A-Z]$/.test(e.code)) {
+      tourCode(e.code[3]);
     }
   });
   addEventListener('keyup', e => {
