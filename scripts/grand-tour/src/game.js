@@ -31,7 +31,7 @@
     panel: 'rgba(0,0,0,.8)', // the overnight stop panel
     panelDim: '#a9a397', // the treat line on the panel
     lifeLost: '#444', // a lost life on the panel
-    shade: 'rgba(0,0,0,.6)', // the region banner, the pause screen
+    shade: 'rgba(0,0,0,.6)', // behind the region banner
     warn: 'rgba(160,82,114,.85)', // the set piece warning banner
     barTrack: '#333', // behind a power up's time bar
     // the road
@@ -563,7 +563,8 @@
   }
 
   /* ========== Tour mode: see the whole tour ==========
-     Typing C B H at any time turns it on, mid run included, or on a phone five quick taps on the title's CB
+     Typing C B H at any time turns it on, mid run included, or on a phone holding the CB on the title or pause screen
+     (or five quick taps on it)
      (build.py's the-grand-tour-test.html starts with it on).
      invincible: crashes bump you but cost nothing, so a run reaches Pitlochry; N (or SKIP) skips to the next stop or the end.
      Scores in tour mode never count as a best. */
@@ -571,7 +572,7 @@
     CODE = 'CBH';
   let typed = '';
   function showTour() {
-    $('tTour').hidden = !TEST.invincible;
+    document.querySelectorAll('.tour-line').forEach(l => (l.hidden = !TEST.invincible));
     $('skip').hidden = !TEST.invincible; // the SKIP button does N's job on a phone
   }
   function tourCode(ch) {
@@ -579,18 +580,26 @@
     if (typed !== CODE) return;
     tourOn();
   }
-  /* on a phone: five quick taps on the CB on the title screen (its tap zone reaches round the letters) */
-  let taps = [];
-  $('tourTap').addEventListener('pointerdown', e => {
-    e.stopPropagation(); // a tap on the CB doesn't start the game
-    taps = [...taps, performance.now()].filter(t => performance.now() - t < 2000);
-    if (taps.length >= 5) tourOn();
+  /* on a phone: hold the CB on the title or pause screen for two seconds, or tap it five times quickly
+     (its tap zone reaches round the letters); a touch on it never starts or resumes the game */
+  let taps = [],
+    hold = 0;
+  document.querySelectorAll('.tour-tap').forEach(z => {
+    z.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      taps = [...taps, performance.now()].filter(t => performance.now() - t < 2000);
+      if (taps.length >= 5) tourOn();
+      clearTimeout(hold);
+      hold = setTimeout(tourOn, 2000);
+    });
+    for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) z.addEventListener(ev, () => clearTimeout(hold));
+    z.addEventListener('contextmenu', e => e.preventDefault());
   });
   function tourOn() {
     if (TEST.invincible) return;
     TEST.invincible = true;
     showTour();
-    if (mode === 'play' || mode === 'paused') pop('TOUR MODE ON', COL.gold);
+    if (mode === 'play') pop('TOUR MODE ON', COL.gold); // the pause screen says so itself
     [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, 0.12), i * 80));
   }
 
@@ -1699,6 +1708,7 @@
 
   function draw() {
     stopCard();
+    $('paused').hidden = mode !== 'paused'; // the pause screen (index.html)
     const st = STAGES[S.stage],
       sh = S.shake > 0 ? Math.round((rnd() - 0.5) * 4) : 0;
     g.save();
@@ -1948,27 +1958,6 @@
       g.fillStyle = w && Math.floor(S.warn * 5) % 2 ? COL.gold : w ? COL.pale : COL.gold;
       g.font = '8px "Press Start 2P"';
       g.fillText(t, Math.round((W - t.length * 8) / 2), 51);
-    }
-    /* paused */
-    if (mode === 'paused') {
-      g.fillStyle = COL.shade;
-      g.fillRect(0, 0, W, H);
-      const a = 'PAUSED',
-        b = (matchMedia('(pointer:coarse)').matches ? 'TAP' : 'P OR CLICK') + ' TO RESUME';
-      /* a black panel with a gold frame, the title at double size over the line */
-      const bw = Math.max(a.length * 16, b.length * 8) + 32,
-        bx = Math.round((W - bw) / 2);
-      g.fillStyle = COL.panel;
-      g.fillRect(bx, 66, bw, 52);
-      g.strokeStyle = COL.gold;
-      g.lineWidth = 1;
-      g.strokeRect(bx + 2.5, 68.5, bw - 5, 47);
-      g.fillStyle = COL.gold;
-      g.font = '16px "Press Start 2P"';
-      g.fillText(a, Math.round((W - a.length * 16) / 2), 94);
-      g.fillStyle = COL.pale;
-      g.font = '8px "Press Start 2P"';
-      g.fillText(b, Math.round((W - b.length * 8) / 2), 108);
     }
     g.restore();
   }
