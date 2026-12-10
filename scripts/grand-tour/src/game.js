@@ -554,7 +554,13 @@
   try {
     best = +localStorage.getItem('grandTourBest') || 0;
   } catch (e) {}
-  $('best').textContent = best;
+  /* shown under the game, on the title screen once there is one, and on the result */
+  function showBest() {
+    $('best').textContent = best;
+    $('tBestN').textContent = best;
+    $('tBest').hidden = !best;
+  }
+  showBest();
 
   /* ========== Game state ========== */
   let S,
@@ -1009,33 +1015,39 @@
 
   /* ========== The end of a run ========== */
   function finish(win) {
+    hud(); // the top bar shows the final score, not the frame before
     mode = 'over';
     S.won = win;
     S.overT = 0;
     $('pause').textContent = 'PAUSE';
     const bonus = win ? S.paid * HEART_BONUS : 0, // already in the score, cashed in at the finish
-      score = Math.floor(S.score);
-    if (score > best) {
+      score = Math.floor(S.score),
+      isBest = score > best;
+    if (isBest) {
       best = score;
       try {
         localStorage.setItem('grandTourBest', best);
       } catch (e) {}
     }
-    $('best').textContent = best;
+    showBest();
+    const bestNote = isBest ? '<span>NEW BEST!</span>' : 'BEST <span>' + best + '</span>';
     $('oTitle').textContent = win ? "YOU'VE ARRIVED" : 'GAME OVER';
-    /* the result: the drive's score, then on a win the hearts left (250 each, HEART_BONUS) and the total */
+    /* the result in three short lines: keys and combo, the hearts cashed in (or how far you got), then the score
+       (hearts included, as in the HUD) beside the best */
     const hearts = [0, 1, 2].map(k => HEART_SVG.replace('FILL', k < S.paid ? COL.red : COL.heartOff)).join('');
     $('oText').innerHTML =
       (win ? '<span>ATHOLL PALACE HOTEL</span><br>PITLOCHRY<br>' : '') +
-      'SCORE <span>' +
-      (score - bonus) +
-      '</span> · KEYS <span>' +
+      'KEYS <span>' +
       S.keys +
       '</span>' +
       (S.top > 1 ? ' · COMBO <span>x' + S.top + '</span>' : '') +
       (win
-        ? '<br>HEARTS LEFT ' + hearts + ' <span>+' + bonus + '</span><br>TOTAL <span>' + score + '</span>'
-        : '<br>REACHED <span>' + STAGES[S.stage].name + '</span>');
+        ? '<br>HEARTS LEFT ' + hearts + ' <span>+' + bonus + '</span>'
+        : '<br>REACHED <span>' + STAGES[S.stage].name + '</span>') +
+      '<br>SCORE <span>' +
+      score +
+      '</span> · ' +
+      bestNote;
     $('over').hidden = false;
     win
       ? [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, 0.16), i * 120))
