@@ -1798,7 +1798,7 @@ button:focus-visible,
     while (n > 1 && fill(t, max - 1).length === n) max--;
     return fill(t, max);
   }
-  /* a stop's postcard: the photo, the place in gold caps over its underline, the hotel's name, then the
+  /* a stop's postcard: the photo, the place in gold caps (no underline, as in Lee's style), the hotel's name, then the
      treat, the miles to Pitlochry and the hearts coming back; it pixelates away as the car pulls off */
   function stopCard(sp, t) {
     const left = STOP_TIME - t,
@@ -1810,15 +1810,14 @@ button:focus-visible,
     g.font = '8px "Press Start 2P"';
     /* the top band: place and name */
     const name = wrap(sp.name),
-      topH = 30 + name.length * 11;
+      topH = 27 + name.length * 11;
     g.fillStyle = COL.panel;
     g.fillRect(4, 4, W - 8, topH - 4);
     g.fillStyle = COL.gold;
     g.fillText(sp.place, c(sp.place), 18);
-    g.fillRect(c(sp.place), 21, sp.place.length * 8, 1);
     if (t >= CARD.name) {
       g.fillStyle = COL.pale;
-      name.forEach((l, i) => g.fillText(l, c(l), 34 + i * 11));
+      name.forEach((l, i) => g.fillText(l, c(l), 31 + i * 11));
     }
     /* the bottom band: the treat, then the miles and the hearts */
     const treat = wrap(sp.treat),
