@@ -950,53 +950,69 @@ button:focus-visible,
       o.stop(t + d);
     } catch (e) {}
   }
-  /* The soundtrack: an original 8-bit tune for each region, made live (no music file), scheduled a little ahead.
-     Each tune is eight bars: the lead in eighth notes ('.' holds the note before, '-' is a rest), a bass note a bar
-     and a bass style, a lead voice, and drums. The overnight stops drop to the bass; a gold run lifts the tune an octave. */
+  /* The soundtrack: an original 8-bit song for each region, made live (no music file), scheduled a little ahead.
+     Each song is sixteen bars: a hook (bars 1 to 8, the hook twice), a middle (9 to 12) and the hook's return (13 to
+     16). The lead in eighth notes ('.' holds the note before, '-' is a rest), a chord a bar (the bass plays its root
+     in the region's style, a quiet arpeggio runs through it), a drum groove (16 steps: x hit), and the lead's voice.
+     The overnight stops drop to the bass; a gold run lifts the tune an octave. */
   const SONGS = [
     {
-      // Dartmoor: bouncy, C major
+      // Dartmoor: an upbeat pop hook, C major
       tempo: 132,
       voice: 'square',
-      vol: 0.022,
+      vol: 0.024,
       bass: 'bounce',
-      roots: 'C3 G2 A2 F2 C3 G2 F2 C3',
+      chords: 'C G Am F C G F G Am F C G F G C C',
       lead:
-        'E5 G5 C6 G5 E5 G5 C6 -  D5 G5 B5 G5 D5 G5 B5 -  C5 E5 A5 E5 C5 E5 A5 B5  C6 A5 F5 A5 C6 . - - ' +
-        'E5 . G5 E5 C5 . E5 G5  B4 . D5 G5 B5 . A5 G5  A5 . C6 A5 G5 F5 E5 D5  C5 . E5 G5 C6 . - -',
+        'E5 . E5 D5 E5 . G5 .  D5 . D5 C5 D5 . G4 .  C5 . C5 B4 C5 . E5 .  A4 . C5 . F5 E5 D5 . ' +
+        'E5 . E5 D5 E5 . G5 .  D5 . D5 C5 D5 . B5 .  A5 . G5 A5 F5 . C5 .  D5 E5 F5 . G5 . - - ' +
+        'A5 . A5 G5 E5 . C5 .  F5 . F5 E5 C5 . A4 .  G5 . G5 F5 E5 . C5 E5  D5 . B4 . G4 . - - ' +
+        'A5 G5 F5 . A5 G5 F5 .  B5 A5 G5 . B5 A5 G5 .  C6 . G5 E5 C5 E5 G5 .  C6 . . . - - - -',
+      drums: { kick: 'x.....x.x.......', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' },
     },
     {
-      // the Cotswolds: jaunty, F major, an oom-pah bass
-      tempo: 140,
+      // the Cotswolds: a jaunty swing, F major, an oom-pah bass
+      tempo: 136,
+      swing: 0.33,
       voice: 'square',
       vol: 0.022,
       bass: 'oompah',
-      roots: 'F2 Bb2 C3 F2 D3 G2 C3 F2',
+      chords: 'F F C7 F Bb F C7 F Dm Gm C7 F Bb C7 F F',
       lead:
-        'C5 F5 A5 F5 C6 A5 F5 A5  D5 F5 Bb5 F5 D6 Bb5 F5 D5  E5 G5 C6 G5 E5 G5 Bb5 G5  A5 . F5 . C5 . - - ' +
-        'D5 F5 A5 D6 A5 F5 D5 F5  G5 Bb5 D6 Bb5 G5 D5 G5 A5  Bb5 A5 G5 F5 E5 D5 C5 E5  F5 . A5 . F5 . - -',
+        'C5 . F5 . A5 G5 F5 .  A5 . C6 . A5 . F5 .  G5 . Bb5 . G5 E5 C5 .  F5 . A5 . F5 . - - ' +
+        'D5 . F5 . Bb5 A5 G5 .  A5 . F5 . C5 . F5 .  E5 F5 G5 . Bb5 . G5 E5  F5 . . . - - C5 . ' +
+        'D5 F5 A5 . D6 . A5 .  G5 Bb5 D6 . Bb5 . G5 .  C6 . Bb5 A5 G5 . E5 .  F5 . A5 . C6 . - - ' +
+        'D6 . C6 Bb5 F5 . Bb5 .  C6 . Bb5 A5 G5 . E5 .  F5 A5 C6 A5 F5 A5 C6 .  F6 . . . - - - -',
+      drums: { kick: 'x.......x.......', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' },
     },
     {
-      // the Lake District: moodier, A minor, a walking bass and a softer voice
-      tempo: 144,
+      // the Lake District: dreamy, A minor, a walking bass, a softer voice with an echo across the water
+      tempo: 132,
       voice: 'triangle',
-      vol: 0.07,
+      vol: 0.075,
+      echo: true,
       bass: 'walk',
-      roots: 'A2 F2 C3 G2 A2 F2 E2 E2',
+      chords: 'Am F C G Am F C G F G Am Am F G E E',
       lead:
-        'A4 . C5 E5 A5 . G5 E5  F5 . E5 C5 A4 . C5 .  G5 . E5 C5 G4 . C5 E5  D5 . B4 G4 D5 . G5 . ' +
-        'A5 . G5 . E5 . C5 E5  F5 . A5 . C6 . A5 F5  E5 . G#5 B5 E6 . D6 B5  G#5 . E5 . B4 . - -',
+        'E5 . . D5 C5 . D5 E5  . . C5 . A4 . . .  G5 . . E5 D5 . E5 G5  . . D5 . B4 . . . ' +
+        'E5 . . D5 C5 . D5 E5  . . A5 . G5 . F5 .  E5 . . C5 D5 . E5 .  D5 . . . - - - - ' +
+        'A5 . . G5 A5 . C6 .  B5 . . A5 G5 . D5 .  E5 . . D5 E5 . A5 .  . . . . - - E5 . ' +
+        'F5 . C5 . F5 . A5 .  G5 . F5 . G5 . B5 .  G#5 . B5 . E6 . D6 B5  G#5 . . . E5 . - -',
+      drums: { kick: 'x..x..x...x..x..', snare: '....x.......x...', hat: '..x...x...x...x.' },
     },
     {
       // the Highlands: a fast reel on a drone, D, with a reedy voice like pipes
-      tempo: 156,
+      tempo: 152,
       voice: 'sawtooth',
       vol: 0.014,
       bass: 'drone',
-      roots: 'D3 C3 D3 A2 D3 G2 A2 D3',
+      chords: 'D D C D D D A D G D C D G A D D',
       lead:
-        'D5 F#5 A5 F#5 D5 F#5 A5 B5  C6 A5 G5 E5 C5 E5 G5 A5  D6 A5 F#5 A5 D6 A5 F#5 E5  E5 A5 C#6 A5 E5 . - - ' +
-        'F#5 A5 D6 . B5 A5 F#5 A5  G5 B5 D6 . B5 G5 D5 G5  A5 . C#6 . E6 . C#6 A5  D6 . A5 F#5 D5 . - -',
+        'A4 D5 F#5 A5 D6 A5 F#5 A5  B5 A5 F#5 D5 E5 F#5 E5 D5  C5 E5 G5 C6 G5 E5 C5 E5  D5 . F#5 . A5 . D6 . ' +
+        'A4 D5 F#5 A5 D6 A5 F#5 A5  B5 A5 F#5 D5 E5 F#5 G5 A5  E5 A5 C#6 A5 E6 C#6 A5 E5  D5 . . . D6 . - - ' +
+        'B5 . D6 B5 G5 B5 D6 B5  A5 . F#5 A5 D6 . A5 F#5  G5 . E5 G5 C6 . G5 E5  F#5 . A5 . D6 . - - ' +
+        'B5 D6 B5 G5 A5 B5 A5 F#5  E5 F#5 E5 C#5 A4 C#5 E5 A5  F#5 A5 D6 A5 F#5 A5 D6 E6  D6 . . . - - - -',
+      drums: { kick: 'x...x...x...x...', snare: '....x.......x.x.', hat: 'x.xxx.xxx.xxx.xx' },
     },
   ];
   /* note names to MIDI numbers: C4 is 60 */
@@ -1022,7 +1038,13 @@ button:focus-visible,
         lastAt = i * 2;
       }
     });
-    song.rootMidi = song.roots.split(' ').map(midi);
+    /* each bar's chord: the bass root (F2 to E3) and the arpeggio's notes (root, third, fifth, octave, from C4) */
+    song.bars = song.chords.split(' ').map(c => {
+      const m = /^([A-G][#b]?)(m?)(7?)$/.exec(c),
+        pc = midi(m[1] + '4') - 60,
+        third = m[2] ? 3 : 4;
+      return { root: 36 + pc + (pc < 5 ? 12 : 0), arp: [0, third, 7, m[3] ? 10 : 12].map(x => 60 + pc + x) };
+    });
   }
   let mStep = 0,
     mNext = 0,
@@ -1072,35 +1094,43 @@ button:focus-visible,
     src.start(t);
     src.stop(t + len + 0.01);
   }
+  /* one 16th note of a song: step i of its 256, at time t; steps are 'step' seconds long */
+  function play(song, i, t, step, calm, gold) {
+    const bar = Math.floor(i / 16) % song.bars.length,
+      b = i % 16,
+      ch = song.bars[bar],
+      root = ch.root,
+      at = t + (song.swing && b % 4 === 2 ? song.swing * step : 0); // swing: the off eighths land late
+    /* the bass, in the region's style */
+    if (song.bass === 'bounce' && b % 2 === 0) note(hz(root + (b % 4 ? 12 : 0)), at, step * 1.6, 'triangle', 0.09);
+    if (song.bass === 'oompah' && b % 2 === 0) note(hz(root + (b % 4 ? 7 : 0)), at, step * 1.4, 'triangle', 0.09);
+    if (song.bass === 'walk' && b % 4 === 0) note(hz(root + [0, 7, 12, 7][b / 4]), at, step * 3.4, 'triangle', 0.1);
+    if (song.bass === 'drone') {
+      if (b === 0) note(hz(root - 12), at, step * 15, 'triangle', 0.06);
+      if (b % 2 === 0) note(hz(root + (b % 4 ? 7 : 0)), at, step * 1.6, 'triangle', 0.07);
+    }
+    if (calm) return;
+    /* the arpeggio through the chord, quiet, under the tune */
+    note(hz(ch.arp[b % 4] + 12), at, step * 0.9, 'square', 0.007);
+    /* the tune, an octave up in a gold run; in the Lakes an echo answers it */
+    const n = song.notes[i % 256];
+    if (n) {
+      const f = hz(n[0] + (gold ? 12 : 0));
+      note(f, at, step * (n[1] - 0.2), song.voice, song.vol);
+      if (song.echo) note(f, at + step * 3, step * (n[1] - 0.2), song.voice, song.vol * 0.3);
+    }
+    /* the drums, the region's groove; hats on every 16th in a gold run */
+    if (song.drums.kick[b] === 'x') drum('kick', at);
+    if (song.drums.snare[b] === 'x') drum('snare', at);
+    if (song.drums.hat[b] === 'x' || gold) drum('hat', at);
+  }
   function tick() {
     if (!ac || muted || mode !== 'play' || !S) return;
     const song = SONGS[S.stage],
-      step = 60 / (song.tempo * (S.slow > 0 ? 0.75 : 1)) / 4,
-      calm = S.pause > 0;
+      step = 60 / (song.tempo * (S.slow > 0 ? 0.75 : 1)) / 4;
     if (mNext < ac.currentTime) mNext = ac.currentTime + 0.05;
     while (mNext < ac.currentTime + 0.12) {
-      const i = mStep % 128,
-        bar = Math.floor(i / 16),
-        b = i % 16,
-        root = song.rootMidi[bar];
-      /* the bass, in the region's style */
-      if (song.bass === 'bounce' && b % 2 === 0) note(hz(root + (b % 4 ? 12 : 0)), mNext, step * 1.6, 'triangle', 0.09);
-      if (song.bass === 'oompah' && b % 2 === 0) note(hz(root + (b % 4 ? 7 : 0)), mNext, step * 1.4, 'triangle', 0.09);
-      if (song.bass === 'walk' && b % 4 === 0)
-        note(hz(root + [0, 7, 12, 7][b / 4]), mNext, step * 3.4, 'triangle', 0.1);
-      if (song.bass === 'drone') {
-        if (b === 0) note(hz(root - 12), mNext, step * 15, 'triangle', 0.06);
-        if (b % 2 === 0) note(hz(root + (b % 4 ? 7 : 0)), mNext, step * 1.6, 'triangle', 0.07);
-      }
-      if (!calm) {
-        /* the tune, an octave up in a gold run */
-        const n = song.notes[i];
-        if (n) note(hz(n[0] + (S.gold > 0 ? 12 : 0)), mNext, step * (n[1] - 0.2), song.voice, song.vol);
-        /* drums: kick on one and three, snare on two and four, hats on the eighths (every 16th in a gold run) */
-        if (b === 0 || b === 8) drum('kick', mNext);
-        if (b === 4 || b === 12) drum('snare', mNext);
-        if (b % 2 === 0 || S.gold > 0) drum('hat', mNext);
-      }
+      play(song, mStep, mNext, step, S.pause > 0, S.gold > 0);
       mStep++;
       mNext += step;
     }
