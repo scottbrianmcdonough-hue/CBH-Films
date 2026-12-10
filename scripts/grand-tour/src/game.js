@@ -1857,7 +1857,11 @@
       else if (mode === 'play' && S.pause > 0) skipStop();
       else if (mode !== 'play') start();
     } else if (TEST.invincible && e.code === 'KeyN' && mode === 'play' && S.pause > 0) {
-      skipStop(); // test copy: N moves on from a postcard too
+      /* test copy: N moves on from a postcard at once */
+      if (S.pause > CARD.out) {
+        S.pause = CARD.out;
+        S.lives = 3;
+      }
     } else if (TEST.invincible && e.code === 'KeyN' && mode === 'play' && !S.done) {
       /* test copy: jump to just before the next hotel stop, or the end */
       const to = S.stopsDone < STOPS.length ? (S.stopsDone + 1) * STAGE_LEN : STAGE_LEN * STAGES.length;
