@@ -881,10 +881,21 @@ button:focus-visible,
   /* Retro sound: short square-wave blips, only after a click */
   let ac = null,
     muted = false;
+  /* iPhones only let sound start as a tap ends (not as it begins), so wake the sound then too */
+  function wakeSound() {
+    if (muted) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+    } catch (e) {}
+  }
+  addEventListener('touchend', wakeSound, { passive: true });
+  addEventListener('click', wakeSound);
   function blip(f, d = 0.08, type = 'square', slide = 0) {
     if (muted) return;
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
       const o = ac.createOscillator(),
         v = ac.createGain(),
         t = ac.currentTime;
