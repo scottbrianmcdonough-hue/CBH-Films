@@ -6,7 +6,11 @@
     g = cv.getContext('2d');
   const W = matchMedia('(max-width:600px)').matches ? 210 : 320,
     H = 180,
-    STAGE_LEN = 3900; // the length of each region (it was 2600: half as long again gives each level more to play)
+    STAGE_LEN = 3900, // the length of each region (it was 2600: half as long again gives each level more to play)
+    /* a phone's narrow screen shows less road ahead (210 against 320), so its world runs a little slower to give the
+       same time to react; driving points come by distance, so a slower run scores no more */
+    PACE = W < 320 ? 0.85 : 1,
+    MILE_POINTS = 1 / 24; // driving points a pixel of road: about 5 a second at desktop speed
   cv.width = W;
   document.getElementById('screen').style.aspectRatio = W + '/' + H;
   g.imageSmoothingEnabled = false;
@@ -766,7 +770,7 @@
   }
   function spawn() {
     const D = HAZ[S.stage],
-      gap = S.speed * D.gap + rnd() * 60,
+      gap = (S.speed / PACE) * D.gap + rnd() * 60, // the same road on every screen: spacing by distance, not time
       ox = S.x + W + 20;
     const free = Math.floor(rnd() * 3);
     wave(ox, free);
@@ -857,7 +861,7 @@
         end = x + 60;
       }
     }
-    S.next = end + S.speed * 0.8;
+    S.next = end + (S.speed / PACE) * 0.8;
   }
 
   /* ========== Playing: start, each frame, scoring ========== */
@@ -922,11 +926,11 @@
     } else if (!S.done) {
       const D = HAZ[S.stage],
         pr = Math.max(0, Math.min(1, (S.x - S.stage * STAGE_LEN) / STAGE_LEN));
-      S.speed = D.v0 + (D.v1 - D.v0) * pr;
+      S.speed = (D.v0 + (D.v1 - D.v0) * pr) * PACE;
       const d = stopAt - S.x,
         v = S.speed * Math.max(0.18, Math.min(1, d / 70));
       S.x = Math.min(stopAt, S.x + v * wdt);
-      S.score += dt * 5;
+      S.score += v * wdt * MILE_POINTS;
       if (S.x >= stopAt) {
         S.stop = k;
         S.pause = STOP_TIME;
@@ -973,13 +977,13 @@
       S.x + 900 < Math.min(stopAt, total)
     )
       setPiece();
-    else if (S.pause <= 0 && S.x > S.next && S.x < total - W && S.x + W + 150 < stopAt) spawn();
+    else if (S.pause <= 0 && S.x > S.next && S.x < total - W && S.x + 320 + 150 < stopAt) spawn();
     /* steering: the car eases towards the cursor, arrow keys nudge the target */
     target = Math.max(MINY, Math.min(MAXY, target + keyDir * 110 * dt));
     /* grip: snow in the Highlands makes the car slide, rain in the Lakes a little */
-    S.y += (target - S.y) * Math.min(1, dt * (S.stage === 3 ? 6 : S.rain ? 9 : 14));
+    S.y += (target - S.y) * Math.min(1, dt * (S.stage === 3 ? 7.5 : S.rain ? 9 : 14)); // Highland snow: slippy, not sluggish
     for (const it of S.items) {
-      if (it.vx) it.x += it.vx * wdt;
+      if (it.vx) it.x += it.vx * PACE * wdt; // tractors and oncoming cars slow on a phone with the world
       if (it.vy) {
         it.y += it.vy * wdt;
         if (it.y < LANES[0]) {
@@ -2058,6 +2062,7 @@
   });
   /* pause: the button, P or Esc; the game also pauses itself if the tab is hidden */
   function togglePause() {
+    if (ac && ac.state === 'suspended' && !muted) ac.resume(); // the sound wakes with the game
     if (mode === 'play') {
       mode = 'paused';
       $('pause').textContent = 'RESUME';
