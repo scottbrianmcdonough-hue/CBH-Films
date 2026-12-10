@@ -957,61 +957,61 @@ button:focus-visible,
      The overnight stops drop to the bass; a gold run lifts the tune an octave. */
   const SONGS = [
     {
-      // Dartmoor: an upbeat pop hook, C major
-      tempo: 132,
-      voice: 'square',
-      vol: 0.024,
-      bass: 'bounce',
-      chords: 'C G Am F C G F G Am F C G F G C C',
-      lead:
-        'E5 . E5 D5 E5 . G5 .  D5 . D5 C5 D5 . G4 .  C5 . C5 B4 C5 . E5 .  A4 . C5 . F5 E5 D5 . ' +
-        'E5 . E5 D5 E5 . G5 .  D5 . D5 C5 D5 . B5 .  A5 . G5 A5 F5 . C5 .  D5 E5 F5 . G5 . - - ' +
-        'A5 . A5 G5 E5 . C5 .  F5 . F5 E5 C5 . A4 .  G5 . G5 F5 E5 . C5 E5  D5 . B4 . G4 . - - ' +
-        'A5 G5 F5 . A5 G5 F5 .  B5 A5 G5 . B5 A5 G5 .  C6 . G5 E5 C5 E5 G5 .  C6 . . . - - - -',
-      drums: { kick: 'x.....x.x.......', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' },
-    },
-    {
-      // the Cotswolds: a jaunty swing, F major, an oom-pah bass
-      tempo: 136,
-      swing: 0.33,
+      // Dartmoor, misty moor at the start of the trip: a folk adventure, D dorian, a galloping pony rhythm
+      tempo: 126,
       voice: 'square',
       vol: 0.022,
-      bass: 'oompah',
-      chords: 'F F C7 F Bb F C7 F Dm Gm C7 F Bb C7 F F',
+      bass: 'gallop',
+      chords: 'Dm C Am Dm Dm C G Dm F C Dm Am F G Dm Dm',
       lead:
-        'C5 . F5 . A5 G5 F5 .  A5 . C6 . A5 . F5 .  G5 . Bb5 . G5 E5 C5 .  F5 . A5 . F5 . - - ' +
-        'D5 . F5 . Bb5 A5 G5 .  A5 . F5 . C5 . F5 .  E5 F5 G5 . Bb5 . G5 E5  F5 . . . - - C5 . ' +
-        'D5 F5 A5 . D6 . A5 .  G5 Bb5 D6 . Bb5 . G5 .  C6 . Bb5 A5 G5 . E5 .  F5 . A5 . C6 . - - ' +
-        'D6 . C6 Bb5 F5 . Bb5 .  C6 . Bb5 A5 G5 . E5 .  F5 A5 C6 A5 F5 A5 C6 .  F6 . . . - - - -',
+        'A4 . D5 . F5 E5 D5 .  E5 . C5 . G4 . . .  A4 . C5 D5 E5 . D5 C5  D5 . . . A4 . . . ' +
+        'A4 . D5 E5 F5 . G5 A5  G5 . E5 . C5 . E5 G5  B5 . A5 G5 D5 . G5 B5  A5 . . . D5 . - - ' +
+        'C6 . A5 . F5 . A5 C6  G5 . E5 . C5 . E5 G5  F5 . D5 E5 A5 . F5 D5  E5 . . . A4 . . . ' +
+        'A5 . C6 . A5 . F5 .  B5 . D6 . B5 . G5 .  A5 . F5 . D5 . F5 A5  D6 . . . - - - -',
+      drums: { kick: 'x.....x.x.....x.', snare: '....x.......x...', hat: 'x..xx..xx..xx..x' },
+    },
+    {
+      // the Cotswolds, sunshine on honey stone villages: a skipping village dance, G major, an oom-pah bass
+      tempo: 128,
+      swing: 0.33,
+      voice: 'square',
+      vol: 0.02,
+      bass: 'oompah',
+      chords: 'G C G D G C D G Em C G D C D G G',
+      lead:
+        'D5 . G5 . B5 A5 G5 .  E5 . G5 . C6 . G5 .  B5 . A5 G5 D5 . G5 .  A5 . F#5 . D5 . - - ' +
+        'D5 . G5 . B5 A5 G5 .  E5 . G5 . C6 B5 A5 .  F#5 . A5 . D6 . C6 A5  G5 . . . - - D5 . ' +
+        'B5 . G5 . E5 . G5 B5  C6 . G5 . E5 . G5 C6  B5 . D6 . B5 . G5 .  A5 . . . F#5 . D5 . ' +
+        'E6 . D6 C6 G5 . C6 .  D6 . C6 . A5 . F#5 .  G5 . B5 . D6 . B5 .  G5 . . . - - - -',
       drums: { kick: 'x.......x.......', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' },
     },
     {
-      // the Lake District: dreamy, A minor, a walking bass, a softer voice with an echo across the water
-      tempo: 132,
+      // the Lake District at sunset: a warm golden hour ballad, D major, slower, a soft voice echoing like ripples
+      tempo: 112,
       voice: 'triangle',
       vol: 0.075,
       echo: true,
       bass: 'walk',
-      chords: 'Am F C G Am F C G F G Am Am F G E E',
+      chords: 'D A Bm G D A G A Bm G D A G A D D',
       lead:
-        'E5 . . D5 C5 . D5 E5  . . C5 . A4 . . .  G5 . . E5 D5 . E5 G5  . . D5 . B4 . . . ' +
-        'E5 . . D5 C5 . D5 E5  . . A5 . G5 . F5 .  E5 . . C5 D5 . E5 .  D5 . . . - - - - ' +
-        'A5 . . G5 A5 . C6 .  B5 . . A5 G5 . D5 .  E5 . . D5 E5 . A5 .  . . . . - - E5 . ' +
-        'F5 . C5 . F5 . A5 .  G5 . F5 . G5 . B5 .  G#5 . B5 . E6 . D6 B5  G#5 . . . E5 . - -',
-      drums: { kick: 'x..x..x...x..x..', snare: '....x.......x...', hat: '..x...x...x...x.' },
+        'F#5 . . . E5 . D5 .  E5 . . . C#5 . A4 .  D5 . . . F#5 . B5 .  A5 . . . G5 . . . ' +
+        'F#5 . . . E5 . D5 .  E5 . . . A5 . C#6 .  D6 . . . B5 . G5 .  A5 . . . - - - - ' +
+        'B5 . . . A5 . F#5 .  G5 . . . B5 . D6 .  A5 . . . F#5 . D5 .  E5 . . . . . - - ' +
+        'B5 . . . D6 . B5 .  C#6 . . . E6 . C#6 .  D6 . . . A5 . F#5 .  D5 . . . - - - -',
+      drums: { kick: 'x.........x.....', snare: '........x.......', hat: '..x...x...x...x.' },
     },
     {
-      // the Highlands: a fast reel on a drone, D, with a reedy voice like pipes
-      tempo: 152,
+      // the Highlands at night, the northern lights over the castle: epic, A minor, pipes on a drone, a driving finale
+      tempo: 150,
       voice: 'sawtooth',
       vol: 0.014,
       bass: 'drone',
-      chords: 'D D C D D D A D G D C D G A D D',
+      chords: 'Am G Am Em Am G F E F G Am Am F G E Am',
       lead:
-        'A4 D5 F#5 A5 D6 A5 F#5 A5  B5 A5 F#5 D5 E5 F#5 E5 D5  C5 E5 G5 C6 G5 E5 C5 E5  D5 . F#5 . A5 . D6 . ' +
-        'A4 D5 F#5 A5 D6 A5 F#5 A5  B5 A5 F#5 D5 E5 F#5 G5 A5  E5 A5 C#6 A5 E6 C#6 A5 E5  D5 . . . D6 . - - ' +
-        'B5 . D6 B5 G5 B5 D6 B5  A5 . F#5 A5 D6 . A5 F#5  G5 . E5 G5 C6 . G5 E5  F#5 . A5 . D6 . - - ' +
-        'B5 D6 B5 G5 A5 B5 A5 F#5  E5 F#5 E5 C#5 A4 C#5 E5 A5  F#5 A5 D6 A5 F#5 A5 D6 E6  D6 . . . - - - -',
+        'A4 . C5 . E5 . A5 .  B5 . A5 G5 D5 . G5 .  A5 . . . E5 . C5 .  B4 . E5 . G5 . B5 . ' +
+        'C6 . A5 . E5 . A5 C6  B5 . D6 . B5 . G5 .  A5 . C6 . F5 . A5 .  G#5 . . . E5 . - - ' +
+        'F5 . A5 . C6 . A5 .  G5 . B5 . D6 . B5 .  E6 . D6 C6 A5 . C6 E6  A5 . . . . . - - ' +
+        'C6 . A5 . F5 . A5 C6  D6 . B5 . G5 . B5 D6  E6 . B5 . G#5 . B5 E6  A5 . . . A4 . - -',
       drums: { kick: 'x...x...x...x...', snare: '....x.......x.x.', hat: 'x.xxx.xxx.xxx.xx' },
     },
   ];
@@ -1102,7 +1102,8 @@ button:focus-visible,
       root = ch.root,
       at = t + (song.swing && b % 4 === 2 ? song.swing * step : 0); // swing: the off eighths land late
     /* the bass, in the region's style */
-    if (song.bass === 'bounce' && b % 2 === 0) note(hz(root + (b % 4 ? 12 : 0)), at, step * 1.6, 'triangle', 0.09);
+    if (song.bass === 'gallop' && b % 4 === 0) note(hz(root), at, step * 1.4, 'triangle', 0.1);
+    if (song.bass === 'gallop' && b % 4 === 3) note(hz(root + 7), at, step * 0.8, 'triangle', 0.08);
     if (song.bass === 'oompah' && b % 2 === 0) note(hz(root + (b % 4 ? 7 : 0)), at, step * 1.4, 'triangle', 0.09);
     if (song.bass === 'walk' && b % 4 === 0) note(hz(root + [0, 7, 12, 7][b / 4]), at, step * 3.4, 'triangle', 0.1);
     if (song.bass === 'drone') {
