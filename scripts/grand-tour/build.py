@@ -1,0 +1,51 @@
+"""Build The Grand Tour from its tidy source in src/ (index.html, style.css, game.js, images/).
+
+Writes:
+  game.html                          one file for the Artifact page (and for mkrec.py's recording copy)
+  out/grand-tour/the-grand-tour.html one standalone file to send round
+  out/grand-tour/site/ + site.zip    the tidy folder as it is, for Lee to host
+Run from anywhere: python3 scripts/grand-tour/build.py
+"""
+import os
+import re
+import shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, 'src')
+OUT = os.path.join(HERE, '..', '..', 'out', 'grand-tour')
+
+
+def read(*p):
+    with open(os.path.join(SRC, *p)) as f:
+        return f.read()
+
+
+html, css, js = read('index.html'), read('style.css'), read('game.js')
+
+# the CB monogram goes inline in the single files, so they need nothing beside them
+svg = read('images', 'cb-monogram.svg')
+paths = ''.join(re.findall(r'<path[^>]*/>', svg))
+mark = '<svg class="mark" viewBox="0 0 534.25 470" aria-hidden="true">' + paths + '</svg>'
+single = re.sub(r'<img class="mark"[^>]*>', mark, html)
+single = single.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css + '</style>')
+single = single.replace('<script src="game.js"></script>', '<script>\n' + js + '</script>')
+os.makedirs(OUT, exist_ok=True)
+with open(os.path.join(OUT, 'the-grand-tour.html'), 'w') as f:
+    f.write(single)
+
+# the Artifact page: its head and body without the document skeleton, which the host adds
+desc = re.search(r'<meta name="description" content="([^"]*)">', single).group(1)
+head = re.search(r'<head>(.*?)</head>', single, re.S).group(1)
+body = re.search(r'<body>(.*?)</body>', single, re.S).group(1)
+head = re.sub(r'\s*<meta charset[^>]*>|\s*<meta name="viewport"[^>]*>', '', head)
+head = head.replace('<meta name="description" content="' + desc + '">',
+                    '<meta name="claude:search" content="' + desc + '">\n  <meta name="claude:viewport-fit-sides" content="cover">')
+with open(os.path.join(HERE, 'game.html'), 'w') as f:
+    f.write(head.strip() + '\n\n' + body.strip() + '\n')
+
+# the tidy folder and its zip
+site = os.path.join(OUT, 'site')
+shutil.rmtree(site, ignore_errors=True)
+shutil.copytree(SRC, site)
+shutil.make_archive(os.path.join(OUT, 'the-grand-tour-site'), 'zip', site)
+print('built game.html, the-grand-tour.html, site/ and the-grand-tour-site.zip')

@@ -1,0 +1,1419 @@
+/* The Grand Tour: a retro road trip game for Classic British Hotels.
+   Everything sits in one block so nothing leaks into the page. */
+{
+
+  /* ========== Setup: the canvas, its size and the road ========== */
+  const cv = document.getElementById('c'),
+    g = cv.getContext('2d');
+  const W = matchMedia('(max-width:600px)').matches ? 210 : 320,
+    H = 180,
+    STAGE_LEN = 3900; // the length of each region (it was 2600: half as long again gives each level more to play)
+  cv.width = W;
+  document.getElementById('screen').style.aspectRatio = W + '/' + H;
+  g.imageSmoothingEnabled = false;
+  /* the road: three lanes, the car steers anywhere between its edges */
+  const TOP = 122,
+    LANES = [140, 156, 172],
+    MINY = 136,
+    MAXY = 174;
+  const $ = id => document.getElementById(id);
+
+  /* ========== Colours ==========
+     Brand and interface colours, and the scenery's; each region's sky and hills live with its stage,
+     each hotel's own stone and slate with its building. */
+  const COL = {
+    // brand and interface
+    gold: '#c7ab77', // CBH gold: keys, frames, labels
+    goldRGB: '199,171,119', // the same gold, for see-through glows
+    pale: '#f2f0f0', // 2026 palette pale: text, stars, snow
+    red: '#a05272', // 2026 palette red: hearts, the car
+    heartOff: '#3c3c3c', // a lost heart in the HUD
+    ink: '#000', // text shadows
+    panel: 'rgba(0,0,0,.8)', // the overnight stop panel
+    panelDim: '#a9a397', // the treat line on the panel
+    lifeLost: '#444', // a lost life on the panel
+    shade: 'rgba(0,0,0,.6)', // the region banner, the pause screen
+    warn: 'rgba(160,82,114,.85)', // the set piece warning banner
+    barTrack: '#333', // behind a power up's time bar
+    // the road
+    road: '#1b1b1b',
+    verge: '#2a2a2a',
+    laneDash: '#5a554c',
+    carShadow: 'rgba(0,0,0,.35)',
+    exhaust: '#666',
+    puddle: '#779096',
+    puddleGlint: '#a9c7d4',
+    snowDrift: '#dfe6ea',
+    snowGlint: '#ffffff',
+    // weather and slow motion
+    rainWash: 'rgba(20,30,50,.18)',
+    rain: 'rgba(169,199,212,.7)',
+    slowWash: 'rgba(119,144,150,.14)',
+    // the hotels: shared details
+    lit: '#f4d35e', // lit windows
+    door: '#3b2f25',
+    shrub: '#3f5a35',
+    porchEdge: '#a8946a', // Hatherley's stone porch
+    mast: '#d9d6cf', // Low Wood Bay's yachts
+    hull: '#f4f2ee',
+    waterline: '#9aa3a8',
+    flagpole: '#cfcfcf', // Atholl Palace's flags
+    saltire: '#2f5fa8',
+    // the middle distance
+    torStone: '#4d524f', // Dartmoor's tors
+    torTop: '#6f746f',
+    torBase: '#3a3e3c',
+    cottageWall: '#d9b87a', // Cotswold cottages
+    cottageThatch: '#8f7a4f',
+    cottageDoor: '#3d3022',
+    drystoneWall: '#b9a27a',
+    lakeShine: '#e9b07a', // the Lakes at sunset
+    pine: '#2c3b2f',
+    castle: '#0f1520', // the Highlands at night
+    moon: '#e9e2c8',
+    sunsetSun: '#f4c27a',
+  };
+
+  /* ========== Sprites ========== */
+  /* Sprites: one character a pixel, colour by key */
+  const PAL = {
+    g: '#c7ab77', // gold
+    k: '#111', // outline black
+    w: '#f2f0f0', // pale
+    W: '#c9c4bd', // pale in shadow
+    r: '#a05272', // red: the car, hearts
+    R: '#6f3550', // deep red
+    b: '#779096', // window glass
+    o: '#e07a2a', // cone orange
+    s: '#555', // grey
+    S: '#8d8d88', // stone
+    d: '#3d3d3a', // dark stone
+    y: '#e0c070', // straw
+    G: '#b39550', // dark straw, foil
+    n: '#7b5a3a', // brown
+    N: '#4a3524', // dark brown
+    v: '#869674', // sage green
+    V: '#56634a', // dark sage
+    c: '#b8642e', // Highland cow ginger
+    p: '#9c5a2c', // pheasant brown
+  };
+  const SPR = {
+    car: [
+      '......rrrrrrrr..........',
+      '.....rbbbbrbbbr.........',
+      '....rrbbbbrbbbbr........',
+      'rrrrrrrrrrrrrrrrrrrrrrr.',
+      'rrrRrrrrrrrrrrrrrrrrrrgg',
+      'grrRrrrrrrrrrrrrrrrrrrrg',
+      'rrrrrkkkrrrrrrrrrkkkrrrr',
+      'RRRRkksskRRRRRRRkksskRRR',
+      '....kswsk.......kswsk...',
+      '....kkskk.......kkskk...',
+      '.....kkk.........kkk....',
+    ],
+    sheep: [
+      '..wwwwwww...',
+      '.wwwwwwwwwkk',
+      'wwwwwwwwwkkk',
+      'wwwwwwwwwwkk',
+      'wwwwwwwwww..',
+      '.WWWWWWWW...',
+      '..k.k..k.k..',
+      '..k.k..k.k..',
+    ],
+    cone: ['..oo..', '..ww..', '.oooo.', '.wwww.', 'oooooo', 'ssssss'],
+    key: ['gg.....', 'g.ggggg', 'gg..g.g'],
+    tea: ['.wwwww..', 'wwrwwww.w', 'wwwwwwww', 'wwwwwww.', '.wwwww..', 'WWWWWWW.'],
+    heart: ['.rr.rr.', 'rrrrrrr', 'rrrrrrr', '.rrrrr.', '..rrr..', '...r...'],
+    /* each region's own hazards */
+    pony: [
+      '..kk..........',
+      '.knnk.........',
+      'knnnnnnnnnnn.k',
+      '.nnnnnnnnnnnnk',
+      '..nnnnnnnnnnk.',
+      '..nnnnnnnnnn..',
+      '..n.n....n.n..',
+      '..n.n....n.n..',
+      '..k.k....k.k..',
+    ],
+    boulder: ['...SSSS.....', '..SSSSSSS...', '.SSssSSSSS..', 'SSssssSSsSS.', 'ssssssssssss', 'dddddddddddd'],
+    /* a square hay bale tied with twine (round ones looked like gold coins) */
+    bale: [
+      'yyyynyyyynyyyy',
+      'yGyynyGyynyGyy',
+      'yyyGnyyyGnyyyy',
+      'yyyynyyyynyGyy',
+      'yGyynyyGynyyyy',
+      'yyyynGyyynyyGy',
+      'GGGGnGGGGnGGGG',
+      'NNNNNNNNNNNNNN',
+    ],
+    tractor: [
+      '......kkkk..........',
+      '......kwwk..........',
+      '......kwwk..........',
+      '......kkkkk.........',
+      '..vvvvvvvvvvvvvv....',
+      '..vvvvvvvvvvvvvvvv..',
+      '.kkkkvvvvvvvvvvvvv..',
+      'kkddkkVVVVVVVVkkkk..',
+      'kdddddkVVVVVVkkddkk.',
+      'kddwddk.....kkdwdkk.',
+      'kdddddk......kddkk..',
+      '.kkkkk........kk....',
+    ],
+    pheasant: ['.rr........', 'rkpp.......', '.pppppp....', '..pppppppNN', '..ppppppp.N', '...n..n....', '...n..n....'],
+    herdwick: [
+      '..SSSSSSS...',
+      '.SSSSSSSSSww',
+      'SSSSSSSSSwww',
+      'SSSSSSSSSSww',
+      'SSSSSSSSSS..',
+      '.dddddddd...',
+      '..k.k..k.k..',
+      '..k.k..k.k..',
+    ],
+    log: ['..NNNNNNNNNNNNNN..', '.NnnnnnnnnnnnnnnN.', 'NnnNnnnnnNnnnnnnyN', '.NnnnnnnnnnnnnnnN.', '..NNNNNNNNNNNNNN..'],
+    cow: [
+      '...........w..w.',
+      '............ccc.',
+      '..ccccccccccccc.',
+      '.ccccccccccccccw',
+      'cccccccccccccc..',
+      'cccccccccccccc..',
+      '.cNcccccccccNc..',
+      '..k.k......k.k..',
+      '..k.k......k.k..',
+    ],
+    stag: [
+      'N.N.N........',
+      '.NNN.........',
+      '..N.N........',
+      '..nn.........',
+      '.nnn.........',
+      'nnnnnnnnnn...',
+      '.nnnnnnnnnnn.',
+      '..nnnnnnnnnnn',
+      '..nnnnnnnnnn.',
+      '..n.n....n.n.',
+      '..n.n....n.n.',
+      '..k.k....k.k.',
+    ],
+    /* power ups: champagne (a key magnet) and a spa robe (slow motion); the cup of tea is the shield */
+    fizz: ['.GG.', '.GG.', '.vv.', '.vv.', 'vvvv', 'vggv', 'vggv', 'vvvv'],
+    robe: [
+      '....G....',
+      '...G.G...',
+      '.wwwwwww.',
+      'wwww.wwww',
+      'ww.wWw.ww',
+      'ww.ggg.ww',
+      '...wWw...',
+      '..wwWww..',
+      '..wwwww..',
+    ],
+  };
+  /* an oncoming car: the player's car turned round, in sage green */
+  SPR.oncoming = SPR.car.map(r => [...r].reverse().join('').replace(/r/g, 'v').replace(/R/g, 'V'));
+  /* a stampeding cow faces you */
+  SPR.cowrun = SPR.cow.map(r => [...r].reverse().join(''));
+  /* the HUD's hearts: the same pixel heart as the game's, drawn as an SVG */
+  const HEART_SVG =
+    '<svg viewBox="0 0 7 6" aria-hidden="true"><path fill="FILL" d="' +
+    SPR.heart.map((r, j) => [...r].map((c, i) => (c === 'r' ? 'M' + i + ' ' + j + 'h1v1h-1z' : '')).join('')).join('') +
+    '"/></svg>';
+  const cache = {};
+  function sprite(n) {
+    if (cache[n]) return cache[n];
+    const rows = SPR[n],
+      c = document.createElement('canvas');
+    c.width = Math.max(...rows.map(r => r.length));
+    c.height = rows.length;
+    const x = c.getContext('2d');
+    rows.forEach((r, j) =>
+      [...r].forEach((ch, i) => {
+        if (PAL[ch]) {
+          x.fillStyle = PAL[ch];
+          x.fillRect(i, j, 1, 1);
+        }
+      }),
+    );
+    return (cache[n] = c);
+  }
+
+  /* ========== The tour: regions, miles, hazards, hotel stops, set pieces and power ups ========== */
+  /* Stages: name, sky bands, far and near hill colours, what stands in the middle distance */
+  const STAGES = [
+    {
+      name: 'DARTMOOR',
+      sky: ['#2d3a4a', '#4a5d6e', '#779096', '#a9b8b4'],
+      far: '#5b6b62',
+      near: '#755c78',
+      mid: 'tor',
+    },
+    {
+      name: 'COTSWOLDS',
+      sky: ['#4f7fa0', '#7aa4bd', '#a9c7d4', '#d9e4df'],
+      far: '#869674',
+      near: '#5f7a4c',
+      mid: 'cottage',
+    },
+    {
+      name: 'LAKE DISTRICT',
+      sky: ['#3b2f4a', '#7a4f63', '#c0786a', '#e9b07a'],
+      far: '#4c4660',
+      near: '#3f5a4a',
+      mid: 'lake',
+    },
+    {
+      name: 'HIGHLANDS',
+      sky: ['#05070d', '#0d1424', '#18243a', '#24344f'],
+      far: '#1d2638',
+      near: '#263428',
+      mid: 'castle',
+    },
+  ];
+  /* real road miles for each leg, so the counter is right at every stop (rounded, by the motorways):
+   a stretch of Dartmoor to Ilsington, Ilsington to Hatherley Manor (about 125), Hatherley Manor to Low Wood Bay
+   (about 200), Low Wood Bay to Atholl Palace, Pitlochry (about 210) */
+  const LEGS = [20, 125, 200, 210];
+  function milesLeft(x) {
+    let m = 0;
+    LEGS.forEach((l, k) => {
+      m += l * (1 - Math.max(0, Math.min(1, (x - k * STAGE_LEN) / STAGE_LEN)));
+    });
+    return Math.max(0, Math.round(m));
+  }
+  /* what each region throws at you, and how hard it pushes: speed through the region, the gap between waves (seconds),
+   how often two lanes are blocked, how often a moving hazard comes, how often a second wave follows close behind */
+  const HAZ = [
+    {
+      still: ['sheep', 'boulder', 'puddle', 'cone'],
+      move: ['pony'],
+      v0: 92,
+      v1: 108,
+      gap: 1.3,
+      two: 0.3,
+      mover: 0.15,
+      dbl: 0,
+    },
+    {
+      still: ['sheep', 'bale', 'cone', 'puddle'],
+      move: ['pheasant', 'tractor'],
+      v0: 108,
+      v1: 126,
+      gap: 1.1,
+      two: 0.55,
+      mover: 0.3,
+      dbl: 0.15,
+    },
+    {
+      still: ['herdwick', 'log', 'boulder', 'puddle'],
+      move: ['oncoming', 'herdwick'],
+      v0: 124,
+      v1: 144,
+      gap: 0.95,
+      two: 0.7,
+      mover: 0.4,
+      dbl: 0.3,
+    },
+    {
+      still: ['cow', 'boulder', 'drift', 'log'],
+      move: ['stag', 'oncoming'],
+      v0: 140,
+      v1: 166,
+      gap: 0.85,
+      two: 0.85,
+      mover: 0.5,
+      dbl: 0.45,
+    },
+  ];
+  /* an overnight stop at the end of each region: a hotel by the road, a treat, lives back to full
+     (each hotel is drawn by BUILD, below) */
+  /* names as on the collection's own pages: check against classicbritishhotels.com before it goes out */
+  const STOPS = [
+    { name: 'ILSINGTON COUNTRY HOUSE HOTEL', treat: 'CREAM TEA BY THE FIRE' },
+    { name: 'HATHERLEY MANOR HOTEL & SPA', treat: 'AN AFTERNOON AT THE SPA' },
+    { name: 'LOW WOOD BAY RESORT & SPA', treat: 'DINNER WITH A LAKE VIEW' },
+  ];
+  const STOP_TIME = 3;
+  /* each region's set piece, played twice: a warning, then a run of hazards to thread */
+  const EVENTS = ['PONIES ON THE ROAD!', 'TRACTOR CONVOY!', 'HERE COMES THE RAIN!', 'STAMPEDE!'];
+  const EVENT_AT = [0.3, 0.68]; // how far through the region each one comes
+  /* power ups: what each one says when you get it, and its sound */
+  const POWER = {
+    tea: { say: 'SHIELD!', f: 660 },
+    fizz: { say: 'KEY MAGNET!', f: 880 },
+    robe: { say: 'SLOW MO!', f: 440 },
+  };
+
+  /* ========== Sound: blips and the soundtrack ========== */
+  /* Retro sound: short square-wave blips, only after a click */
+  let ac = null,
+    muted = false;
+  function blip(f, d = 0.08, type = 'square', slide = 0) {
+    if (muted) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(),
+        v = ac.createGain(),
+        t = ac.currentTime;
+      o.type = type;
+      o.frequency.setValueAtTime(f, t);
+      if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + d);
+      v.gain.setValueAtTime(0.06, t);
+      v.gain.exponentialRampToValueAtTime(0.001, t + d);
+      o.connect(v).connect(ac.destination);
+      o.start(t);
+      o.stop(t + d);
+    } catch (e) {}
+  }
+  /* The soundtrack: a four bar chiptune loop, scheduled a little ahead; each region is faster and in a new key */
+  const LEAD = [
+    72, 0, 76, 0, 79, 0, 76, 0, 72, 0, 74, 76, 0, 0, 0, 0, 69, 0, 72, 0, 76, 0, 72, 0, 69, 0, 71, 72, 0, 0, 0, 0, 65, 0,
+    69, 0, 72, 0, 77, 0, 76, 0, 74, 72, 0, 0, 74, 0, 71, 0, 74, 0, 79, 0, 77, 0, 76, 0, 74, 0, 71, 0, 74, 0,
+  ];
+  const BASS = [48, 45, 41, 43],
+    TEMPO = [120, 128, 138, 150],
+    SHIFT = [0, 2, 5, -3];
+  let mStep = 0,
+    mNext = 0;
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  function note(f, t, d, type, vol) {
+    const o = ac.createOscillator(),
+      v = ac.createGain();
+    o.type = type;
+    o.frequency.value = f;
+    v.gain.setValueAtTime(vol, t);
+    v.gain.exponentialRampToValueAtTime(0.0008, t + d);
+    o.connect(v).connect(ac.destination);
+    o.start(t);
+    o.stop(t + d + 0.02);
+  }
+  function tick() {
+    if (!ac || muted || mode !== 'play' || !S) return;
+    const step = 60 / (TEMPO[S.stage] * (S.slow > 0 ? 0.75 : 1)) / 4,
+      sh = SHIFT[S.stage];
+    if (mNext < ac.currentTime) mNext = ac.currentTime + 0.05;
+    while (mNext < ac.currentTime + 0.12) {
+      const i = mStep % 64,
+        bar = Math.floor(i / 16);
+      if (i % 2 === 0) note(hz(BASS[bar] + sh + (i % 4 ? 12 : 0)), mNext, step * 1.6, 'triangle', 0.09);
+      /* the tune drops out at the overnight stops, the bass keeps going */
+      if (LEAD[i] && S.pause <= 0) note(hz(LEAD[i] + sh), mNext, step * 1.8, 'square', 0.022);
+      mStep++;
+      mNext += step;
+    }
+  }
+
+  /* ========== Best score, kept in this browser ========== */
+  let best = 0;
+  try {
+    best = +localStorage.getItem('grandTourBest') || 0;
+  } catch (e) {}
+  $('best').textContent = best;
+
+  /* ========== Game state ========== */
+  let S,
+    mode = 'title',
+    last = 0,
+    seed = 7,
+    target = LANES[1],
+    keyDir = 0;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function reset() {
+    S = {
+      x: 0,
+      speed: 92,
+      y: LANES[1],
+      lives: 3,
+      keys: 0,
+      score: 0,
+      inv: 0,
+      shake: 0,
+      items: [],
+      next: 200,
+      parts: [],
+      stage: 0,
+      banner: 2.2,
+      done: false,
+      park: 0,
+      stop: -1,
+      pause: 0,
+      stopsDone: 0,
+      restoreFrom: 3,
+      t: 0,
+      streak: 0,
+      mult: 1,
+      top: 1,
+      shield: 0,
+      mag: 0,
+      slow: 0,
+      gold: 0,
+      pops: [],
+      evtN: 0, // set pieces played in this region
+      warn: 0,
+      rain: false,
+    };
+    seed = 7 + Math.floor(Math.random() * 1e5);
+    target = LANES[1];
+    hud();
+  }
+  reset();
+  /* the title screen's posed moment: keys weaving between a sheep and a cone */
+  S.items = [
+    { t: 'sheep', x: 150, y: LANES[1] },
+    { t: 'key', x: 110, y: LANES[1] },
+    { t: 'key', x: 124, y: LANES[0] + 4 },
+    { t: 'key', x: 138, y: LANES[0] },
+    { t: 'key', x: 152, y: LANES[0] },
+    { t: 'cone', x: 200, y: LANES[2] },
+    { t: 'tea', x: 240, y: LANES[0] },
+  ];
+
+  /* ========== Spawning: hazards, keys, power ups and set pieces ========== */
+  function obstacle(t, x, y) {
+    if (t === 'puddle' || t === 'drift') return S.items.push({ t, x, y, w: 18 + rnd() * 10 });
+    const it = { t, x, y, vx: 0, vy: 0 };
+    // ponies, stags and some Herdwicks wander across the lanes
+    if (t === 'pony' || t === 'stag' || (t === 'herdwick' && S.stage === 2 && rnd() < 0.5))
+      it.vy = (rnd() < 0.5 ? -1 : 1) * (12 + S.stage * 3);
+    // pheasants dart from side to side
+    if (t === 'pheasant') it.vy = (rnd() < 0.5 ? -1 : 1) * 42;
+    // tractors trundle along ahead of you
+    if (t === 'tractor') it.vx = 48;
+    // oncoming cars come the other way, from further off
+    if (t === 'oncoming') {
+      it.vx = -70;
+      it.x += 90;
+    }
+    S.items.push(it);
+  }
+  function wave(ox, free) {
+    const D = HAZ[S.stage],
+      pick = a => a[Math.floor(rnd() * a.length)];
+    const blocked = [0, 1, 2].filter(l => l !== free && rnd() < D.two);
+    if (!blocked.length) blocked.push([0, 1, 2].filter(l => l !== free)[Math.floor(rnd() * 2)]);
+    blocked.forEach((l, i) =>
+      obstacle(
+        i === 0 && rnd() < D.mover ? pick(D.move) : S.rain && rnd() < 0.4 ? 'puddle' : pick(D.still),
+        ox + i * Math.round(rnd() * 18),
+        LANES[l],
+      ),
+    );
+  }
+  function spawn() {
+    const D = HAZ[S.stage],
+      gap = S.speed * D.gap + rnd() * 60,
+      ox = S.x + W + 20;
+    const free = Math.floor(rnd() * 3);
+    wave(ox, free);
+    /* keys lead into the free lane, sometimes weaving across */
+    const from = Math.floor(rnd() * 3);
+    for (let i = 0; i < 5; i++) {
+      const f = i / 4;
+      S.items.push({ t: 'key', x: ox - 56 + i * 12, y: Math.round(LANES[from] + (LANES[free] - LANES[from]) * f) });
+    }
+    /* later on, a second wave close behind makes you weave */
+    if (rnd() < D.dbl) {
+      const f2 = free === 1 ? (rnd() < 0.5 ? 0 : 2) : 1,
+        ox2 = ox + Math.round(S.speed * 0.55) + 10;
+      wave(ox2, f2);
+      S.items.push({ t: 'key', x: ox2 - 24, y: LANES[f2] }, { t: 'key', x: ox2 - 12, y: LANES[f2] });
+    }
+    /* now and then a power up: tea (a shield) most often, champagne (a key magnet) or a spa robe (slow motion) */
+    if (rnd() < 0.16) {
+      const r = rnd(),
+        t = r < 0.5 ? 'tea' : r < 0.75 ? 'fizz' : 'robe';
+      S.items.push({ t, x: ox + gap * 0.55, y: LANES[Math.floor(rnd() * 3)] });
+    }
+    S.next = S.x + gap;
+  }
+
+  /* each region's set piece: always one lane clear, the clear lane only ever moves one lane at a time */
+  function setPiece() {
+    const k = S.stage,
+      ox = S.x + W + 20 + Math.round(S.speed * 1.2);
+    let end = ox;
+    S.evtN++;
+    S.warn = 1.8;
+    blip(880, 0.08);
+    setTimeout(() => blip(880, 0.08), 160);
+    const keyAt = (x, l) => S.items.push({ t: 'key', x, y: LANES[l] });
+    let free = Math.floor(rnd() * 3);
+    const step = () => {
+      free = free === 1 ? (rnd() < 0.5 ? 0 : 2) : 1;
+    };
+    if (k === 0) {
+      /* a herd standing about on the moor road: thread the gaps */
+      for (let c = 0; c < 6; c++) {
+        const x = ox + c * 60;
+        [0, 1, 2].filter(l => l !== free).forEach((l, j) => S.items.push({ t: 'pony', x: x + j * 4, y: LANES[l] }));
+        keyAt(x + 2, free);
+        step();
+        end = x;
+      }
+    }
+    if (k === 1) {
+      /* two convoys of tractors, two abreast, trundling along: overtake one on the outside, then cut across for the other */
+      const x0 = S.x + W + 10;
+      for (let c = 0; c < 2; c++) {
+        const x = x0 + c * 170,
+          lanes = c ? [1, 2] : [0, 1];
+        for (let i = 0; i < 3; i++)
+          lanes.forEach((l, j) => S.items.push({ t: 'tractor', x: x + i * 26 + j * 6, y: LANES[l], vx: 48 }));
+        end = x + 250;
+      }
+    }
+    if (k === 2) {
+      /* the rain sets in for the rest of the region: a flooded stretch first, then puddles everywhere */
+      S.rain = true;
+      for (let c = 0; c < 4; c++) {
+        const x = ox + c * 64;
+        [0, 1, 2]
+          .filter(l => l !== free)
+          .forEach(l => S.items.push({ t: 'puddle', x: x + Math.round(rnd() * 10), y: LANES[l], w: 26 + rnd() * 12 }));
+        keyAt(x + 8, free);
+        keyAt(x + 20, free);
+        step();
+        end = x + 40;
+      }
+    }
+    if (k === 3) {
+      /* Highland cows on the run, coming straight at you */
+      for (let c = 0; c < 5; c++) {
+        const x = ox + c * 95;
+        [0, 1, 2]
+          .filter(l => l !== free)
+          .forEach((l, j) => S.items.push({ t: 'cowrun', x: x + j * 8, y: LANES[l], vx: -50 }));
+        step();
+        end = x + 60;
+      }
+    }
+    S.next = end + S.speed * 0.8;
+  }
+
+  /* ========== Playing: start, each frame, scoring ========== */
+  function start() {
+    if (mode === 'play' || mode === 'paused') return;
+    reset();
+    mStep = 0;
+    mode = 'play';
+    $('pause').textContent = 'PAUSE';
+    $('title').hidden = true;
+    $('over').hidden = true;
+    blip(523, 0.1);
+    setTimeout(() => blip(784, 0.12), 90);
+  }
+
+  function update(dt) {
+    if (mode === 'title') {
+      S.x += 40 * dt;
+      S.y = LANES[1] + Math.round(Math.sin(S.x * 0.03) * 10);
+      return;
+    }
+    if (mode !== 'play') return;
+    S.t += dt;
+    S.warn = Math.max(0, S.warn - dt);
+    if (S.pause <= 0) {
+      S.mag = Math.max(0, S.mag - dt);
+      S.slow = Math.max(0, S.slow - dt);
+      S.gold = Math.max(0, S.gold - dt);
+    }
+    for (const p of S.pops) p.l -= dt;
+    S.pops = S.pops.filter(p => p.l > 0);
+    /* the spa robe slows the world, not your steering */
+    const wdt = S.slow > 0 ? dt * 0.6 : dt;
+    const total = STAGE_LEN * STAGES.length;
+    const k = S.stopsDone,
+      stopAt = k < STOPS.length ? (k + 1) * STAGE_LEN - 1 : Infinity;
+    if (S.pause > 0) {
+      S.pause -= dt;
+      target = LANES[1];
+      /* hearts come back one at a time */
+      const want = Math.min(3, S.restoreFrom + Math.floor((STOP_TIME - S.pause) / 0.4));
+      if (want > S.lives) {
+        S.lives = want;
+        blip(784 + S.lives * 120, 0.1);
+      }
+      if (S.pause <= 0) {
+        S.stopsDone++;
+        S.stop = -1;
+        S.next = S.x + 40;
+        blip(523, 0.08);
+        setTimeout(() => blip(659, 0.1), 80);
+      }
+    } else if (!S.done) {
+      const D = HAZ[S.stage],
+        pr = Math.max(0, Math.min(1, (S.x - S.stage * STAGE_LEN) / STAGE_LEN));
+      S.speed = D.v0 + (D.v1 - D.v0) * pr;
+      const d = stopAt - S.x,
+        v = S.speed * Math.max(0.18, Math.min(1, d / 70));
+      S.x = Math.min(stopAt, S.x + v * wdt);
+      S.score += dt * 5;
+      if (S.x >= stopAt) {
+        S.stop = k;
+        S.pause = STOP_TIME;
+        S.restoreFrom = S.lives;
+        S.inv = 0;
+        S.score += 100;
+        [523, 659, 784].forEach((f, i) => setTimeout(() => blip(f, 0.12), i * 110));
+      }
+    }
+    const st = Math.min(STAGES.length - 1, Math.floor(S.x / STAGE_LEN));
+    if (st !== S.stage) {
+      S.stage = st;
+      S.banner = 2.2;
+      S.rain = false;
+      S.evtN = 0;
+      blip(659, 0.1);
+      setTimeout(() => blip(880, 0.14), 100);
+    }
+    S.banner = Math.max(0, S.banner - dt);
+    if (S.x >= total && !S.done) {
+      S.done = true;
+      S.items = S.items.filter(i => i.x < S.x + 40);
+    }
+    if (S.done) {
+      S.park += dt;
+      target = LANES[1];
+      if (S.park > 2.2) return finish(true);
+    } else if (
+      S.pause <= 0 &&
+      S.x > S.next &&
+      S.evtN < EVENT_AT.length &&
+      S.x - S.stage * STAGE_LEN > STAGE_LEN * EVENT_AT[S.evtN] &&
+      S.x + 900 < Math.min(stopAt, total)
+    )
+      setPiece();
+    else if (S.pause <= 0 && S.x > S.next && S.x < total - W && S.x + W + 150 < stopAt) spawn();
+    /* steering: the car eases towards the cursor, arrow keys nudge the target */
+    target = Math.max(MINY, Math.min(MAXY, target + keyDir * 110 * dt));
+    /* grip: snow in the Highlands makes the car slide, rain in the Lakes a little */
+    S.y += (target - S.y) * Math.min(1, dt * (S.stage === 3 ? 6 : S.rain ? 9 : 14));
+    for (const it of S.items) {
+      if (it.vx) it.x += it.vx * wdt;
+      if (it.vy) {
+        it.y += it.vy * wdt;
+        if (it.y < LANES[0]) {
+          it.y = LANES[0];
+          it.vy *= -1;
+        }
+        if (it.y > LANES[2]) {
+          it.y = LANES[2];
+          it.vy *= -1;
+        }
+      }
+    }
+    S.inv = Math.max(0, S.inv - dt);
+    S.shake = Math.max(0, S.shake - dt);
+    const cx = S.x + 40;
+    /* champagne: keys ahead are drawn in to the car */
+    if (S.mag > 0)
+      for (const it of S.items)
+        if (it.t === 'key' && !it.gone) {
+          const dx = it.x - cx;
+          if (dx > -8 && dx < 110) {
+            it.y += (S.y - it.y) * Math.min(1, dt * 6);
+            it.x -= 40 * wdt;
+          }
+        }
+    for (const it of S.items) {
+      if (it.gone) continue;
+      const w = it.w || sprite(it.t).width,
+        pick = it.t === 'key' || !!POWER[it.t];
+      /* once past the car: a missed key breaks the combo, a close shave scores */
+      if (it.x + w - 2 < cx + 2) {
+        if (!it.passed && S.pause <= 0) {
+          if (it.t === 'key') {
+            S.streak = 0;
+            setMult();
+          } else if (!pick && !it.w && !it.hit && S.inv <= 0) {
+            const d = Math.abs(S.y - it.y);
+            if (d > 6 && d <= 13) {
+              S.score += 25 * S.mult;
+              pop('CLOSE! +' + 25 * S.mult, COL.pale);
+              blip(1320, 0.05);
+            }
+          }
+        }
+        it.passed = true;
+        continue;
+      }
+      if (S.pause > 0) continue;
+      if (!(cx + 22 > it.x + 2 && cx + 2 < it.x + w - 2)) continue;
+      if (Math.abs(S.y - it.y) > (pick ? 8 : 6)) continue;
+      if (it.t === 'key') {
+        it.gone = true;
+        S.keys++;
+        S.streak++;
+        setMult();
+        if (S.streak >= 50 && S.streak % 50 === 0) goldRun();
+        S.score += 10 * S.mult;
+        blip(988 + (S.mult - 1) * 120, 0.07, 'square', 1.2);
+        burst(it.x - S.x, it.y - 4, COL.gold);
+      } else if (pick) {
+        it.gone = true;
+        S.score += 50;
+        power(it.t);
+        burst(it.x - S.x, it.y - 4, COL.pale);
+      } else if (S.gold > 0) {
+        /* gold run: you are untouchable, and anything in the way is knocked aside for points */
+        it.hit = true;
+        it.gone = true;
+        S.score += 25 * S.mult;
+        pop('+' + 25 * S.mult, COL.gold);
+        burst(it.x - S.x, it.y - 4, COL.gold);
+        blip(520, 0.06, 'square', 1.6);
+      } else if (S.inv <= 0) {
+        it.hit = true;
+        it.gone = !it.w;
+        if (S.shield) {
+          S.shield = 0;
+          S.inv = 1;
+          S.shake = 0.15;
+          blip(330, 0.15, 'square', 0.5);
+          pop('SHIELD SAVED YOU', COL.pale);
+          continue;
+        }
+        S.lives--;
+        S.inv = 1.6;
+        S.shake = 0.35;
+        S.streak = 0;
+        setMult();
+        blip(140, 0.3, 'sawtooth', 0.5);
+        if (S.lives <= 0) return finish(false);
+      }
+    }
+    S.items = S.items.filter(i => !i.gone && i.x > S.x - 30);
+    for (const p of S.parts) {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 200 * dt;
+      p.l -= dt;
+    }
+    S.parts = S.parts.filter(p => p.l > 0);
+    hud();
+  }
+  function burst(x, y, c) {
+    for (let i = 0; i < 8; i++) S.parts.push({ x: x + 3, y, vx: (rnd() - 0.5) * 90, vy: -rnd() * 90, l: 0.5, c });
+  }
+  function pop(t, c) {
+    S.pops.push({ t, c, l: 1.1 });
+    if (S.pops.length > 3) S.pops.shift();
+  }
+  /* the combo: x2, x3, x4 at 10, 20 and 30 keys in a row */
+  function setMult() {
+    const m = Math.min(4, 1 + Math.floor(S.streak / 10));
+    if (m > S.mult) {
+      pop('COMBO x' + m, COL.gold);
+      [784, 988, 1175].forEach((f, i) => setTimeout(() => blip(f, 0.07), i * 70));
+    }
+    S.mult = m;
+    S.top = Math.max(S.top, m);
+  }
+  /* 50 keys in a row without missing one (and every 50 after): five seconds of gold run */
+  function goldRun() {
+    S.gold = 5;
+    pop('GOLD RUN!', COL.gold);
+    [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => blip(f, 0.09), i * 60));
+  }
+  function power(t) {
+    const P = POWER[t];
+    if (t === 'tea') S.shield = 1;
+    if (t === 'fizz') S.mag = 8;
+    if (t === 'robe') S.slow = 5;
+    pop(P.say, COL.gold);
+    blip(P.f, 0.1, 'square', 1.5);
+    setTimeout(() => blip(P.f * 1.5, 0.12), 90);
+  }
+
+  /* ========== The end of a run ========== */
+  function finish(win) {
+    mode = 'over';
+    $('pause').textContent = 'PAUSE';
+    const bonus = win ? S.lives * 250 : 0,
+      score = Math.floor(S.score) + bonus;
+    if (score > best) {
+      best = score;
+      try {
+        localStorage.setItem('grandTourBest', best);
+      } catch (e) {}
+    }
+    $('best').textContent = best;
+    $('oTitle').textContent = win ? "YOU'VE ARRIVED" : 'GAME OVER';
+    $('oText').innerHTML =
+      (win ? '<span>ATHOLL PALACE HOTEL</span><br>PITLOCHRY<br>' : '') +
+      'SCORE <span>' +
+      score +
+      '</span> · KEYS <span>' +
+      S.keys +
+      '</span>' +
+      (S.top > 1 ? ' · COMBO <span>x' + S.top + '</span>' : '') +
+      (win ? '<br>LIVES BONUS <span>' + bonus + '</span>' : '<br>REACHED <span>' + STAGES[S.stage].name + '</span>');
+    $('over').hidden = false;
+    win
+      ? [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, 0.16), i * 120))
+      : blip(196, 0.5, 'square', 0.5);
+  }
+
+  /* ========== The HUD above the screen ========== */
+  function hud() {
+    $('hScore').textContent = String(Math.floor(S.score)).padStart(5, '0');
+    $('hKeys').textContent = String(S.keys).padStart(2, '0');
+    const lv = Math.min(3, Math.max(0, S.lives));
+    if (lv !== hud.lv) {
+      hud.lv = lv;
+      $('hLives').innerHTML = [0, 1, 2].map(k => HEART_SVG.replace('FILL', k < lv ? COL.red : COL.heartOff)).join('');
+      $('hLives').setAttribute('aria-label', lv + (lv === 1 ? ' life' : ' lives'));
+    }
+    $('hStage').textContent = STAGES[S.stage].name;
+    $('hMiles').textContent = milesLeft(S.x);
+  }
+
+  /* ========== Drawing: the hotels, the scenery, the road, the car, the weather and the panels ========== */
+  /* Buildings: drawn flat, like an elevation, from the hotels' own photos; ground at the road's edge */
+  function R(x, y, w, h, c) {
+    g.fillStyle = c;
+    g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+  function peak(cx, py, hw, by, c) {
+    g.fillStyle = c;
+    for (let y = py; y < by; y++) {
+      const h = Math.round((hw * (y - py)) / (by - py));
+      g.fillRect(cx - h, y, h * 2 + 1, 1);
+    }
+  }
+  function gable(cx, py, hw, by, wall, edge) {
+    peak(cx, py, hw + 1, by, edge);
+    peak(cx, py + 2, hw - 1, by, wall);
+  }
+  function wins(x0, y0, cols, rows, dx, dy, w, h, c, skip) {
+    for (let r = 0; r < rows; r++)
+      for (let k = 0; k < cols; k++) if (!(skip && skip(k, r))) R(x0 + k * dx, y0 + r * dy, w, h, c);
+  }
+  const LIT = COL.lit;
+  const BUILD = [
+    /* Ilsington Country House Hotel: white render, steep gables with dark bargeboards, slate roofs, a long dormered wing */
+    x => {
+      const wall = '#f2efe8',
+        slate = '#3f444a',
+        edge = '#2b2f33';
+      R(x + 52, 88, 78, 34, wall);
+      R(x + 50, 80, 82, 9, slate);
+      for (let k = 0; k < 6; k++) {
+        R(x + 56 + k * 12, 76, 7, 6, wall);
+        peak(x + 59 + k * 12, 72, 4, 77, slate);
+        R(x + 58 + k * 12, 78, 3, 3, LIT);
+      }
+      wins(x + 57, 94, 6, 2, 12, 13, 4, 6, LIT);
+      R(x + 2, 84, 52, 38, wall);
+      peak(x + 28, 64, 28, 86, slate);
+      gable(x + 14, 62, 12, 86, wall, edge);
+      gable(x + 40, 62, 12, 86, wall, edge);
+      R(x + 30, 56, 6, 26, wall);
+      R(x + 29, 54, 8, 3, edge);
+      wins(x + 8, 90, 5, 2, 9, 13, 4, 6, LIT);
+      R(x + 11, 72, 3, 5, LIT);
+      R(x + 37, 72, 3, 5, LIT);
+      R(x + 24, 108, 8, 14, COL.door);
+      R(x + 22, 105, 12, 3, edge);
+    },
+    /* Hatherley Manor Hotel & Spa: red brick, hipped tiled wings, tall chimneys, steep brick gables, a pale stone porch */
+    x => {
+      const brick = '#a5532f',
+        tile = '#7b5848',
+        slateG = '#8a8d92',
+        stone = '#d4c39a',
+        dark = '#5e2f1c';
+      R(x + 2, 92, 40, 30, brick);
+      peak(x + 22, 78, 22, 93, tile);
+      R(x + 40, 86, 32, 36, brick);
+      peak(x + 56, 64, 17, 87, tile);
+      gable(x + 56, 70, 12, 87, brick, dark);
+      R(x + 54, 76, 4, 6, LIT);
+      R(x + 72, 88, 58, 34, brick);
+      peak(x + 102, 76, 30, 89, slateG);
+      gable(x + 84, 66, 10, 89, brick, dark);
+      gable(x + 102, 68, 9, 89, brick, dark);
+      gable(x + 120, 72, 9, 96, stone, COL.porchEdge);
+      R(x + 114, 98, 14, 24, stone);
+      wins(x + 116, 100, 3, 1, 4, 0, 2, 8, LIT);
+      R(x + 118, 110, 6, 12, COL.door);
+      R(x + 70, 58, 5, 30, brick);
+      R(x + 69, 56, 7, 3, dark);
+      R(x + 92, 54, 6, 22, brick);
+      R(x + 91, 52, 8, 3, dark);
+      R(x + 38, 70, 4, 20, brick);
+      wins(x + 6, 98, 4, 2, 9, 12, 4, 6, LIT);
+      wins(x + 44, 94, 3, 2, 9, 13, 4, 7, LIT);
+      wins(x + 76, 96, 4, 2, 9, 12, 4, 6, LIT, (k, r) => r === 1 && k === 2);
+      R(x + 60, 110, 8, 12, COL.door);
+      R(x + 4, 118, 6, 4, COL.shrub);
+      R(x + 36, 116, 4, 6, COL.shrub);
+      R(x + 108, 116, 4, 6, COL.shrub);
+    },
+    /* Low Wood Bay Resort & Spa: a long white lakeside range of gables on Windermere, a little round tower, yachts in front */
+    x => {
+      const wall = '#f4f2ee',
+        slate = '#3b3d46',
+        edge = '#26272e';
+      R(x, 92, 140, 30, wall);
+      R(x - 1, 86, 142, 7, slate);
+      [8, 30, 104].forEach(c => gable(x + c, 74, 9, 93, wall, edge));
+      R(x + 52, 80, 36, 42, wall);
+      peak(x + 70, 62, 20, 82, slate);
+      gable(x + 60, 66, 8, 82, wall, edge);
+      gable(x + 80, 66, 8, 82, wall, edge);
+      R(x + 122, 84, 12, 38, wall);
+      peak(x + 128, 72, 7, 86, slate);
+      R(x + 127, 69, 1, 4, edge);
+      wins(x + 3, 96, 6, 2, 8, 12, 3, 6, LIT, (k, r) => k === 5);
+      wins(x + 55, 86, 4, 3, 9, 11, 4, 6, LIT);
+      wins(x + 92, 96, 3, 2, 8, 12, 3, 6, LIT);
+      wins(x + 124, 92, 2, 2, 5, 12, 2, 6, LIT);
+      R(x + 6, 78, 3, 4, LIT);
+      R(x + 28, 78, 3, 4, LIT);
+      R(x + 102, 78, 3, 4, LIT);
+      [14, 26, 47, 93, 110, 118].forEach((m, k) => {
+        R(x + m, 58 + (k % 3) * 6, 1, 62 - (k % 3) * 6, COL.mast);
+        R(x + m - 5, 118, 12, 4, COL.hull);
+        R(x + m - 4, 121, 10, 1, COL.waterline);
+      });
+    },
+    /* Atholl Palace Hotel, Pitlochry: Scots Baronial sandstone, conical turrets, a parapet, dormers and the Saltire */
+    x => {
+      const sand = '#b8a47c',
+        shade = '#8f7f5e',
+        lead = '#5d636c',
+        leadD = '#41464d';
+      R(x + 18, 70, 104, 52, sand);
+      R(x + 30, 66, 80, 6, lead);
+      for (let k = 0; k < 5; k++) {
+        R(x + 36 + k * 16, 60, 8, 8, sand);
+        peak(x + 40 + k * 16, 55, 5, 61, leadD);
+        R(x + 38 + k * 16, 62, 4, 4, LIT);
+      }
+      for (let k = 0; k < 9; k++) R(x + 50 + k * 5, 63, 3, 3, shade);
+      R(x + 60, 58, 20, 64, sand);
+      for (let k = 0; k < 5; k++) R(x + 60 + k * 4, 55, 3, 4, sand);
+      R(x + 6, 52, 22, 70, sand);
+      peak(x + 17, 22, 13, 53, lead);
+      R(x + 16, 16, 1, 7, COL.flagpole);
+      R(x + 17, 16, 6, 4, COL.saltire);
+      R(x + 19, 17, 2, 1, COL.pale);
+      R(x + 112, 52, 22, 70, sand);
+      peak(x + 123, 24, 13, 53, lead);
+      R(x + 64, 44, 12, 16, sand);
+      peak(x + 70, 30, 8, 45, leadD);
+      R(x + 70, 22, 1, 9, COL.flagpole);
+      R(x + 71, 22, 6, 4, COL.saltire);
+      R(x + 73, 23, 2, 1, COL.pale);
+      wins(x + 10, 60, 2, 5, 9, 12, 3, 6, LIT);
+      wins(x + 116, 60, 2, 5, 9, 12, 3, 6, LIT);
+      wins(x + 34, 78, 3, 4, 8, 11, 4, 6, LIT);
+      wins(x + 64, 66, 2, 5, 8, 11, 4, 6, LIT, (k, r) => r === 4);
+      wins(x + 86, 78, 3, 4, 8, 11, 4, 6, LIT);
+      R(x + 66, 110, 8, 12, COL.door);
+      R(x + 64, 107, 12, 3, shade);
+    },
+  ];
+
+  function disc(cx, cy, r, c) {
+    g.fillStyle = c;
+    for (let y = -r; y <= r; y++) {
+      const w = Math.round(Math.sqrt(r * r - y * y));
+      g.fillRect(cx - w, cy + y, w * 2, 1);
+    }
+  }
+  function hills(off, base, amp, freq, col, seedOff) {
+    g.fillStyle = col;
+    for (let x = 0; x < W; x += 2) {
+      const wx = x + off;
+      const h = Math.sin(wx * freq + seedOff) * amp + Math.sin(wx * freq * 2.3 + seedOff * 2) * amp * 0.4;
+      g.fillRect(x, Math.round(base - h), 2, H);
+    }
+  }
+  function mid(stage, off) {
+    const k = stage.mid,
+      period = 160;
+    for (let n = Math.floor(off / period) - 1; n <= Math.floor((off + W) / period) + 1; n++) {
+      const x = Math.round(n * period - off),
+        v = (Math.abs(n * 9301 + 49297) % 233) / 233;
+      if (k === 'tor' && v > 0.25) {
+        const s = [
+          [0, 26, 6],
+          [3, 20, 6],
+          [1, 22, 5],
+          [6, 12, 5],
+        ];
+        let y = 104;
+        for (const [dx, w, h] of s) {
+          y -= h;
+          g.fillStyle = COL.torStone;
+          g.fillRect(x + 20 + dx, y, w, h);
+          g.fillStyle = COL.torTop;
+          g.fillRect(x + 21 + dx, y, w - 2, 1);
+          g.fillStyle = COL.torBase;
+          g.fillRect(x + 20 + dx, y + h - 1, w, 1);
+        }
+      }
+      if (k === 'cottage') {
+        g.fillStyle = COL.cottageWall;
+        g.fillRect(x + 30, 86, 30, 20);
+        g.fillStyle = COL.cottageThatch;
+        for (let i = 0; i < 10; i++) g.fillRect(x + 28 + i, 86 - i, 34 - 2 * i, 1);
+        g.fillStyle = COL.cottageDoor;
+        g.fillRect(x + 42, 96, 6, 10);
+        g.fillStyle = LIT;
+        g.fillRect(x + 34, 92, 5, 4);
+        g.fillRect(x + 51, 92, 5, 4);
+        g.fillStyle = COL.drystoneWall;
+        for (let i = 0; i < period; i += 4) g.fillRect(x + i, 114 - (i % 8 ? 0 : 1), 3, 3);
+      }
+      if (k === 'lake') {
+        g.fillStyle = COL.lakeShine;
+        g.globalAlpha = 0.25;
+        g.fillRect(x, 108, period, 3);
+        g.globalAlpha = 1;
+        if (v > 0.5) {
+          g.fillStyle = COL.pine;
+          g.fillRect(x + 60, 90, 3, 18);
+          for (let i = 0; i < 9; i++) g.fillRect(x + 61 - i / 1.5, 90 + i * 1.6, 2 + i * 1.3, 2);
+        }
+      }
+      if (k === 'castle' && v > 0.4) {
+        g.fillStyle = COL.castle;
+        g.fillRect(x + 30, 78, 44, 30);
+        g.fillRect(x + 24, 70, 12, 38);
+        g.fillRect(x + 68, 70, 12, 38);
+        for (let i = 0; i < 5; i++) g.fillRect(x + 30 + i * 9, 74, 5, 4);
+        g.fillStyle = LIT;
+        g.fillRect(x + 44, 88, 3, 4);
+        g.fillRect(x + 56, 88, 3, 4);
+        g.fillRect(x + 28, 78, 2, 3);
+      }
+    }
+  }
+  function draw() {
+    const st = STAGES[S.stage],
+      sh = S.shake > 0 ? Math.round((rnd() - 0.5) * 4) : 0;
+    g.save();
+    g.translate(sh, 0);
+    /* sky in hard bands */
+    st.sky.forEach((c, i) => {
+      g.fillStyle = c;
+      g.fillRect(0, i * 24, W, 24);
+    });
+    g.fillStyle = st.sky[3];
+    g.fillRect(0, 96, W, 30);
+    if (st.mid === 'castle') {
+      g.fillStyle = COL.pale;
+      for (let i = 0; i < 40; i++) {
+        const sx = (i * 73 + ((i * i) % 97)) % W,
+          sy = (i * 37) % 80;
+        g.fillRect(sx, sy, 1, 1);
+      }
+      disc(W - 64, 22, 7, COL.moon);
+      disc(W - 60, 20, 6, st.sky[0]);
+    } else disc(W - 64, 26, 8, st.mid === 'lake' ? COL.sunsetSun : COL.pale);
+    hills(S.x * 0.15, 92, 12, 0.02, st.far, S.stage * 3);
+    mid(st, S.x * 0.4);
+    hills(S.x * 0.55, 116, 5, 0.045, st.near, S.stage * 5 + 1);
+    /* road: three lanes, verge on top, dashed lane lines */
+    g.fillStyle = COL.road;
+    g.fillRect(0, TOP, W, H);
+    g.fillStyle = COL.verge;
+    g.fillRect(0, TOP, W, 2);
+    g.fillStyle = COL.gold;
+    g.fillRect(0, TOP + 2, W, 1);
+    g.fillStyle = COL.laneDash;
+    for (const ly of [148, 164]) for (let x = -(S.x % 24); x < W; x += 24) g.fillRect(Math.round(x), ly, 12, 1);
+    g.fillStyle = COL.gold;
+    g.fillRect(0, H - 2, W, 1);
+    /* the overnight hotels at the end of each region, each drawn from its own photo */
+    STOPS.forEach((h, i) => {
+      const hx = Math.round((i + 1) * STAGE_LEN - S.x + 56);
+      if (hx < -150 || hx > W + 10) return;
+      BUILD[i](hx);
+    });
+    /* the finish: Atholl Palace, Pitlochry */
+    const fx = Math.round(STAGE_LEN * STAGES.length - S.x + 50);
+    if (fx < W + 80) BUILD[3](fx);
+    /* items and the car, drawn back to front by where they sit on the road */
+    const list = S.items.map(it => ({ it, y: it.y }));
+    const blink = S.inv > 0 && Math.floor(S.inv * 10) % 2;
+    if (!blink) list.push({ car: 1, y: S.y });
+    list.sort((a, b) => a.y - b.y);
+    for (const o of list) {
+      if (o.car) {
+        const cy = Math.round(S.y) - 11;
+        g.fillStyle = COL.carShadow;
+        g.fillRect(41, cy + 10, 23, 2);
+        g.drawImage(sprite('car'), 40, cy);
+        /* gold run: the car glows gold and leaves a trail of sparks */
+        if (S.gold > 0) {
+          g.fillStyle = 'rgba(' + COL.goldRGB + ',' + (0.25 + 0.15 * Math.sin(S.t * 20)) + ')';
+          g.fillRect(38, cy - 1, 28, 13);
+          g.fillStyle = COL.gold;
+          for (let i = 0; i < 6; i++) {
+            const tx = 36 - ((S.t * 90 + i * 9) % 40),
+              ty = cy + 3 + ((i * 5 + Math.floor(S.t * 30)) % 8);
+            g.fillRect(Math.round(tx), ty, 1, 1);
+          }
+        }
+        /* the tea shield: a dotted ring round the car */
+        if (S.shield) {
+          g.fillStyle = Math.floor(S.t * 8) % 2 ? COL.pale : COL.gold;
+          for (let i = 0; i < 30; i += 3) {
+            g.fillRect(37 + i, cy - 3, 1, 1);
+            g.fillRect(37 + i, cy + 13, 1, 1);
+          }
+          for (let j = 0; j < 16; j += 3) {
+            g.fillRect(36, cy - 3 + j, 1, 1);
+            g.fillRect(67, cy - 3 + j, 1, 1);
+          }
+        }
+        if (mode === 'play' && !S.done) {
+          g.fillStyle = COL.exhaust;
+          g.fillRect(36 - (Math.floor(S.x / 4) % 3), cy + 8, 2, 1);
+        }
+        continue;
+      }
+      const it = o.it,
+        x = Math.round(it.x - S.x);
+      if (x < -30 || x > W + 30) continue;
+      if (it.w) {
+        const sn = it.t === 'drift';
+        g.fillStyle = sn ? COL.snowDrift : COL.puddle;
+        g.fillRect(x, it.y - 3, Math.round(it.w), 4);
+        if (sn) g.fillRect(x + 3, it.y - 5, Math.round(it.w) - 6, 2);
+        g.fillStyle = sn ? COL.snowGlint : COL.puddleGlint;
+        g.fillRect(x + 3, it.y - (sn ? 5 : 3), 5, 1);
+      } else {
+        const sp = sprite(it.t),
+          bob = it.t === 'key' || POWER[it.t] ? Math.round(Math.sin((S.x + it.x) * 0.08)) - 3 : 0;
+        g.drawImage(sp, x, it.y - sp.height + bob);
+      }
+    }
+    for (const p of S.parts) {
+      g.fillStyle = p.c;
+      g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
+    }
+    /* weather: Lakeland rain, Highland snow; a cool wash while the spa robe slows time */
+    if (S.rain) {
+      g.fillStyle = COL.rainWash;
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = COL.rain;
+      for (let i = 0; i < 70; i++) {
+        const x = (((i * 67 - S.x * 0.8 - S.t * 60) % W) + W) % W,
+          y = ((i * 41 + S.t * 260) % (H + 8)) - 8;
+        g.fillRect(Math.round(x), Math.round(y), 1, 4);
+      }
+    }
+    if (S.stage === 3 && mode !== 'title') {
+      g.fillStyle = COL.pale;
+      for (let i = 0; i < 50; i++) {
+        const x = (((i * 97 - S.x * 0.5 - S.t * 12 + Math.sin(S.t * 2 + i) * 4) % W) + W) % W,
+          y = (i * 29 + S.t * (24 + (i % 5) * 6)) % H;
+        g.fillRect(Math.round(x), Math.round(y), i % 3 ? 1 : 2, 1);
+      }
+    }
+    if (S.slow > 0) {
+      g.fillStyle = COL.slowWash;
+      g.fillRect(0, 0, W, H);
+    }
+    /* top left: the combo and any power ups running, with what is left of them; popups in the middle */
+    if (mode === 'play' || mode === 'paused') {
+      g.font = '8px "Press Start 2P"';
+      if (S.pause <= 0) {
+        let ix = 4;
+        if (S.mult > 1) {
+          g.fillStyle = COL.ink;
+          g.fillText('x' + S.mult, ix + 1, 13);
+          g.fillStyle = COL.gold;
+          g.fillText('x' + S.mult, ix, 12);
+          ix += 22;
+        }
+        [
+          ['key', S.gold, 5],
+          ['tea', S.shield, 1],
+          ['fizz', S.mag, 8],
+          ['robe', S.slow, 5],
+        ].forEach(([n, v, m]) => {
+          if (v <= 0) return;
+          const sp = sprite(n);
+          g.drawImage(sp, ix, 4);
+          if (n !== 'tea') {
+            const by = n === 'key' ? 9 : 15;
+            g.fillStyle = COL.barTrack;
+            g.fillRect(ix, by, 10, 2);
+            g.fillStyle = COL.gold;
+            g.fillRect(ix, by, Math.ceil((10 * v) / m), 2);
+          }
+          ix += Math.max(sp.width, 10) + 5;
+        });
+      }
+      S.pops.forEach((p, i) => {
+        const y = Math.round(84 - (S.pops.length - 1 - i) * 12 - (1.1 - p.l) * 14),
+          x = Math.round((W - p.t.length * 8) / 2);
+        g.fillStyle = COL.ink;
+        g.fillText(p.t, x + 1, y + 1);
+        g.fillStyle = p.c;
+        g.fillText(p.t, x, y);
+      });
+    }
+    /* the overnight stop panel */
+    if (S.pause > 0) {
+      const sp = STOPS[S.stop],
+        pw = Math.min(W - 12, 300),
+        px = Math.round((W - pw) / 2),
+        max = Math.floor((pw - 8) / 8);
+      const wrap = t =>
+        t.split(' ').reduce((a, w) => {
+          const l = a[a.length - 1];
+          if (l && (l + ' ' + w).length <= max) a[a.length - 1] = l + ' ' + w;
+          else a.push(w);
+          return a;
+        }, []);
+      const name = wrap(sp.name),
+        treat = wrap(sp.treat),
+        ph = 28 + name.length * 11 + treat.length * 11 + 25;
+      g.fillStyle = COL.panel;
+      g.fillRect(px, 8, pw, ph);
+      g.fillStyle = COL.gold;
+      g.fillRect(px, 8, pw, 1);
+      g.fillRect(px, 8 + ph - 1, pw, 1);
+      g.font = '8px "Press Start 2P"';
+      const c = t => Math.round((W - t.length * 8) / 2);
+      let y = 22;
+      g.fillStyle = COL.gold;
+      g.fillText('OVERNIGHT STOP', c('OVERNIGHT STOP'), y);
+      y += 14;
+      g.fillStyle = COL.pale;
+      for (const l of name) {
+        g.fillText(l, c(l), y);
+        y += 11;
+      }
+      y += 4;
+      g.fillStyle = COL.panelDim;
+      for (const l of treat) {
+        g.fillText(l, c(l), y);
+        y += 11;
+      }
+      const ml = milesLeft(S.x) + ' MI TO PITLOCHRY';
+      g.fillStyle = COL.gold;
+      g.fillText(ml, c(ml), y);
+      y += 11;
+      for (let k = 0; k < 3; k++) {
+        const hx = Math.round(W / 2 - 16 + k * 12);
+        if (k < S.lives) g.drawImage(sprite('heart'), hx, y - 6);
+        else {
+          g.fillStyle = COL.lifeLost;
+          g.fillRect(hx + 2, y - 4, 3, 2);
+        }
+      }
+    }
+    /* stage banner */
+    if (mode === 'play' && S.pause <= 0 && (S.warn > 0 || S.banner > 0)) {
+      const w = S.warn > 0,
+        t = w ? EVENTS[S.stage] : (W < 300 ? '' : 'NOW ENTERING ') + st.name;
+      g.fillStyle = w ? COL.warn : COL.shade;
+      g.fillRect(0, 34, W, 26);
+      if (w) {
+        g.fillStyle = COL.gold;
+        g.fillRect(0, 34, W, 1);
+        g.fillRect(0, 59, W, 1);
+      }
+      g.fillStyle = w && Math.floor(S.warn * 5) % 2 ? COL.gold : w ? COL.pale : COL.gold;
+      g.font = '8px "Press Start 2P"';
+      g.fillText(t, Math.round((W - t.length * 8) / 2), 51);
+    }
+    /* paused */
+    if (mode === 'paused') {
+      g.fillStyle = COL.shade;
+      g.fillRect(0, 0, W, H);
+      g.font = '8px "Press Start 2P"';
+      const a = 'PAUSED',
+        b = (matchMedia('(pointer:coarse)').matches ? 'TAP' : 'P OR CLICK') + ' TO RESUME';
+      g.fillStyle = COL.gold;
+      g.fillText(a, Math.round((W - a.length * 8) / 2), 84);
+      g.fillStyle = COL.pale;
+      g.fillText(b, Math.round((W - b.length * 8) / 2), 100);
+    }
+    g.restore();
+  }
+
+  /* ========== The main loop ========== */
+  function loop(t) {
+    const dt = Math.min(0.05, (t - last) / 1000 || 0);
+    last = t;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop); // start (mkrec.py swaps this line for a recording hook)
+
+  /* ========== Controls: steering, keys, pause and sound ========== */
+  /* Controls: move the cursor (or drag a finger) up and down to steer; arrow keys or W/S also steer */
+  function aim(e) {
+    const r = cv.getBoundingClientRect();
+    if (!r.height) return;
+    const y = ((e.clientY - r.top) / r.height) * H;
+    target = Math.max(MINY, Math.min(MAXY, y + 4));
+  }
+  addEventListener('pointermove', e => {
+    if (mode === 'play') aim(e);
+  });
+  $('screen').addEventListener('pointerdown', e => {
+    if (mode === 'over') return;
+    if (mode === 'paused') {
+      togglePause();
+      return;
+    }
+    if (mode === 'title') start();
+    aim(e);
+  });
+  addEventListener('keydown', e => {
+    if (['ArrowUp', 'KeyW'].includes(e.code)) {
+      e.preventDefault();
+      keyDir = -1;
+    } else if (['ArrowDown', 'KeyS'].includes(e.code)) {
+      e.preventDefault();
+      keyDir = 1;
+    } else if (e.code === 'Space' || e.code === 'Enter') {
+      if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A') return;
+      e.preventDefault();
+      if (mode === 'paused') togglePause();
+      else if (mode !== 'play') start();
+    } else if (e.code === 'KeyP' || e.code === 'Escape') {
+      e.preventDefault();
+      togglePause();
+    }
+  });
+  addEventListener('keyup', e => {
+    if (['ArrowUp', 'KeyW', 'ArrowDown', 'KeyS'].includes(e.code)) keyDir = 0;
+  });
+  $('again').addEventListener('click', start);
+  $('mute').addEventListener('click', () => {
+    muted = !muted;
+    $('mute').textContent = muted ? 'SOUND OFF' : 'SOUND ON';
+    $('mute').setAttribute('aria-pressed', muted);
+  });
+  /* pause: the button, P or Esc; the game also pauses itself if the tab is hidden */
+  function togglePause() {
+    if (mode === 'play') {
+      mode = 'paused';
+      $('pause').textContent = 'RESUME';
+    } else if (mode === 'paused') {
+      mode = 'play';
+      $('pause').textContent = 'PAUSE';
+    }
+  }
+  $('pause').addEventListener('click', togglePause);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && mode === 'play') togglePause();
+  });
+  setInterval(tick, 30);
+}

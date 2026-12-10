@@ -1,0 +1,234 @@
+/* The Grand Tour: styles
+   VOICE    an arcade game for sales events, premium not toy-like
+   IDEA     an 8-bit arcade cabinet in Classic British black and gold: a road trip across Britain
+   PICTURE  the game screen itself, a side-scrolling vintage car through four regions
+   COLOUR   black cabinet, gold, pale; the 2026 secondaries only in the scenery (drawn by game.js)
+   TYPE     Press Start 2P for the game, Cormorant Garamond for the brand lines
+   LAYOUT   one column: the HUD bar, the 16:9 screen, the controls, a line under the cabinet */
+
+/* ========== Colours ========== */
+:root {
+  color-scheme: dark;
+  --bg: #000; /* the page */
+  --gold: #c7ab77; /* CBH gold */
+  --pale: #f2f0f0; /* 2026 palette pale */
+  --red: #a05272; /* 2026 palette red */
+  --dim: #8a8378; /* hints and the footnote */
+  --cabinet: #0b0b0a; /* the cabinet's face */
+  --cabinet-rim: #2a251c; /* the inner rim round the cabinet */
+  --title-shadow: #3a2f1c; /* the drop shadow on the big titles */
+  --veil: rgba(0, 0, 0, 0.55); /* behind the title and game over screens */
+}
+
+/* ========== Page ========== */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--pale);
+  font:
+    16px/1.5 "Press Start 2P",
+    monospace;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 16px;
+  padding-left: max(4vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(4vw, 16px, env(safe-area-inset-right, 0px));
+}
+
+/* ========== Cabinet ========== */
+.cab {
+  width: min(100%, 960px);
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--cabinet);
+  box-shadow:
+    inset 0 0 0 6px var(--bg),
+    inset 0 0 0 8px var(--cabinet-rim);
+}
+
+/* ========== HUD: score, keys, lives, region and miles ========== */
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 6px 4px 12px;
+  font-size: clamp(9px, 1.4vw, 13px);
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+.hud b {
+  color: var(--pale);
+  font-weight: 400;
+}
+/* the pixel hearts */
+.hud svg {
+  height: 1.1em;
+  width: auto;
+  vertical-align: -0.15em;
+  margin-left: 0.35em;
+  shape-rendering: crispEdges;
+}
+
+/* ========== Screen: the game canvas ========== */
+.screen {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: var(--bg);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* ========== Overlays: the title and game over screens ========== */
+.ov {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+  text-align: center;
+  padding: 12px;
+  background: var(--veil);
+}
+.ov[hidden] {
+  display: none;
+}
+.mark {
+  width: clamp(34px, 7vw, 64px);
+  height: auto;
+}
+.ttl {
+  font-size: clamp(18px, 4.6vw, 42px);
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--title-shadow);
+  line-height: 1.2;
+}
+.sub {
+  font:
+    italic 500 clamp(15px, 2.4vw, 24px)/1.2 "Cormorant Garamond",
+    Georgia,
+    serif;
+  color: var(--pale);
+}
+.blink {
+  font-size: clamp(9px, 1.5vw, 13px);
+  color: var(--pale);
+  animation: blink 1s steps(2) infinite;
+}
+.big {
+  font-size: clamp(12px, 2.2vw, 20px);
+  color: var(--pale);
+  line-height: 1.8;
+}
+.big span {
+  color: var(--gold);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ========== Buttons and the link ========== */
+button,
+.cta {
+  font: inherit;
+  font-size: clamp(9px, 1.4vw, 12px);
+  padding: 12px 14px;
+  min-height: 44px;
+  border: 2px solid var(--gold);
+  background: var(--bg);
+  color: var(--gold);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+button:hover,
+.cta:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+button:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid var(--pale);
+  outline-offset: 2px;
+}
+
+/* ========== Controls: the steering hint, pause and sound ========== */
+.ctl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  font-size: clamp(8px, 1.2vw, 11px);
+  color: var(--dim);
+}
+.btns {
+  display: flex;
+  gap: 8px;
+}
+/* the touch hint on phones and tablets, the cursor and keys hint everywhere else */
+.touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .touch {
+    display: inline;
+  }
+  .keys {
+    display: none;
+  }
+}
+
+/* ========== Footnote under the cabinet ========== */
+.foot {
+  margin-top: 14px;
+  font:
+    500 15px/1.4 "Cormorant Garamond",
+    Georgia,
+    serif;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* ========== Motion ========== */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
+}

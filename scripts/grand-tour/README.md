@@ -4,9 +4,14 @@ A retro pixel road trip game for Classic British (Bianca, 10 Dec: "gamification 
 Steer a vintage car from Dartmoor to Pitlochry, collect gold keys, stop overnight at Ilsington, Hatherley Manor and
 Low Wood Bay (lives restored), finish at Atholl Palace. Hotel names to check against classicbritishhotels.com.
 
-- `game.html`: the game (the published artifact's source). `out/grand-tour/the-grand-tour.html` is the same as a
-  standalone file to send round.
+- `src/`: the tidy source, the one to edit: `index.html`, `style.css` (grouped under headings, colours named),
+  `game.js` (sections marked, colours in `COL`, sprites as pixel strings) and `images/cb-monogram.svg`.
+- `python3 build.py` builds from `src/`: `game.html` (the published Artifact page, and what mkrec.py copies),
+  `out/grand-tour/the-grand-tour.html` (one standalone file to send round) and `out/grand-tour/site/` + its zip (the
+  tidy folder for Lee to host). Never edit `game.html` by hand.
+- Levels: `STAGE_LEN` in game.js (3900, about 40 seconds a region, 2.5 minutes a full run); two set pieces a region
+  (`EVENT_AT`). Miles to go are real road miles a leg (`LEGS`).
 - Trailer (9:16, 30s): `python3 mkrec.py` (a copy of the game with a recording hook), `node record.js` (an autopilot
   plays at 30 fps into /dev/shm/gt/frames + log.json), `python3 chiptune.py /dev/shm/gt/music.wav` (an original 8-bit
   track, 120 BPM), then `python3 trailer.py | ffmpeg ...` (see the command in the session notes: raw rgb24 1080x1920 30fps,
-  music at -4.8 dB, about -15.8 LUFS). Needs Press Start 2P in /dev/shm/gt/font/. The cut is `CUTS` in trailer.py.
+  music at -4.8 dB, about -15.8 LUFS). Needs Press Start 2P in /dev/shm/gt/font/. The cut is `CUTS` in trailer.py, timed on the old 2600 level length: re-time it after a new recording.
