@@ -220,6 +220,37 @@ button:focus-visible,
   outline-offset: 2px;
 }
 
+/* ========== The code screen (hosted previews only) ========== */
+.gate {
+  background: var(--bg); /* hides the title behind it */
+}
+.gate input {
+  font: inherit;
+  font-size: clamp(10px, 1.6vw, 14px);
+  width: 13em;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--pale);
+  text-transform: uppercase;
+  text-align: center;
+}
+.gate input:focus-visible {
+  outline: 2px solid var(--pale);
+  outline-offset: 2px;
+}
+.gate .wrong {
+  color: var(--red);
+}
+/* 16px on phones, or iOS Safari zooms in on the box */
+@media (pointer: coarse) {
+  .gate input {
+    font-size: 16px;
+  }
+}
+
 /* ========== The overnight stop: the hotel's photo, its name and the next level ========== */
 .stop {
   position: absolute;

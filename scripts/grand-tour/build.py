@@ -72,5 +72,15 @@ with open(os.path.join(HERE, 'game.html'), 'w') as f:
 site = os.path.join(OUT, 'site')
 shutil.rmtree(site, ignore_errors=True)
 shutil.copytree(SRC, site)
+# the hosted preview: a code to play (see The code screen in game.js) and kept out of search engines
+GATE = 'GRANDTOUR'
+with open(os.path.join(site, 'index.html')) as f:
+    page = f.read()
+page = page.replace('<link rel="stylesheet" href="style.css">',
+                    '<meta name="robots" content="noindex, nofollow">\n  <link rel="stylesheet" href="style.css">', 1)
+page = page.replace('<script src="game.js"></script>',
+                    "<script>window.GRAND_TOUR_GATE = '" + GATE + "';</script>\n  <script src=\"game.js\"></script>", 1)
+with open(os.path.join(site, 'index.html'), 'w') as f:
+    f.write(page)
 shutil.make_archive(os.path.join(OUT, 'the-grand-tour-site'), 'zip', site)
 print('built game.html, the-grand-tour.html, site/ and the-grand-tour-site.zip')

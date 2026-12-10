@@ -31,6 +31,18 @@
         <div class="best" id="tTour" hidden>TOUR MODE: <span>NO CRASHES</span><span class="keys">, N SKIPS AHEAD</span></div>
       </div>
 
+      <!-- The code screen: only in a hosted preview, where build.py sets the code (game.js, The code screen) -->
+      <form class="ov gate" id="gate" hidden>
+        <img class="mark" src="images/cb-monogram.svg" alt="" width="64" height="56">
+        <div class="ttl">THE GRAND TOUR</div>
+        <label class="best" for="gCode">ENTER THE CODE TO PLAY</label>
+        <div class="row">
+          <input id="gCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button type="submit">PLAY</button>
+        </div>
+        <div class="best wrong" id="gWrong" hidden>NOT QUITE, TRY AGAIN</div>
+      </form>
+
       <!-- The overnight stop: the hotel's own photo develops from blocks to sharp, then its name, the treat, the hearts
            coming back and a button for the next level, which the game waits for (game.js, stopCard) -->
       <div class="stop" id="stop" hidden>

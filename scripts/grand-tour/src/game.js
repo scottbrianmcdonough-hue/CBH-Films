@@ -570,6 +570,28 @@
     [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, 0.12), i * 80));
   }
 
+  /* ========== The code screen ==========
+     A hosted preview opens on a code (build.py sets window.GRAND_TOUR_GATE in the site folder; the single files have
+     none). Right once and this browser remembers. It keeps casual visitors out, nothing more: the code is in the page. */
+  const GATE = (window.GRAND_TOUR_GATE || '').toUpperCase();
+  let gateIn = !GATE;
+  try {
+    gateIn = gateIn || localStorage.getItem('grandTourIn') === GATE;
+  } catch (e) {}
+  $('gate').hidden = gateIn;
+  $('gate').addEventListener('submit', e => {
+    e.preventDefault();
+    if ($('gCode').value.trim().toUpperCase().replace(/\s+/g, '') !== GATE) {
+      $('gWrong').hidden = false;
+      return;
+    }
+    gateIn = true;
+    $('gate').hidden = true;
+    try {
+      localStorage.setItem('grandTourIn', GATE);
+    } catch (e) {}
+  });
+
   /* ========== Best score, kept in this browser ========== */
   let best = 0;
   try {
@@ -776,7 +798,7 @@
 
   /* ========== Playing: start, each frame, scoring ========== */
   function start() {
-    if (mode === 'play' || mode === 'paused') return;
+    if (mode === 'play' || mode === 'paused' || !gateIn) return;
     reset();
     mStep = 0;
     mode = 'play';
@@ -1945,6 +1967,7 @@
     aim(e);
   });
   addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return; // typing the code
     if (/^Key[A-Z]$/.test(e.code)) tourCode(e.code[3]);
     if (['ArrowUp', 'KeyW'].includes(e.code)) {
       e.preventDefault();
