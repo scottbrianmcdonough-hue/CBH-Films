@@ -804,9 +804,9 @@
       }
     }
     if (k === 3 && S.evtN === EVENT_AT.length) {
-      /* the last set piece before Pitlochry, the hardest: a spa robe (slow motion) on every lane as the warning
-         shows, so no one can miss it */
-      for (let l = 0; l < 3; l++) S.items.push({ t: 'robe', x: S.x + W + 10, y: LANES[l], quiet: l > 0 }); // one label
+      /* the last set piece before Pitlochry, the hardest: a spa robe (slow motion) on the top and bottom lanes as the
+         warning shows, so it's hard to miss (three in a row read as a wall) */
+      for (const l of [0, 2]) S.items.push({ t: 'robe', x: S.x + W + 10, y: LANES[l], quiet: l > 0 }); // one label
     }
     if (k === 3) {
       /* Highland cows on the run, coming straight at you */
