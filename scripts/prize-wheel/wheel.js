@@ -2,7 +2,7 @@
    Everything sits in one block so nothing leaks into the page. */
 {
   /* ========== The prizes ==========
-     Dummy prizes for the prototype (Scott, 11 Dec: "more fun ... dummy prizes").
+     Made up prizes until the real ones are agreed (Scott, 11 Dec: "just make them up for now").
      name: on the result card; wheel: its two lines on the wheel; icon: on the wheel, the card and the shelf;
      terms: the line under it; weight: its share of the spins (weight 6 comes up six times as often as weight 1);
      tier: how big the celebration is (jackpot, big, treat, joke, miss, again); again: the spin isn't used up.
@@ -77,7 +77,7 @@
       name: 'A room upgrade',
       wheel: ['ROOM', 'UPGRADE'],
       icon: '🛏️',
-      terms: 'Moved up to a better room when you arrive, subject to availability',
+      terms: 'Moved up to a better room on your next stay',
       weight: 4,
       tier: 'treat',
     },
