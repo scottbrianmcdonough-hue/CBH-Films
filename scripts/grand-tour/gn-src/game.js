@@ -385,7 +385,7 @@
   /* names and places as on GN's own Our Hotels page (greatnationalhotels.com): check before it goes out */
   const STOPS = [
     { place: 'TRALEE, CO. KERRY', name: 'BALLYROE LODGE', treat: 'A VIEW OVER TRALEE BAY', card: 'ballyroe' },
-    { place: 'ENNIS, CO. CLARE', name: 'TEMPLE GATE HOTEL', treat: 'A NIGHT BEHIND THE RED DOOR', card: 'templeGate' },
+    { place: 'ENNIS, CO. CLARE', name: 'TEMPLE GATE HOTEL', treat: 'TEA IN THE COURTYARD', card: 'templeGate' },
     { place: 'GORT, CO. GALWAY', name: 'LADY GREGORY HOTEL', treat: 'DINNER BY THE FIRE', card: 'ladyGregory' },
   ];
   const STOP_TIME = 5.5; // seconds at each stop; a tap or Space moves on after the first second
