@@ -329,6 +329,49 @@ button:focus-visible {
   vertical-align: -3px;
 }
 
+/* ========== Wide screens: the wheel on the left, everything else beside it ==========
+   On a laptop or a TV the one column ran off the bottom and left the sides empty (Scott, 11 Dec), so here the wheel
+   takes the height of the screen and the title, spins, buttons and odds sit in a column to its right. */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .stand {
+    display: grid;
+    grid-template-columns: auto minmax(320px, 460px);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      'wheel head'
+      'wheel player'
+      'wheel actions'
+      'wheel odds';
+    justify-content: center;
+    align-items: center;
+    column-gap: clamp(48px, 7vw, 120px);
+    row-gap: clamp(18px, 3vh, 30px);
+    height: 100%;
+    min-height: 560px;
+  }
+  .wheel-box {
+    grid-area: wheel;
+    width: min(82vh, 50vw, 860px);
+  }
+  .head {
+    grid-area: head;
+    align-self: end;
+  }
+  h1 {
+    font-size: clamp(48px, 5vw, 76px);
+  }
+  .player {
+    grid-area: player;
+  }
+  .actions {
+    grid-area: actions;
+  }
+  .odds {
+    grid-area: odds;
+    align-self: start;
+  }
+}
+
 /* ========== The result card ========== */
 .result {
   position: fixed;
