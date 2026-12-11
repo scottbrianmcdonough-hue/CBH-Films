@@ -1,5 +1,5 @@
 <title>Prize wheel</title>
-<meta name="claude:search" content="A spin the wheel prize game in black and gold: tap SPIN and the wheel turns, ticks past its pegs and slows to land on a prize, then a card shows what you won. Eight prizes, each with its own odds, listed under the wheel. Like a fairground or game show prize wheel, a wheel of fortune for an event stand.">
+<meta name="claude:search" content="A spin the wheel prize game in black and gold with marquee lights: each player gets three spins, the wheel ticks past its pegs and slows to land on a prize, and the celebration grows with the prize, from a sad trombone for a near miss to confetti, a fanfare and a shaking screen for the jackpot. Ten fun dummy prizes with icons (a night for two, fizz, afternoon tea, a biscuit), a shelf that collects what you win, and a haul screen at the end. Like a fairground or game show wheel of fortune for an event stand.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="style.css">
 
@@ -20,6 +20,12 @@
     <svg class="wheel" id="wheel" viewBox="-250 -250 500 500" role="img" aria-label="Prize wheel"></svg>
   </div>
 
+  <!-- The player's go: spins left as gold tokens, and the shelf their prizes land on -->
+  <div class="player">
+    <div class="spins"><span class="tokens" id="tokens"></span><span class="caps" id="tokensLabel">3 SPINS LEFT</span></div>
+    <div class="shelf" id="shelf" aria-live="polite"></div>
+  </div>
+
   <div class="actions">
     <button class="spin" id="spin" type="button">SPIN</button>
     <button class="sound" id="sound" type="button" aria-pressed="true">SOUND ON</button>
@@ -29,18 +35,21 @@
   <details class="odds">
     <summary>Prizes and odds</summary>
     <div class="scroll"><table id="oddsTable"></table></div>
-    <p class="note">Sample prizes and odds for the prototype. Set them in wheel.js (PRIZES).</p>
+    <p class="note">Dummy prizes and odds for the prototype. Set them in wheel.js (PRIZES), and the spins a player gets (SPINS).</p>
   </details>
 
 </main>
 
-<!-- The result: what you won, over the stand -->
+<!-- The result: what you won (or the haul at the end of a go), over the stand, with rays behind the jackpot -->
 <div class="result" id="result" hidden>
+  <div class="rays" aria-hidden="true"></div>
   <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
   <div class="card" role="dialog" aria-live="assertive" aria-labelledby="rPrize">
+    <div class="icon" id="rIcon" aria-hidden="true"></div>
     <div class="caps" id="rCaps">YOU'VE WON</div>
     <div class="prize" id="rPrize"></div>
     <div class="terms" id="rTerms"></div>
+    <ul class="haul" id="rList" hidden></ul>
     <button class="spin" id="next" type="button">NEXT SPIN</button>
   </div>
 </div>

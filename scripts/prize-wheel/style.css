@@ -1,5 +1,5 @@
 /* Prize wheel: styles
-   VOICE    occasion: a game for an event stand, premium not toy like
+   VOICE    occasion: a game for an event stand, premium but playful: a proper game show moment when you win
    IDEA     a fairground prize wheel made in Classic British black and gold, like a brass and lacquer piece
    PICTURE  the wheel itself, as large as the screen allows, with its gold pointer at the top
    COLOUR   black ground, CBH gold, cream text; charcoal on the dark segments
@@ -30,6 +30,8 @@
   --cream: #f5efe3; /* text, the pegs */
   --dim: #8a8378; /* small print */
   --veil: rgba(0, 0, 0, 0.72); /* behind the result card */
+  --bulb-off: #4a3f2c; /* a marquee bulb, unlit */
+  --bulb-on: #fff4d6; /* a marquee bulb, lit */
 }
 
 /* ========== Page ========== */
@@ -45,7 +47,10 @@ body {
 body {
   background: var(--black);
   color: var(--cream);
-  font: 16px/1.55 'Open Sans', system-ui, sans-serif;
+  font:
+    16px/1.55 'Open Sans',
+    system-ui,
+    sans-serif;
   overflow-x: clip;
 }
 .stand {
@@ -72,7 +77,10 @@ body {
 }
 h1 {
   margin: 4px 0 0;
-  font: 500 clamp(36px, 6vw, 56px) / 1.05 'Cormorant Garamond', Georgia, serif;
+  font:
+    500 clamp(36px, 6vw, 56px) / 1.05 'Cormorant Garamond',
+    Georgia,
+    serif;
   letter-spacing: -0.01em;
   color: var(--cream);
 }
@@ -109,10 +117,102 @@ h1 {
 .pointer circle {
   fill: var(--black);
 }
+/* the marquee bulbs (lit by wheel.js) */
+.bulb {
+  fill: var(--bulb-off);
+  transition: fill 0.08s;
+}
+.bulb.on {
+  fill: var(--bulb-on);
+  filter: drop-shadow(0 0 4px var(--bulb-on)) drop-shadow(0 0 8px var(--gold));
+}
+/* on landing, every other segment dims and the winner glows */
+#spinner .seg,
+#spinner .label {
+  transition: opacity 0.4s;
+}
+#spinner.landed .seg:not(.winner),
+#spinner.landed .label:not(.winner) {
+  opacity: 0.28;
+}
+.win-seg {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+#spinner.landed .win-seg {
+  animation: glow 0.5s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px var(--cream));
+  }
+}
+.wheel .icon {
+  font-size: 22px;
+  letter-spacing: 0;
+}
 .wheel text {
   font-family: 'Open Sans', system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0.06em;
+}
+
+/* ========== The player's go: spins left and the prize shelf ========== */
+.player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.spins {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tokens {
+  display: flex;
+  gap: 6px;
+}
+.token {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-deep);
+  transition: background 0.3s;
+}
+.token.on {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(199, 171, 119, 0.6);
+}
+.shelf {
+  min-height: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.shelf .empty {
+  color: var(--dim);
+  font-size: 14px;
+}
+.shelf .won {
+  font-size: 28px;
+  line-height: 1;
+  animation: drop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes drop {
+  from {
+    transform: translateY(-30px) scale(0.4);
+    opacity: 0;
+  }
 }
 
 /* ========== Buttons ========== */
@@ -123,7 +223,10 @@ h1 {
   gap: 12px;
 }
 button {
-  font: 700 15px/1 'Open Sans', system-ui, sans-serif;
+  font:
+    700 15px/1 'Open Sans',
+    system-ui,
+    sans-serif;
   letter-spacing: 0.06em;
   min-height: 48px;
   padding: 0 22px;
@@ -140,6 +243,17 @@ button {
 }
 .spin:hover {
   background: var(--cream);
+}
+/* the spin button breathes while it waits */
+.spin:not(:disabled) {
+  animation: breathe 1.6s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(199, 171, 119, 0.18),
+      0 0 24px rgba(199, 171, 119, 0.35);
+  }
 }
 .spin:disabled {
   opacity: 0.45;
@@ -225,15 +339,130 @@ button:focus-visible {
   border-radius: 18px;
   animation: rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
+/* the prize's icon pops in, big */
+.card .icon {
+  font-size: clamp(64px, 16vw, 88px);
+  line-height: 1;
+  margin: -8px 0 8px;
+  animation: pop 0.7s cubic-bezier(0.3, 1.8, 0.5, 1) 0.1s backwards;
+}
+@keyframes pop {
+  from {
+    transform: scale(0) rotate(-25deg);
+  }
+}
+.card .caps {
+  font-size: clamp(18px, 4vw, 22px);
+  animation: pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) 0.25s backwards;
+}
 .prize {
   margin: 10px 0 6px;
-  font: 500 clamp(38px, 9vw, 52px) / 1.05 'Cormorant Garamond', Georgia, serif;
+  font:
+    500 clamp(38px, 9vw, 52px) / 1.05 'Cormorant Garamond',
+    Georgia,
+    serif;
   color: var(--cream);
 }
 .terms {
   margin-bottom: 24px;
   color: var(--dim);
 }
+/* the haul: one line a prize */
+.haul {
+  list-style: none;
+  padding: 0;
+  margin: -8px 0 24px;
+  text-align: left;
+  display: inline-block;
+}
+.haul li {
+  font:
+    500 22px/1.5 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.haul li span {
+  display: inline-block;
+  width: 1.6em;
+}
+
+/* the tiers: the jackpot gets a gold card, turning rays behind it and a shaking screen */
+.tier-jackpot .card,
+.tier-big .card {
+  border-width: 2px;
+  box-shadow: 0 0 60px rgba(199, 171, 119, 0.35);
+}
+.tier-jackpot .card {
+  background: radial-gradient(circle at 50% 20%, #2a2217, var(--black) 70%);
+  animation:
+    rise 0.6s cubic-bezier(0.2, 1.4, 0.3, 1),
+    throb 1.2s ease-in-out 0.6s infinite;
+}
+.tier-jackpot .card .caps {
+  font-size: clamp(30px, 8vw, 44px);
+  color: var(--bulb-on);
+  text-shadow: 0 0 18px var(--gold);
+}
+@keyframes throb {
+  50% {
+    box-shadow: 0 0 110px rgba(199, 171, 119, 0.6);
+  }
+}
+.rays {
+  position: absolute;
+  inset: -50%;
+  display: none;
+  background: repeating-conic-gradient(rgba(199, 171, 119, 0.16) 0 8deg, transparent 8deg 20deg);
+  animation: turn 14s linear infinite;
+  pointer-events: none;
+}
+.tier-jackpot .rays,
+.tier-big .rays {
+  display: block;
+}
+.tier-big .rays {
+  opacity: 0.5;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.tier-miss .card .icon {
+  animation: wobble 0.8s ease-in-out 0.1s backwards;
+}
+@keyframes wobble {
+  0% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1.1) rotate(-12deg);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+}
+body.shake .stand {
+  animation: shake 0.5s linear 2;
+}
+@keyframes shake {
+  20% {
+    transform: translate(-6px, 3px);
+  }
+  40% {
+    transform: translate(5px, -4px);
+  }
+  60% {
+    transform: translate(-4px, -2px);
+  }
+  80% {
+    transform: translate(3px, 4px);
+  }
+}
+.result {
+  overflow: hidden;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -241,7 +470,16 @@ button:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card {
-    animation: none;
+  .card,
+  .card .icon,
+  .card .caps,
+  .spin,
+  .shelf .won,
+  .rays,
+  #spinner.landed .win-seg {
+    animation: none !important;
+  }
+  #spinner.landed .win-seg {
+    opacity: 1;
   }
 }
