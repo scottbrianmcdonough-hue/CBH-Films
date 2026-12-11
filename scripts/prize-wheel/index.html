@@ -1,5 +1,5 @@
 <title>Prize wheel</title>
-<meta name="claude:search" content="A spin the wheel prize game in black and gold with marquee lights: each player gets three spins, the wheel ticks past its pegs and slows to land on a prize, and the celebration grows with the prize, from a sad trombone for a near miss to confetti, a fanfare and a shaking screen for the jackpot. Ten prizes with icons (a night for two, fizz, afternoon tea, a biscuit), a shelf that collects what you win, and a haul screen at the end. Like a fairground or game show wheel of fortune for an event stand.">
+<meta name="claude:search" content="A spin the wheel prize game in black and gold with marquee lights: each player gets three spins, the wheel ticks past its pegs and slows to land on a prize, and the celebration grows with the prize, from a sad trombone for a near miss to confetti, a fanfare and a shaking screen for the jackpot. Ten prizes with icons (a night for two, fizz, afternoon tea, a biscuit), limited prizes shared across every screen that sell out and dim, a shelf that collects what you win, and a haul screen at the end. Like a fairground or game show wheel of fortune for an event stand.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="style.css">
 
@@ -35,7 +35,9 @@
   <details class="odds">
     <summary>Prizes and odds</summary>
     <div class="scroll"><table id="oddsTable"></table></div>
+    <p class="note" id="stockNote"></p>
     <p class="note">Three spins per player. Prizes are for a future stay at a Classic British Hotels hotel, subject to availability. No cash alternative.</p>
+    <p class="note"><button class="link" id="staffOpen" type="button" hidden>Staff settings</button></p>
   </details>
 
 </main>
@@ -51,6 +53,26 @@
     <div class="terms" id="rTerms"></div>
     <ul class="haul" id="rList" hidden></ul>
     <button class="spin" id="next" type="button">NEXT SPIN</button>
+  </div>
+</div>
+
+<!-- Staff settings: each prize's weight and limit, what's been won this round, and a reset (Editors of the page only) -->
+<div class="staff" id="staff" hidden>
+  <div class="panel" role="dialog" aria-labelledby="staffTitle">
+    <div class="caps">STAFF</div>
+    <h2 id="staffTitle">Prizes and stock</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Prize</th><th>Weight</th><th>Limit</th><th class="n">Won</th></tr></thead>
+        <tbody id="staffRows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="staffMsg" aria-live="polite"></p>
+    <div class="row">
+      <button class="spin small" id="staffSave" type="button">SAVE</button>
+      <button class="sound" id="staffReset" type="button">RESET STOCK</button>
+      <button class="sound" id="staffClose" type="button">CLOSE</button>
+    </div>
   </div>
 </div>
 

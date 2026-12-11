@@ -329,6 +329,115 @@ button:focus-visible {
   vertical-align: -3px;
 }
 
+/* sold out: the segment, its words and its icon dim, and ALL GONE shows in cream (the table's row dims too) */
+.wheel .gone-tag {
+  display: none;
+  font-size: 11px;
+}
+#spinner .seg.gone,
+#spinner .glyph.gone,
+#spinner .label.gone text {
+  opacity: 0.28;
+}
+#spinner .label.gone .gone-tag {
+  display: block;
+  opacity: 1;
+}
+.odds tr.gone td {
+  opacity: 0.45;
+}
+/* a button that reads like a link, for the staff settings */
+button.link {
+  min-height: 0;
+  padding: 4px 8px;
+  background: none;
+  border: 0;
+  color: var(--dim);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ========== Staff settings: a panel over the stand ========== */
+.staff {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--veil);
+  z-index: 3;
+}
+.staff[hidden] {
+  display: none;
+}
+.panel {
+  width: min(100%, 560px);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 26px 22px;
+  background: var(--black);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  color: var(--cream);
+  text-align: center;
+}
+.panel h2 {
+  margin: 4px 0 14px;
+  font:
+    500 34px/1.1 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.panel table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.panel th,
+.panel td {
+  padding: 6px 5px;
+  border-bottom: 1px solid #2a2722;
+}
+.panel th {
+  font-weight: 600;
+  color: var(--dim);
+}
+.panel td.n,
+.panel th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.panel td .glyph {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  color: var(--gold);
+  vertical-align: -3px;
+}
+.panel input {
+  width: 78px;
+  padding: 6px 8px;
+  font: inherit;
+  color: var(--cream);
+  background: var(--lacquer);
+  border: 1px solid var(--gold-deep);
+  border-radius: 8px;
+}
+.panel .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.panel .spin.small {
+  min-width: 120px;
+  min-height: 44px;
+  font-size: 15px;
+}
+
 /* ========== Wide screens: the wheel on the left, everything else beside it ==========
    On a laptop or a TV the one column ran off the bottom and left the sides empty (Scott, 11 Dec), so here the wheel
    takes the height of the screen and the title, spins, buttons and odds sit in a column to its right. */
