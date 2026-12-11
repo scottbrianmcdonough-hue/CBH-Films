@@ -134,8 +134,8 @@ const OurCard: React.FC<{ f: number }> = ({ f }) => (
 /* GN's own version (Scott, 11 Dec: "they want a reskin version"): their card's words and figures as they wrote them,
    "YTD 2026 vs STLY" over the two relative figures, laid out side by side for landscape; the figures count up */
 const GN_STATS = [
-  { label: ["GNH Guest Conversion Rate", "vs Access Avg."], value: 43, sign: "+", note: "30% vs 21%" },
-  { label: ["GNH Cancellation %", "vs Access Avg."], value: 14, sign: "\u2212", note: "18% vs 21%" },
+  { label: ["GNH Guest Conversion Rate", "vs Access Avg."], value: 43, sign: "+", note: ["30%", "21%"] },
+  { label: ["GNH Cancellation %", "vs Access Avg."], value: 14, sign: "\u2212", note: ["18%", "21%"] },
 ];
 
 const Figure: React.FC<{ s: (typeof GN_STATS)[number]; left: number; start: number; f: number }> = ({ s, left, start, f }) => {
@@ -153,7 +153,15 @@ const Figure: React.FC<{ s: (typeof GN_STATS)[number]; left: number; start: numb
         {s.sign}
         {Math.round(s.value * count)}%
       </div>
-      <div style={{ fontFamily: sans, fontSize: 20, color: soft, marginTop: 18, opacity: note }}>{s.note}</div>
+      {/* the two rates it comes from, each named (Scott, 11 Dec: "30% vs 21%" on its own was confusing) */}
+      <div style={{ display: "flex", justifyContent: "center", gap: 40, marginTop: 16, opacity: note }}>
+        {[["GNH", s.note[0]], ["ACCESS AVG.", s.note[1]]].map(([who, rate]) => (
+          <div key={who} style={{ fontFamily: sans, textAlign: "center" }}>
+            <div style={{ fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: white }}>{rate}</div>
+            <div style={{ fontWeight: 700, fontSize: 13, letterSpacing: "0.06em", color: soft, marginTop: 4 }}>{who}</div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
