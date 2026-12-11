@@ -440,7 +440,7 @@
     $('rPrize').textContent = haul.length
       ? haul.length + (haul.length === 1 ? ' prize' : ' prizes')
       : 'Better luck next time';
-    $('rTerms').textContent = haul.length ? 'Show this screen at the stand to claim' : 'Thanks for playing';
+    $('rTerms').textContent = haul.length ? 'Take a screenshot to claim your prizes' : 'Thanks for playing';
     $('rList').innerHTML = haul.map(p => '<li><span>' + svgIcon(p.icon) + '</span>' + p.name + '</li>').join('');
     $('rList').hidden = !haul.length;
     $('next').textContent = 'NEW PLAYER';
