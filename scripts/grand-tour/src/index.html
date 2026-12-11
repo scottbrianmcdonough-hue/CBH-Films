@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Grand Tour</title>
+  <meta name="description" content="A retro pixel arcade game: drive a vintage car across Britain from the moors to the Highlands, steering round each region's own hazards (sheep, ponies, tractors, pheasants, oncoming cars, Highland cows, stags) while collecting gold keys. Keys in a row build a combo multiplier, close shaves score, 50 keys without a crash fill a gold meter for a gold run (a few seconds untouchable, smashing through hazards for points), and power ups float in gold bubbles that say what they do: a cup of tea is a shield, champagne pulls in keys, a spa robe slows time. Each region has a set piece (ponies on the road, a tractor convoy, Lakeland rain, a Highland cow stampede on slippery snow), an original chiptune tune for each region, and a pause button. Four stages with an overnight stop at a real Classic British hotel, drawn in pixels from its own photo, ending in Pitlochry. Looks like an 8-bit cabinet in black and gold. Also an endless runner, car game, road trip game.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cab">
+
+    <!-- HUD: score, keys, lives, region and miles to go -->
+    <div class="hud" aria-live="polite">
+      <div>SCORE <b id="hScore">00000</b></div>
+      <div>KEYS <b id="hKeys">00</b></div>
+      <div>LIVES <b id="hLives" aria-label="3 lives"></b></div>
+      <div><span id="hStage">DARTMOOR</span> <b id="hMiles">555</b> MI</div>
+    </div>
+
+    <!-- Screen: the game canvas, with the title and game over overlays -->
+    <div class="screen" id="screen">
+      <canvas id="c" width="320" height="180" aria-label="Game screen"></canvas>
+
+      <div class="ov" id="title">
+        <!-- the CB, with a wide tap zone round it: holding it (or five quick taps) turns on tour mode (game.js, Tour mode) -->
+        <div class="tour-tap"><img class="mark" src="images/cb-monogram.svg" alt="" width="64" height="56"></div>
+        <div class="ttl">THE GRAND TOUR</div>
+        <div class="sub">Moors to Highlands, one key at a time</div>
+        <div class="blink"><span class="keys">CLICK</span><span class="touch">TAP</span> TO START</div>
+        <div class="best" id="tBest" hidden>BEST SCORE <span id="tBestN">0</span></div>
+        <div class="best tour-line" hidden>TOUR MODE: <span>NO CRASHES</span><span class="keys">, N SKIPS AHEAD</span></div>
+      </div>
+
+      <!-- The pause screen; its CB, like the title's, turns on tour mode -->
+      <div class="ov paused" id="paused" hidden>
+        <div class="pause-panel">
+          <div class="tour-tap"><img class="mark" src="images/cb-monogram.svg" alt="" width="64" height="56"></div>
+          <div class="ttl">PAUSED</div>
+          <div class="best"><span class="keys">P OR CLICK</span><span class="touch">TAP</span> TO RESUME</div>
+          <div class="best tour-line" hidden>TOUR MODE: <span>NO CRASHES</span></div>
+        </div>
+      </div>
+
+      <!-- The code screen: only in a hosted preview, where build.py sets the code (game.js, The code screen) -->
+      <form class="ov gate" id="gate" hidden>
+        <img class="mark" src="images/cb-monogram.svg" alt="" width="64" height="56">
+        <div class="ttl">THE GRAND TOUR</div>
+        <label class="best" for="gCode">ENTER THE CODE TO PLAY</label>
+        <div class="row">
+          <input id="gCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button type="submit">PLAY</button>
+        </div>
+        <div class="best wrong" id="gWrong" hidden>NOT QUITE, TRY AGAIN</div>
+      </form>
+
+      <!-- The overnight stop: the hotel's own photo develops from blocks to sharp, then its name, the treat, the hearts
+           coming back and a button for the next level, which the game waits for (game.js, stopCard) -->
+      <div class="stop" id="stop" hidden>
+        <canvas class="photo" id="sPhoto" aria-hidden="true"></canvas>
+        <div class="band top">
+          <div class="place" id="sPlace"></div>
+          <div class="name" id="sName"></div>
+        </div>
+        <div class="band bottom">
+          <div class="info">
+            <div class="treat" id="sTreat"></div>
+            <div class="miles"><span id="sMiles"></span> <span class="hearts" id="sHearts"></span></div>
+          </div>
+          <button id="sGo" type="button">START LEVEL 2</button>
+        </div>
+      </div>
+
+      <div class="ov" id="over" hidden>
+        <div class="ttl" id="oTitle">GAME OVER</div>
+        <div class="big" id="oText"></div>
+        <div class="row">
+          <button id="again" type="button">PLAY AGAIN</button>
+          <a class="cta" href="https://www.classicbritishhotels.com/" target="_blank" rel="noopener">FIND YOUR STAY</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls: the steering hint, pause and sound -->
+    <div class="ctl">
+      <span class="keys">MOVE YOUR CURSOR UP AND DOWN TO STEER · ARROW KEYS WORK TOO</span>
+      <span class="touch">DRAG UP AND DOWN TO STEER</span>
+      <span class="btns">
+        <button id="skip" type="button" hidden>SKIP</button>
+        <button id="pause" type="button">PAUSE</button>
+        <button id="mute" type="button" aria-pressed="false">SOUND ON</button>
+      </span>
+    </div>
+
+  </div>
+
+  <!-- Footnote: how the scoring works, and the best score in this browser -->
+  <div class="foot">Collect keys, keep your hearts, beat your best. Tea shields you, champagne pulls in keys, a spa robe slows time. Best score: <span id="best">0</span></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

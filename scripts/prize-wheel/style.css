@@ -1,0 +1,670 @@
+/* Prize wheel: styles
+   VOICE    occasion: a game for an event stand, premium but playful: a proper game show moment when you win
+   IDEA     a fairground prize wheel made in Classic British black and gold, like a brass and lacquer piece
+   PICTURE  the wheel itself, as large as the screen allows, with its gold pointer at the top
+   COLOUR   black ground, CBH gold, cream text; charcoal on the dark segments
+   TYPE     Open Sans 700 caps (Lee's gold caps) for labels and buttons, Cormorant Garamond for the title and prize
+   LAYOUT   one column on every screen: caps and title, the wheel, the buttons, the prize list folded below */
+
+/* ========== Fonts (carried with the page, SIL Open Font License, see fonts/) ========== */
+@font-face {
+  font-family: 'Open Sans';
+  src: url(fonts/OpenSans.woff2) format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url(fonts/CormorantGaramond.woff2) format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* ========== Colours ========== */
+:root {
+  color-scheme: dark;
+  --black: #000; /* the ground */
+  --lacquer: #121211; /* the dark segments */
+  --gold: #c7ab77; /* CBH gold */
+  --gold-deep: #9c8152; /* the rim's shadow side */
+  --cream: #f5efe3; /* text, the pegs */
+  --dim: #8a8378; /* small print */
+  --veil: rgba(0, 0, 0, 0.72); /* behind the result card */
+  --bulb-off: #4a3f2c; /* a marquee bulb, unlit */
+  --bulb-on: #fff4d6; /* a marquee bulb, lit */
+}
+
+/* ========== Page ========== */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--black);
+  color: var(--cream);
+  font:
+    16px/1.55 'Open Sans',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+.stand {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.4vh, 24px);
+  padding-block: clamp(20px, 4vh, 40px);
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
+
+/* ========== Heading: gold caps over the cream title ========== */
+.head {
+  text-align: center;
+}
+.caps {
+  font-weight: 700;
+  font-size: clamp(13px, 1.6vw, 16px);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+h1 {
+  margin: 4px 0 0;
+  font:
+    500 clamp(36px, 6vw, 56px) / 1.05 'Cormorant Garamond',
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+
+/* ========== The wheel and its pointer ========== */
+.wheel-box {
+  position: relative;
+  width: min(88vw, 62vh, 560px);
+  aspect-ratio: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.wheel {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 18px 30px rgba(199, 171, 119, 0.12));
+}
+.pointer {
+  position: absolute;
+  left: 50%;
+  top: -3.5%;
+  width: 9%;
+  translate: -50% 0;
+  z-index: 1;
+  transform-origin: 50% 30%;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+.pointer path {
+  fill: var(--gold);
+  stroke: var(--black);
+  stroke-width: 1.5;
+}
+.pointer circle {
+  fill: var(--black);
+}
+/* the marquee bulbs (lit by wheel.js) */
+.bulb {
+  fill: var(--bulb-off);
+  transition: fill 0.08s;
+}
+.bulb.on {
+  fill: var(--bulb-on);
+  filter: drop-shadow(0 0 4px var(--bulb-on)) drop-shadow(0 0 8px var(--gold));
+}
+/* on landing, every other segment dims and the winner glows */
+#spinner .seg,
+#spinner .label {
+  transition: opacity 0.4s;
+}
+#spinner.landed .seg:not(.winner),
+#spinner.landed .label:not(.winner) {
+  opacity: 0.28;
+}
+.win-seg {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+#spinner.landed .win-seg {
+  animation: glow 0.5s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px var(--cream));
+  }
+}
+/* the icons on the wheel: line drawings in the label's colour */
+.wheel .glyph {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* a label turns over to read the right way up on the left of the wheel */
+.wheel .words {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.35s ease;
+}
+.wheel .words.over {
+  transform: rotate(180deg);
+}
+.wheel text {
+  font-family: 'Open Sans', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* ========== The player's go: spins left and the prize shelf ========== */
+.player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.spins {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tokens {
+  display: flex;
+  gap: 6px;
+}
+.token {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-deep);
+  transition: background 0.3s;
+}
+.token.on {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(199, 171, 119, 0.6);
+}
+.shelf {
+  min-height: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.shelf .empty {
+  color: var(--dim);
+  font-size: 14px;
+}
+.shelf .won {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--gold);
+  animation: drop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes drop {
+  from {
+    transform: translateY(-30px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* ========== Buttons ========== */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+button {
+  font:
+    700 15px/1 'Open Sans',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.06em;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.spin {
+  min-width: 180px;
+  min-height: 56px;
+  font-size: 18px;
+  background: var(--gold);
+  color: var(--black);
+  border: 0;
+}
+.spin:hover {
+  background: var(--cream);
+}
+/* the spin button breathes while it waits */
+.spin:not(:disabled) {
+  animation: breathe 1.6s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(199, 171, 119, 0.18),
+      0 0 24px rgba(199, 171, 119, 0.35);
+  }
+}
+.spin:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.sound {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-deep);
+}
+button:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+/* ========== Prizes and odds ========== */
+.odds {
+  width: min(100%, 560px);
+  color: var(--dim);
+  font-size: 14px;
+}
+.odds summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--gold);
+}
+.scroll {
+  overflow-x: auto;
+}
+.odds table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  color: var(--cream);
+}
+.odds th,
+.odds td {
+  text-align: left;
+  padding: 7px 6px;
+  border-bottom: 1px solid #2a2722;
+}
+.odds th {
+  font-weight: 600;
+  color: var(--dim);
+}
+.odds td.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.note {
+  margin: 10px 0 0;
+  text-align: center;
+}
+.odds td .glyph {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  color: var(--gold);
+  vertical-align: -3px;
+}
+
+/* sold out: the segment, its words and its icon dim, and ALL GONE shows in cream (the table's row dims too) */
+.wheel .gone-tag {
+  display: none;
+  font-size: 11px;
+}
+#spinner .seg.gone,
+#spinner .glyph.gone,
+#spinner .label.gone text {
+  opacity: 0.28;
+}
+#spinner .label.gone .gone-tag {
+  display: block;
+  opacity: 1;
+}
+.odds tr.gone td {
+  opacity: 0.45;
+}
+/* a button that reads like a link, for the staff settings */
+button.link {
+  min-height: 0;
+  padding: 4px 8px;
+  background: none;
+  border: 0;
+  color: var(--dim);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ========== Staff settings: a panel over the stand ========== */
+.staff {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--veil);
+  z-index: 3;
+}
+.staff[hidden] {
+  display: none;
+}
+.panel {
+  width: min(100%, 560px);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 26px 22px;
+  background: var(--black);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  color: var(--cream);
+  text-align: center;
+}
+.panel h2 {
+  margin: 4px 0 14px;
+  font:
+    500 34px/1.1 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.panel table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.panel th,
+.panel td {
+  padding: 6px 5px;
+  border-bottom: 1px solid #2a2722;
+}
+.panel th {
+  font-weight: 600;
+  color: var(--dim);
+}
+.panel td.n,
+.panel th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.panel td .glyph {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  color: var(--gold);
+  vertical-align: -3px;
+}
+.panel input {
+  width: 78px;
+  padding: 6px 8px;
+  font: inherit;
+  color: var(--cream);
+  background: var(--lacquer);
+  border: 1px solid var(--gold-deep);
+  border-radius: 8px;
+}
+.panel .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.panel .spin.small {
+  min-width: 120px;
+  min-height: 44px;
+  font-size: 15px;
+}
+
+/* ========== Wide screens: the wheel on the left, everything else beside it ==========
+   On a laptop or a TV the one column ran off the bottom and left the sides empty (Scott, 11 Dec), so here the wheel
+   takes the height of the screen and the title, spins, buttons and odds sit in a column to its right. */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .stand {
+    display: grid;
+    grid-template-columns: auto minmax(320px, 460px);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      'wheel head'
+      'wheel player'
+      'wheel actions'
+      'wheel odds';
+    justify-content: center;
+    align-items: center;
+    column-gap: clamp(48px, 7vw, 120px);
+    row-gap: clamp(18px, 3vh, 30px);
+    height: 100%;
+    min-height: 560px;
+  }
+  .wheel-box {
+    grid-area: wheel;
+    width: min(82vh, 50vw, 860px);
+  }
+  .head {
+    grid-area: head;
+    align-self: end;
+  }
+  h1 {
+    font-size: clamp(48px, 5vw, 76px);
+  }
+  .player {
+    grid-area: player;
+  }
+  .actions {
+    grid-area: actions;
+  }
+  .odds {
+    grid-area: odds;
+    align-self: start;
+  }
+}
+
+/* ========== The result card ========== */
+.result {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--veil);
+  padding: 16px;
+  z-index: 2;
+}
+.result[hidden] {
+  display: none;
+}
+.confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.card {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 34px 26px 28px;
+  text-align: center;
+  background: var(--black);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  animation: rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+/* the icons off the wheel: inline line drawings, sized by the text around them, in its colour */
+svg.glyph {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* the prize's icon pops in, big */
+.card .icon {
+  font-size: clamp(64px, 16vw, 88px);
+  line-height: 1;
+  color: var(--gold);
+  margin: -8px 0 8px;
+  animation: pop 0.7s cubic-bezier(0.3, 1.8, 0.5, 1) 0.1s backwards;
+}
+@keyframes pop {
+  from {
+    transform: scale(0) rotate(-25deg);
+  }
+}
+.card .caps {
+  font-size: clamp(18px, 4vw, 22px);
+  animation: pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) 0.25s backwards;
+}
+.prize {
+  margin: 10px 0 6px;
+  font:
+    500 clamp(38px, 9vw, 52px) / 1.05 'Cormorant Garamond',
+    Georgia,
+    serif;
+  color: var(--cream);
+}
+.terms {
+  margin-bottom: 24px;
+  color: var(--dim);
+}
+/* the haul: one line a prize */
+.haul {
+  list-style: none;
+  padding: 0;
+  margin: -8px auto 24px;
+  text-align: left;
+  display: table; /* its own line, centred, as wide as its longest prize */
+}
+.haul li {
+  font:
+    500 22px/1.5 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.haul li span {
+  display: inline-block;
+  width: 1.6em;
+  color: var(--gold);
+  vertical-align: -0.15em;
+}
+
+/* the tiers: the jackpot gets a gold card, turning rays behind it and a shaking screen */
+.tier-jackpot .card,
+.tier-big .card {
+  border-width: 2px;
+  box-shadow: 0 0 60px rgba(199, 171, 119, 0.35);
+}
+.tier-jackpot .card {
+  background: radial-gradient(circle at 50% 20%, #2a2217, var(--black) 70%);
+  animation:
+    rise 0.6s cubic-bezier(0.2, 1.4, 0.3, 1),
+    throb 1.2s ease-in-out 0.6s infinite;
+}
+.tier-jackpot .card .caps {
+  font-size: clamp(30px, 8vw, 44px);
+  color: var(--bulb-on);
+  text-shadow: 0 0 18px var(--gold);
+}
+@keyframes throb {
+  50% {
+    box-shadow: 0 0 110px rgba(199, 171, 119, 0.6);
+  }
+}
+.rays {
+  position: absolute;
+  inset: -50%;
+  display: none;
+  background: repeating-conic-gradient(rgba(199, 171, 119, 0.16) 0 8deg, transparent 8deg 20deg);
+  animation: turn 14s linear infinite;
+  pointer-events: none;
+}
+.tier-jackpot .rays,
+.tier-big .rays {
+  display: block;
+}
+.tier-big .rays {
+  opacity: 0.5;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.tier-miss .card .icon {
+  animation: wobble 0.8s ease-in-out 0.1s backwards;
+}
+@keyframes wobble {
+  0% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1.1) rotate(-12deg);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+}
+body.shake .stand {
+  animation: shake 0.5s linear 2;
+}
+@keyframes shake {
+  20% {
+    transform: translate(-6px, 3px);
+  }
+  40% {
+    transform: translate(5px, -4px);
+  }
+  60% {
+    transform: translate(-4px, -2px);
+  }
+  80% {
+    transform: translate(3px, 4px);
+  }
+}
+.result {
+  overflow: hidden;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card .icon,
+  .card .caps,
+  .spin,
+  .shelf .won,
+  .rays,
+  #spinner.landed .win-seg {
+    animation: none !important;
+  }
+  #spinner.landed .win-seg {
+    opacity: 1;
+  }
+}

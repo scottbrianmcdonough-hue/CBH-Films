@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Wild Atlantic Tour</title>
+  <meta name="description" content="The Wild Atlantic Tour, a retro pixel arcade game for Great National Hotels &amp; Resorts: drive a vintage car up the Wild Atlantic Way from Kerry to Mayo, past the Skelligs, the Cliffs of Moher, a Galway hooker and Croagh Patrick, with Irish road signs counting down the kilometres. Steer round each county's own hazards (sheep, donkeys, ponies, tractors, oncoming cars, cattle, deer) while collecting keys. Keys in a row build a combo multiplier, close shaves score, 50 keys without a crash fill a meter for a gold run, and power ups float in bubbles that say what they do: a cuppa is a shield, champagne pulls in keys, a spa robe slows time. Each county has a set piece (sheep on the road in Kerry, a tractor convoy, Galway rain, cattle on a wet night road in Mayo) and its own tune on tin whistle and bodhrán. Four stages with an overnight stop at a real Great National hotel, ending at Great National Hotel Ballina. Céad míle fáilte.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cab">
+
+    <!-- HUD: score, keys, lives, region and miles to go -->
+    <div class="hud" aria-live="polite">
+      <div>SCORE <b id="hScore">00000</b></div>
+      <div>KEYS <b id="hKeys">00</b></div>
+      <div>LIVES <b id="hLives" aria-label="3 lives"></b></div>
+      <div><span id="hStage">KERRY</span> <b id="hMiles">320</b> KM</div>
+    </div>
+
+    <!-- Screen: the game canvas, with the title and game over overlays -->
+    <div class="screen" id="screen">
+      <canvas id="c" width="320" height="180" aria-label="Game screen"></canvas>
+
+      <div class="ov" id="title">
+        <!-- the GN roundel, with a wide tap zone round it: holding it (or five quick taps) turns on tour mode (game.js, Tour mode) -->
+        <div class="tour-tap"><img class="mark" src="images/gn-roundel.svg" alt="" width="60" height="60"></div>
+        <div class="ttl">THE WILD<br>ATLANTIC TOUR</div>
+        <div class="sub">Céad míle fáilte. Kerry to Mayo, one key at a time</div>
+        <div class="blink"><span class="keys">CLICK</span><span class="touch">TAP</span> TO START</div>
+        <div class="best" id="tBest" hidden>BEST SCORE <span id="tBestN">0</span></div>
+        <div class="best tour-line" hidden>TOUR MODE: <span>NO CRASHES</span><span class="keys">, N SKIPS AHEAD</span></div>
+      </div>
+
+      <!-- The pause screen; its roundel, like the title's, turns on tour mode -->
+      <div class="ov paused" id="paused" hidden>
+        <div class="pause-panel">
+          <div class="tour-tap"><img class="mark" src="images/gn-roundel.svg" alt="" width="60" height="60"></div>
+          <div class="ttl">PAUSED</div>
+          <div class="best"><span class="keys">P OR CLICK</span><span class="touch">TAP</span> TO RESUME</div>
+          <div class="best tour-line" hidden>TOUR MODE: <span>NO CRASHES</span></div>
+        </div>
+      </div>
+
+      <!-- The code screen: only in a hosted preview, where build.py sets the code (game.js, The code screen) -->
+      <form class="ov gate" id="gate" hidden>
+        <img class="mark" src="images/gn-roundel.svg" alt="" width="60" height="60">
+        <div class="ttl">THE WILD<br>ATLANTIC TOUR</div>
+        <label class="best" for="gCode">ENTER THE CODE TO PLAY</label>
+        <div class="row">
+          <input id="gCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button type="submit">PLAY</button>
+        </div>
+        <div class="best wrong" id="gWrong" hidden>NOT QUITE, TRY AGAIN</div>
+      </form>
+
+      <!-- The overnight stop: the hotel's own photo develops from blocks to sharp, then its name, the treat, the hearts
+           coming back and a button for the next level, which the game waits for (game.js, stopCard) -->
+      <div class="stop" id="stop" hidden>
+        <canvas class="photo" id="sPhoto" aria-hidden="true"></canvas>
+        <div class="band top">
+          <div class="place" id="sPlace"></div>
+          <div class="name" id="sName"></div>
+        </div>
+        <div class="band bottom">
+          <div class="info">
+            <div class="treat" id="sTreat"></div>
+            <div class="miles"><span id="sMiles"></span> <span class="hearts" id="sHearts"></span></div>
+          </div>
+          <button id="sGo" type="button">START LEVEL 2</button>
+        </div>
+      </div>
+
+      <div class="ov" id="over" hidden>
+        <div class="ttl" id="oTitle">GAME OVER</div>
+        <!-- a hundred thousand welcomes, shown only on arriving at Ballina -->
+        <div class="sub" id="oWelcome" hidden>Céad míle fáilte</div>
+        <div class="big" id="oText"></div>
+        <div class="row">
+          <button id="again" type="button">PLAY AGAIN</button>
+          <a class="cta" href="https://www.greatnationalhotels.com/" target="_blank" rel="noopener">FIND YOUR STAY</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls: the steering hint, pause and sound -->
+    <div class="ctl">
+      <span class="keys">MOVE YOUR CURSOR UP AND DOWN TO STEER · ARROW KEYS WORK TOO</span>
+      <span class="touch">DRAG UP AND DOWN TO STEER</span>
+      <span class="btns">
+        <button id="skip" type="button" hidden>SKIP</button>
+        <button id="pause" type="button">PAUSE</button>
+        <button id="mute" type="button" aria-pressed="false">SOUND ON</button>
+      </span>
+    </div>
+
+  </div>
+
+  <!-- Footnote: how the scoring works, and the best score in this browser -->
+  <div class="foot">Collect keys, keep your hearts, beat your best. A cuppa shields you, champagne pulls in keys, a spa robe slows time. Best score: <span id="best">0</span></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

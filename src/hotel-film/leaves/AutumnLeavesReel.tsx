@@ -252,7 +252,7 @@ const Rise: React.FC<{ at: number; children: React.ReactNode }> = ({
 
 const SHADOW = "0 2px 18px rgba(9,9,10,0.7)";
 
-// The hotel: the place in gold caps with the still gold underline, the name in Cormorant,
+// The hotel: the place in gold caps (no underline: Scott, 9 Dec), the name in Cormorant,
 // bottom-left over a soft shade; in after the leaves have passed, out before the next gust.
 const Label: React.FC<{
   name: string;
@@ -286,15 +286,8 @@ const Label: React.FC<{
               marginBottom: 14,
             }}
           >
-            <span
-              style={{
-                display: "inline-block",
-                paddingBottom: 8,
-                borderBottom: `2px solid ${colors.gold}`,
-              }}
-            >
-              <span style={{ marginRight: "-0.26em" }}>{place}</span>
-            </span>
+            {/* no underline (Scott, 9 Dec) */}
+            <span style={{ marginRight: "-0.26em" }}>{place}</span>
           </div>
         </Rise>
         <Rise at={at + 4}>
