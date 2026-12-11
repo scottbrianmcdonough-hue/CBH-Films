@@ -1,0 +1,144 @@
+import React from "react";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { sans, serif } from "../hotel-film/theme";
+
+// "More guests book. Fewer cancel.": a Great National performance post for LinkedIn (Scott, 11 Dec), from GN's own
+// year to date card: guest conversion rate 30% against the Access average of 21% (+43%), cancellations 18% against
+// 21% (−14%). Only those figures, in GN's words. Landscape (Scott, 4 Dec: LinkedIn images are 1200 x 627):
+// `gn-performance` is the still (its last frame), `gn-performance-video` the same layout animated, silent, 8s,
+// set at 1.6x in a 1920 x 1080 frame (the navy fills the margin above and below).
+
+/* Colours (GN's own) */
+const navy = "#152C3D";
+const lime = "#AFBD37";
+const white = "#ffffff";
+const soft = "rgba(255,255,255,0.72)";
+const tile = "rgba(255,255,255,0.06)";
+const track = "rgba(255,255,255,0.10)";
+const average = "rgba(255,255,255,0.42)";
+
+/* Motion */
+const out = Easing.out(Easing.cubic);
+const ramp = (f: number, start: number, len: number) =>
+  interpolate(f, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: out });
+
+/* Timing (frames at 30fps). The headline is there on frame one (LinkedIn previews it); each tile fills in turn */
+export const GN_PERFORMANCE_FRAMES = 240;
+const T = { tiles: [8, 70], bars: 14, barLen: 40, chip: 58 };
+
+/* The figures, from GN's card */
+const STATS = [
+  { label: "GUEST CONVERSION RATE", ours: 30, avg: 21, chip: "+43%" },
+  { label: "CANCELLATION RATE", ours: 18, avg: 21, chip: "−14%" },
+];
+const SCALE = 34; // a bar's full width in percentage points, so 30% nearly fills it
+
+/* Lime caps, Lee's style: Open Sans 700, tracking .06em */
+const Caps: React.FC<{ size: number; color?: string; children: React.ReactNode }> = ({ size, color = lime, children }) => (
+  <div style={{ fontFamily: sans, fontWeight: 700, fontSize: size, letterSpacing: "0.06em", color }}>{children}</div>
+);
+
+/* One row: who, the figure counting up, the bar growing */
+const Row: React.FC<{ name: string; value: number; p: number; color: string; strong?: boolean }> = ({ name, value, p, color, strong }) => (
+  <div>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+      <div style={{ fontFamily: sans, fontSize: 17, fontWeight: strong ? 600 : 400, color: strong ? white : soft }}>{name}</div>
+      <div style={{ fontFamily: serif, fontWeight: 500, fontSize: 38, lineHeight: 1, color: strong ? white : soft, fontFeatureSettings: "'lnum' 1" }}>
+        {Math.round(value * p)}%
+      </div>
+    </div>
+    <div style={{ height: 10, borderRadius: 5, background: track, marginTop: 8, overflow: "hidden" }}>
+      <div style={{ height: "100%", width: `${(value / SCALE) * 100 * p}%`, borderRadius: 5, background: color }} />
+    </div>
+  </div>
+);
+
+/* One stat tile: label and chip, then Great National over the Access average */
+const Stat: React.FC<{ s: (typeof STATS)[number]; top: number; start: number; f: number }> = ({ s, top, start, f }) => {
+  const shown = ramp(f, start, 16);
+  const ours = ramp(f, start + T.bars, T.barLen);
+  const avg = ramp(f, start + T.bars + 6, T.barLen);
+  const chip = ramp(f, start + T.chip, 14);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 640,
+        width: 496,
+        top,
+        height: 236,
+        background: tile,
+        borderRadius: 10,
+        padding: "26px 34px",
+        boxSizing: "border-box",
+        opacity: shown,
+        transform: `translateY(${(1 - shown) * 20}px)`,
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: 30 }}>
+        <Caps size={17}>{s.label}</Caps>
+        <div
+          style={{
+            fontFamily: sans,
+            fontWeight: 700,
+            fontSize: 17,
+            color: navy,
+            background: lime,
+            borderRadius: 15,
+            padding: "4px 12px",
+            opacity: chip,
+            transform: `scale(${0.85 + 0.15 * chip})`,
+          }}
+        >
+          {s.chip}
+        </div>
+      </div>
+      <div style={{ marginTop: 20 }}>
+        <Row name="Great National hotels" value={s.ours} p={ours} color={lime} strong />
+      </div>
+      <div style={{ marginTop: 16 }}>
+        <Row name="Access average" value={s.avg} p={avg} color={average} />
+      </div>
+    </div>
+  );
+};
+
+/* The 1200 x 627 card */
+const Card: React.FC<{ f: number }> = ({ f }) => (
+  <div style={{ position: "relative", width: 1200, height: 627, background: navy, overflow: "hidden" }}>
+    {/* left: label, headline, what was measured */}
+    <div style={{ position: "absolute", left: 64, top: 70, width: 520 }}>
+      <Caps size={19}>YEAR TO DATE 2026</Caps>
+      <div style={{ fontFamily: serif, fontWeight: 500, fontSize: 70, lineHeight: 1.04, color: white, marginTop: 22 }}>
+        More guests book.
+        <br />
+        Fewer cancel.
+      </div>
+      <div style={{ fontFamily: sans, fontSize: 20, lineHeight: 1.5, color: soft, marginTop: 26, width: 470 }}>
+        Great National hotels against the Access average, 2026 so far.
+      </div>
+    </div>
+
+    {/* right: the two figures */}
+    <Stat s={STATS[0]} top={64} start={T.tiles[0]} f={f} />
+    <Stat s={STATS[1]} top={322} start={T.tiles[1]} f={f} />
+
+    {/* logo */}
+    <Img
+      src={staticFile("brand/gn/gnh-logo-white.svg")}
+      style={{ position: "absolute", left: 40, top: 474, width: 186, height: 124, objectFit: "contain", objectPosition: "left center" }}
+    />
+  </div>
+);
+
+export const GNPerformance: React.FC<{ video?: boolean }> = ({ video = false }) => {
+  const frame = useCurrentFrame();
+  if (!video) return <Card f={GN_PERFORMANCE_FRAMES} />;
+  return (
+    <AbsoluteFill style={{ background: navy, alignItems: "center", justifyContent: "center" }}>
+      <div style={{ transform: "scale(1.6)" }}>
+        <Card f={frame} />
+      </div>
+    </AbsoluteFill>
+  );
+};
