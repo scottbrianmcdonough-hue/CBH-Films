@@ -74,10 +74,10 @@
       tier: 'big',
     },
     {
-      name: 'The good pillow',
-      wheel: ['THE GOOD', 'PILLOW'],
+      name: 'A room upgrade',
+      wheel: ['ROOM', 'UPGRADE'],
       icon: '🛏️',
-      terms: 'First pick of the pillow menu',
+      terms: 'Moved up to a better room when you arrive, subject to availability',
       weight: 4,
       tier: 'treat',
     },
