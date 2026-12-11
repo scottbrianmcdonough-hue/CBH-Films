@@ -1891,7 +1891,7 @@
     ballyroe: 'images/photo-ballyroe-lodge.jpg',
     templeGate: 'images/photo-temple-gate.jpg',
     ladyGregory: 'images/photo-lady-gregory.jpg',
-    ballina: 'images/photo-ballina.jpg',
+    ballina: 'images/photo-ballina-lounge.jpg', // the lounge with the grand piano: the welcome at the end (GN Hotel Images, 11 Dec)
   };
   for (const k in CARDS) {
     const im = new Image();
