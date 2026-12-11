@@ -938,7 +938,17 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="seo-gap-gn" component={SEOGap} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ brand: "gn" as const }} />
       <Composition id="seo-gap-cb" component={SEOGap} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ brand: "cb" as const }} />
       {/* Great National performance, year to date 2026: conversion and cancellations against the Access average */}
-      <Composition id="gn-performance" component={GNPerformance} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ video: false }} />
+      <Composition id="gn-performance" component={GNPerformance} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ video: false, look: "ours" as const }} />
+      <Composition id="gn-performance-gn" component={GNPerformance} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ video: false, look: "gn" as const }} />
+      <Composition
+        id="gn-performance-gn-video"
+        component={GNPerformance}
+        durationInFrames={GN_PERFORMANCE_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ video: true, look: "gn" as const }}
+      />
       <Composition
         id="gn-performance-video"
         component={GNPerformance}
@@ -946,7 +956,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
-        defaultProps={{ video: true }}
+        defaultProps={{ video: true, look: "ours" as const }}
       />
       {/* Great National: 5 website checks before January, a carousel (stills) */}
       <Composition

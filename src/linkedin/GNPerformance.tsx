@@ -104,7 +104,7 @@ const Stat: React.FC<{ s: (typeof STATS)[number]; top: number; start: number; f:
 };
 
 /* The 1200 x 627 card */
-const Card: React.FC<{ f: number }> = ({ f }) => (
+const OurCard: React.FC<{ f: number }> = ({ f }) => (
   <div style={{ position: "relative", width: 1200, height: 627, background: navy, overflow: "hidden" }}>
     {/* left: label, headline, what was measured */}
     <div style={{ position: "absolute", left: 64, top: 70, width: 520 }}>
@@ -131,8 +131,52 @@ const Card: React.FC<{ f: number }> = ({ f }) => (
   </div>
 );
 
-export const GNPerformance: React.FC<{ video?: boolean }> = ({ video = false }) => {
+/* GN's own version (Scott, 11 Dec: "they want a reskin version"): their card's words and figures as they wrote them,
+   "YTD 2026 vs STLY" over the two relative figures, laid out side by side for landscape; the figures count up */
+const GN_STATS = [
+  { label: ["GNH Guest Conversion Rate", "vs Access Avg."], value: 43, sign: "+", note: "30% vs 21%" },
+  { label: ["GNH Cancellation %", "vs Access Avg."], value: 14, sign: "\u2212", note: "18% vs 21%" },
+];
+
+const Figure: React.FC<{ s: (typeof GN_STATS)[number]; left: number; start: number; f: number }> = ({ s, left, start, f }) => {
+  const shown = ramp(f, start, 16);
+  const count = ramp(f, start + 8, 44);
+  const note = ramp(f, start + 50, 16);
+  return (
+    <div style={{ position: "absolute", left, top: 162, width: 460, textAlign: "center", opacity: shown, transform: `translateY(${(1 - shown) * 20}px)` }}>
+      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 22, lineHeight: 1.3, color: lime }}>
+        {s.label[0]}
+        <br />
+        {s.label[1]}
+      </div>
+      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 150, lineHeight: 1, letterSpacing: "-0.02em", color: white, marginTop: 22, fontFeatureSettings: "'tnum' 1" }}>
+        {s.sign}
+        {Math.round(s.value * count)}%
+      </div>
+      <div style={{ fontFamily: sans, fontSize: 20, color: soft, marginTop: 18, opacity: note }}>{s.note}</div>
+    </div>
+  );
+};
+
+const GNCard: React.FC<{ f: number }> = ({ f }) => (
+  <div style={{ position: "relative", width: 1200, height: 627, background: navy, overflow: "hidden" }}>
+    {/* the card: a darker panel with rounded corners, as GN's */}
+    <div style={{ position: "absolute", left: 40, top: 36, width: 1120, height: 440, borderRadius: 26, background: "rgba(0,0,0,0.22)" }} />
+    <div style={{ position: "absolute", left: 0, width: 1200, top: 74, textAlign: "center", fontFamily: sans, fontWeight: 700, fontSize: 34, color: white }}>
+      YTD 2026 vs STLY
+    </div>
+    {/* the two figures, a thin rule between them */}
+    <Figure s={GN_STATS[0]} left={100} start={6} f={f} />
+    <div style={{ position: "absolute", left: 599, top: 176, width: 2, height: 250, background: "rgba(255,255,255,0.16)", opacity: ramp(f, 4, 20) }} />
+    <Figure s={GN_STATS[1]} left={640} start={60} f={f} />
+    {/* logo */}
+    <Img src={staticFile("brand/gn/gnh-logo-white.svg")} style={{ position: "absolute", left: 500, width: 200, top: 496, height: 104, objectFit: "contain" }} />
+  </div>
+);
+
+export const GNPerformance: React.FC<{ video?: boolean; look?: "ours" | "gn" }> = ({ video = false, look = "ours" }) => {
   const frame = useCurrentFrame();
+  const Card = look === "gn" ? GNCard : OurCard;
   if (!video) return <Card f={GN_PERFORMANCE_FRAMES} />;
   return (
     <AbsoluteFill style={{ background: navy, alignItems: "center", justifyContent: "center" }}>
