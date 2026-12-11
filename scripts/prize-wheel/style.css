@@ -154,9 +154,21 @@ h1 {
     filter: drop-shadow(0 0 10px var(--cream));
   }
 }
-.wheel .icon {
-  font-size: 22px;
-  letter-spacing: 0;
+/* the icons on the wheel: line drawings in the label's colour */
+.wheel .glyph {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* a label turns over to read the right way up on the left of the wheel */
+.wheel .words {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.35s ease;
+}
+.wheel .words.over {
+  transform: rotate(180deg);
 }
 .wheel text {
   font-family: 'Open Sans', system-ui, sans-serif;
@@ -206,6 +218,7 @@ h1 {
 .shelf .won {
   font-size: 28px;
   line-height: 1;
+  color: var(--gold);
   animation: drop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 @keyframes drop {
@@ -308,6 +321,13 @@ button:focus-visible {
   margin: 10px 0 0;
   text-align: center;
 }
+.odds td .glyph {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  color: var(--gold);
+  vertical-align: -3px;
+}
 
 /* ========== The result card ========== */
 .result {
@@ -339,10 +359,21 @@ button:focus-visible {
   border-radius: 18px;
   animation: rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
+/* the icons off the wheel: inline line drawings, sized by the text around them, in its colour */
+svg.glyph {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 /* the prize's icon pops in, big */
 .card .icon {
   font-size: clamp(64px, 16vw, 88px);
   line-height: 1;
+  color: var(--gold);
   margin: -8px 0 8px;
   animation: pop 0.7s cubic-bezier(0.3, 1.8, 0.5, 1) 0.1s backwards;
 }
@@ -371,9 +402,9 @@ button:focus-visible {
 .haul {
   list-style: none;
   padding: 0;
-  margin: -8px 0 24px;
+  margin: -8px auto 24px;
   text-align: left;
-  display: inline-block;
+  display: table; /* its own line, centred, as wide as its longest prize */
 }
 .haul li {
   font:
@@ -384,6 +415,8 @@ button:focus-visible {
 .haul li span {
   display: inline-block;
   width: 1.6em;
+  color: var(--gold);
+  vertical-align: -0.15em;
 }
 
 /* the tiers: the jackpot gets a gold card, turning rays behind it and a shaking screen */

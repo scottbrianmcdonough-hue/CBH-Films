@@ -3,7 +3,8 @@
 {
   /* ========== The prizes ==========
      Made up prizes until the real ones are agreed (Scott, 11 Dec: "just make them up for now").
-     name: on the result card; wheel: its two lines on the wheel; icon: on the wheel, the card and the shelf;
+     name: on the result card; wheel: its two lines on the wheel; icon: its line drawing (ICONS, below), on the wheel,
+     the card and the shelf;
      terms: the line under it; weight: its share of the spins (weight 6 comes up six times as often as weight 1);
      tier: how big the celebration is (jackpot, big, treat, joke, miss, again); again: the spin isn't used up.
      The jackpot sits at the top of the list (segment 0) with "So close" beside it, for the near misses. */
@@ -11,7 +12,7 @@
     {
       name: 'A night for two',
       wheel: ['A NIGHT', 'FOR TWO'],
-      icon: '🏆',
+      icon: 'trophy',
       terms: 'Dinner, bed and breakfast at a hotel of your choice',
       weight: 1,
       tier: 'jackpot',
@@ -19,7 +20,7 @@
     {
       name: 'So close!',
       wheel: ['SO', 'CLOSE'],
-      icon: '😅',
+      icon: 'target',
       terms: 'Not this time. The jackpot was right there.',
       weight: 3,
       tier: 'miss',
@@ -27,7 +28,7 @@
     {
       name: 'A biscuit',
       wheel: ['A', 'BISCUIT'],
-      icon: '🍪',
+      icon: 'biscuit',
       terms: 'Hand picked from the tea tray. A very good biscuit.',
       weight: 5,
       tier: 'joke',
@@ -35,7 +36,7 @@
     {
       name: 'A bottle of fizz',
       wheel: ['BOTTLE', 'OF FIZZ'],
-      icon: '🥂',
+      icon: 'fizz',
       terms: 'On ice in your room when you arrive',
       weight: 3,
       tier: 'big',
@@ -43,7 +44,7 @@
     {
       name: 'Late checkout',
       wheel: ['LATE', 'CHECKOUT'],
-      icon: '🔑',
+      icon: 'key',
       terms: 'Stay till 2pm. Hit snooze.',
       weight: 4,
       tier: 'treat',
@@ -51,7 +52,7 @@
     {
       name: 'Afternoon tea for two',
       wheel: ['AFTERNOON', 'TEA'],
-      icon: '🍰',
+      icon: 'tea',
       terms: 'Scones, cakes and a pot of tea, on your next stay',
       weight: 3,
       tier: 'big',
@@ -59,7 +60,7 @@
     {
       name: 'Spin again',
       wheel: ['SPIN', 'AGAIN'],
-      icon: '🔄',
+      icon: 'again',
       terms: "This one's on the house",
       weight: 4,
       tier: 'again',
@@ -68,7 +69,7 @@
     {
       name: 'A spa treat',
       wheel: ['SPA', 'TREAT'],
-      icon: '🛁',
+      icon: 'lotus',
       terms: 'A treatment for one on your next stay',
       weight: 2,
       tier: 'big',
@@ -76,7 +77,7 @@
     {
       name: 'A room upgrade',
       wheel: ['ROOM', 'UPGRADE'],
-      icon: '🛏️',
+      icon: 'upgrade',
       terms: 'Moved up to a better room on your next stay',
       weight: 4,
       tier: 'treat',
@@ -84,7 +85,7 @@
     {
       name: 'Breakfast in bed',
       wheel: ['BREAKFAST', 'IN BED'],
-      icon: '🍳',
+      icon: 'egg',
       terms: 'Delivered to your door, on your next stay',
       weight: 3,
       tier: 'treat',
@@ -92,12 +93,45 @@
   ];
   const SPINS = 3; // spins a player gets ("Spin again" doesn't use one up)
 
+  /* ========== The icons ==========
+     Gold line drawings on a 24 unit grid, paths only (so the confetti can draw them too). They replace emoji, which
+     every system draws in its own colours (Scott, 11 Dec: Windows' purple bed and blue arrows clashed). */
+  const circ = (x, y, r) =>
+    'M' + (x - r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0';
+  const ICONS = {
+    trophy: 'M7 4h10v5a5 5 0 0 1-10 0z M7 6H4.5a3 3 0 0 0 3 4.5 M17 6h2.5a3 3 0 0 1-3 4.5 M12 14v4 M8 20.5h8 M9.5 18h5',
+    target: circ(12, 12, 9) + circ(12, 12, 5.2) + circ(14.6, 9.6, 1.1), // a dart just off the bullseye
+    biscuit:
+      circ(12, 12, 8.5) +
+      circ(9, 9, 0.7) +
+      circ(14.6, 8.6, 0.7) +
+      circ(15.2, 14, 0.7) +
+      circ(9.8, 15, 0.7) +
+      circ(12.2, 11.8, 0.7),
+    fizz:
+      'M9 2.5h6l-.4 6a2.6 2.6 0 0 1-5.2 0z M12 11.2v8 M8.8 20.5h6.4 M18.5 3.5v3.5 M16.75 5.25h3.5' +
+      circ(11.4, 5, 0.5) +
+      circ(12.8, 7.2, 0.5),
+    key: circ(7, 12, 4) + circ(7, 12, 1.2) + 'M11 12h10.5 M17.5 12v3.2 M20.5 12v3.2',
+    tea: 'M4 10h12v3a6 6 0 0 1-12 0z M16 11.2h1.3a2.4 2.4 0 0 1 0 4.8h-1.8 M3 21h16 M8 2.8c-1 1.2 1 2.3 0 3.6 M12 2.8c-1 1.2 1 2.3 0 3.6',
+    again: 'M19.5 12a7.5 7.5 0 1 1-2.2-5.3 M19.6 2.8v4.4h-4.4',
+    lotus:
+      'M12 4.5c3 3 3 9.5 0 13.5c-3-4-3-10.5 0-13.5z M12 18c-4.5 0-8.5-3-9.5-8.5c4.5 0 7.5 2.5 9.5 8.5z M12 18c4.5 0 8.5-3 9.5-8.5c-4.5 0-7.5 2.5-9.5 8.5z M6 21h12',
+    upgrade: 'M2.5 20V9 M2.5 16h19v4 M21.5 16v-3a2 2 0 0 0-2-2H10v5 M4.5 13.5h3.5 M15.5 8V2.5 M13 5l2.5-2.5L18 5',
+    egg: 'M12 4c4 0 4.5 3 7 4.5s1.5 7-2 8.5-4.5 4-8.5 2.5-5.5-4.5-4.5-8 3.5-7.5 8-7.5z' + circ(11.5, 12, 3),
+    gift: 'M4 9.5h16v4H4z M5.5 13.5h13V21h-13z M12 9.5V21 M12 9.5c-2-4-6.5-4-6.5-1.5S9.5 9.5 12 9.5z M12 9.5c2-4 6.5-4 6.5-1.5S14.5 9.5 12 9.5z',
+    sparkle: 'M12 2c.8 5.2 4.8 9.2 10 10c-5.2.8-9.2 4.8-10 10c-.8-5.2-4.8-9.2-10-10c5.2-.8 9.2-4.8 10-10z',
+  };
+  /* an icon as a small inline svg, coloured by the text around it */
+  const svgIcon = name =>
+    '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[name] + '"/></svg>';
+
   /* what the card says for each tier, and how big the party is */
   const TIERS = {
-    jackpot: { caps: 'JACKPOT!', confetti: 260, emoji: ['🏆', '✨', '🥂'], song: 'fanfare' },
-    big: { caps: 'WOW!', confetti: 160, emoji: ['✨'], song: 'fanfare' },
+    jackpot: { caps: 'JACKPOT!', confetti: 260, emoji: ['trophy', 'sparkle', 'fizz'], song: 'fanfare' },
+    big: { caps: 'WOW!', confetti: 160, emoji: ['sparkle'], song: 'fanfare' },
     treat: { caps: 'NICE ONE!', confetti: 90, emoji: [], song: 'chime' },
-    joke: { caps: "WELL, IT'S SOMETHING", confetti: 0, emoji: ['🍪'], song: 'boing' },
+    joke: { caps: "WELL, IT'S SOMETHING", confetti: 0, emoji: ['biscuit'], song: 'boing' },
     miss: { caps: 'OOOH, SO CLOSE', confetti: 0, emoji: [], song: 'wahwah' },
     again: { caps: 'ONE MORE GO!', confetti: 40, emoji: [], song: 'rise' },
   };
@@ -147,8 +181,9 @@
       '<circle r="248" fill="url(#rim)"/><circle r="226" fill="' +
       COL.black +
       '"/><g id="spinner">';
-    /* the segments, black and gold in turn (the jackpot in cream), each with its icon at the rim and its prize in
-       two lines along the radius */
+    /* the segments, black and gold in turn (the jackpot in cream), each with its prize in two lines along the radius
+       (a group wheel.js turns over so it always reads the right way up) and its icon near the rim (kept upright) */
+    let icons = '';
     PRIZES.forEach((p, i) => {
       const jackpot = p.tier === 'jackpot',
         dark = !jackpot && i % 2 === 1,
@@ -173,12 +208,26 @@
         '" font-size="' +
         size +
         '">' +
-        '<text class="icon" x="196" y="9" text-anchor="middle" transform="rotate(90 196 0)">' +
-        p.icon +
-        '</text>' +
-        p.wheel.map((l, k) => '<text x="172" y="' + (k ? 14 : -4) + '" text-anchor="end">' + l + '</text>').join('') +
-        '</g>';
+        '<g class="words">' +
+        p.wheel
+          .map((l, k) => '<text x="127" y="' + (k ? 14 : -4) + '" text-anchor="middle">' + l + '</text>')
+          .join('') +
+        '</g></g>';
+      const [ix, iy] = polar(mid + 90, 199);
+      icons +=
+        '<g class="glyph label" data-i="' +
+        i +
+        '" data-x="' +
+        ix +
+        '" data-y="' +
+        iy +
+        '" stroke="' +
+        (dark ? COL.gold : COL.black) +
+        '"><path d="' +
+        ICONS[p.icon] +
+        '"/></g>';
     });
+    svg += icons;
     /* the winning segment's glow, laid over it when it lands */
     svg += '<path id="winSeg" class="win-seg" d=""/></g>';
     /* the pegs, one at each boundary near the edge (they turn with the wheel) */
@@ -207,6 +256,25 @@
     const t = 'rotate(' + angle + ')';
     $('spinner').setAttribute('transform', t);
     $('pegs').setAttribute('transform', t);
+    upright();
+  }
+  /* keep it all readable wherever the wheel stops: each icon turns against the wheel so it stays upright, and a
+     label on the left half turns over to read from the rim in. A label only turns over once it is well past the top
+     or bottom, so the one under the pointer never flips as the wheel settles. */
+  function upright() {
+    document
+      .querySelectorAll('#spinner .glyph')
+      .forEach(g =>
+        g.setAttribute(
+          'transform',
+          'translate(' + g.dataset.x + ' ' + g.dataset.y + ') rotate(' + -angle + ') scale(1.35) translate(-12 -12)',
+        ),
+      );
+    document.querySelectorAll('#spinner .words').forEach((w, i) => {
+      const a = ((((i + 0.5) * SEG + angle) % 360) + 360) % 360; // where its middle is now, clockwise from the top
+      if (a > 20 && a < 160) w.classList.remove('over');
+      else if (a > 200 && a < 340) w.classList.add('over');
+    });
   }
 
   /* ========== The lights: a slow chase at rest, a fast one while it spins, flashing on a win ========== */
@@ -352,7 +420,7 @@
   function show(p, tier) {
     const r = $('result');
     r.className = 'result tier-' + p.tier;
-    $('rIcon').textContent = p.icon;
+    $('rIcon').innerHTML = svgIcon(p.icon);
     $('rCaps').textContent = tier.caps;
     $('rPrize').textContent = p.name;
     $('rTerms').textContent = p.terms;
@@ -367,13 +435,13 @@
   function showHaul() {
     const r = $('result');
     r.className = 'result tier-haul';
-    $('rIcon').textContent = haul.some(p => p.tier === 'jackpot') ? '🏆' : '🎁';
+    $('rIcon').innerHTML = svgIcon(haul.some(p => p.tier === 'jackpot') ? 'trophy' : 'gift');
     $('rCaps').textContent = 'YOUR HAUL';
     $('rPrize').textContent = haul.length
       ? haul.length + (haul.length === 1 ? ' prize' : ' prizes')
       : 'Better luck next time';
     $('rTerms').textContent = haul.length ? 'Show this screen at the stand to claim' : 'Thanks for playing';
-    $('rList').innerHTML = haul.map(p => '<li><span>' + p.icon + '</span>' + p.name + '</li>').join('');
+    $('rList').innerHTML = haul.map(p => '<li><span>' + svgIcon(p.icon) + '</span>' + p.name + '</li>').join('');
     $('rList').hidden = !haul.length;
     $('next').textContent = 'NEW PLAYER';
     r.hidden = false;
@@ -403,12 +471,13 @@
     ).join('');
     $('tokensLabel').textContent = spinsLeft === 1 ? '1 SPIN LEFT' : spinsLeft + ' SPINS LEFT';
     $('shelf').innerHTML = haul.length
-      ? haul.map(p => '<span class="won" title="' + p.name + '">' + p.icon + '</span>').join('')
+      ? haul.map(p => '<span class="won" title="' + p.name + '">' + svgIcon(p.icon) + '</span>').join('')
       : '<span class="empty">Your prizes land here</span>';
     $('spin').textContent = spinsLeft > 0 ? 'SPIN' : 'ALL SPUN';
   }
 
-  /* ========== Confetti: gold and cream paper (and the prize's own emoji) bursting up and falling ========== */
+  /* ========== Confetti: gold and cream paper (and the prize's own icon) bursting up and falling ========== */
+  const PATHS = Object.fromEntries(Object.entries(ICONS).map(([k, d]) => [k, new Path2D(d)]));
   function confetti(count, emoji, big) {
     if (reduced) return;
     const cv = $('confetti'),
@@ -440,7 +509,7 @@
       last = now;
       g.clearRect(0, 0, w, h);
       for (const b of bits) {
-        b.vy += 700 * dt * (b.e ? 0.35 : 1); // gravity, gentler on the emoji
+        b.vy += 700 * dt * (b.e ? 0.35 : 1); // gravity, gentler on the icons
         b.vx *= 0.99;
         b.x += b.vx * dt;
         b.y += Math.min(b.vy, b.e ? 260 : 420) * dt;
@@ -449,9 +518,12 @@
         g.translate(b.x, b.y);
         g.rotate(b.e ? b.r * 0.15 : b.r);
         if (b.e) {
-          g.font = b.s + 'px serif';
-          g.textAlign = 'center';
-          g.fillText(b.e, 0, 0);
+          g.scale(b.s / 24, b.s / 24);
+          g.translate(-12, -12);
+          g.strokeStyle = COL.gold;
+          g.lineWidth = 1.6;
+          g.lineJoin = g.lineCap = 'round';
+          g.stroke(PATHS[b.e]);
         } else {
           g.fillStyle = b.c;
           g.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2 + Math.abs(Math.sin(b.r)) * b.s * 0.5);
@@ -470,7 +542,7 @@
     PRIZES.map(
       p =>
         '<tr><td>' +
-        p.icon +
+        svgIcon(p.icon) +
         ' ' +
         p.name +
         '</td><td class="n">' +
