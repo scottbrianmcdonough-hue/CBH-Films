@@ -5,9 +5,9 @@ Files: gn-performance.jpg (still, 1200 x 627 at 2x) or gn-performance-video.mp4 
 Post copy:
 More guests book. Fewer cancel.
 
-Our guest conversion rate for 2026 so far is 30%, against an Access average of 21%. That is 43% higher.
+Our guest conversion rate for 2026 so far is 30%, against an Access average of 21%.
 
-Our cancellation rate is 18%, against an average of 21%. That is 14% lower.
+Our cancellation rate is 18%, against an average of 21%.
 
 See what we could do for your hotel: [link]
 
@@ -19,3 +19,7 @@ To check before posting:
 GN's own version (11 Dec, "they want a reskin version"): gn-performance-gn.jpg and gn-performance-gn-video.mp4, their
 card's words as written ("YTD 2026 vs STLY", +43% and −14% vs Access Avg.), side by side, 30% vs 21% and 18% vs 21%
 under each figure.
+
+Update (11 Dec, Scott: the relative +43% and -14% read as "weird math"): the GN style still now shows the rates
+themselves, 30% and 18%, each with GNH and the Access average on bars; the header is "Year to date 2026" (GN's
+"vs STLY", same time last year, didn't match a card that compares against the Access average). Static only.

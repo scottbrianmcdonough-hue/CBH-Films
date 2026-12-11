@@ -131,34 +131,37 @@ const OurCard: React.FC<{ f: number }> = ({ f }) => (
   </div>
 );
 
-/* GN's own version (Scott, 11 Dec: "they want a reskin version"): their card's words and figures as they wrote them,
-   "YTD 2026 vs STLY" over the two relative figures, laid out side by side for landscape; the figures count up */
+/* GN's own version (Scott, 11 Dec: "they want a reskin version"), in GN's card style. The big figures are the rates
+   themselves, each with the Access average beside it on a bar (Scott: "+43%" and "-14%", relative changes, read as
+   "weird math": 30% against 21% is 9 points, not 43). Lower is the good way for cancellations. */
 const GN_STATS = [
-  { label: ["GNH Guest Conversion Rate", "vs Access Avg."], value: 43, sign: "+", note: ["30%", "21%"] },
-  { label: ["GNH Cancellation %", "vs Access Avg."], value: 14, sign: "\u2212", note: ["18%", "21%"] },
+  { label: "Guest conversion rate", ours: 30, avg: 21 },
+  { label: "Cancellation rate", ours: 18, avg: 21 },
 ];
+const BAR = 300; // a bar's full width, for 35%
 
 const Figure: React.FC<{ s: (typeof GN_STATS)[number]; left: number; start: number; f: number }> = ({ s, left, start, f }) => {
   const shown = ramp(f, start, 16);
   const count = ramp(f, start + 8, 44);
-  const note = ramp(f, start + 50, 16);
+  const bars = ramp(f, start + 20, 40);
   return (
-    <div style={{ position: "absolute", left, top: 162, width: 460, textAlign: "center", opacity: shown, transform: `translateY(${(1 - shown) * 20}px)` }}>
-      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 22, lineHeight: 1.3, color: lime }}>
-        {s.label[0]}
-        <br />
-        {s.label[1]}
+    <div style={{ position: "absolute", left, top: 150, width: 460, textAlign: "center", opacity: shown, transform: `translateY(${(1 - shown) * 20}px)` }}>
+      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 26, color: lime }}>{s.label}</div>
+      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 130, lineHeight: 1, letterSpacing: "-0.02em", color: white, marginTop: 14, fontFeatureSettings: "'tnum' 1" }}>
+        {Math.round(s.ours * count)}%
       </div>
-      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 150, lineHeight: 1, letterSpacing: "-0.02em", color: white, marginTop: 22, fontFeatureSettings: "'tnum' 1" }}>
-        {s.sign}
-        {Math.round(s.value * count)}%
-      </div>
-      {/* the two rates it comes from, each named (Scott, 11 Dec: "30% vs 21%" on its own was confusing) */}
-      <div style={{ display: "flex", justifyContent: "center", gap: 40, marginTop: 16, opacity: note }}>
-        {[["GNH", s.note[0]], ["ACCESS AVG.", s.note[1]]].map(([who, rate]) => (
-          <div key={who} style={{ fontFamily: sans, textAlign: "center" }}>
-            <div style={{ fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: white }}>{rate}</div>
-            <div style={{ fontWeight: 700, fontSize: 13, letterSpacing: "0.06em", color: soft, marginTop: 4 }}>{who}</div>
+      {/* the two rates as bars: ours in lime, the Access average in grey */}
+      <div style={{ width: BAR + 130, margin: "22px auto 0", display: "flex", flexDirection: "column", gap: 10 }}>
+        {[
+          ["GNH", s.ours, lime, white],
+          ["Access avg.", s.avg, average, soft],
+        ].map(([who, rate, fill, ink]) => (
+          <div key={who as string} style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: sans }}>
+            <div style={{ width: 118, textAlign: "right", fontWeight: 700, fontSize: 17, color: ink as string }}>{who}</div>
+            <div style={{ width: BAR, height: 14, borderRadius: 7, background: track }}>
+              <div style={{ width: ((rate as number) / 35) * BAR * bars, height: 14, borderRadius: 7, background: fill as string }} />
+            </div>
+            <div style={{ fontWeight: 600, fontSize: 18, color: ink as string, marginLeft: -4 }}>{rate as number}%</div>
           </div>
         ))}
       </div>
@@ -171,7 +174,7 @@ const GNCard: React.FC<{ f: number }> = ({ f }) => (
     {/* the card: a darker panel with rounded corners, as GN's */}
     <div style={{ position: "absolute", left: 40, top: 36, width: 1120, height: 440, borderRadius: 26, background: "rgba(0,0,0,0.22)" }} />
     <div style={{ position: "absolute", left: 0, width: 1200, top: 74, textAlign: "center", fontFamily: sans, fontWeight: 700, fontSize: 34, color: white }}>
-      YTD 2026 vs STLY
+      Year to date 2026
     </div>
     {/* the two figures, a thin rule between them */}
     <Figure s={GN_STATS[0]} left={100} start={6} f={f} />
