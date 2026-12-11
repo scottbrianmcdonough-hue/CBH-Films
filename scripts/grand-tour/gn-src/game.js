@@ -392,7 +392,7 @@
   /* the postcard's timing, in seconds from the stop: the photo sharpens, then the words, then the hearts */
   const CARD = { sharp: 0.9, name: 1.1, treat: 1.4, miles: 1.6, hearts: 1.8, heartEvery: 0.4, skip: 1, out: 0.4 };
   /* each region's set piece, played twice: a warning, then a run of hazards to thread */
-  const EVENTS = ['SHEEP JAM ON THE BOREEN!', 'TRACTOR CONVOY!', 'HERE COMES THE RAIN!', 'CATTLE ON THE ROAD!'];
+  const EVENTS = ['SHEEP ON THE ROAD!', 'TRACTOR CONVOY!', 'HERE COMES THE RAIN!', 'CATTLE ON THE ROAD!'];
   const EVENT_AT = [0.3, 0.68]; // how far through the region each one comes
   /* power ups: the label they carry on the road, what they say when you get one, and its sound */
   const POWER = {
@@ -870,7 +870,7 @@
       free = free === 1 ? (rnd() < 0.5 ? 0 : 2) : 1;
     };
     if (k === 0) {
-      /* a flock filling the boreen (a little country road): thread the gaps */
+      /* a flock filling the road: thread the gaps */
       for (let c = 0; c < 6; c++) {
         const x = ox + c * 60;
         [0, 1, 2].filter(l => l !== free).forEach((l, j) => S.items.push({ t: 'sheep', x: x + j * 4, y: LANES[l] }));
