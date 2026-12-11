@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Grand Tour: Wild Atlantic Way</title>
-  <meta name="description" content="A retro pixel arcade game for Great National Hotels &amp; Resorts: drive a vintage car up the Wild Atlantic Way from Kerry to Mayo, steering round each county's own hazards (sheep, ponies, tractors, pheasants, oncoming cars, cattle, deer) while collecting keys. Keys in a row build a combo multiplier, close shaves score, 50 keys without a crash fill a meter for a gold run (a few seconds untouchable), and power ups float in bubbles that say what they do: a cup of tea is a shield, champagne pulls in keys, a spa robe slows time. Each county has a set piece (ponies on the road, a tractor convoy, Galway rain, cattle on a wet night road in Mayo), an original chiptune tune, and a pause button. Four stages with an overnight stop at a real Great National hotel, ending at Great National Hotel Ballina. Navy and lime 8-bit cabinet.">
+  <title>The Wild Atlantic Tour</title>
+  <meta name="description" content="The Wild Atlantic Tour, a retro pixel arcade game for Great National Hotels &amp; Resorts: drive a vintage car up the Wild Atlantic Way from Kerry to Mayo, past the Skelligs, the Cliffs of Moher, a Galway hooker and Croagh Patrick, with Irish road signs counting down the kilometres. Steer round each county's own hazards (sheep, donkeys, ponies, tractors, oncoming cars, cattle, deer) while collecting keys. Keys in a row build a combo multiplier, close shaves score, 50 keys without a crash fill a meter for a gold run, and power ups float in bubbles that say what they do: a cuppa is a shield, champagne pulls in keys, a spa robe slows time. Each county has a set piece (a sheep jam on the boreen, a tractor convoy, Galway rain, cattle on a wet night road in Mayo) and its own tune on tin whistle and bodhrán. Four stages with an overnight stop at a real Great National hotel, ending at Great National Hotel Ballina. Céad míle fáilte.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,8 +25,8 @@
       <div class="ov" id="title">
         <!-- the GN roundel, with a wide tap zone round it: holding it (or five quick taps) turns on tour mode (game.js, Tour mode) -->
         <div class="tour-tap"><img class="mark" src="images/gn-roundel.svg" alt="" width="60" height="60"></div>
-        <div class="ttl">THE GRAND TOUR</div>
-        <div class="sub">The Wild Atlantic Way, one key at a time</div>
+        <div class="ttl">THE WILD<br>ATLANTIC TOUR</div>
+        <div class="sub">Céad míle fáilte. Kerry to Mayo, one key at a time</div>
         <div class="blink"><span class="keys">CLICK</span><span class="touch">TAP</span> TO START</div>
         <div class="best" id="tBest" hidden>BEST SCORE <span id="tBestN">0</span></div>
         <div class="best tour-line" hidden>TOUR MODE: <span>NO CRASHES</span><span class="keys">, N SKIPS AHEAD</span></div>
@@ -45,7 +45,7 @@
       <!-- The code screen: only in a hosted preview, where build.py sets the code (game.js, The code screen) -->
       <form class="ov gate" id="gate" hidden>
         <img class="mark" src="images/gn-roundel.svg" alt="" width="60" height="60">
-        <div class="ttl">THE GRAND TOUR</div>
+        <div class="ttl">THE WILD<br>ATLANTIC TOUR</div>
         <label class="best" for="gCode">ENTER THE CODE TO PLAY</label>
         <div class="row">
           <input id="gCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -73,6 +73,8 @@
 
       <div class="ov" id="over" hidden>
         <div class="ttl" id="oTitle">GAME OVER</div>
+        <!-- a hundred thousand welcomes, shown only on arriving at Ballina -->
+        <div class="sub" id="oWelcome" hidden>Céad míle fáilte</div>
         <div class="big" id="oText"></div>
         <div class="row">
           <button id="again" type="button">PLAY AGAIN</button>
@@ -95,7 +97,7 @@
   </div>
 
   <!-- Footnote: how the scoring works, and the best score in this browser -->
-  <div class="foot">Collect keys, keep your hearts, beat your best. Tea shields you, champagne pulls in keys, a spa robe slows time. Best score: <span id="best">0</span></div>
+  <div class="foot">Collect keys, keep your hearts, beat your best. A cuppa shields you, champagne pulls in keys, a spa robe slows time. Best score: <span id="best">0</span></div>
 
   <script src="game.js"></script>
 </body>

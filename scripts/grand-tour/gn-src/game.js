@@ -1,5 +1,6 @@
-/* The Grand Tour, Great National edition: a retro road trip game up the Wild Atlantic Way, Kerry to Mayo,
-   for Great National Hotels & Resorts. The CBH edition (../src) with GN's colours, hotels, scenery and songs.
+/* The Wild Atlantic Tour, the Great National edition of The Grand Tour: a retro road trip game, Kerry to Mayo,
+   for Great National Hotels & Resorts. The CBH edition (../src) with GN's colours and hotels, and Irish scenery,
+   landmarks, road signs and tunes.
    Everything sits in one block so nothing leaks into the page. */
 {
   /* ========== Setup: the canvas, its size and the road ========== */
@@ -28,6 +29,16 @@
   const COL = {
     // brand and interface
     gold: '#afbd37', // GN lime (named gold as in the CBH edition): keys, frames, labels
+    // Irish road signs: white on green for the national roads
+    signGreen: '#0f6b3c',
+    signPost: '#9a9a94',
+    // the landmarks: the sea round the Skelligs and under the Cliffs of Moher, the cliffs' grass, a hooker's sail
+    sea: '#5f8292',
+    surf: '#dfe8ea',
+    cliffTop: '#6f8f4a',
+    hookerSail: '#8a3b22',
+    hookerHull: '#1d1d1b',
+    chapel: '#f1efe8',
     goldRGB: '175,189,55', // the same lime, for see-through glows
     pale: '#ffffff', // white: text, stars
     red: '#d2464b', // hearts
@@ -187,6 +198,19 @@
       'kdddddk......kddkk..',
       '.kkkkk........kk....',
     ],
+    /* a donkey, grey brown with a pale muzzle and long ears, standing in the road */
+    donkey: [
+      '.........k.k.',
+      '.........S.S.',
+      '.........SSS.',
+      '........SSSSw',
+      'SSSSSSSSSSS..',
+      'SSSSSSSSSS...',
+      'SSSSSSSSSS...',
+      '.S.S....S.S..',
+      '.S.S....S.S..',
+      '.k.k....k.k..',
+    ],
     pheasant: ['.rr........', 'rkpp.......', '.pppppp....', '..pppppppNN', '..ppppppp.N', '...n..n....', '...n..n....'],
     /* a Connemara blackface (the CBH edition's Herdwick, its face turned black) */
     herdwick: [
@@ -316,7 +340,7 @@
    how often two lanes are blocked, how often a moving hazard comes, how often a second wave follows close behind */
   const HAZ = [
     {
-      still: ['sheep', 'boulder', 'puddle', 'cone'],
+      still: ['sheep', 'donkey', 'boulder', 'puddle'],
       move: ['pony'],
       v0: 92,
       v1: 108,
@@ -336,8 +360,8 @@
       dbl: 0.15,
     },
     {
-      still: ['herdwick', 'log', 'boulder', 'puddle'],
-      move: ['oncoming', 'herdwick'],
+      still: ['herdwick', 'donkey', 'boulder', 'puddle'],
+      move: ['oncoming', 'pony'],
       v0: 124,
       v1: 144,
       gap: 0.95,
@@ -368,11 +392,11 @@
   /* the postcard's timing, in seconds from the stop: the photo sharpens, then the words, then the hearts */
   const CARD = { sharp: 0.9, name: 1.1, treat: 1.4, miles: 1.6, hearts: 1.8, heartEvery: 0.4, skip: 1, out: 0.4 };
   /* each region's set piece, played twice: a warning, then a run of hazards to thread */
-  const EVENTS = ['PONIES ON THE ROAD!', 'TRACTOR CONVOY!', 'HERE COMES THE RAIN!', 'CATTLE ON THE ROAD!'];
+  const EVENTS = ['SHEEP JAM ON THE BOREEN!', 'TRACTOR CONVOY!', 'HERE COMES THE RAIN!', 'CATTLE ON THE ROAD!'];
   const EVENT_AT = [0.3, 0.68]; // how far through the region each one comes
   /* power ups: the label they carry on the road, what they say when you get one, and its sound */
   const POWER = {
-    tea: { tag: 'SHIELD', say: 'SHIELD!', f: 660 },
+    tea: { tag: 'SHIELD', say: 'A CUPPA: SHIELD!', f: 660 },
     fizz: { tag: 'MAGNET', say: 'KEY MAGNET!', f: 880 },
     robe: { tag: 'SLOW MO', say: 'SLOW MO!', f: 440 },
   };
@@ -422,11 +446,12 @@
      The overnight stops drop to the bass; a gold run lifts the tune an octave. */
   const SONGS = [
     {
-      // Kerry, a misty morning under the Reeks: a reel, D mixolydian (the C natural), a galloping bass
+      // Kerry, a misty morning under the Reeks: a reel on the tin whistle over a bodhran, D mixolydian (the C natural)
       tempo: 132,
-      voice: 'square',
-      vol: 0.022,
+      voice: 'whistle',
+      vol: 0.05,
       bass: 'gallop',
+      bodhran: true,
       chords: 'D C D A D C G D G D Em A D C D D',
       lead:
         'F#5 . A5 . D6 . A5 F#5  G5 . E5 . C5 . E5 G5  F#5 A5 D6 A5 F#5 . D5 .  E5 . C#5 . A4 . . . ' +
@@ -436,12 +461,13 @@
       drums: { kick: 'x...x...x...x...', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' },
     },
     {
-      // Clare, sunshine on the Burren and music in Ennis: a jig (the off beats swung late), G major, an oom-pah bass
+      // Clare, sunshine on the Burren and music in Ennis: a jig on the whistle (the off beats swung late), G major
       tempo: 120,
       swing: 0.45,
-      voice: 'square',
-      vol: 0.02,
+      voice: 'whistle',
+      vol: 0.05,
       bass: 'oompah',
+      bodhran: true,
       chords: 'G G C D G Em Am D G C G D Em C D G',
       lead:
         'B5 . A5 G5 D5 . G5 B5  D6 . B5 G5 D5 . G5 .  E5 . G5 C6 E6 . C6 G5  F#5 . A5 . D6 . A5 F#5 ' +
@@ -457,6 +483,7 @@
       vol: 0.075,
       echo: true,
       bass: 'walk',
+      bodhran: true,
       chords: 'Em C G D Em C D Em G D Em C Am Em D Em',
       lead:
         'B4 . . . E5 . G5 .  G5 . . . E5 . C5 .  D5 . . . G5 . B5 .  A5 . . . F#5 . . . ' +
@@ -466,7 +493,7 @@
       drums: { kick: 'x.........x.....', snare: '........x.......', hat: '..x...x...x...x.' },
     },
     {
-      // Mayo at night, the northern lights over the tower houses: driving, A dorian (the F sharp), on a drone
+      // Mayo at night, the northern lights over the tower houses: driving, A dorian (the F sharp), pipes on a drone
       tempo: 150,
       voice: 'sawtooth',
       vol: 0.014,
@@ -518,7 +545,19 @@
   function note(f, t, d, type, vol) {
     const o = ac.createOscillator(),
       v = ac.createGain();
-    o.type = type;
+    /* the tin whistle: a pure, breathy tone an octave up, its vibrato coming in as the note is held */
+    if (type === 'whistle') {
+      o.type = 'sine';
+      f *= 2;
+      const lfo = ac.createOscillator(),
+        depth = ac.createGain();
+      lfo.frequency.value = 5.5;
+      depth.gain.setValueAtTime(0, t);
+      depth.gain.linearRampToValueAtTime(f * 0.008, t + Math.min(d, 0.25));
+      lfo.connect(depth).connect(o.frequency);
+      lfo.start(t);
+      lfo.stop(t + d + 0.02);
+    } else o.type = type;
     o.frequency.value = f;
     v.gain.setValueAtTime(vol, t);
     v.gain.exponentialRampToValueAtTime(0.0008, t + d);
@@ -526,8 +565,22 @@
     o.start(t);
     o.stop(t + d + 0.02);
   }
-  /* drums: a kick (a falling sine), a snare and a hi-hat (filtered noise) */
+  /* drums: a kick (a falling sine), a snare and a hi-hat (filtered noise); the bodhran's deep beat and its higher
+     tip (a falling sine with a slap of skin) stand in for kick and snare in the Irish tunes */
   function drum(kind, t) {
+    if (kind === 'bodhran' || kind === 'tip') {
+      const deep = kind === 'bodhran',
+        o = ac.createOscillator(),
+        v = ac.createGain();
+      o.frequency.setValueAtTime(deep ? 120 : 210, t);
+      o.frequency.exponentialRampToValueAtTime(deep ? 58 : 130, t + 0.1);
+      v.gain.setValueAtTime(deep ? 0.16 : 0.07, t);
+      v.gain.exponentialRampToValueAtTime(0.001, t + (deep ? 0.22 : 0.09));
+      o.connect(v).connect(ac.destination);
+      o.start(t);
+      o.stop(t + 0.24);
+      kind = 'slap';
+    }
     if (kind === 'kick') {
       const o = ac.createOscillator(),
         v = ac.createGain();
@@ -549,11 +602,12 @@
       f = ac.createBiquadFilter(),
       v = ac.createGain(),
       hat = kind === 'hat',
-      len = hat ? 0.03 : 0.12;
+      slap = kind === 'slap',
+      len = hat ? 0.03 : slap ? 0.04 : 0.12;
     src.buffer = noise;
     f.type = hat ? 'highpass' : 'bandpass';
-    f.frequency.value = hat ? 7000 : 1800;
-    v.gain.setValueAtTime(hat ? 0.025 : 0.05, t);
+    f.frequency.value = hat ? 7000 : slap ? 700 : 1800;
+    v.gain.setValueAtTime(hat ? 0.025 : slap ? 0.03 : 0.05, t);
     v.gain.exponentialRampToValueAtTime(0.001, t + len);
     src.connect(f).connect(v).connect(ac.destination);
     src.start(t);
@@ -586,8 +640,8 @@
       if (song.echo) note(f, at + step * 3, step * (n[1] - 0.2), song.voice, song.vol * 0.3);
     }
     /* the drums, the region's groove; hats on every 16th in a gold run */
-    if (song.drums.kick[b] === 'x') drum('kick', at);
-    if (song.drums.snare[b] === 'x') drum('snare', at);
+    if (song.drums.kick[b] === 'x') drum(song.bodhran ? 'bodhran' : 'kick', at);
+    if (song.drums.snare[b] === 'x') drum(song.bodhran ? 'tip' : 'snare', at);
     if (song.drums.hat[b] === 'x' || gold) drum('hat', at);
   }
   function tick() {
@@ -816,10 +870,10 @@
       free = free === 1 ? (rnd() < 0.5 ? 0 : 2) : 1;
     };
     if (k === 0) {
-      /* a herd standing about on the moor road: thread the gaps */
+      /* a flock filling the boreen (a little country road): thread the gaps */
       for (let c = 0; c < 6; c++) {
         const x = ox + c * 60;
-        [0, 1, 2].filter(l => l !== free).forEach((l, j) => S.items.push({ t: 'pony', x: x + j * 4, y: LANES[l] }));
+        [0, 1, 2].filter(l => l !== free).forEach((l, j) => S.items.push({ t: 'sheep', x: x + j * 4, y: LANES[l] }));
         keyAt(x + 2, free);
         step();
         end = x;
@@ -1172,6 +1226,7 @@
     }
     showBest();
     $('oTitle').textContent = win ? "YOU'VE ARRIVED" : 'GAME OVER';
+    $('oWelcome').hidden = !win; // Céad míle fáilte, on arriving at Ballina
     /* the result, tallied up line by line (see tally), kept to three lines: what you collected (keys and the hearts
        cashed in) or how far you got, the score (hearts included, as in the HUD) large, then the best */
     const later = (id, html, cls) => '<span class="r later ' + (cls || '') + '" id="' + id + '">' + html + '</span>';
@@ -1630,6 +1685,19 @@
         g.globalAlpha = 0.25;
         g.fillRect(x, 108, period, 3);
         g.globalAlpha = 1;
+        if (v < 0.35) {
+          /* a Galway hooker under its rust red sails, rocking on the lough */
+          const bx = x + 30,
+            rock = Math.round(Math.sin(S.t * 1.6 + n) * 0.6);
+          g.fillStyle = COL.hookerHull;
+          g.fillRect(bx, 106 + rock, 16, 2);
+          g.fillRect(bx + 2, 108 + rock, 12, 1);
+          g.fillRect(bx + 7, 92 + rock, 1, 14);
+          g.fillStyle = COL.hookerSail;
+          for (let i = 0; i < 12; i++) g.fillRect(bx + 8, 93 + i + rock, 2 + Math.round(i * 0.55), 1);
+          for (let i = 0; i < 7; i++)
+            g.fillRect(bx + 6 - Math.round(i * 0.6), 99 + i + rock, 1 + Math.round(i * 0.6), 1);
+        }
         if (v > 0.45) {
           g.fillStyle = COL.bog;
           for (let i = 0; i < 3; i++) {
@@ -1653,6 +1721,168 @@
       }
     }
   }
+  /* ---------- the landmarks ----------
+     One for each region, passing slowly behind the road over the course of the level: the Skelligs off Kerry, the
+     Cliffs of Moher with O'Brien's Tower in Clare, Croagh Patrick with its chapel on top in Mayo (Galway's is the
+     hooker under sail on the lough, in mid()). In front of the far hills, behind the cottages and walls. */
+  function landmark(stage) {
+    const p = S.x - S.stage * STAGE_LEN,
+      lx = Math.round(W + 75 - p * 0.13), // in from the right at the start of the level, gone by its end
+      haze = mix(stage.sky[3], stage.far, 0.3),
+      dark = mix(stage.sky[3], stage.far, 0.6);
+    if (lx < -80 || lx > W + 80) return;
+    /* a stretch of sea in front of the mountains, widening towards the shore */
+    function sea(x0, x1) {
+      for (let y = 84; y < 96; y++) {
+        const spread = (y - 84) * 3;
+        g.fillStyle = COL.sea;
+        g.fillRect(x0 - spread, y, x1 - x0 + spread * 2, 1);
+      }
+      g.fillStyle = COL.surf;
+      for (let i = 0; i < 6; i++) {
+        const wx = x0 + ((i * 23 + Math.floor(S.t * 2) * 7) % (x1 - x0));
+        g.fillRect(wx, 88 + (i % 3) * 2, 2, 1);
+      }
+    }
+    if (stage.mid === 'cottage') {
+      /* the Skelligs: Skellig Michael's two peaks with the monks' saddle between, Little Skellig white with gannets */
+      sea(lx - 70, lx + 70);
+      g.fillStyle = dark;
+      for (let x = -26; x <= 26; x++) {
+        const a = Math.abs(x + 9),
+          b = Math.abs(x - 11);
+        const top = Math.min(54 + a * 1.9, 59 + b * 2, 86);
+        g.fillRect(lx + x, Math.round(top), 1, 88 - Math.round(top));
+      }
+      g.fillStyle = haze;
+      for (let x = -12; x <= 12; x++) g.fillRect(lx + 44 + x, Math.round(72 + Math.abs(x) * 1.2), 1, 16);
+      g.fillStyle = COL.surf;
+      for (let i = 0; i < 9; i++) g.fillRect(lx + 36 + ((i * 7) % 17), 77 + ((i * 5) % 8), 1, 1);
+    }
+    if (stage.mid === 'tor') {
+      /* the Cliffs of Moher: a sheer wall over the sea, layered rock, grass on top, O'Brien's Tower on the edge */
+      const rock = mix(stage.far, COL.dolmen, 0.7),
+        strata = mix(stage.far, COL.dolmen, 0.25);
+      sea(lx - 70, lx - 10);
+      for (let x = -30; x <= 65; x++) {
+        const top = Math.round(64 + Math.sin(x * 0.09) * 2 + Math.max(0, x - 40) * 0.25);
+        g.fillStyle = rock;
+        g.fillRect(lx + x, top, 1, 96 - top);
+        g.fillStyle = strata;
+        for (let y = top + 4; y < 94; y += 4) g.fillRect(lx + x, y + ((x >> 3) & 1 ? 1 : 0), 1, 1);
+        g.fillStyle = COL.cliffTop;
+        g.fillRect(lx + x, top, 1, 2);
+      }
+      /* a sea stack off the end of the cliffs */
+      g.fillStyle = rock;
+      g.fillRect(lx - 44, 74, 5, 18);
+      g.fillStyle = COL.cliffTop;
+      g.fillRect(lx - 44, 74, 5, 1);
+      /* O'Brien's Tower: a round stone tower with battlements */
+      g.fillStyle = haze;
+      g.fillRect(lx + 2, 55, 5, 9);
+      g.fillRect(lx + 2, 54, 1, 1);
+      g.fillRect(lx + 4, 54, 1, 1);
+      g.fillRect(lx + 6, 54, 1, 1);
+    }
+    if (stage.mid === 'castle') {
+      /* Croagh Patrick: the Reek, a near perfect cone of scree, the pilgrims' chapel on the summit, a light in it */
+      for (let x = -70; x <= 70; x++) {
+        const top = Math.round(44 + Math.abs(x) * 0.62);
+        g.fillStyle = haze;
+        g.fillRect(lx + x, top, 1, 100 - top);
+      }
+      g.fillStyle = dark;
+      for (let i = 0; i < 12; i++) g.fillRect(lx - 30 + i * 5, 66 + ((i * 7) % 5) * 3 + Math.abs(i - 6), 3, 1);
+      g.fillStyle = COL.chapel;
+      g.fillRect(lx - 2, 41, 5, 3);
+      g.fillRect(lx - 1, 40, 3, 1);
+      g.fillStyle = LIT;
+      g.fillRect(lx, 42, 1, 1);
+    }
+  }
+
+  /* ---------- the road signs ----------
+     Twice a level, a green sign on the verge for the next town, as on Irish roads: the Irish name first, in
+     italics, the English in capitals, and the kilometres to go. Lettered in a little 3 by 5 pixel font. */
+  const GLYPH = {
+    A: '010101111101101',
+    B: '110101110101110',
+    E: '111100110100111',
+    G: '011100101101011',
+    H: '101101111101101',
+    I: '111010010010111',
+    K: '101101110101101',
+    L: '100100100100111',
+    M: '101111111101101',
+    N: '110101101101101',
+    O: '010101101101010',
+    R: '110101110110101',
+    S: '011100010001110',
+    T: '111010010010010',
+    0: '111101101101111',
+    1: '010110010010111',
+    2: '110001010100111',
+    3: '110001010001110',
+    4: '101101111001001',
+    5: '111100110001110',
+    6: '011100111101111',
+    7: '111001010010010',
+    8: '111101111101111',
+    9: '111101111001110',
+  };
+  /* a word at (x, y) in the 3 by 5 font: a letter followed by ' takes a fada (the accent) over it; italic leans the
+     top rows to the right */
+  function letters(t, x, y, italic) {
+    let cx = x;
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (ch === "'") continue;
+      if (ch === ' ') {
+        cx += 3;
+        continue;
+      }
+      const gl = GLYPH[ch];
+      if (gl)
+        for (let r = 0; r < 5; r++)
+          for (let c = 0; c < 3; c++)
+            if (gl[r * 3 + c] === '1') g.fillRect(cx + c + (italic && r < 2 ? 1 : 0), y + r, 1, 1);
+      if (t[i + 1] === "'") g.fillRect(cx + 1 + (italic ? 1 : 0), y - 2, 2, 1);
+      cx += 4;
+    }
+    return cx - x;
+  }
+  const SIGNS = [
+    ["TRA' LI'", 'TRALEE'],
+    ['INIS', 'ENNIS'],
+    ['AN GORT', 'GORT'],
+    ["BE'AL AN A'THA", 'BALLINA'],
+  ];
+  const SIGN_AT = [0.12, 0.58]; // where in each level the signs stand
+  function signs() {
+    const k = S.stage,
+      [ga, en] = SIGNS[k];
+    for (const f of SIGN_AT) {
+      const wx = (k + f) * STAGE_LEN,
+        x = Math.round(wx - S.x + W);
+      if (x < -70 || x > W + 4) continue;
+      const km = String(Math.max(1, Math.round(LEGS[k] * (1 - f)))), // to the next town, not to Ballina
+        w = Math.max(ga.replace(/'/g, '').length, en.length + 1 + km.length) * 4 + 5,
+        top = TOP - 30;
+      g.fillStyle = COL.signPost;
+      g.fillRect(x + 4, top + 18, 2, TOP - top - 17);
+      g.fillRect(x + w - 6, top + 18, 2, TOP - top - 17);
+      g.fillStyle = COL.pale;
+      g.fillRect(x, top, w, 19);
+      g.fillStyle = COL.signGreen;
+      g.fillRect(x + 1, top + 1, w - 2, 17);
+      g.fillStyle = COL.pale;
+      letters(ga, x + 3, top + 4, true);
+      letters(en, x + 3, top + 11, false);
+      letters(km, x + w - 3 - km.length * 4 + 1, top + 11, false);
+    }
+  }
+
   /* ---------- the overnight stop ----------
      An HTML card over the game (#stop), so the hotel's real photo shows sharp at any size (Bianca, 10 Dec: the pixel
      postcards read as blurry): the photo develops from big blocks to sharp, then the place in gold caps, the hotel's
@@ -1789,6 +2019,7 @@
     /* the layers, back to front, each slower the further off it is */
     ridge(st, S.x * 0.07);
     hills(S.x * 0.15, 92, 12, 0.02, st.far, S.stage * 3);
+    landmark(st);
     if (st.mid !== 'castle') birds(S.x * 0.25);
     mid(st, S.x * 0.4);
     hills(S.x * 0.55, 116, 5, 0.045, st.near, S.stage * 5 + 1);
@@ -1804,6 +2035,7 @@
     for (const ly of [148, 164]) for (let x = -(S.x % 24); x < W; x += 24) g.fillRect(Math.round(x), ly, 12, 1);
     g.fillStyle = COL.gold;
     g.fillRect(0, H - 2, W, 1);
+    signs();
     /* the overnight hotels at the end of each region, each drawn from its own photo */
     STOPS.forEach((h, i) => {
       const hx = Math.round((i + 1) * STAGE_LEN - S.x + 56);
