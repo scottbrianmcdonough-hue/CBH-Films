@@ -150,14 +150,14 @@ const Figure: React.FC<{ s: (typeof GN_STATS)[number]; left: number; start: numb
       <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 130, lineHeight: 1, letterSpacing: "-0.02em", color: white, marginTop: 14, fontFeatureSettings: "'tnum' 1" }}>
         {Math.round(s.ours * count)}%
       </div>
-      {/* the two rates as bars: ours in lime, the Access average in grey */}
-      <div style={{ width: BAR + 130, margin: "22px auto 0", display: "flex", flexDirection: "column", gap: 10 }}>
+      {/* the two rates as bars: ours in lime, the industry average (Access Hospitality's benchmark, not named: Scott) in grey */}
+      <div style={{ width: BAR + 170, margin: "22px auto 0", display: "flex", flexDirection: "column", gap: 10 }}>
         {[
           ["GNH", s.ours, lime, white],
-          ["Access avg.", s.avg, average, soft],
+          ["Industry avg.", s.avg, average, soft],
         ].map(([who, rate, fill, ink]) => (
           <div key={who as string} style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: sans }}>
-            <div style={{ width: 118, textAlign: "right", fontWeight: 700, fontSize: 17, color: ink as string }}>{who}</div>
+            <div style={{ width: 150, textAlign: "right", whiteSpace: "nowrap", fontWeight: 700, fontSize: 17, color: ink as string }}>{who}</div>
             <div style={{ width: BAR, height: 14, borderRadius: 7, background: track }}>
               <div style={{ width: ((rate as number) / 35) * BAR * bars, height: 14, borderRadius: 7, background: fill as string }} />
             </div>
