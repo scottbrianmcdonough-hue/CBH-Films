@@ -1,0 +1,48 @@
+<title>Prize wheel</title>
+<meta name="claude:search" content="A spin the wheel prize game in black and gold: tap SPIN and the wheel turns, ticks past its pegs and slows to land on a prize, then a card shows what you won. Eight prizes, each with its own odds, listed under the wheel. Like a fairground or game show prize wheel, a wheel of fortune for an event stand.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="style.css">
+
+<!-- The stand: a line of brand caps, the title, the wheel, the spin button, then the prize list and odds -->
+<main class="stand">
+
+  <header class="head">
+    <div class="caps">CLASSIC BRITISH HOTELS</div>
+    <h1>Spin to win</h1>
+  </header>
+
+  <!-- The wheel: drawn by wheel.js into the svg; the pointer sits over it at the top -->
+  <div class="wheel-box" id="wheelBox">
+    <svg class="pointer" id="pointer" viewBox="0 0 40 48" aria-hidden="true">
+      <path d="M20 46 L4 10 A17 17 0 1 1 36 10 Z" />
+      <circle cx="20" cy="15" r="6" />
+    </svg>
+    <svg class="wheel" id="wheel" viewBox="-250 -250 500 500" role="img" aria-label="Prize wheel"></svg>
+  </div>
+
+  <div class="actions">
+    <button class="spin" id="spin" type="button">SPIN</button>
+    <button class="sound" id="sound" type="button" aria-pressed="true">SOUND ON</button>
+  </div>
+
+  <!-- The prizes and their odds, for whoever runs the stand -->
+  <details class="odds">
+    <summary>Prizes and odds</summary>
+    <div class="scroll"><table id="oddsTable"></table></div>
+    <p class="note">Sample prizes and odds for the prototype. Set them in wheel.js (PRIZES).</p>
+  </details>
+
+</main>
+
+<!-- The result: what you won, over the stand -->
+<div class="result" id="result" hidden>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <div class="card" role="dialog" aria-live="assertive" aria-labelledby="rPrize">
+    <div class="caps" id="rCaps">YOU'VE WON</div>
+    <div class="prize" id="rPrize"></div>
+    <div class="terms" id="rTerms"></div>
+    <button class="spin" id="next" type="button">NEXT SPIN</button>
+  </div>
+</div>
+
+<script src="wheel.js"></script>
