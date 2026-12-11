@@ -68,19 +68,21 @@ head = head.replace('<meta name="description" content="' + desc + '">',
 with open(os.path.join(HERE, 'game.html'), 'w') as f:
     f.write(head.strip() + '\n\n' + body.strip() + '\n')
 
-# the tidy folder and its zip
-site = os.path.join(OUT, 'site')
-shutil.rmtree(site, ignore_errors=True)
-shutil.copytree(SRC, site)
-# the hosted preview: a code to play (see The code screen in game.js) and kept out of search engines
+# the tidy folders and their zips: site/ asks for a code (a private preview), site-open/ plays straight away;
+# both are kept out of search engines while the game is a preview
 GATE = 'GRANDTOUR'
-with open(os.path.join(site, 'index.html')) as f:
-    page = f.read()
-page = page.replace('<link rel="stylesheet" href="style.css">',
-                    '<meta name="robots" content="noindex, nofollow">\n  <link rel="stylesheet" href="style.css">', 1)
-page = page.replace('<script src="game.js"></script>',
-                    "<script>window.GRAND_TOUR_GATE = '" + GATE + "';</script>\n  <script src=\"game.js\"></script>", 1)
-with open(os.path.join(site, 'index.html'), 'w') as f:
-    f.write(page)
-shutil.make_archive(os.path.join(OUT, 'the-grand-tour-site'), 'zip', site)
-print('built game.html, the-grand-tour.html, site/ and the-grand-tour-site.zip')
+for name, gate in (('site', GATE), ('site-open', '')):
+    site = os.path.join(OUT, name)
+    shutil.rmtree(site, ignore_errors=True)
+    shutil.copytree(SRC, site)
+    with open(os.path.join(site, 'index.html')) as f:
+        page = f.read()
+    page = page.replace('<link rel="stylesheet" href="style.css">',
+                        '<meta name="robots" content="noindex, nofollow">\n  <link rel="stylesheet" href="style.css">', 1)
+    if gate:
+        page = page.replace('<script src="game.js"></script>',
+                            "<script>window.GRAND_TOUR_GATE = '" + gate + "';</script>\n  <script src=\"game.js\"></script>", 1)
+    with open(os.path.join(site, 'index.html'), 'w') as f:
+        f.write(page)
+    shutil.make_archive(os.path.join(OUT, 'the-grand-tour-' + name), 'zip', site)
+print('built game.html, the-grand-tour.html, site/, site-open/ and their zips')

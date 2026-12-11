@@ -14,13 +14,14 @@ Low Wood Bay (lives restored), finish at Atholl Palace. Hotel names to check aga
   treat, miles and hearts, and waits for its START LEVEL button (or Space; Bianca, 10 Dec). Atholl Palace's photo
   sits behind the result at the end.
 - The hosted folder (`site/`, for Netlify or Lee) opens on a code screen, code GRANDTOUR (set in build.py), remembered
-  in the browser once right, and asks search engines not to list it. The single files have no code.
+  in the browser once right, and asks search engines not to list it. `site-open/` is the same folder with no code
+  screen (it still asks search engines not to list it). The single files have no code.
 - Tour mode: type CBH at any time, or on a phone hold the CB on the title or pause screen for two seconds (or tap it five times quickly); crashes cost nothing, N (or the SKIP
   button by PAUSE) skips to the next stop, and its scores never count as a
   best. `the-grand-tour-test.html` starts with it on.
 - `python3 build.py` builds from `src/`: `game.html` (the published Artifact page, and what mkrec.py copies),
-  `out/grand-tour/the-grand-tour.html` (one standalone file to send round) and `out/grand-tour/site/` + its zip (the
-  tidy folder for Lee to host). Never edit `game.html` by hand.
+  `out/grand-tour/the-grand-tour.html` (one standalone file to send round) and `out/grand-tour/site/` and `site-open/` + their zips (the
+  tidy folders to host, with and without the code). Never edit `game.html` by hand.
 - Levels: `STAGE_LEN` in game.js (3900, about 40 seconds a region, 2.5 minutes a full run); two set pieces a region
   (`EVENT_AT`). Miles to go are real road miles a leg (`LEGS`).
 - Trailer (9:16, 30s): `python3 mkrec.py` (a copy of the game with a recording hook), `node record.js` (an autopilot
