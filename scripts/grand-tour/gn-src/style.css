@@ -151,7 +151,7 @@ canvas {
   width: clamp(34px, 7vw, 64px);
   height: auto;
 }
-/* the title's CB sits in a wider tap zone, so taps between or beside its letters still count (and don't start the game) */
+/* the title's roundel sits in a wider tap zone, so taps between or beside its letters still count (and don't start the game) */
 .tour-tap {
   position: relative;
   z-index: 1; /* over the title's words, which reach into its zone */

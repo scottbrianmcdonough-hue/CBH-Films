@@ -1,4 +1,5 @@
-/* The Grand Tour: a retro road trip game for Classic British Hotels.
+/* The Grand Tour, Great National edition: a retro road trip game up the Wild Atlantic Way, Kerry to Mayo,
+   for Great National Hotels & Resorts. The CBH edition (../src) with GN's colours, hotels, scenery and songs.
    Everything sits in one block so nothing leaks into the page. */
 {
   /* ========== Setup: the canvas, its size and the road ========== */
@@ -26,17 +27,17 @@
      each hotel's own stone and slate with its building. */
   const COL = {
     // brand and interface
-    gold: '#c7ab77', // CBH gold: keys, frames, labels
-    goldRGB: '199,171,119', // the same gold, for see-through glows
-    pale: '#f2f0f0', // 2026 palette pale: text, stars, snow
-    red: '#a05272', // 2026 palette red: hearts, the car
-    heartOff: '#3c3c3c', // a lost heart in the HUD
-    ink: '#000', // text shadows
-    panel: 'rgba(0,0,0,.8)', // the overnight stop panel
+    gold: '#afbd37', // GN lime (named gold as in the CBH edition): keys, frames, labels
+    goldRGB: '175,189,55', // the same lime, for see-through glows
+    pale: '#ffffff', // white: text, stars
+    red: '#d2464b', // hearts
+    heartOff: '#3c4650', // a lost heart in the HUD
+    ink: '#0b1822', // text shadows
+    panel: 'rgba(15,30,43,.85)', // the overnight stop panel
     panelDim: '#a9a397', // the treat line on the panel
     lifeLost: '#444', // a lost life on the panel
-    shade: 'rgba(0,0,0,.6)', // behind the region banner
-    warn: 'rgba(160,82,114,.85)', // the set piece warning banner
+    shade: 'rgba(15,30,43,.65)', // behind the region banner
+    warn: 'rgba(21,44,61,.9)', // the set piece warning banner
     barTrack: '#333', // behind a power up's time bar
     // the road
     road: '#1b1b1b',
@@ -56,38 +57,37 @@
     lit: '#f4d35e', // lit windows
     door: '#3b2f25',
     shrub: '#3f5a35',
-    porchEdge: '#a8946a', // Hatherley's stone porch
-    mast: '#d9d6cf', // Low Wood Bay's yachts
-    hull: '#f4f2ee',
-    waterline: '#9aa3a8',
-    flagpole: '#cfcfcf', // Atholl Palace's flags
-    saltire: '#2f5fa8',
+    lamp: '#2b2f33', // lamp posts
+    bayWater: '#6f93a8', // Tralee Bay behind Ballyroe
     // the middle distance
-    torStone: '#4d524f', // Dartmoor's tors
-    torTop: '#6f746f',
-    torBase: '#3a3e3c',
-    cottageWall: '#d9b87a', // Cotswold cottages
-    cottageThatch: '#8f7a4f',
-    cottageDoor: '#3d3022',
-    drystoneWall: '#b9a27a',
-    lakeShine: '#e9b07a', // the Lakes at sunset
+    torStone: '#8e918a', // the Burren's limestone terraces (Clare)
+    torTop: '#c4c6bf',
+    torBase: '#6b6e68',
+    dolmen: '#5f625c', // Poulnabrone
+    cottageWall: '#f2efe6', // Kerry's whitewashed cottages
+    cottageThatch: '#a58a52',
+    cottageDoor: '#b8322f', // a red half door
+    drystoneWall: '#8e918a',
+    lakeShine: '#e9a88a', // a Connemara lough at sunset (Galway)
+    bog: '#5d4a3a', // cut turf by the lough
     pine: '#2c3b2f',
-    castle: '#0f1520', // the Highlands at night
+    castle: '#0f1520', // Mayo's tower houses at night
     moon: '#e9e2c8',
     sunsetSun: '#f4c27a',
     // the parallax: clouds, far mountains, birds, the aurora and the near trees
     cloud: '#f2f0f0',
-    cloudMoor: '#c9cfd0', // Dartmoor's greyer sky
-    cloudSunset: '#eab89c', // the Lakes at sunset
+    cloudMoor: '#c9cfd0', // Kerry's misty sky
+    cloudSunset: '#e6b2a0', // Galway at sunset
     snowcap: '#e4e6e8',
     snowcapNight: '#8d97ab',
     bird: '#2b2f33',
     auroraGreen: 'rgba(134,150,116,.38)', // 2026 palette green, see-through
     auroraPale: 'rgba(169,199,180,.16)',
-    gorse: '#3e5233', // Dartmoor's gorse
+    gorse: '#3e5233', // Clare's gorse
     gorseFlower: '#e0c070',
-    granite: '#6f746f',
-    hedge: '#40552f', // Cotswold hedgerows and oaks
+    granite: '#a3a59e', // limestone boulders
+    hedge: '#40552f', // Kerry's hedgerows, with fuchsia
+    fuchsia: '#c2305a',
     oak: '#4f6b3a',
     oakLight: '#6a8a4c',
     trunk: '#4a3524',
@@ -97,13 +97,15 @@
   /* ========== Sprites ========== */
   /* Sprites: one character a pixel, colour by key */
   const PAL = {
-    g: '#c7ab77', // gold
-    h: '#f3dc9f', // bright gold: the shine on the keys
+    g: '#afbd37', // GN lime
+    h: '#e2ea98', // bright lime: the shine on the keys
     k: '#111', // outline black
-    w: '#f2f0f0', // pale
+    w: '#f4f4f1', // white
     W: '#c9c4bd', // pale in shadow
-    r: '#a05272', // red: the car, hearts
-    R: '#6f3550', // deep red
+    r: '#d2464b', // red: hearts, the tractor
+    R: '#8e2a2e', // deep red
+    u: '#4b80ad', // the car: a bright navy blue
+    U: '#2b5274', // the car in shadow
     b: '#779096', // window glass
     o: '#e07a2a', // cone orange
     s: '#555', // grey
@@ -115,19 +117,19 @@
     N: '#4a3524', // dark brown
     v: '#869674', // sage green
     V: '#56634a', // dark sage
-    c: '#b8642e', // Highland cow ginger
+    c: '#8e4524', // red Hereford cattle
     p: '#9c5a2c', // pheasant brown
   };
   const SPR = {
     car: [
-      '......rrrrrrrr..........',
-      '.....rbbbbrbbbr.........',
-      '....rrbbbbrbbbbr........',
-      'rrrrrrrrrrrrrrrrrrrrrrr.',
-      'rrrRrrrrrrrrrrrrrrrrrrgg',
-      'grrRrrrrrrrrrrrrrrrrrrrg',
-      'rrrrrkkkrrrrrrrrrkkkrrrr',
-      'RRRRkksskRRRRRRRkksskRRR',
+      '......uuuuuuuu..........',
+      '.....ubbbbubbbu.........',
+      '....uubbbbubbbbu........',
+      'uuuuuuuuuuuuuuuuuuuuuuu.',
+      'uuuUuuuuuuuuuuuuuuuuuugg',
+      'guuUuuuuuuuuuuuuuuuuuuug',
+      'uuuuukkkuuuuuuuuukkkuuuu',
+      'UUUUkksskUUUUUUUkksskUUU',
       '....kswsk.......kswsk...',
       '....kkskk.......kkskk...',
       '.....kkk.........kkk....',
@@ -160,48 +162,50 @@
       '..k.k....k.k..',
     ],
     boulder: ['...SSSS.....', '..SSSSSSS...', '.SSssSSSSS..', 'SSssssSSsSS.', 'ssssssssssss', 'dddddddddddd'],
-    /* a square bale wrapped in sage (straw ones were the keys' gold, and round ones looked like gold coins) */
+    /* a silage bale in white wrap (black wrap is the commoner sight, but it vanished on the road) */
     bale: [
-      'vvvvVvvvvVvvvv',
-      'vwvvVvvvvVvvvv',
-      'vvvvVvvvvVvvvv',
-      'vvvvVvvvvVvvvv',
-      'vvvvVvvvvVvvvv',
-      'vvvvVvvvvVvvvv',
-      'VVVVVVVVVVVVVV',
-      'dddddddddddddd',
+      '..wwwwwwwwww..',
+      '.wwwwWwwwwwWw.',
+      'wwwwWwwwwwWwww',
+      'wwwwWwwwwwWwww',
+      'wwwwWwwwwwWwww',
+      'wwwwWwwwwwWwww',
+      '.WWWWWWWWWWWW.',
+      '..dddddddddd..',
     ],
     tractor: [
       '......kkkk..........',
       '......kwwk..........',
       '......kwwk..........',
       '......kkkkk.........',
-      '..vvvvvvvvvvvvvv....',
-      '..vvvvvvvvvvvvvvvv..',
-      '.kkkkvvvvvvvvvvvvv..',
-      'kkddkkVVVVVVVVkkkk..',
-      'kdddddkVVVVVVkkddkk.',
+      '..rrrrrrrrrrrrrr....',
+      '..rrrrrrrrrrrrrrrr..',
+      '.kkkkrrrrrrrrrrrrr..',
+      'kkddkkRRRRRRRRkkkk..',
+      'kdddddkRRRRRRkkddkk.',
       'kddwddk.....kkdwdkk.',
       'kdddddk......kddkk..',
       '.kkkkk........kk....',
     ],
     pheasant: ['.rr........', 'rkpp.......', '.pppppp....', '..pppppppNN', '..ppppppp.N', '...n..n....', '...n..n....'],
+    /* a Connemara blackface (the CBH edition's Herdwick, its face turned black) */
     herdwick: [
-      '..SSSSSSS...',
-      '.SSSSSSSSSww',
-      'SSSSSSSSSwww',
-      'SSSSSSSSSSww',
-      'SSSSSSSSSS..',
-      '.dddddddd...',
+      '..wwwwwww...',
+      '.wwwwwwwwwkk',
+      'wwwwwwwwwkkk',
+      'wwwwwwwwwwkk',
+      'wwwwwwwwww..',
+      '.WWWWWWWW...',
       '..k.k..k.k..',
       '..k.k..k.k..',
     ],
     log: ['..NNNNNNNNNNNNNN..', '.NnnnnnnnnnnnnnnN.', 'NnnNnnnnnNnnnnnnyN', '.NnnnnnnnnnnnnnnN.', '..NNNNNNNNNNNNNN..'],
+    /* a red Hereford, its face white */
     cow: [
-      '...........w..w.',
-      '............ccc.',
+      '................',
+      '............www.',
       '..ccccccccccccc.',
-      '.ccccccccccccccw',
+      '.cccccccccccccww',
       'cccccccccccccc..',
       'cccccccccccccc..',
       '.cNcccccccccNc..',
@@ -237,7 +241,7 @@
     ],
   };
   /* an oncoming car: the player's car turned round, in sage green */
-  SPR.oncoming = SPR.car.map(r => [...r].reverse().join('').replace(/r/g, 'v').replace(/R/g, 'V'));
+  SPR.oncoming = SPR.car.map(r => [...r].reverse().join('').replace(/u/g, 'v').replace(/U/g, 'V'));
   /* a stampeding cow faces you */
   SPR.cowrun = SPR.cow.map(r => [...r].reverse().join(''));
   /* the HUD's hearts: the same pixel heart as the game's, drawn as an SVG */
@@ -267,39 +271,40 @@
   /* ========== The tour: regions, miles, hazards, hotel stops, set pieces and power ups ========== */
   /* Stages: name, sky bands, far and near hill colours, what stands in the middle distance */
   const STAGES = [
+    /* the mid keys are the CBH edition's, each redrawn: cottage = Kerry's whitewashed cottages under the Reeks,
+       tor = the Burren's limestone, lake = a Connemara lough at sunset, castle = Mayo's tower houses at night */
     {
-      name: 'DARTMOOR',
-      sky: ['#2d3a4a', '#4a5d6e', '#779096', '#a9b8b4'],
-      far: '#5b6b62',
-      near: '#755c78',
-      mid: 'tor',
-    },
-    {
-      name: 'COTSWOLDS',
-      sky: ['#4f7fa0', '#7aa4bd', '#a9c7d4', '#d9e4df'],
-      far: '#869674',
-      near: '#5f7a4c',
+      name: 'KERRY',
+      sky: ['#3c5163', '#5f7a8a', '#8fa6ad', '#c3cfcc'],
+      far: '#4f6b5a',
+      near: '#3f6b45',
       mid: 'cottage',
     },
     {
-      name: 'LAKE DISTRICT',
-      sky: ['#3b2f4a', '#7a4f63', '#c0786a', '#e9b07a'],
+      name: 'CLARE',
+      sky: ['#4f7fa0', '#7aa4bd', '#a9c7d4', '#d9e4df'],
+      far: '#8a8f86',
+      near: '#6b8a52',
+      mid: 'tor',
+    },
+    {
+      name: 'GALWAY',
+      sky: ['#2f3446', '#5a5168', '#9a7383', '#d39a86'],
       far: '#4c4660',
-      near: '#3f5a4a',
+      near: '#4f5e3f',
       mid: 'lake',
     },
     {
-      name: 'HIGHLANDS',
+      name: 'MAYO',
       sky: ['#05070d', '#0d1424', '#18243a', '#24344f'],
       far: '#1d2638',
       near: '#263428',
       mid: 'castle',
     },
   ];
-  /* real road miles for each leg, so the counter is right at every stop (rounded, by the motorways):
-   a stretch of Dartmoor to Ilsington, Ilsington to Hatherley Manor (about 125), Hatherley Manor to Low Wood Bay
-   (about 200), Low Wood Bay to Atholl Palace, Pitlochry (about 210) */
-  const LEGS = [20, 125, 200, 210];
+  /* real road kilometres for each leg (Ireland signs in km), rounded: a stretch of Kerry to Tralee, Tralee to Ennis
+   (about 105, by the Tarbert ferry), Ennis to Gort (about 35), Gort to Ballina (about 150) */
+  const LEGS = [30, 105, 35, 150];
   function milesLeft(x) {
     let m = 0;
     LEGS.forEach((l, k) => {
@@ -341,7 +346,7 @@
       dbl: 0.3,
     },
     {
-      still: ['cow', 'boulder', 'drift', 'log'],
+      still: ['cow', 'boulder', 'puddle', 'log'],
       move: ['stag', 'oncoming'],
       v0: 140,
       v1: 166,
@@ -353,17 +358,17 @@
   ];
   /* an overnight stop at the end of each region: a hotel by the road (drawn by BUILD, below), then its
      postcard (the hotel's own photo, from images/), a treat, and lives back to full */
-  /* names and places as on the collection's own pages: check against classicbritishhotels.com before it goes out */
+  /* names and places as on GN's own Our Hotels page (greatnationalhotels.com): check before it goes out */
   const STOPS = [
-    { place: 'DARTMOOR', name: 'ILSINGTON COUNTRY HOUSE HOTEL', treat: 'CREAM TEA BY THE FIRE', card: 'ilsington' },
-    { place: 'COTSWOLDS', name: 'HATHERLEY MANOR HOTEL & SPA', treat: 'AN AFTERNOON AT THE SPA', card: 'hatherley' },
-    { place: 'WINDERMERE', name: 'LOW WOOD BAY RESORT & SPA', treat: 'DINNER WITH A LAKE VIEW', card: 'lowWood' },
+    { place: 'TRALEE, CO. KERRY', name: 'BALLYROE LODGE', treat: 'A VIEW OVER TRALEE BAY', card: 'ballyroe' },
+    { place: 'ENNIS, CO. CLARE', name: 'TEMPLE GATE HOTEL', treat: 'A NIGHT IN ENNIS TOWN', card: 'templeGate' },
+    { place: 'GORT, CO. GALWAY', name: 'LADY GREGORY HOTEL', treat: 'DINNER BY THE FIRE', card: 'ladyGregory' },
   ];
   const STOP_TIME = 5.5; // seconds at each stop; a tap or Space moves on after the first second
   /* the postcard's timing, in seconds from the stop: the photo sharpens, then the words, then the hearts */
   const CARD = { sharp: 0.9, name: 1.1, treat: 1.4, miles: 1.6, hearts: 1.8, heartEvery: 0.4, skip: 1, out: 0.4 };
   /* each region's set piece, played twice: a warning, then a run of hazards to thread */
-  const EVENTS = ['PONIES ON THE ROAD!', 'TRACTOR CONVOY!', 'HERE COMES THE RAIN!', 'STAMPEDE!'];
+  const EVENTS = ['PONIES ON THE ROAD!', 'TRACTOR CONVOY!', 'HERE COMES THE RAIN!', 'CATTLE ON THE ROAD!'];
   const EVENT_AT = [0.3, 0.68]; // how far through the region each one comes
   /* power ups: the label they carry on the road, what they say when you get one, and its sound */
   const POWER = {
@@ -374,7 +379,7 @@
   /* the gold meter: every key fills it, a crash empties it; full, it starts a gold run */
   const GOLD_KEYS = 50,
     GOLD_TIME = 5;
-  /* points for each heart left when you reach Pitlochry */
+  /* points for each heart left when you reach Ballina */
   const HEART_BONUS = 250,
     HEART_CASH = { at: 0.6, every: 0.55 }; // seconds after parking: the first heart cashes in, then one each
 
@@ -417,61 +422,61 @@
      The overnight stops drop to the bass; a gold run lifts the tune an octave. */
   const SONGS = [
     {
-      // Dartmoor, misty moor at the start of the trip: a folk adventure, D dorian, a galloping pony rhythm
-      tempo: 126,
+      // Kerry, a misty morning under the Reeks: a reel, D mixolydian (the C natural), a galloping bass
+      tempo: 132,
       voice: 'square',
       vol: 0.022,
       bass: 'gallop',
-      chords: 'Dm C Am Dm Dm C G Dm F C Dm Am F G Dm Dm',
+      chords: 'D C D A D C G D G D Em A D C D D',
       lead:
-        'A4 . D5 . F5 E5 D5 .  E5 . C5 . G4 . . .  A4 . C5 D5 E5 . D5 C5  D5 . . . A4 . . . ' +
-        'A4 . D5 E5 F5 . G5 A5  G5 . E5 . C5 . E5 G5  B5 . A5 G5 D5 . G5 B5  A5 . . . D5 . - - ' +
-        'C6 . A5 . F5 . A5 C6  G5 . E5 . C5 . E5 G5  F5 . D5 E5 A5 . F5 D5  E5 . . . A4 . . . ' +
-        'A5 . C6 . A5 . F5 .  B5 . D6 . B5 . G5 .  A5 . F5 . D5 . F5 A5  D6 . . . - - - -',
-      drums: { kick: 'x.....x.x.....x.', snare: '....x.......x...', hat: 'x..xx..xx..xx..x' },
+        'F#5 . A5 . D6 . A5 F#5  G5 . E5 . C5 . E5 G5  F#5 A5 D6 A5 F#5 . D5 .  E5 . C#5 . A4 . . . ' +
+        'F#5 . A5 . D6 . A5 F#5  G5 . E5 . C6 . G5 E5  D5 . G5 B5 D6 . B5 G5  A5 . F#5 . D5 . - - ' +
+        'B5 . G5 . D5 . G5 B5  A5 . F#5 . D5 . F#5 A5  G5 . E5 . B4 . E5 G5  E5 . A5 . C#6 . . . ' +
+        'D6 . A5 F#5 D5 . F#5 A5  G5 . E5 C5 E5 . G5 C6  A5 F#5 D5 F#5 A5 . F#5 .  D5 . . . - - - -',
+      drums: { kick: 'x...x...x...x...', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' },
     },
     {
-      // the Cotswolds, sunshine on honey stone villages: a skipping village dance, G major, an oom-pah bass
-      tempo: 128,
-      swing: 0.33,
+      // Clare, sunshine on the Burren and music in Ennis: a jig (the off beats swung late), G major, an oom-pah bass
+      tempo: 120,
+      swing: 0.45,
       voice: 'square',
       vol: 0.02,
       bass: 'oompah',
-      chords: 'G C G D G C D G Em C G D C D G G',
+      chords: 'G G C D G Em Am D G C G D Em C D G',
       lead:
-        'D5 . G5 . B5 A5 G5 .  E5 . G5 . C6 . G5 .  B5 . A5 G5 D5 . G5 .  A5 . F#5 . D5 . - - ' +
-        'D5 . G5 . B5 A5 G5 .  E5 . G5 . C6 B5 A5 .  F#5 . A5 . D6 . C6 A5  G5 . . . - - D5 . ' +
-        'B5 . G5 . E5 . G5 B5  C6 . G5 . E5 . G5 C6  B5 . D6 . B5 . G5 .  A5 . . . F#5 . D5 . ' +
-        'E6 . D6 C6 G5 . C6 .  D6 . C6 . A5 . F#5 .  G5 . B5 . D6 . B5 .  G5 . . . - - - -',
+        'B5 . A5 G5 D5 . G5 B5  D6 . B5 G5 D5 . G5 .  E5 . G5 C6 E6 . C6 G5  F#5 . A5 . D6 . A5 F#5 ' +
+        'B5 . A5 G5 D5 . G5 B5  E6 . B5 G5 E5 . G5 B5  C6 . A5 E5 A5 . C6 B5  A5 . F#5 . D5 . - - ' +
+        'G5 . B5 D6 G6 . D6 B5  C6 . E6 . G5 . C6 E6  D6 . B5 . G5 . B5 D6  A5 . D6 . F#5 . A5 . ' +
+        'B5 . G5 . E5 . G5 B5  C6 . G5 . E5 . G5 C6  A5 F#5 D5 F#5 A5 . C6 A5  G5 . . . - - - -',
       drums: { kick: 'x.......x.......', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' },
     },
     {
-      // the Lake District at sunset: a warm golden hour ballad, D major, slower, a soft voice echoing like ripples
-      tempo: 112,
+      // Galway, rain coming in off the lough at sunset: a slow air, E minor, a soft voice with an echo
+      tempo: 104,
       voice: 'triangle',
       vol: 0.075,
       echo: true,
       bass: 'walk',
-      chords: 'D A Bm G D A G A Bm G D A G A D D',
+      chords: 'Em C G D Em C D Em G D Em C Am Em D Em',
       lead:
-        'F#5 . . . E5 . D5 .  E5 . . . C#5 . A4 .  D5 . . . F#5 . B5 .  A5 . . . G5 . . . ' +
-        'F#5 . . . E5 . D5 .  E5 . . . A5 . C#6 .  D6 . . . B5 . G5 .  A5 . . . - - - - ' +
-        'B5 . . . A5 . F#5 .  G5 . . . B5 . D6 .  A5 . . . F#5 . D5 .  E5 . . . . . - - ' +
-        'B5 . . . D6 . B5 .  C#6 . . . E6 . C#6 .  D6 . . . A5 . F#5 .  D5 . . . - - - -',
+        'B4 . . . E5 . G5 .  G5 . . . E5 . C5 .  D5 . . . G5 . B5 .  A5 . . . F#5 . . . ' +
+        'B5 . . . G5 . E5 .  E5 . . . G5 . C6 .  A5 . . . F#5 . D5 .  E5 . . . - - - - ' +
+        'D6 . . . B5 . G5 .  A5 . . . F#5 . A5 .  G5 . . . E5 . B5 .  C6 . . . G5 . E5 . ' +
+        'A5 . . . C6 . E6 .  B5 . . . G5 . E5 .  F#5 . . . A5 . D6 .  E6 . . . - - - -',
       drums: { kick: 'x.........x.....', snare: '........x.......', hat: '..x...x...x...x.' },
     },
     {
-      // the Highlands at night, the northern lights over the castle: epic, A minor, pipes on a drone, a driving finale
+      // Mayo at night, the northern lights over the tower houses: driving, A dorian (the F sharp), on a drone
       tempo: 150,
       voice: 'sawtooth',
       vol: 0.014,
       bass: 'drone',
-      chords: 'Am G Am Em Am G F E F G Am Am F G E Am',
+      chords: 'Am G Am Em Am G D Am F G Am Am D G Em Am',
       lead:
-        'A4 . C5 . E5 . A5 .  B5 . A5 G5 D5 . G5 .  A5 . . . E5 . C5 .  B4 . E5 . G5 . B5 . ' +
-        'C6 . A5 . E5 . A5 C6  B5 . D6 . B5 . G5 .  A5 . C6 . F5 . A5 .  G#5 . . . E5 . - - ' +
-        'F5 . A5 . C6 . A5 .  G5 . B5 . D6 . B5 .  E6 . D6 C6 A5 . C6 E6  A5 . . . . . - - ' +
-        'C6 . A5 . F5 . A5 C6  D6 . B5 . G5 . B5 D6  E6 . B5 . G#5 . B5 E6  A5 . . . A4 . - -',
+        'A4 . C5 . E5 . A5 .  G5 . D5 . B4 . D5 G5  A5 . E5 . C5 . E5 A5  G5 . E5 . B4 . . . ' +
+        'A4 . C5 E5 A5 . E5 C5  B4 . D5 G5 B5 . G5 D5  F#5 . A5 . D6 . A5 F#5  A5 . . . E5 . - - ' +
+        'C6 . A5 . F5 . A5 C6  B5 . G5 . D5 . G5 B5  C6 . E6 . A5 . E6 C6  A5 . . . E5 . . . ' +
+        'D6 . A5 . F#5 . A5 D6  B5 . D6 . G5 . B5 D6  E6 . B5 . G5 . E5 G5  A5 . . . A4 . - -',
       drums: { kick: 'x...x...x...x...', snare: '....x.......x.x.', hat: 'x.xxx.xxx.xxx.xx' },
     },
   ];
@@ -573,7 +578,7 @@
     if (calm) return;
     /* the arpeggio through the chord, quiet, under the tune */
     note(hz(ch.arp[b % 4] + 12), at, step * 0.9, 'square', 0.007);
-    /* the tune, an octave up in a gold run; in the Lakes an echo answers it */
+    /* the tune, an octave up in a gold run; in Galway an echo answers it */
     const n = song.notes[i % 256];
     if (n) {
       const f = hz(n[0] + (gold ? 12 : 0));
@@ -598,13 +603,13 @@
   }
 
   /* ========== Tour mode: see the whole tour ==========
-     Typing C B H at any time turns it on, mid run included, or on a phone holding the CB on the title or pause screen
+     Typing G N H at any time turns it on, mid run included, or on a phone holding the GN roundel on the title or pause screen
      (or five quick taps on it)
      (build.py's the-grand-tour-test.html starts with it on).
-     invincible: crashes bump you but cost nothing, so a run reaches Pitlochry; N (or SKIP) skips to the next stop or the end.
+     invincible: crashes bump you but cost nothing, so a run reaches Ballina; N (or SKIP) skips to the next stop or the end.
      Scores in tour mode never count as a best. */
   const TEST = Object.assign({}, window.GRAND_TOUR_TEST),
-    CODE = 'CBH';
+    CODE = 'GNH';
   let typed = '';
   function showTour() {
     document.querySelectorAll('.tour-line').forEach(l => (l.hidden = !TEST.invincible));
@@ -615,7 +620,7 @@
     if (typed !== CODE) return;
     tourOn();
   }
-  /* on a phone: hold the CB on the title or pause screen for two seconds, or tap it five times quickly
+  /* on a phone: hold the GN roundel on the title or pause screen for two seconds, or tap it five times quickly
      (its tap zone reaches round the letters); a touch on it never starts or resumes the game */
   let taps = [],
     hold = 0;
@@ -644,7 +649,7 @@
   const GATE = (window.GRAND_TOUR_GATE || '').toUpperCase();
   let gateIn = !GATE;
   try {
-    gateIn = gateIn || localStorage.getItem('grandTourIn') === GATE;
+    gateIn = gateIn || localStorage.getItem('grandTourGNIn') === GATE;
   } catch (e) {}
   $('gate').hidden = gateIn;
   $('gate').addEventListener('submit', e => {
@@ -656,14 +661,14 @@
     gateIn = true;
     $('gate').hidden = true;
     try {
-      localStorage.setItem('grandTourIn', GATE);
+      localStorage.setItem('grandTourGNIn', GATE);
     } catch (e) {}
   });
 
   /* ========== Best score, kept in this browser ========== */
   let best = 0;
   try {
-    best = +localStorage.getItem('grandTourBest') || 0;
+    best = +localStorage.getItem('grandTourGNBest') || 0;
   } catch (e) {}
   /* shown under the game, on the title screen once there is one, and on the result */
   function showBest() {
@@ -698,7 +703,7 @@
       stage: 0,
       banner: 2.2,
       done: false,
-      park: 0, // time since reaching Pitlochry
+      park: 0, // time since reaching Ballina
       paid: 0, // hearts cashed in there, HEART_BONUS each
       tip: 0, // the hearts tip, shown after the Highlands banner
       stop: -1,
@@ -846,12 +851,12 @@
       }
     }
     if (k === 3 && S.evtN === EVENT_AT.length) {
-      /* the last set piece before Pitlochry, the hardest: a spa robe (slow motion) on the top and bottom lanes as the
+      /* the last set piece before Ballina, the hardest: a spa robe (slow motion) on the top and bottom lanes as the
          warning shows, so it's hard to miss (three in a row read as a wall) */
       for (const l of [0, 2]) S.items.push({ t: 'robe', x: S.x + W + 10, y: LANES[l], quiet: l > 0 }); // one label
     }
     if (k === 3) {
-      /* Highland cows on the run, coming straight at you */
+      /* cattle out on the road, coming straight at you */
       for (let c = 0; c < 5; c++) {
         const x = ox + c * 95;
         [0, 1, 2]
@@ -980,8 +985,8 @@
     else if (S.pause <= 0 && S.x > S.next && S.x < total - W && S.x + 320 + 150 < stopAt) spawn();
     /* steering: the car eases towards the cursor, arrow keys nudge the target */
     target = Math.max(MINY, Math.min(MAXY, target + keyDir * 110 * dt));
-    /* grip: snow in the Highlands makes the car slide, rain in the Lakes a little */
-    S.y += (target - S.y) * Math.min(1, dt * (S.stage === 3 ? 7.5 : S.rain ? 9 : 14)); // Highland snow: slippy, not sluggish
+    /* grip: Mayo's wet night road makes the car slide, rain in Galway a little */
+    S.y += (target - S.y) * Math.min(1, dt * (S.stage === 3 ? 7.5 : S.rain ? 9 : 14)); // Mayo: slippy, not sluggish
     for (const it of S.items) {
       if (it.vx) it.x += it.vx * PACE * wdt; // tractors and oncoming cars slow on a phone with the world
       if (it.vy) {
@@ -1162,7 +1167,7 @@
     if (isBest) {
       best = score;
       try {
-        localStorage.setItem('grandTourBest', best);
+        localStorage.setItem('grandTourGNBest', best);
       } catch (e) {}
     }
     showBest();
@@ -1172,7 +1177,7 @@
     const later = (id, html, cls) => '<span class="r later ' + (cls || '') + '" id="' + id + '">' + html + '</span>';
     $('oText').innerHTML =
       (win
-        ? '<span>ATHOLL PALACE HOTEL</span><br>KEYS <span class="n" id="rKeys">0</span>' +
+        ? '<span>GREAT NATIONAL HOTEL BALLINA</span><br>KEYS <span class="n" id="rKeys">0</span>' +
           later('rHeartRow', '&nbsp;·&nbsp;<i id="rHearts"></i> <span class="n" id="rBonus">+0</span>')
         : later('rReached', 'REACHED <span>' + STAGES[S.stage].name + '</span>')) +
       '<br>' +
@@ -1295,128 +1300,102 @@
   }
   const LIT = COL.lit;
   const BUILD = [
-    /* Ilsington Country House Hotel: white render, steep gables with dark bargeboards, slate roofs, a long dormered wing */
+    /* Ballyroe Lodge, Tralee: a long cream hotel with a hipped slate roof and glass balconies, Tralee Bay behind */
     x => {
-      const wall = '#f2efe8',
+      const wall = '#efe6d2',
         slate = '#3f444a',
-        edge = '#2b2f33';
-      R(x + 52, 88, 78, 34, wall);
-      R(x + 50, 80, 82, 9, slate);
+        edge = '#2b2f33',
+        rail = '#d9e2e6';
+      R(x - 10, 104, 160, 4, COL.bayWater);
+      R(x + 4, 82, 132, 40, wall);
+      R(x + 8, 76, 124, 7, slate);
+      R(x + 4, 80, 132, 3, slate);
+      wins(x + 10, 88, 10, 2, 12, 12, 6, 6, LIT);
+      wins(x + 9, 94, 10, 2, 12, 12, 8, 1, rail);
+      R(x + 58, 70, 24, 52, wall);
+      peak(x + 70, 60, 14, 72, slate);
+      R(x + 62, 76, 16, 30, '#9fc3d4');
+      R(x + 69, 76, 2, 30, edge);
+      R(x + 64, 108, 12, 14, COL.door);
+      R(x + 8, 118, 6, 4, COL.shrub);
+      R(x + 124, 118, 6, 4, COL.shrub);
+    },
+    /* Temple Gate Hotel, Ennis: grey rendered wings with dark slate roofs round a chapel gable, its stone arch and red door */
+    x => {
+      const wall = '#9da1a6',
+        light = '#b9bcc0',
+        slate = '#3d4249',
+        stone = '#6d6a62',
+        red = '#c0262d';
+      R(x + 2, 84, 50, 38, wall);
+      peak(x + 27, 70, 27, 85, slate);
+      gable(x + 14, 72, 9, 86, wall, slate);
+      wins(x + 6, 90, 5, 3, 9, 10, 4, 6, LIT);
+      R(x + 92, 72, 44, 50, wall);
+      peak(x + 114, 60, 24, 73, slate);
+      wins(x + 96, 78, 4, 4, 10, 11, 5, 6, LIT);
+      R(x + 52, 92, 40, 30, slate);
+      R(x + 54, 88, 36, 34, light);
+      gable(x + 72, 64, 18, 90, light, slate);
+      R(x + 63, 98, 18, 24, stone);
+      peak(x + 72, 92, 9, 99, stone);
+      R(x + 67, 102, 10, 20, red);
+      peak(x + 72, 98, 5, 103, red);
+      R(x + 70, 76, 4, 8, LIT);
+      R(x + 4, 118, 8, 4, COL.shrub);
+      R(x + 128, 118, 8, 4, COL.shrub);
+    },
+    /* Lady Gregory Hotel, Gort: cream arched ground floors under a dark slate mansard full of dormers, a grey tower gable */
+    x => {
+      const cream = '#ece2cf',
+        grey = '#8c8e8a',
+        slate = '#3a3f47',
+        edge = '#2a2e34',
+        white = '#f4f2ee';
+      R(x + 30, 92, 108, 30, cream);
+      R(x + 30, 76, 108, 16, slate);
+      R(x + 28, 90, 112, 3, white);
+      for (let k = 0; k < 8; k++) {
+        R(x + 36 + k * 13, 79, 7, 9, white);
+        peak(x + 39 + k * 13, 75, 4, 80, slate);
+        R(x + 38 + k * 13, 82, 3, 4, LIT);
+      }
       for (let k = 0; k < 6; k++) {
-        R(x + 56 + k * 12, 76, 7, 6, wall);
-        peak(x + 59 + k * 12, 72, 4, 77, slate);
-        R(x + 58 + k * 12, 78, 3, 3, LIT);
+        R(x + 38 + k * 17, 98, 8, 9, LIT);
+        peak(x + 41 + k * 17, 95, 4, 99, cream);
+        R(x + 38 + k * 17, 110, 8, 7, LIT);
       }
-      wins(x + 57, 94, 6, 2, 12, 13, 4, 6, LIT);
-      R(x + 2, 84, 52, 38, wall);
-      peak(x + 28, 64, 28, 86, slate);
-      gable(x + 14, 62, 12, 86, wall, edge);
-      gable(x + 40, 62, 12, 86, wall, edge);
-      R(x + 30, 56, 6, 26, wall);
-      R(x + 29, 54, 8, 3, edge);
-      wins(x + 8, 90, 5, 2, 9, 13, 4, 6, LIT);
-      R(x + 11, 72, 3, 5, LIT);
-      R(x + 37, 72, 3, 5, LIT);
-      R(x + 24, 108, 8, 14, COL.door);
-      R(x + 22, 105, 12, 3, edge);
+      R(x + 2, 66, 30, 56, grey);
+      gable(x + 17, 50, 15, 68, grey, edge);
+      R(x + 13, 74, 8, 10, LIT);
+      peak(x + 17, 70, 4, 75, LIT);
+      R(x + 10, 92, 14, 3, '#1e1f22');
+      R(x + 12, 104, 10, 18, '#6a2c1c');
+      R(x + 4, 118, 5, 4, COL.shrub);
+      R(x + 26, 118, 5, 4, COL.shrub);
     },
-    /* Hatherley Manor Hotel & Spa: red brick, hipped tiled wings, tall chimneys, steep brick gables, a pale stone porch */
+    /* Great National Hotel Ballina: white render under a slate roof, a blue grey stone tower in the middle with a tall
+       arched window, the arched entrance and the GN roundel on the stone */
     x => {
-      const brick = '#a5532f',
-        tile = '#7b5848',
-        slateG = '#8a8d92',
-        stone = '#d4c39a',
-        dark = '#5e2f1c';
-      R(x + 2, 92, 40, 30, brick);
-      peak(x + 22, 78, 22, 93, tile);
-      R(x + 40, 86, 32, 36, brick);
-      peak(x + 56, 64, 17, 87, tile);
-      gable(x + 56, 70, 12, 87, brick, dark);
-      R(x + 54, 76, 4, 6, LIT);
-      R(x + 72, 88, 58, 34, brick);
-      peak(x + 102, 76, 30, 89, slateG);
-      gable(x + 84, 66, 10, 89, brick, dark);
-      gable(x + 102, 68, 9, 89, brick, dark);
-      gable(x + 120, 72, 9, 96, stone, COL.porchEdge);
-      R(x + 114, 98, 14, 24, stone);
-      wins(x + 116, 100, 3, 1, 4, 0, 2, 8, LIT);
-      R(x + 118, 110, 6, 12, COL.door);
-      R(x + 70, 58, 5, 30, brick);
-      R(x + 69, 56, 7, 3, dark);
-      R(x + 92, 54, 6, 22, brick);
-      R(x + 91, 52, 8, 3, dark);
-      R(x + 38, 70, 4, 20, brick);
-      wins(x + 6, 98, 4, 2, 9, 12, 4, 6, LIT);
-      wins(x + 44, 94, 3, 2, 9, 13, 4, 7, LIT);
-      wins(x + 76, 96, 4, 2, 9, 12, 4, 6, LIT, (k, r) => r === 1 && k === 2);
-      R(x + 60, 110, 8, 12, COL.door);
-      R(x + 4, 118, 6, 4, COL.shrub);
-      R(x + 36, 116, 4, 6, COL.shrub);
-      R(x + 108, 116, 4, 6, COL.shrub);
-    },
-    /* Low Wood Bay Resort & Spa: a long white lakeside range of gables on Windermere, a little round tower, yachts in front */
-    x => {
-      const wall = '#f4f2ee',
-        slate = '#3b3d46',
-        edge = '#26272e';
-      R(x, 92, 140, 30, wall);
-      R(x - 1, 86, 142, 7, slate);
-      [8, 30, 104].forEach(c => gable(x + c, 74, 9, 93, wall, edge));
-      R(x + 52, 80, 36, 42, wall);
-      peak(x + 70, 62, 20, 82, slate);
-      gable(x + 60, 66, 8, 82, wall, edge);
-      gable(x + 80, 66, 8, 82, wall, edge);
-      R(x + 122, 84, 12, 38, wall);
-      peak(x + 128, 72, 7, 86, slate);
-      R(x + 127, 69, 1, 4, edge);
-      wins(x + 3, 96, 6, 2, 8, 12, 3, 6, LIT, (k, r) => k === 5);
-      wins(x + 55, 86, 4, 3, 9, 11, 4, 6, LIT);
-      wins(x + 92, 96, 3, 2, 8, 12, 3, 6, LIT);
-      wins(x + 124, 92, 2, 2, 5, 12, 2, 6, LIT);
-      R(x + 6, 78, 3, 4, LIT);
-      R(x + 28, 78, 3, 4, LIT);
-      R(x + 102, 78, 3, 4, LIT);
-      [14, 26, 47, 93, 110, 118].forEach((m, k) => {
-        R(x + m, 58 + (k % 3) * 6, 1, 62 - (k % 3) * 6, COL.mast);
-        R(x + m - 5, 118, 12, 4, COL.hull);
-        R(x + m - 4, 121, 10, 1, COL.waterline);
-      });
-    },
-    /* Atholl Palace Hotel, Pitlochry: Scots Baronial sandstone, conical turrets, a parapet, dormers and the Saltire */
-    x => {
-      const sand = '#b8a47c',
-        shade = '#8f7f5e',
-        lead = '#5d636c',
-        leadD = '#41464d';
-      R(x + 18, 70, 104, 52, sand);
-      R(x + 30, 66, 80, 6, lead);
-      for (let k = 0; k < 5; k++) {
-        R(x + 36 + k * 16, 60, 8, 8, sand);
-        peak(x + 40 + k * 16, 55, 5, 61, leadD);
-        R(x + 38 + k * 16, 62, 4, 4, LIT);
-      }
-      for (let k = 0; k < 9; k++) R(x + 50 + k * 5, 63, 3, 3, shade);
-      R(x + 60, 58, 20, 64, sand);
-      for (let k = 0; k < 5; k++) R(x + 60 + k * 4, 55, 3, 4, sand);
-      R(x + 6, 52, 22, 70, sand);
-      peak(x + 17, 22, 13, 53, lead);
-      R(x + 16, 16, 1, 7, COL.flagpole);
-      R(x + 17, 16, 6, 4, COL.saltire);
-      R(x + 19, 17, 2, 1, COL.pale);
-      R(x + 112, 52, 22, 70, sand);
-      peak(x + 123, 24, 13, 53, lead);
-      R(x + 64, 44, 12, 16, sand);
-      peak(x + 70, 30, 8, 45, leadD);
-      R(x + 70, 22, 1, 9, COL.flagpole);
-      R(x + 71, 22, 6, 4, COL.saltire);
-      R(x + 73, 23, 2, 1, COL.pale);
-      wins(x + 10, 60, 2, 5, 9, 12, 3, 6, LIT);
-      wins(x + 116, 60, 2, 5, 9, 12, 3, 6, LIT);
-      wins(x + 34, 78, 3, 4, 8, 11, 4, 6, LIT);
-      wins(x + 64, 66, 2, 5, 8, 11, 4, 6, LIT, (k, r) => r === 4);
-      wins(x + 86, 78, 3, 4, 8, 11, 4, 6, LIT);
-      R(x + 66, 110, 8, 12, COL.door);
-      R(x + 64, 107, 12, 3, shade);
+      const white = '#f1f3f4',
+        slate = '#3d434b',
+        stone = '#7d8792',
+        stoneD = '#5f6873',
+        band = '#9fb5c8';
+      R(x + 4, 84, 132, 38, white);
+      peak(x + 36, 70, 34, 85, slate);
+      peak(x + 104, 70, 34, 85, slate);
+      R(x + 4, 102, 132, 2, band);
+      wins(x + 10, 90, 4, 2, 13, 18, 6, 8, LIT);
+      wins(x + 90, 90, 4, 2, 13, 18, 6, 8, LIT);
+      R(x + 56, 60, 28, 62, stone);
+      for (let k = 0; k < 8; k++) R(x + 56 + ((k * 7) % 24), 64 + k * 7, 5, 1, stoneD);
+      R(x + 64, 68, 12, 18, LIT);
+      peak(x + 70, 63, 6, 69, LIT);
+      R(x + 63, 106, 14, 16, COL.door);
+      peak(x + 70, 100, 7, 107, COL.door);
+      disc(x + 70, 92, 4, COL.gold);
+      disc(x + 70, 92, 3, '#152c3d');
     },
   ];
 
@@ -1440,12 +1419,13 @@
      > the near trees and hedges > the road (full speed) */
   const hash = n => (Math.abs(n * 9301 + 49297) % 233) / 233; // a steady random number for each slot
   const tri = t => 1 - Math.abs((((t % 2) + 2) % 2) - 1); // a triangle wave, 0 to 1
-  /* how each region's far mountains look: a low moor, a long wold, high fells, snow topped Highland peaks */
+  /* how each region's far mountains look: Kerry's high Reeks, the Burren's low grey hills, the Twelve Bens,
+     Nephin at night; no snow in the west */
   const RIDGE = {
-    tor: { base: 82, amp: 16, f: 0.011, sharp: false, snow: false },
-    cottage: { base: 84, amp: 10, f: 0.007, sharp: false, snow: false },
-    lake: { base: 86, amp: 32, f: 0.015, sharp: true, snow: true },
-    castle: { base: 88, amp: 42, f: 0.013, sharp: true, snow: true },
+    cottage: { base: 86, amp: 36, f: 0.014, sharp: true, snow: false },
+    tor: { base: 82, amp: 12, f: 0.008, sharp: false, snow: false },
+    lake: { base: 86, amp: 30, f: 0.016, sharp: true, snow: false },
+    castle: { base: 88, amp: 32, f: 0.012, sharp: true, snow: false },
   };
   /* blend two colours: t 0 is a, t 1 is b (for the haze on the far mountains) */
   function mix(a, b, t) {
@@ -1456,7 +1436,7 @@
   }
   function clouds(stage, off) {
     const period = 150;
-    g.fillStyle = stage.mid === 'lake' ? COL.cloudSunset : stage.mid === 'tor' ? COL.cloudMoor : COL.cloud;
+    g.fillStyle = stage.mid === 'lake' ? COL.cloudSunset : stage.mid === 'cottage' ? COL.cloudMoor : COL.cloud;
     g.globalAlpha = 0.85;
     for (let n = Math.floor(off / period) - 1; n <= Math.floor((off + W) / period) + 1; n++) {
       const v = hash(n * 7 + 3);
@@ -1529,7 +1509,8 @@
     }
     g.fillRect(x, base - 2, 1, 2);
   }
-  /* the near layer, just above the road: gorse, hedgerows and oaks, Lakeland pines, Highland pines */
+  /* the near layer, just above the road: Kerry's fuchsia hedges and ash trees, Clare's gorse and limestone
+     boulders, Galway's dry stone walls, Mayo's forestry pines */
   function near(stage, off) {
     const k = stage.mid,
       base = TOP - 1,
@@ -1539,6 +1520,20 @@
       for (let x = 0; x < W; x += 2) {
         const h = 4 + Math.round(Math.sin((x + off) * 0.21) + Math.sin((x + off) * 0.07) * 1.5);
         g.fillRect(x, base - h, 2, h);
+      }
+      /* fuchsia flowering in the hedge */
+      g.fillStyle = COL.fuchsia;
+      for (let x = 0; x < W; x += 3) {
+        const wx = Math.floor((x + off) / 3);
+        if (hash(wx) > 0.72) g.fillRect(x, base - 3 - Math.round(hash(wx + 9) * 2), 1, 1);
+      }
+    }
+    if (k === 'lake') {
+      /* a dry stone wall the length of the road, its stones set one over two */
+      g.fillStyle = COL.drystoneWall;
+      for (let x = -((off | 0) % 4); x < W; x += 4) {
+        g.fillRect(x, base - 3, 3, 2);
+        g.fillRect(x + 2, base - 5, 3, 2);
       }
     }
     for (let n = Math.floor(off / period) - 1; n <= Math.floor((off + W) / period) + 1; n++) {
@@ -1566,9 +1561,14 @@
         disc(x + 7, base - 16, 7, COL.oak);
         disc(x + 5, base - 18, 3, COL.oakLight);
       }
-      if (k === 'lake' && v > 0.25) {
-        pine(x, base, 10 + Math.round(v * 9), COL.pine);
-        if (v > 0.6) pine(x + 7, base, 8 + Math.round(v * 5), COL.pine);
+      if (k === 'lake' && v > 0.6) {
+        /* a lone hawthorn bent by the wind off the Atlantic */
+        g.fillStyle = COL.trunk;
+        g.fillRect(x + 6, base - 10, 2, 8);
+        g.fillRect(x + 7, base - 12, 3, 2);
+        g.fillStyle = COL.pine;
+        g.fillRect(x + 4, base - 15, 12, 4);
+        g.fillRect(x + 8, base - 17, 9, 2);
       }
       if (k === 'castle' && v > 0.2) {
         pine(x, base, 12 + Math.round(v * 11), COL.pineNight);
@@ -1583,11 +1583,12 @@
       const x = Math.round(n * period - off),
         v = (Math.abs(n * 9301 + 49297) % 233) / 233;
       if (k === 'tor' && v > 0.25) {
+        /* the Burren's limestone: wide grey terraces stepping up, and now and then the Poulnabrone dolmen */
         const s = [
-          [0, 26, 6],
-          [3, 20, 6],
-          [1, 22, 5],
-          [6, 12, 5],
+          [-10, 52, 4],
+          [-2, 40, 4],
+          [4, 30, 4],
+          [10, 18, 3],
         ];
         let y = 104;
         for (const [dx, w, h] of s) {
@@ -1599,14 +1600,24 @@
           g.fillStyle = COL.torBase;
           g.fillRect(x + 20 + dx, y + h - 1, w, 1);
         }
+        if (v > 0.7) {
+          g.fillStyle = COL.dolmen;
+          g.fillRect(x + 90, 98, 3, 8);
+          g.fillRect(x + 104, 99, 3, 7);
+          g.fillRect(x + 86, 95, 26, 3);
+          g.fillRect(x + 92, 93, 16, 2);
+        }
       }
       if (k === 'cottage') {
+        /* a whitewashed thatched cottage with a red half door, and a stone wall along the field */
         g.fillStyle = COL.cottageWall;
         g.fillRect(x + 30, 86, 30, 20);
         g.fillStyle = COL.cottageThatch;
         for (let i = 0; i < 10; i++) g.fillRect(x + 28 + i, 86 - i, 34 - 2 * i, 1);
         g.fillStyle = COL.cottageDoor;
         g.fillRect(x + 42, 96, 6, 10);
+        g.fillStyle = COL.cottageWall;
+        g.fillRect(x + 42, 100, 6, 1);
         g.fillStyle = LIT;
         g.fillRect(x + 34, 92, 5, 4);
         g.fillRect(x + 51, 92, 5, 4);
@@ -1614,26 +1625,31 @@
         for (let i = 0; i < period; i += 4) g.fillRect(x + i, 114 - (i % 8 ? 0 : 1), 3, 3);
       }
       if (k === 'lake') {
+        /* a lough catching the sunset, and stacks of cut turf on the bog beside it */
         g.fillStyle = COL.lakeShine;
         g.globalAlpha = 0.25;
         g.fillRect(x, 108, period, 3);
         g.globalAlpha = 1;
-        if (v > 0.5) {
-          g.fillStyle = COL.pine;
-          g.fillRect(x + 60, 90, 3, 18);
-          for (let i = 0; i < 9; i++) g.fillRect(x + 61 - i / 1.5, 90 + i * 1.6, 2 + i * 1.3, 2);
+        if (v > 0.45) {
+          g.fillStyle = COL.bog;
+          for (let i = 0; i < 3; i++) {
+            g.fillRect(x + 50 + i * 14, 104, 9, 4);
+            g.fillRect(x + 52 + i * 14, 101, 5, 3);
+          }
         }
       }
       if (k === 'castle' && v > 0.4) {
+        /* a ruined tower house: tall and narrow, stepped battlements, one lit window in the farm below */
         g.fillStyle = COL.castle;
-        g.fillRect(x + 30, 78, 44, 30);
-        g.fillRect(x + 24, 70, 12, 38);
-        g.fillRect(x + 68, 70, 12, 38);
-        for (let i = 0; i < 5; i++) g.fillRect(x + 30 + i * 9, 74, 5, 4);
+        g.fillRect(x + 40, 62, 20, 46);
+        for (let i = 0; i < 4; i++) g.fillRect(x + 40 + i * 6, 58, 3, 4);
+        g.fillRect(x + 58, 56, 4, 8);
+        g.fillRect(x + 70, 96, 26, 12);
+        for (let i = 0; i < 7; i++) g.fillRect(x + 69 + i, 95 - i, 28 - 2 * i, 1);
         g.fillStyle = LIT;
-        g.fillRect(x + 44, 88, 3, 4);
-        g.fillRect(x + 56, 88, 3, 4);
-        g.fillRect(x + 28, 78, 2, 3);
+        g.fillRect(x + 48, 74, 2, 3);
+        g.fillRect(x + 76, 100, 3, 3);
+        g.fillRect(x + 86, 100, 3, 3);
       }
     }
   }
@@ -1642,17 +1658,17 @@
      postcards read as blurry): the photo develops from big blocks to sharp, then the place in gold caps, the hotel's
      name, the treat, the miles and the hearts coming back, and a button for the next level. The game waits for it. */
   const CARDS = {
-    ilsington: 'images/photo-ilsington.jpg',
-    hatherley: 'images/photo-hatherley-manor.jpg',
-    lowWood: 'images/photo-low-wood-bay.jpg',
-    atholl: 'images/photo-atholl-palace.jpg',
+    ballyroe: 'images/photo-ballyroe-lodge.jpg',
+    templeGate: 'images/photo-temple-gate.jpg',
+    ladyGregory: 'images/photo-lady-gregory.jpg',
+    ballina: 'images/photo-ballina.jpg',
   };
   for (const k in CARDS) {
     const im = new Image();
     im.src = CARDS[k];
     CARDS[k] = im;
   }
-  const FINISH = { card: 'atholl' };
+  const FINISH = { card: 'ballina' };
   const COLS = [10, 20, 40, 80]; // the photo's columns of blocks at each step of its reveal, then sharp
   const stopEl = $('stop'),
     photoCv = $('sPhoto'),
@@ -1703,7 +1719,7 @@
     $('sPlace').textContent = sp.place;
     $('sName').textContent = sp.name;
     $('sTreat').textContent = sp.treat;
-    $('sMiles').textContent = milesLeft(S.x) + ' MI TO PITLOCHRY';
+    $('sMiles').textContent = milesLeft(S.x) + ' KM TO BALLINA';
     $('sGo').textContent = 'START LEVEL ' + (k + 2);
     $('sGo').setAttribute('aria-label', 'Start level ' + (k + 2) + ', ' + STAGES[k + 1].name.toLowerCase());
     cardFor = k;
@@ -1794,7 +1810,7 @@
       if (hx < -150 || hx > W + 10) return;
       BUILD[i](hx);
     });
-    /* the finish: Atholl Palace, Pitlochry */
+    /* the finish: Great National Hotel Ballina */
     const fx = Math.round(STAGE_LEN * STAGES.length - S.x + 50);
     if (fx < W + 80) BUILD[3](fx);
     /* items and the car, drawn back to front by where they sit on the road */
@@ -1897,7 +1913,7 @@
       g.fillStyle = p.c;
       g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
     }
-    /* weather: Lakeland rain, Highland snow; a cool wash while the spa robe slows time */
+    /* weather: Galway's rain, Mayo's soft night drizzle; a cool wash while the spa robe slows time */
     if (S.rain) {
       g.fillStyle = COL.rainWash;
       g.fillRect(0, 0, W, H);
@@ -1910,11 +1926,13 @@
     }
     if (S.stage === 3 && mode !== 'title') {
       g.fillStyle = COL.pale;
+      g.globalAlpha = 0.35;
       for (let i = 0; i < 50; i++) {
-        const x = (((i * 97 - S.x * 0.5 - S.t * 12 + Math.sin(S.t * 2 + i) * 4) % W) + W) % W,
-          y = (i * 29 + S.t * (24 + (i % 5) * 6)) % H;
-        g.fillRect(Math.round(x), Math.round(y), i % 3 ? 1 : 2, 1);
+        const x = (((i * 97 - S.x * 0.6 - S.t * 30) % W) + W) % W,
+          y = (i * 29 + S.t * (90 + (i % 5) * 12)) % H;
+        g.fillRect(Math.round(x), Math.round(y), 1, 2);
       }
+      g.globalAlpha = 1;
     }
     if (S.slow > 0) {
       g.fillStyle = COL.slowWash;
@@ -1972,7 +1990,7 @@
       });
     }
     /* the overnight stop: the hotel's postcard */
-    /* the finish: Atholl Palace's postcard behind the result */
+    /* the finish: Ballina's photo behind the result */
     /* stage banner */
     if (mode === 'play' && S.pause <= 0 && (S.warn > 0 || S.banner > 0 || S.tip > 0)) {
       const w = S.warn > 0,
@@ -1982,7 +2000,7 @@
             ? (W < 300 ? '' : 'NOW ENTERING ') + st.name
             : W < 300
               ? 'HEARTS LEFT: +' + HEART_BONUS + ' EACH'
-              : 'HEARTS LEFT AT PITLOCHRY: +' + HEART_BONUS + ' EACH';
+              : 'HEARTS LEFT AT BALLINA: +' + HEART_BONUS + ' EACH';
       g.fillStyle = w ? COL.warn : COL.shade;
       g.fillRect(0, 34, W, 26);
       if (w) {

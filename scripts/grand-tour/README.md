@@ -28,3 +28,16 @@ Low Wood Bay (lives restored), finish at Atholl Palace. Hotel names to check aga
   plays at 30 fps into /dev/shm/gt/frames + log.json), `python3 chiptune.py /dev/shm/gt/music.wav` (an original 8-bit
   track, 120 BPM), then `python3 trailer.py | ffmpeg ...` (see the command in the session notes: raw rgb24 1080x1920 30fps,
   music at -4.8 dB, about -15.8 LUFS). Needs Press Start 2P in /dev/shm/gt/font/. The cut is `CUTS` in trailer.py, timed on the old 2600 level length: re-time it after a new recording.
+
+## Great National edition (gn-src/)
+
+Scott, 11 Dec: GN saw the game on a call with Bianca and want their own. `gn-src/` is a copy of `src/` reskinned, built
+by the same build.py (`the-grand-tour-gn.html`, `-test.html`, `site-gn/` and `site-gn-open/` + zips). GN navy and
+lime, Source Serif 4, the GN roundel (hold it for tour mode; or type GNH). The Wild Atlantic Way, Kerry to Mayo, in
+km: Ballyroe Lodge (Tralee), Temple Gate Hotel (Ennis), Lady Gregory Hotel (Gort), finishing at Great National Hotel
+Ballina; each hotel drawn from its photo (`public/campaigns/gn-key/hotels/`). Kerry's cottages under the Reeks with
+fuchsia hedges, the Burren's limestone and a dolmen in Clare, a Connemara lough and turf in Galway's rain, tower
+houses under the northern lights in Mayo; a blue car, a red tractor, white wrapped bales, blackface sheep, Hereford
+cattle on the road. Four new tunes: a reel (Kerry), a jig (Clare), a slow air (Galway), a driving A dorian (Mayo).
+Its own best score and code memory in the browser. Names and places to check on greatnationalhotels.com.
+Changes to the game itself made in src/ need copying across by hand.
