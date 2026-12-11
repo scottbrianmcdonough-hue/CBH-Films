@@ -940,6 +940,7 @@ export const RemotionRoot: React.FC = () => {
       {/* Great National performance, year to date 2026: conversion and cancellations against the Access average */}
       <Composition id="gn-performance" component={GNPerformance} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ video: false, look: "ours" as const }} />
       <Composition id="gn-performance-gn" component={GNPerformance} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ video: false, look: "gn" as const }} />
+      <Composition id="gn-performance-gn-relative" component={GNPerformance} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ video: false, look: "gn-relative" as const }} />
       <Composition
         id="gn-performance-gn-video"
         component={GNPerformance}

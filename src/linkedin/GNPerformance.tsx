@@ -169,7 +169,40 @@ const Figure: React.FC<{ s: (typeof GN_STATS)[number]; left: number; start: numb
   );
 };
 
-const GNCard: React.FC<{ f: number }> = ({ f }) => (
+/* The same card with GN's relative figures, +43% and -14% (Scott, 11 Dec: "send me the +43% version too", for
+   Chris to choose), each with the two rates it comes from named beneath it */
+const GN_RELATIVE = [
+  { label: ["Guest conversion rate", "vs industry avg."], value: 43, sign: "+", note: ["30%", "21%"] },
+  { label: ["Cancellation rate", "vs industry avg."], value: 14, sign: "\u2212", note: ["18%", "21%"] },
+];
+const FigureRelative: React.FC<{ s: (typeof GN_RELATIVE)[number]; left: number; start: number; f: number }> = ({ s, left, start, f }) => {
+  const shown = ramp(f, start, 16);
+  const count = ramp(f, start + 8, 44);
+  const note = ramp(f, start + 50, 16);
+  return (
+    <div style={{ position: "absolute", left, top: 150, width: 460, textAlign: "center", opacity: shown, transform: `translateY(${(1 - shown) * 20}px)` }}>
+      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 24, lineHeight: 1.3, color: lime }}>
+        {s.label[0]}
+        <br />
+        {s.label[1]}
+      </div>
+      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 140, lineHeight: 1, letterSpacing: "-0.02em", color: white, marginTop: 16, fontFeatureSettings: "'tnum' 1" }}>
+        {s.sign}
+        {Math.round(s.value * count)}%
+      </div>
+      <div style={{ display: "flex", justifyContent: "center", gap: 40, marginTop: 16, opacity: note }}>
+        {[["GNH", s.note[0]], ["INDUSTRY AVG.", s.note[1]]].map(([who, rate]) => (
+          <div key={who} style={{ fontFamily: sans, textAlign: "center" }}>
+            <div style={{ fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: white }}>{rate}</div>
+            <div style={{ fontWeight: 700, fontSize: 13, letterSpacing: "0.06em", color: soft, marginTop: 4 }}>{who}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const GNCard: React.FC<{ f: number; relative?: boolean }> = ({ f, relative = false }) => (
   <div style={{ position: "relative", width: 1200, height: 627, background: navy, overflow: "hidden" }}>
     {/* the card: a darker panel with rounded corners, as GN's */}
     <div style={{ position: "absolute", left: 40, top: 36, width: 1120, height: 440, borderRadius: 26, background: "rgba(0,0,0,0.22)" }} />
@@ -177,17 +210,18 @@ const GNCard: React.FC<{ f: number }> = ({ f }) => (
       Year to date 2026
     </div>
     {/* the two figures, a thin rule between them */}
-    <Figure s={GN_STATS[0]} left={100} start={6} f={f} />
+    {relative ? <FigureRelative s={GN_RELATIVE[0]} left={100} start={6} f={f} /> : <Figure s={GN_STATS[0]} left={100} start={6} f={f} />}
     <div style={{ position: "absolute", left: 599, top: 176, width: 2, height: 250, background: "rgba(255,255,255,0.16)", opacity: ramp(f, 4, 20) }} />
-    <Figure s={GN_STATS[1]} left={640} start={60} f={f} />
+    {relative ? <FigureRelative s={GN_RELATIVE[1]} left={640} start={60} f={f} /> : <Figure s={GN_STATS[1]} left={640} start={60} f={f} />}
     {/* logo */}
     <Img src={staticFile("brand/gn/gnh-logo-white.svg")} style={{ position: "absolute", left: 500, width: 200, top: 496, height: 104, objectFit: "contain" }} />
   </div>
 );
 
-export const GNPerformance: React.FC<{ video?: boolean; look?: "ours" | "gn" }> = ({ video = false, look = "ours" }) => {
+export const GNPerformance: React.FC<{ video?: boolean; look?: "ours" | "gn" | "gn-relative" }> = ({ video = false, look = "ours" }) => {
   const frame = useCurrentFrame();
-  const Card = look === "gn" ? GNCard : OurCard;
+  const Card: React.FC<{ f: number }> =
+    look === "gn" ? GNCard : look === "gn-relative" ? ({ f }) => <GNCard f={f} relative /> : OurCard;
   if (!video) return <Card f={GN_PERFORMANCE_FRAMES} />;
   return (
     <AbsoluteFill style={{ background: navy, alignItems: "center", justifyContent: "center" }}>
