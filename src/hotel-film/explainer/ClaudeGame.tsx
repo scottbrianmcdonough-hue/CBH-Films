@@ -248,13 +248,85 @@ const Typed: React.FC<{ text: string; from: number; frames: number }> = ({
   );
 };
 
-const Prompt: React.FC<{ text: string; from: number; frames: number }> = ({
-  text,
+/* the context attached to a request: each file pops in, a beat apart */
+const Attached: React.FC<{ files: string[]; from: number }> = ({
+  files,
   from,
-  frames,
-}) => (
+}) => {
+  const f = useCurrentFrame();
+  return (
+    <div
+      style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 26 }}
+    >
+      {files.map((name, i) => {
+        const o = progress(f, from + i * BEAT * 0.7, 8);
+        return (
+          <div
+            key={name}
+            style={{
+              opacity: o,
+              transform: `translateY(${(1 - o) * 10}px)`,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "9px 16px",
+              borderRadius: 10,
+              border: `1px solid ${C.edge}`,
+              background: "#1b1915",
+              fontFamily: mono,
+              fontSize: 22,
+              color: C.cream,
+            }}
+          >
+            <svg
+              width="18"
+              height="22"
+              viewBox="0 0 18 22"
+              fill="none"
+              stroke={C.caps}
+              strokeWidth="1.4"
+            >
+              <path d="M1 1h10l6 6v14H1z M11 1v6h6" strokeLinejoin="round" />
+            </svg>
+            {name}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+/* earlier notes, already done, above the one being typed */
+const Done: React.FC<{ notes: string[] }> = ({ notes }) => (
+  <div style={{ marginBottom: 22 }}>
+    {notes.map((n) => (
+      <div
+        key={n}
+        style={{
+          display: "flex",
+          gap: 18,
+          fontFamily: mono,
+          fontSize: 24,
+          lineHeight: 1.7,
+          color: C.dim,
+        }}
+      >
+        <span style={{ color: C.caps }}>✓</span>
+        {n}
+      </div>
+    ))}
+  </div>
+);
+const Prompt: React.FC<{
+  text: string;
+  from: number;
+  frames: number;
+  attach?: { files: string[]; from: number };
+  done?: string[];
+}> = ({ text, from, frames, attach, done }) => (
   <Panel title="Claude Code">
     <div style={{ minHeight: 300 }}>
+      {attach ? <Attached files={attach.files} from={attach.from} /> : null}
+      {done ? <Done notes={done} /> : null}
       <Typed text={text} from={from} frames={frames} />
     </div>
   </Panel>
@@ -263,7 +335,12 @@ const Prompt: React.FC<{ text: string; from: number; frames: number }> = ({
 /* ========== Claude builds it: the files ticked off, the code scrolling past beneath ========== */
 const Build: React.FC<{ from: number }> = ({ from }) => {
   const f = useCurrentFrame();
-  const files = ["index.html", "style.css", "wheel.js"];
+  const files = [
+    ["Writing", "index.html"],
+    ["Writing", "style.css"],
+    ["Writing", "wheel.js"],
+    ["Checking", "CLAUDE.md house rules"],
+  ];
   const scroll = interpolate(
     f,
     [from + 10, from + 3 * BAR],
@@ -280,8 +357,8 @@ const Build: React.FC<{ from: number }> = ({ from }) => {
           color: C.cream,
         }}
       >
-        {files.map((name, i) => {
-          const at = from + 8 + i * BEAT * 2;
+        {files.map(([verb, name], i) => {
+          const at = from + 8 + i * BEAT * 1.5;
           const o = progress(f, at, 8);
           const done = f > at + BEAT * 1.6;
           return (
@@ -289,7 +366,7 @@ const Build: React.FC<{ from: number }> = ({ from }) => {
               <span style={{ color: done ? C.caps : C.dim }}>
                 {done ? "✓" : "●"}
               </span>
-              <span style={{ color: C.dim }}>Writing</span>
+              <span style={{ color: C.dim }}>{verb}</span>
               <span>{name}</span>
             </div>
           );
@@ -606,8 +683,8 @@ const End: React.FC<{ from: number }> = ({ from }) => {
           textAlign: "center",
         }}
       >
-        {line(a, "Your idea,")}
-        {line(b, "Claude's code", true)}
+        {line(a, "The craft is")}
+        {line(b, "in the notes", true)}
       </AbsoluteFill>
       <Img
         src={staticFile("brand/cb-watermark.png")}
@@ -628,9 +705,21 @@ export const ClaudeGame: React.FC = () => {
   const f = useCurrentFrame();
   const at = (k: keyof typeof S, i: 0 | 1) => bar(S[k][i]);
   const P1 =
-    "Make a spin to win prize wheel for our events. Black and gold, our CB in the middle, a pointer that ticks past the pegs, and prizes picked by their odds.";
+    "Build a spin to win prize wheel for our event stand. Follow the brand guidelines and house rules attached. Ten prizes weighted by odds, three spins a player, works on a phone.";
+  const CONTEXT = [
+    "CLAUDE.md",
+    "brand-guidelines.pdf",
+    "cb-monogram.svg",
+    "fonts/",
+  ];
   const P2 =
-    "Make it feel like a game show: three spins each, a bigger celebration for bigger prizes, and gold line icons instead of emoji.";
+    "Make it feel like a game show: three spins each, celebrations scaled to the prize, gold line icons instead of emoji.";
+  /* real notes from the wheel's build */
+  const EARLIER = [
+    "Labels on the left half read upside down",
+    "Swap the pillow menu for a room upgrade",
+    "Small print should read as real, not a demo",
+  ];
   const P3 =
     "It's cut off on my laptop. Put the wheel beside the buttons so it fills the screen.";
   const notesSpin = at("notes", 0) + Math.round(BAR * 2.4);
@@ -655,24 +744,25 @@ export const ClaudeGame: React.FC = () => {
       {/* 1 describe it */}
       <Caption
         n="1"
-        caps="DESCRIBE IT"
-        line={"Say what you want,\nin plain English"}
+        caps="CONTEXT FIRST"
+        line={"Brand, rules and\nguardrails, up front"}
         from={at("describe", 0)}
         to={at("describe", 1)}
       />
       <Stage from={at("describe", 0)} to={at("describe", 1)}>
         <Prompt
           text={P1}
-          from={at("describe", 0) + 14}
-          frames={Math.round(BAR * 2.1)}
+          attach={{ files: CONTEXT, from: at("describe", 0) + 8 }}
+          from={at("describe", 0) + 8 + Math.round(BEAT * 3)}
+          frames={Math.round(BAR * 1.7)}
         />
       </Stage>
 
       {/* 2 Claude builds it */}
       <Caption
         n="2"
-        caps="CLAUDE BUILDS IT"
-        line={"Every line of code,\nwritten for you"}
+        caps="BUILD AND REVIEW"
+        line={"Every version checked\nagainst the brief"}
         from={at("build", 0)}
         to={at("build", 1)}
       />
@@ -683,8 +773,8 @@ export const ClaudeGame: React.FC = () => {
       {/* 3 play it: the first version, as it came */}
       <Caption
         n="3"
-        caps="PLAY IT"
-        line={"Open it\nand have a go"}
+        caps="TEST IT"
+        line={"Play it, break it,\nfind what's wrong"}
         from={at("play", 0)}
         to={at("play", 1)}
       />
@@ -699,14 +789,15 @@ export const ClaudeGame: React.FC = () => {
       {/* 4 give notes: the note typed, then today's wheel spinning to the jackpot */}
       <Caption
         n="4"
-        caps="GIVE NOTES"
-        line={"Brief it like\nyou'd brief a designer"}
+        caps="ITERATE"
+        line={"Round after round\nof precise notes"}
         from={at("notes", 0)}
         to={at("notes", 1)}
       />
       <Stage from={at("notes", 0)} to={notesSpin}>
         <Prompt
           text={P2}
+          done={EARLIER}
           from={at("notes", 0) + 12}
           frames={Math.round(BAR * 1.6)}
         />
@@ -722,8 +813,8 @@ export const ClaudeGame: React.FC = () => {
       {/* 5 keep going */}
       <Caption
         n="5"
-        caps="KEEP GOING"
-        line={"Note by note,\nuntil it's right"}
+        caps="EVERY SCREEN"
+        line={"Phone, laptop,\nbig screen"}
         from={at("again", 0)}
         to={at("again", 1)}
       />
@@ -741,8 +832,8 @@ export const ClaudeGame: React.FC = () => {
       {/* 6 share it */}
       <Caption
         n="6"
-        caps="SHARE IT"
-        line={"One file that opens\nin any browser"}
+        caps="SHIP IT"
+        line={"One tested file,\nopens in any browser"}
         from={at("share", 0)}
         to={at("share", 1)}
       />
@@ -752,7 +843,7 @@ export const ClaudeGame: React.FC = () => {
 
       {/* the same steps, another game */}
       <Caption
-        caps="SAME STEPS, ANOTHER GAME"
+        caps="SAME PROCESS, ANOTHER GAME"
         line={"The Grand Tour,\nour road trip game"}
         from={at("tour", 0)}
         to={at("tour", 1)}
@@ -814,7 +905,7 @@ const Title: React.FC<{ from: number; to: number }> = ({ from, to }) => {
           ...rise(caps),
         }}
       >
-        NO CODE EXPERIENCE NEEDED
+        BEHIND THE BUILD
       </div>
       <div
         style={{
@@ -825,7 +916,7 @@ const Title: React.FC<{ from: number; to: number }> = ({ from, to }) => {
           color: C.cream,
         }}
       >
-        <div style={rise(l1)}>How to make a game</div>
+        <div style={rise(l1)}>How I make games</div>
         <div style={{ ...rise(l2), fontStyle: "italic" }}>with Claude Code</div>
       </div>
     </AbsoluteFill>
