@@ -35,21 +35,24 @@ const BAR = BEAT * 4;
 const FIRST = Math.round(0.07 * FPS); // the track's first downbeat
 const bar = (n: number) => Math.round(FIRST + n * BAR);
 
-/* the scenes, in bars: each holds a beat after its content lands (Scott: "a beat longer to register") */
+/* the scenes, in bars: the demos type and tick in slow enough to read, then hold (Scott: "too fast", "need to be able
+   to read"); typing runs at about 22 characters a second (CPS) */
+const CPS = 22;
+const typing = (text: string) => Math.round((text.length / CPS) * FPS);
 const S = {
   title: [0, 2.25],
-  setup: [2.25, 5.5],
-  describe: [5.5, 8.75],
-  build: [8.75, 12],
-  play: [12, 17.25],
-  notes: [17.25, 24.5],
-  again: [24.5, 28.75],
-  data: [28.75, 32],
-  share: [32, 36.25],
-  tour: [36.25, 38.5],
-  end: [38.5, 42],
+  setup: [2.25, 7],
+  describe: [7, 13.5],
+  build: [13.5, 18.5],
+  play: [18.5, 23.75],
+  notes: [23.75, 34],
+  again: [34, 40.5],
+  data: [40.5, 45.5],
+  share: [45.5, 50.5],
+  tour: [50.5, 53],
+  end: [53, 56.5],
 } as const;
-export const CLAUDE_GAME_FRAMES = bar(42);
+export const CLAUDE_GAME_FRAMES = bar(56.5);
 
 /* the colours: the 2026 palette's gold for the caps, the panels in the wheel's lacquer */
 const C = {
@@ -262,7 +265,7 @@ const Attached: React.FC<{ files: string[]; from: number }> = ({
       style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 26 }}
     >
       {files.map((name, i) => {
-        const o = progress(f, from + i * BEAT * 0.7, 8);
+        const o = progress(f, from + i * BEAT, 8);
         return (
           <div
             key={name}
@@ -299,37 +302,41 @@ const Attached: React.FC<{ files: string[]; from: number }> = ({
   );
 };
 /* earlier notes, already done, above the one being typed */
-const Done: React.FC<{ notes: string[] }> = ({ notes }) => (
-  <div style={{ marginBottom: 22 }}>
-    {notes.map((n) => (
-      <div
-        key={n}
-        style={{
-          display: "flex",
-          gap: 18,
-          fontFamily: mono,
-          fontSize: 24,
-          lineHeight: 1.7,
-          color: C.dim,
-        }}
-      >
-        <span style={{ color: C.caps }}>✓</span>
-        {n}
-      </div>
-    ))}
-  </div>
-);
+const Done: React.FC<{ notes: string[]; from: number }> = ({ notes, from }) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{ marginBottom: 22 }}>
+      {notes.map((n, i) => (
+        <div
+          key={n}
+          style={{
+            opacity: progress(f, from + i * BEAT * 2, 8),
+            display: "flex",
+            gap: 18,
+            fontFamily: mono,
+            fontSize: 24,
+            lineHeight: 1.7,
+            color: C.dim,
+          }}
+        >
+          <span style={{ color: C.caps }}>✓</span>
+          {n}
+        </div>
+      ))}
+    </div>
+  );
+};
 const Prompt: React.FC<{
   text: string;
   from: number;
   frames: number;
   attach?: { files: string[]; from: number };
-  done?: string[];
+  done?: { notes: string[]; from: number };
 }> = ({ text, from, frames, attach, done }) => (
   <Panel title="Claude Code">
     <div style={{ minHeight: 300 }}>
       {attach ? <Attached files={attach.files} from={attach.from} /> : null}
-      {done ? <Done notes={done} /> : null}
+      {done ? <Done notes={done.notes} from={done.from} /> : null}
       <Typed text={text} from={from} frames={frames} />
     </div>
   </Panel>
@@ -347,7 +354,7 @@ const Build: React.FC<{ from: number }> = ({ from }) => {
   ];
   const scroll = interpolate(
     f,
-    [from + 10, from + 3 * BAR],
+    [from + 10, from + 5 * BAR],
     [0, CODE.length * 34 - 290],
     clamp,
   );
@@ -362,7 +369,7 @@ const Build: React.FC<{ from: number }> = ({ from }) => {
         }}
       >
         {files.map(([verb, name], i) => {
-          const at = from + 8 + i * BEAT * 1.5;
+          const at = from + 8 + i * BEAT * 2;
           const o = progress(f, at, 8);
           const done = f > at + BEAT * 1.6;
           return (
@@ -430,9 +437,9 @@ const Setup: React.FC<{ from: number }> = ({ from }) => {
         }}
       >
         {SETUP.map(([k, v], i) => {
-          const at = from + 10 + i * BEAT * 0.9;
+          const at = from + 10 + i * BEAT * 2;
           const o = progress(f, at, 8);
-          const done = f > at + BEAT * 0.8;
+          const done = f > at + BEAT * 1.2;
           return (
             <div
               key={k}
@@ -459,16 +466,16 @@ const Setup: React.FC<{ from: number }> = ({ from }) => {
 /* ========== Step 7: three stands share one prize stock through the database ========== */
 const Live: React.FC<{ from: number }> = ({ from }) => {
   const f = useCurrentFrame();
-  const claim1 = from + Math.round(BAR * 1.1);
-  const claim2 = from + Math.round(BAR * 1.75);
+  const claim1 = from + Math.round(BEAT * 5.5);
+  const claim2 = from + Math.round(BEAT * 8);
   const left = f < claim1 ? 2 : f < claim2 ? 1 : 0;
   const LOG: [number, string, string, string][] = [
     [from + 8, "→", "db.connect", "config/wheel · wins"],
-    [from + 8 + BEAT, "→", "subscribe", "live stock on 3 screens"],
-    [claim1 - BEAT * 0.6, "→", "lease", "Night away · Stand 2"],
+    [from + 8 + BEAT * 1.5, "→", "subscribe", "live stock on 3 screens"],
+    [claim1 - BEAT * 1.5, "→", "lease", "Night away · Stand 2"],
     [claim1, "✓", "claimed", "Night away · 1 left"],
     [claim2, "✓", "claimed", "Night away · 0 left"],
-    [claim2 + BEAT, "●", "synced", "sold out on every stand"],
+    [claim2 + BEAT * 2, "●", "synced", "sold out on every stand"],
   ];
   return (
     <Panel title="Claude Code · live data">
@@ -650,7 +657,7 @@ const Clip: React.FC<{
 /* ========== Step 5: the laptop, cut off, then wiped to the wide layout ========== */
 const Reflow: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
-  const w = progress(f, at, 22, EASE_IN_OUT);
+  const w = progress(f, at, 45, EASE_IN_OUT);
   return (
     <Laptop>
       <Fill src="explainer/laptop-before.jpg" />
@@ -676,9 +683,9 @@ const Reflow: React.FC<{ at: number }> = ({ at }) => {
 /* ========== Step 6: one file, then the game open on a laptop and a phone ========== */
 const Share: React.FC<{ from: number }> = ({ from }) => {
   const f = useCurrentFrame();
-  const file = useInOut(from, from + BAR * 1.6, 14, 12);
-  const menu = progress(f, from + BEAT * 2, 8);
-  const open = progress(f, from + BAR * 1.6, 20);
+  const file = useInOut(from, from + BAR * 2.75, 14, 12);
+  const menu = progress(f, from + BEAT * 4, 8);
+  const open = progress(f, from + BAR * 2.75, 20);
   return (
     <div style={{ position: "relative", width: 1080, height: 900 }}>
       <div
@@ -852,8 +859,9 @@ export const ClaudeGame: React.FC = () => {
   ];
   const P3 =
     "It's cut off on my laptop. Put the wheel beside the buttons so it fills the screen.";
-  const notesSpin = at("notes", 0) + Math.round(BAR * 2.4);
-  const againLaptop = at("again", 0) + Math.round(BAR * 1.6);
+  const notesType = at("notes", 0) + Math.round(BAR * 1.75);
+  const notesSpin = notesType + typing(P2) + Math.round(BAR);
+  const againLaptop = at("again", 0) + 12 + typing(P3) + Math.round(BAR);
   const music = interpolate(
     f,
     [CLAUDE_GAME_FRAMES - 70, CLAUDE_GAME_FRAMES],
@@ -863,10 +871,21 @@ export const ClaudeGame: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: C.black }}>
-      <Audio
-        src={staticFile("music/mixkit-tech-house-vibes-130.mp3")}
-        volume={music}
-      />
+      {/* the track to bar 32, then back to bar 16 (both phrase starts, the same groove), so its breakdown falls
+          after the end; a three frame crossfade over the join */}
+      <Sequence durationInFrames={bar(32) + 3}>
+        <Audio
+          src={staticFile("music/mixkit-tech-house-vibes-130.mp3")}
+          volume={music * interpolate(f, [bar(32), bar(32) + 3], [1, 0], clamp)}
+        />
+      </Sequence>
+      <Sequence from={bar(32)}>
+        <Audio
+          src={staticFile("music/mixkit-tech-house-vibes-130.mp3")}
+          trimBefore={bar(16)}
+          volume={music * interpolate(f, [bar(32), bar(32) + 3], [0, 1], clamp)}
+        />
+      </Sequence>
 
       {/* the title */}
       <Title from={at("title", 0)} to={at("title", 1)} />
@@ -895,8 +914,8 @@ export const ClaudeGame: React.FC = () => {
         <Prompt
           text={P1}
           attach={{ files: CONTEXT, from: at("describe", 0) + 8 }}
-          from={at("describe", 0) + 8 + Math.round(BEAT * 3)}
-          frames={Math.round(BAR * 1.7)}
+          from={at("describe", 0) + 8 + Math.round(BEAT * 5)}
+          frames={typing(P1)}
         />
       </Stage>
 
@@ -939,9 +958,9 @@ export const ClaudeGame: React.FC = () => {
       <Stage from={at("notes", 0)} to={notesSpin}>
         <Prompt
           text={P2}
-          done={EARLIER}
-          from={at("notes", 0) + 12}
-          frames={Math.round(BAR * 1.6)}
+          done={{ notes: EARLIER, from: at("notes", 0) + 10 }}
+          from={notesType}
+          frames={typing(P2)}
         />
       </Stage>
       <Stage from={notesSpin} to={at("notes", 1)}>
@@ -961,14 +980,10 @@ export const ClaudeGame: React.FC = () => {
         to={at("again", 1)}
       />
       <Stage from={at("again", 0)} to={againLaptop}>
-        <Prompt
-          text={P3}
-          from={at("again", 0) + 12}
-          frames={Math.round(BAR * 1.1)}
-        />
+        <Prompt text={P3} from={at("again", 0) + 12} frames={typing(P3)} />
       </Stage>
       <Stage from={againLaptop} to={at("again", 1)}>
-        <Reflow at={againLaptop + Math.round(BAR * 0.9)} />
+        <Reflow at={againLaptop + Math.round(BAR)} />
       </Stage>
 
       {/* 7 live data */}
