@@ -12,7 +12,7 @@ import {
 import { colors, EASE_IN_OUT, progress, sans, serif } from "../theme";
 import { CODE } from "./code";
 
-// "Behind the build: how I make games with Claude Code", for Scott's hour long class (14 Dec). 16:9 for the screen in
+// "Behind the build: how to make games with Claude Code", for Scott's hour long class (14 Dec). 16:9 for the screen in
 // the room, CBH black and gold. Scott: show the craft, "dont make it look like anybody can do it", the repo, GitHub and
 // APIs. Eight steps on the prize wheel's real story, each a caption on the left (gold caps, then a cream Cormorant line)
 // and the thing itself on the right: 1 set up the project (repo, branch, environment, connectors, rules);
@@ -1084,7 +1084,7 @@ const Title: React.FC<{ from: number; to: number }> = ({ from, to }) => {
           color: C.cream,
         }}
       >
-        <div style={rise(l1)}>How I make games</div>
+        <div style={rise(l1)}>How to make games</div>
         <div style={{ ...rise(l2), fontStyle: "italic" }}>with Claude Code</div>
       </div>
     </AbsoluteFill>
