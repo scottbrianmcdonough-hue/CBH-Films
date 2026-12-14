@@ -24,6 +24,7 @@ import {
   HowWeMadeWheel,
   WHEEL_MAKING_FRAMES,
 } from "./hotel-film/explainer/HowWeMadeWheel";
+import { ClassFilm, CLASS_FILM_FRAMES } from "./hotel-film/explainer/ClassFilm";
 import {
   CircleC,
   CIRCLE_C_VARIANTS,
@@ -788,6 +789,23 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
         defaultProps={{ voice: "deep" as const }}
+      />
+      <Composition
+        id="claude-games-class"
+        component={ClassFilm}
+        durationInFrames={CLASS_FILM_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="claude-games-class-music"
+        component={ClassFilm}
+        durationInFrames={CLASS_FILM_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ voice: false }}
       />
       <Composition
         id="claude-wheel-making-of"

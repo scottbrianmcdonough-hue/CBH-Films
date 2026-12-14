@@ -52,6 +52,8 @@ const S = {
   end: [48, 51.5],
 } as const;
 export const CLAUDE_GAME_FRAMES = bar(51.5);
+/* the class film runs this one to the end of "Ship it", then the making-of takes over */
+export const CLAUDE_GAME_CUT = bar(S.share[1]);
 
 /* the colours: the 2026 palette's gold for the caps, the panels in the wheel's lacquer */
 export const C = {
@@ -801,9 +803,11 @@ const VOICES = {
 };
 
 /* ========== The film ========== */
-export const ClaudeGame: React.FC<{ voice?: keyof typeof VOICES }> = ({
-  voice,
-}) => {
+/* cut: where the class film leaves this one (CLAUDE_GAME_CUT), the music fading out over the two beats before it */
+export const ClaudeGame: React.FC<{
+  voice?: keyof typeof VOICES;
+  cut?: number;
+}> = ({ voice, cut }) => {
   const f = useCurrentFrame();
   const at = (k: keyof typeof S, i: 0 | 1) => bar(S[k][i]);
   const P1 =
@@ -850,6 +854,7 @@ export const ClaudeGame: React.FC<{ voice?: keyof typeof VOICES }> = ({
       [0.52, 0],
       clamp,
     ) *
+    (cut ? interpolate(f, [cut - 2 * BEAT, cut], [1, 0], clamp) : 1) *
     (1 - 0.6 * duck);
 
   return (

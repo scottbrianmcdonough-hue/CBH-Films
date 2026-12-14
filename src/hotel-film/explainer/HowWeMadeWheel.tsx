@@ -1237,9 +1237,11 @@ const Centre: React.FC<{
 const TRACK = "music/mixkit-tech-house-vibes-130.mp3";
 const FIRST = Math.round(0.07 * FPS);
 /* voice false: the music alone, no voiceover and no dips under it */
-export const HowWeMadeWheel: React.FC<{ voice?: boolean }> = ({
-  voice = true,
-}) => {
+/* fadeIn: the music rises over its first two beats, for the class film's join */
+export const HowWeMadeWheel: React.FC<{
+  voice?: boolean;
+  fadeIn?: boolean;
+}> = ({ voice = true, fadeIn = false }) => {
   const f = useCurrentFrame();
   const at = (k: Key) => SCENES[k][0];
   const to = (k: Key) => SCENES[k][1];
@@ -1269,6 +1271,7 @@ export const HowWeMadeWheel: React.FC<{ voice?: boolean }> = ({
       [0.42, 0],
       clamp,
     ) *
+    (fadeIn ? interpolate(f, [0, 2 * BEAT], [0, 1], clamp) : 1) *
     (1 - 0.55 * duck);
   /* the track to bar 32, then its groove (bars 16 to 32) again and again, three frame crossfades at the joins */
   const loops = Math.ceil(
