@@ -22,7 +22,7 @@ import { CODE } from "./code";
 // (the live data step is out until it is built); then the Grand Tour and "The craft is /
 // in the notes". Footage from scripts/explainer/capture.sh. Tech House Vibes (Mixkit 130, 123 BPM), every scene on a bar.
 
-const mono = "JetBrains Mono";
+export const mono = "JetBrains Mono";
 loadFont({
   family: mono,
   url: staticFile("fonts/JetBrainsMono-Regular.ttf"),
@@ -54,7 +54,7 @@ const S = {
 export const CLAUDE_GAME_FRAMES = bar(51.5);
 
 /* the colours: the 2026 palette's gold for the caps, the panels in the wheel's lacquer */
-const C = {
+export const C = {
   caps: "#c7ab77",
   cream: colors.cream,
   black: "#000",
@@ -64,10 +64,13 @@ const C = {
   code: "#cfc6b4",
 };
 
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const clamp = {
+  extrapolateLeft: "clamp",
+  extrapolateRight: "clamp",
+} as const;
 
 /* in and out over a scene: rises in on its first frames, fades on its last */
-const useInOut = (from: number, to: number, rise = 16, fall = 10) => {
+export const useInOut = (from: number, to: number, rise = 16, fall = 10) => {
   const f = useCurrentFrame();
   return (
     progress(f, from, rise) * interpolate(f, [to - fall, to], [1, 0], clamp)
@@ -159,7 +162,7 @@ const Stage: React.FC<{
 };
 
 /* ========== The prompt panel: a request typed out, as in the Claude Code window ========== */
-const Panel: React.FC<{
+export const Panel: React.FC<{
   title: string;
   children: React.ReactNode;
   width?: number;
@@ -325,7 +328,7 @@ const Done: React.FC<{ notes: string[]; from: number }> = ({ notes, from }) => {
     </div>
   );
 };
-const Prompt: React.FC<{
+export const Prompt: React.FC<{
   text: string;
   from: number;
   frames: number;
@@ -464,7 +467,7 @@ const Setup: React.FC<{ from: number }> = ({ from }) => {
 /* ========== Devices: a phone and a laptop, the real page inside ========== */
 const PHONE_W = 410; // the screen; the footage is 390 x 844 at 2x
 const PHONE_H = Math.round((PHONE_W * 844) / 390);
-const Phone: React.FC<{ children: React.ReactNode; scale?: number }> = ({
+export const Phone: React.FC<{ children: React.ReactNode; scale?: number }> = ({
   children,
   scale = 1,
 }) => (
@@ -494,10 +497,10 @@ const Phone: React.FC<{ children: React.ReactNode; scale?: number }> = ({
 );
 const LAPTOP_W = 1000; // the screen; the stills are 1366 x 768 at 1.5x
 const LAPTOP_H = Math.round((LAPTOP_W * 768) / 1366);
-const Laptop: React.FC<{ children: React.ReactNode; scale?: number }> = ({
-  children,
-  scale = 1,
-}) => (
+export const Laptop: React.FC<{
+  children: React.ReactNode;
+  scale?: number;
+}> = ({ children, scale = 1 }) => (
   <div
     style={{
       transform: `scale(${scale})`,
@@ -538,7 +541,7 @@ const Laptop: React.FC<{ children: React.ReactNode; scale?: number }> = ({
     />
   </div>
 );
-const Fill: React.FC<{ src: string; style?: React.CSSProperties }> = ({
+export const Fill: React.FC<{ src: string; style?: React.CSSProperties }> = ({
   src,
   style,
 }) => (
@@ -554,7 +557,7 @@ const Fill: React.FC<{ src: string; style?: React.CSSProperties }> = ({
     }}
   />
 );
-const Clip: React.FC<{
+export const Clip: React.FC<{
   src: string;
   from?: number;
   style?: React.CSSProperties;
@@ -575,7 +578,7 @@ const Clip: React.FC<{
 );
 
 /* ========== Step 5: the laptop, cut off, then wiped to the wide layout ========== */
-const Reflow: React.FC<{ at: number }> = ({ at }) => {
+export const Reflow: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
   const w = progress(f, at, 45, EASE_IN_OUT);
   return (
@@ -601,7 +604,7 @@ const Reflow: React.FC<{ at: number }> = ({ at }) => {
 };
 
 /* ========== Step 6: one file, then the game open on a laptop and a phone ========== */
-const Share: React.FC<{ from: number }> = ({ from }) => {
+export const Share: React.FC<{ from: number }> = ({ from }) => {
   const f = useCurrentFrame();
   const file = useInOut(from, from + BAR * 2.75, 14, 12);
   const menu = progress(f, from + BEAT * 4, 8);
@@ -778,10 +781,10 @@ const VOICES = {
     secs: [2.33, 6.14, 6.91, 4.82, 3.62, 7.13, 5.5, 5.14, 2.16, 1.8],
   },
   /* voiced a sentence at a time with set pauses, a long beat after "Then test it." (Scott: "more of a gap",
-     "cadence polish", "just the George version"; scripts/game-demo/voiceover.py bm_george:1 0.95) */
+     "cadence polish", "just the George version"; scripts/game-demo/voiceover.py bm_george:1 1.0, natural speed: Scott, "just do it natural speed") */
   george: {
     dir: "vo-george",
-    secs: [2.81, 7.39, 9.89, 5.86, 6.1, 8.47, 7.87, 6.67, 3.0, 2.33],
+    secs: [2.76, 7.3, 9.55, 5.64, 5.86, 8.16, 7.54, 6.36, 2.95, 2.21],
   },
   /* younger and lighter (Scott: "a younger, more natural voice"), at normal speed */
   fable: {

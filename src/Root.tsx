@@ -21,6 +21,10 @@ import {
   CLAUDE_GAME_FRAMES,
 } from "./hotel-film/explainer/ClaudeGame";
 import {
+  HowWeMadeWheel,
+  WHEEL_MAKING_FRAMES,
+} from "./hotel-film/explainer/HowWeMadeWheel";
+import {
   CircleC,
   CIRCLE_C_VARIANTS,
   circleCFrames,
@@ -784,6 +788,14 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
         defaultProps={{ voice: "deep" as const }}
+      />
+      <Composition
+        id="claude-wheel-making-of"
+        component={HowWeMadeWheel}
+        durationInFrames={WHEEL_MAKING_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
       />
       <Composition
         id="depth-breakdown"
