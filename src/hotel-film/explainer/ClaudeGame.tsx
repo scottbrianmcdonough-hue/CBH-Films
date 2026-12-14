@@ -15,7 +15,7 @@ import { CODE } from "./code";
 // "Behind the build: how I make games with Claude Code", for Scott's hour long class (14 Dec). 16:9 for the screen in
 // the room, CBH black and gold. Scott: show the craft, "dont make it look like anybody can do it", the repo, GitHub and
 // APIs. Eight steps on the prize wheel's real story, each a caption on the left (gold caps, then a cream Cormorant line)
-// and the thing itself on the right: 1 set up the project (repo, branch, environment, secrets, connectors, rules);
+// and the thing itself on the right: 1 set up the project (repo, branch, environment, connectors, rules);
 // 2 context first (brand files attached, the brief typed); 3 build and review (files written, checked against the
 // rules, committed); 4 test it (the first prototype, filmed from the real page); 5 iterate (earlier notes ticked, the
 // next typed, then today's wheel to the jackpot); 6 every screen (cut off on a laptop, then the wide layout); 7 live
@@ -420,7 +420,6 @@ const SETUP = [
   ["Repository", "cbh-games, private on GitHub"],
   ["Branch", "claude/prize-wheel"],
   ["Environment", "cloud container, network allowlist"],
-  ["Secrets", "API keys stored, never in the code"],
   ["Connectors", "GitHub, Canva, Gmail"],
   ["Guardrails", "CLAUDE.md house rules loaded"],
 ];
@@ -894,7 +893,7 @@ export const ClaudeGame: React.FC = () => {
       <Caption
         n="1"
         caps="SET UP THE PROJECT"
-        line={"A repo, secrets and\nconnected tools"}
+        line={"A repo, a branch and\nconnected tools"}
         from={at("setup", 0)}
         to={at("setup", 1)}
       />
