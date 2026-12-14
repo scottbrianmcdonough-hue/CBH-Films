@@ -40,7 +40,7 @@ const sec = (s: number) => Math.round(s * FPS);
 const STEPS = [
   { k: "title", vo: 4.34, min: 6.5 },
   { k: "setup", vo: 8.54 },
-  { k: "brand", vo: 5.76 },
+  { k: "brand", vo: 5.57 },
   { k: "brief", vo: 8.95, min: 12 },
   { k: "odds", vo: 8.33 },
   { k: "first", vo: 5.86, min: 9.6 },
@@ -1293,8 +1293,9 @@ export const HowWeMadeWheel: React.FC = () => {
         title="Brand first"
         body={
           <>
-            The official CB monogram, <B>black and gold lead</B>, Cormorant
-            Garamond for names and Open Sans for caps.
+            The official CB monogram, <B>black and gold lead</B>, set in{" "}
+            <B>open source fonts</B>: Cormorant Garamond for names, Open Sans
+            for caps.
           </>
         }
         from={at("brand")}
