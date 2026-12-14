@@ -638,7 +638,7 @@ export const ClaudeGame: React.FC = () => {
   const music = interpolate(
     f,
     [CLAUDE_GAME_FRAMES - 70, CLAUDE_GAME_FRAMES],
-    [0.85, 0],
+    [0.52, 0],
     clamp,
   );
 
