@@ -798,6 +798,15 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
       <Composition
+        id="claude-wheel-making-of-music"
+        component={HowWeMadeWheel}
+        durationInFrames={WHEEL_MAKING_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ voice: false }}
+      />
+      <Composition
         id="depth-breakdown"
         component={DepthBreakdown}
         defaultProps={{ aspect: "916" as const }}

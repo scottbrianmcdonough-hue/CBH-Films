@@ -1194,7 +1194,10 @@ const Centre: React.FC<{
 /* ========== The film ========== */
 const TRACK = "music/mixkit-tech-house-vibes-130.mp3";
 const FIRST = Math.round(0.07 * FPS);
-export const HowWeMadeWheel: React.FC = () => {
+/* voice false: the music alone, no voiceover and no dips under it */
+export const HowWeMadeWheel: React.FC<{ voice?: boolean }> = ({
+  voice = true,
+}) => {
   const f = useCurrentFrame();
   const at = (k: Key) => SCENES[k][0];
   const to = (k: Key) => SCENES[k][1];
@@ -1204,12 +1207,19 @@ export const HowWeMadeWheel: React.FC = () => {
   });
   const voAt = (k: Key) => at(k) + LEAD;
   /* the music: low, dipping under each line, fading at the end */
-  const duck = Math.max(
-    0,
-    ...vo.map(({ start, end }) =>
-      interpolate(f, [start - 8, start, end, end + 14], [0, 1, 1, 0], clamp),
-    ),
-  );
+  const duck = !voice
+    ? 0
+    : Math.max(
+        0,
+        ...vo.map(({ start, end }) =>
+          interpolate(
+            f,
+            [start - 8, start, end, end + 14],
+            [0, 1, 1, 0],
+            clamp,
+          ),
+        ),
+      );
   const music =
     interpolate(
       f,
@@ -1258,11 +1268,12 @@ export const HowWeMadeWheel: React.FC = () => {
           </Sequence>
         );
       })}
-      {vo.map(({ k, start }) => (
-        <Sequence key={k} from={start}>
-          <Audio src={staticFile(`explainer/vo-making/${VO_FILES[k]}.mp3`)} />
-        </Sequence>
-      ))}
+      {voice &&
+        vo.map(({ k, start }) => (
+          <Sequence key={k} from={start}>
+            <Audio src={staticFile(`explainer/vo-making/${VO_FILES[k]}.mp3`)} />
+          </Sequence>
+        ))}
 
       <Centre
         from={at("title")}
