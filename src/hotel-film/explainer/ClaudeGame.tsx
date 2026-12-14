@@ -786,6 +786,12 @@ const VOICES = {
     dir: "vo-fable",
     secs: [2.93, 6.82, 7.1, 5.35, 4.25, 7.22, 6.1, 5.64, 2.86, 2.4],
   },
+  /* Fable and George blended half and half, then 1.5 semitones lower at the same pace (Scott: "deeper ... he sounds
+     too young") */
+  deep: {
+    dir: "vo-deep",
+    secs: [2.69, 6.79, 7.39, 5.47, 4.18, 7.56, 6.29, 5.69, 2.74, 2.28],
+  },
 };
 
 /* ========== The film ========== */
