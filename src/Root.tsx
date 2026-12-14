@@ -16,6 +16,7 @@ import {
   DepthBreakdown,
   DEPTH_BREAKDOWN_FRAMES,
 } from "./hotel-film/stings/DepthBreakdown";
+import { ClaudeGame, CLAUDE_GAME_FRAMES } from "./hotel-film/explainer/ClaudeGame";
 import {
   CircleC,
   CIRCLE_C_VARIANTS,
@@ -667,6 +668,14 @@ export const RemotionRoot: React.FC = () => {
           height={HEIGHT}
         />
       ))}
+      <Composition
+        id="claude-game-explainer"
+        component={ClaudeGame}
+        durationInFrames={CLAUDE_GAME_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="depth-breakdown"
         component={DepthBreakdown}
