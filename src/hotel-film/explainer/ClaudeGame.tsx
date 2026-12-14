@@ -777,9 +777,11 @@ const VOICES = {
     dir: "vo",
     secs: [2.33, 6.14, 6.91, 4.82, 3.62, 7.13, 5.5, 5.14, 2.16, 1.8],
   },
+  /* voiced a sentence at a time with set pauses, a long beat after "Then test it." (Scott: "more of a gap",
+     "cadence polish", "just the George version"; scripts/game-demo/voiceover.py bm_george:1 0.95) */
   george: {
     dir: "vo-george",
-    secs: [2.88, 7.32, 8.28, 5.9, 4.56, 8.14, 6.74, 6.29, 3.0, 2.35],
+    secs: [2.81, 7.39, 9.89, 5.86, 6.1, 8.47, 7.87, 6.67, 2.93, 2.33],
   },
   /* younger and lighter (Scott: "a younger, more natural voice"), at normal speed */
   fable: {

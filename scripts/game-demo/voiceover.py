@@ -1,6 +1,6 @@
 # Voice each line sentence by sentence and join them with set pauses, so the cadence is ours, not the model's.
-# Run: python3 scripts/game-demo/voiceover.py bm_fable:0.5,bm_george:0.5 1.0 (Kokoro model files in /dev/shm/tts, from the
-# kokoro-onnx GitHub release model-files-v1.0), then lower 1.5 semitones and level with ffmpeg (rubberband, loudnorm).
+# Run: python3 scripts/game-demo/voiceover.py bm_george:1 0.95 (Kokoro model files in /dev/shm/tts, from the
+# kokoro-onnx GitHub release model-files-v1.0), then level with ffmpeg loudnorm.
 import re, sys, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 k = Kokoro('/dev/shm/tts/kokoro-v1.0.onnx', '/dev/shm/tts/voices-v1.0.bin')
