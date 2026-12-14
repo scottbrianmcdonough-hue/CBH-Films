@@ -9,7 +9,7 @@ Low Wood Bay (lives restored), finish at Atholl Palace. Hotel names to check aga
   photos `images/photo-*.jpg` and the fonts `fonts/*.woff2` (Press Start 2P, Cormorant Garamond, OFL; carried so the
   text never falls back to a serif when Google Fonts is blocked).
 - `python3 make_postcards.py` makes the hotel photos (each hotel's own photo from `public/`, cropped to 16:9, up to
-  1280 wide; `photo-*.jpg`) and the older pixel postcards (`postcard-*.png`, 160 x 90, no longer in the game). At each
+  1280 wide; `photo-*.jpg`). At each
   overnight stop an HTML card (`#stop`) shows the real photo developing from blocks to sharp, then place, name,
   treat, miles and hearts, and waits for its START LEVEL button (or Space; Bianca, 10 Dec). Atholl Palace's photo
   sits behind the result at the end.

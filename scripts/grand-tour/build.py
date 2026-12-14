@@ -1,5 +1,5 @@
 """Build The Grand Tour from its tidy source: the CBH edition from src/, the Great National edition from gn-src/
-(index.html, style.css, game.js, images/, fonts/). The CBH postcards in images/ come from make_postcards.py.
+(index.html, style.css, game.js, images/, fonts/). The CBH hotel photos in images/ come from make_postcards.py.
 
 Writes, for each edition (<name> is the-grand-tour or the-grand-tour-gn):
   out/grand-tour/<name>.html             one standalone file to send round
@@ -50,11 +50,10 @@ def build(src, name, site, mark, page):
 
     # the hotels' photos go in as data URIs for the same reason
     def inline_image(m):
-        kind = 'jpeg' if m.group(1).endswith('.jpg') else 'png'
         with open(os.path.join(SRC, m.group(1)), 'rb') as f:
-            return "'data:image/" + kind + ";base64," + base64.b64encode(f.read()).decode() + "'"
+            return "'data:image/jpeg;base64," + base64.b64encode(f.read()).decode() + "'"
 
-    js_single = re.sub(r"'(images/(?:postcard|photo)-[a-z-]+\.(?:png|jpg))'", inline_image, js)
+    js_single = re.sub(r"'(images/photo-[a-z-]+\.jpg)'", inline_image, js)
     single = single.replace('<script src="game.js"></script>', '<script>\n' + js_single + '</script>')
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, name + '.html'), 'w') as f:

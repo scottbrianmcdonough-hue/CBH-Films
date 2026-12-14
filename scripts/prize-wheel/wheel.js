@@ -174,29 +174,26 @@
   function segPath(i, r) {
     const [x0, y0] = polar(i * SEG, r),
       [x1, y1] = polar((i + 1) * SEG, r);
-    return 'M0 0 L' + x0 + ' ' + y0 + ' A' + r + ' ' + r + ' 0 0 1 ' + x1 + ' ' + y1 + ' Z';
+    return `M0 0 L${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} Z`;
   }
   function draw() {
     const R = 222;
-    let svg =
-      '<defs><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="' +
-      COL.pale +
-      '"/><stop offset=".5" stop-color="' +
-      COL.gold +
-      '"/>' +
-      '<stop offset="1" stop-color="' +
-      COL.deep +
-      '"/></linearGradient>' +
-      '<radialGradient id="jack"><stop offset=".3" stop-color="' +
-      COL.cream +
-      '"/>' +
-      '<stop offset="1" stop-color="' +
-      COL.pale +
-      '"/></radialGradient></defs>' +
-      '<circle r="248" fill="url(#rim)"/><circle r="226" fill="' +
-      COL.black +
-      '"/><g id="spinner">';
+    /* the rim's gold gradient, the jackpot's cream one, the rim and the black face */
+    let svg = `
+      <defs>
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="${COL.pale}"/>
+          <stop offset=".5" stop-color="${COL.gold}"/>
+          <stop offset="1" stop-color="${COL.deep}"/>
+        </linearGradient>
+        <radialGradient id="jack">
+          <stop offset=".3" stop-color="${COL.cream}"/>
+          <stop offset="1" stop-color="${COL.pale}"/>
+        </radialGradient>
+      </defs>
+      <circle r="248" fill="url(#rim)"/>
+      <circle r="226" fill="${COL.black}"/>
+      <g id="spinner">`;
     /* the segments, black and gold in turn (the jackpot in cream), each with its prize in two lines along the radius
        (a group wheel.js turns over so it always reads the right way up) and its icon near the rim (kept upright) */
     let icons = '';
@@ -204,47 +201,23 @@
       const jackpot = p.tier === 'jackpot',
         dark = !jackpot && i % 2 === 1,
         mid = i * SEG + SEG / 2 - 90,
-        size = Math.max(...p.wheel.map(l => l.length)) > 7 ? 14 : 17;
-      svg +=
-        '<path class="seg" data-i="' +
-        i +
-        '" d="' +
-        segPath(i, R) +
-        '" fill="' +
-        (jackpot ? 'url(#jack)' : dark ? COL.lacquer : COL.gold) +
-        '" stroke="' +
-        COL.deep +
-        '" stroke-width="1"/>' +
-        '<g class="label" data-i="' +
-        i +
-        '" transform="rotate(' +
-        mid +
-        ')" fill="' +
-        (dark ? COL.gold : COL.black) +
-        '" font-size="' +
-        size +
-        '">' +
-        '<g class="words">' +
-        p.wheel
-          .map((l, k) => '<text x="127" y="' + (k ? 14 : -4) + '" text-anchor="middle">' + l + '</text>')
-          .join('') +
-        '<text class="gone-tag" x="127" y="33" text-anchor="middle" fill="' +
-        COL.cream +
-        '">ALL GONE</text>' +
-        '</g></g>';
-      const [ix, iy] = polar(mid + 90, 199);
-      icons +=
-        '<g class="glyph label" data-i="' +
-        i +
-        '" data-x="' +
-        ix +
-        '" data-y="' +
-        iy +
-        '" stroke="' +
-        (dark ? COL.gold : COL.black) +
-        '"><path d="' +
-        ICONS[p.icon] +
-        '"/></g>';
+        size = Math.max(...p.wheel.map(l => l.length)) > 7 ? 14 : 17,
+        ink = dark ? COL.gold : COL.black,
+        lines = p.wheel.map((l, k) => `<text x="127" y="${k ? 14 : -4}" text-anchor="middle">${l}</text>`).join(''),
+        [ix, iy] = polar(mid + 90, 199);
+      svg += `
+        <path class="seg" data-i="${i}" d="${segPath(i, R)}" stroke="${COL.deep}" stroke-width="1"
+          fill="${jackpot ? 'url(#jack)' : dark ? COL.lacquer : COL.gold}"/>
+        <g class="label" data-i="${i}" transform="rotate(${mid})" fill="${ink}" font-size="${size}">
+          <g class="words">
+            ${lines}
+            <text class="gone-tag" x="127" y="33" text-anchor="middle" fill="${COL.cream}">ALL GONE</text>
+          </g>
+        </g>`;
+      icons += `
+        <g class="glyph label" data-i="${i}" data-x="${ix}" data-y="${iy}" stroke="${ink}">
+          <path d="${ICONS[p.icon]}"/>
+        </g>`;
     });
     svg += icons;
     /* the winning segment's glow, laid over it when it lands */
@@ -253,22 +226,20 @@
     svg += '<g id="pegs">';
     for (let i = 0; i < N; i++) {
       const [x, y] = polar(i * SEG, 214);
-      svg += '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + COL.cream + '" stroke="' + COL.deep + '"/>';
+      svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="${COL.cream}" stroke="${COL.deep}"/>`;
     }
     svg += '</g>';
     /* the marquee bulbs round the rim (they stay still and chase) */
     svg += '<g id="bulbs">';
     for (let i = 0; i < BULBS; i++) {
       const [x, y] = polar((i * 360) / BULBS + 5, 237);
-      svg += '<circle class="bulb" cx="' + x + '" cy="' + y + '" r="4.2"/>';
+      svg += `<circle class="bulb" cx="${x}" cy="${y}" r="4.2"/>`;
     }
     svg += '</g>';
     /* the hub: black with a gold ring and the CB */
-    svg +=
-      '<circle r="56" fill="' +
-      COL.black +
-      '" stroke="url(#rim)" stroke-width="6"/>' +
-      '<image href="images/cb-monogram.svg" x="-32" y="-28" width="64" height="56"/>';
+    svg += `
+      <circle r="56" fill="${COL.black}" stroke="url(#rim)" stroke-width="6"/>
+      <image href="images/cb-monogram.svg" x="-32" y="-28" width="64" height="56"/>`;
     $('wheel').innerHTML = svg;
   }
   function turn() {
@@ -705,29 +676,23 @@
     /* the table */
     const pool = PRIZES.filter(available),
       total = pool.reduce((s, p) => s + weightOf(p), 0);
-    $('oddsTable').innerHTML =
-      '<thead><tr><th>Prize</th><th class="n">Weight</th><th class="n">Chance</th><th class="n">Left</th></tr></thead>' +
-      '<tbody>' +
-      PRIZES.map(p => {
-        const l = limitOf(p),
-          chance = available(p) && total ? Math.round((weightOf(p) / total) * 100) + '%' : '0%';
-        return (
-          '<tr' +
-          (soldOut(p) ? ' class="gone"' : '') +
-          '><td>' +
-          svgIcon(p.icon) +
-          ' ' +
-          p.name +
-          '</td><td class="n">' +
-          weightOf(p) +
-          '</td><td class="n">' +
-          chance +
-          '</td><td class="n">' +
-          (l == null ? 'No limit' : stock.mode === 'live' ? leftOf(p) + ' of ' + l : l) +
-          '</td></tr>'
-        );
-      }).join('') +
-      '</tbody>';
+    const rows = PRIZES.map(p => {
+      const l = limitOf(p),
+        chance = available(p) && total ? Math.round((weightOf(p) / total) * 100) + '%' : '0%',
+        left = l == null ? 'No limit' : stock.mode === 'live' ? `${leftOf(p)} of ${l}` : l;
+      return `
+        <tr${soldOut(p) ? ' class="gone"' : ''}>
+          <td>${svgIcon(p.icon)} ${p.name}</td>
+          <td class="n">${weightOf(p)}</td>
+          <td class="n">${chance}</td>
+          <td class="n">${left}</td>
+        </tr>`;
+    }).join('');
+    $('oddsTable').innerHTML = `
+      <thead>
+        <tr><th>Prize</th><th class="n">Weight</th><th class="n">Chance</th><th class="n">Left</th></tr>
+      </thead>
+      <tbody>${rows}</tbody>`;
     $('stockNote').textContent = NOTES[stock.mode === 'live' && stock.canWrite === false ? 'readonly' : stock.mode];
     if (!$('staff').hidden) staffRows();
   }
@@ -736,28 +701,17 @@
   function staffRows() {
     const box = $('staffRows');
     if (box.contains(document.activeElement)) return; // never redraw under someone typing
-    box.innerHTML = PRIZES.map(
-      p =>
-        '<tr><td>' +
-        svgIcon(p.icon) +
-        ' ' +
-        p.name +
-        '</td><td><input type="number" min="0" step="1" inputmode="numeric" data-w="' +
-        p.id +
-        '" value="' +
-        weightOf(p) +
-        '" aria-label="Weight for ' +
-        p.name +
-        '"></td><td><input type="number" min="0" step="1" inputmode="numeric" placeholder="None" data-l="' +
-        p.id +
-        '" value="' +
-        (limitOf(p) == null ? '' : limitOf(p)) +
-        '" aria-label="Limit for ' +
-        p.name +
-        '"></td><td class="n">' +
-        wonOf(p) +
-        '</td></tr>',
-    ).join('');
+    const number = 'type="number" min="0" step="1" inputmode="numeric"';
+    box.innerHTML = PRIZES.map(p => {
+      const limit = limitOf(p) == null ? '' : limitOf(p);
+      return `
+        <tr>
+          <td>${svgIcon(p.icon)} ${p.name}</td>
+          <td><input ${number} data-w="${p.id}" value="${weightOf(p)}" aria-label="Weight for ${p.name}"></td>
+          <td><input ${number} data-l="${p.id}" value="${limit}" placeholder="None" aria-label="Limit for ${p.name}"></td>
+          <td class="n">${wonOf(p)}</td>
+        </tr>`;
+    }).join('');
   }
   function staffSay(text) {
     $('staffMsg').textContent = text;
