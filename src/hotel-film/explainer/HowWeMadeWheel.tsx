@@ -133,9 +133,6 @@ const StepText: React.FC<{
         }}
       >
         STEP {String(n).padStart(2, "0")}
-        <div
-          style={{ width: 40, height: 2, background: C.caps, marginTop: 10 }}
-        />
       </div>
       <div
         style={{
@@ -1140,7 +1137,7 @@ const Checks: React.FC<{ items: string[]; from: number; every: number }> = ({
   );
 };
 
-/* ========== The title and the end: the logo, a Cormorant line, a small line under a gold rule ========== */
+/* ========== The title and the end: the logo, a Cormorant line, a small line under it (no gold rules: Scott) ========== */
 const Centre: React.FC<{
   from: number;
   to: number;
@@ -1182,16 +1179,7 @@ const Centre: React.FC<{
       <div
         style={{
           ...rise(b),
-          width: 60,
-          height: 2,
-          background: C.caps,
-          marginTop: 18,
-        }}
-      />
-      <div
-        style={{
-          ...rise(b),
-          marginTop: 20,
+          marginTop: 26,
           fontFamily: sans,
           fontSize: 26,
           color: INK.body,
