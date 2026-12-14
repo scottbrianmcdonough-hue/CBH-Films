@@ -813,8 +813,8 @@ const End: React.FC<{ from: number }> = ({ from }) => {
           textAlign: "center",
         }}
       >
-        {line(a, "The craft is")}
-        {line(b, "in the notes", true)}
+        {line(a, "Built one note")}
+        {line(b, "at a time", true)}
       </AbsoluteFill>
       <Img
         src={staticFile("brand/cb-watermark.png")}
