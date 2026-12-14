@@ -12,7 +12,7 @@ One file per line, named as below. Each line starts at the time shown and must f
 | 06-iterate | 0:46 | 20s | So you iterate, round after round of precise notes. Not "make it better", but exactly what's wrong and what you want instead. |
 | 07-screens | 1:06 | 12s | Test it on every screen: a phone, a laptop, the big screen on the stand. Note whatever breaks. |
 | 08-ship | 1:19 | 9s | Then ship it: committed, tested, and bundled into one file that opens in any browser. |
-| 09-tour | 1:29 | 4s | The Grand Tour was built the same way. |
+| 09-tour | 1:29 | 4s | The Grand Tour is being built the same way. |
 | 10-end | 1:34 | 6s | Built one note at a time. |
 
 Style prompt for Gemini text to speech: "Read this in a calm, warm British accent, like a confident presenter

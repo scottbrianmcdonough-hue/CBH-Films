@@ -781,7 +781,7 @@ const VOICES = {
      "cadence polish", "just the George version"; scripts/game-demo/voiceover.py bm_george:1 0.95) */
   george: {
     dir: "vo-george",
-    secs: [2.81, 7.39, 9.89, 5.86, 6.1, 8.47, 7.87, 6.67, 2.93, 2.33],
+    secs: [2.81, 7.39, 9.89, 5.86, 6.1, 8.47, 7.87, 6.67, 3.0, 2.33],
   },
   /* younger and lighter (Scott: "a younger, more natural voice"), at normal speed */
   fable: {
@@ -987,7 +987,7 @@ export const ClaudeGame: React.FC<{ voice?: keyof typeof VOICES }> = ({
       {/* the same steps, another game */}
       <Caption
         caps="SAME PROCESS, ANOTHER GAME"
-        line={"The Grand Tour,\nour road trip game"}
+        line={"The Grand Tour,\na working concept"}
         from={at("tour", 0)}
         to={at("tour", 1)}
       />
