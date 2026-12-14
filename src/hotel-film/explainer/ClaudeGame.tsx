@@ -757,8 +757,23 @@ const End: React.FC<{ from: number }> = ({ from }) => {
   );
 };
 
+/* the voiceover lines (scripts/game-demo/VOICEOVER.md), voiced with Kokoro (open model, British voice bf_emma,
+   speed 0.95), levelled to -16 LUFS: the scene each opens, its file in public/explainer/vo, its length in seconds */
+const VO: [keyof typeof S, string, number][] = [
+  ["title", "01-title", 2.33],
+  ["setup", "02-setup", 6.14],
+  ["describe", "03-context", 6.91],
+  ["build", "04-build", 4.82],
+  ["play", "05-test", 3.62],
+  ["notes", "06-iterate", 7.13],
+  ["again", "07-screens", 5.5],
+  ["share", "08-ship", 5.14],
+  ["tour", "09-tour", 2.16],
+  ["end", "10-end", 1.8],
+];
+
 /* ========== The film ========== */
-export const ClaudeGame: React.FC = () => {
+export const ClaudeGame: React.FC<{ voice?: boolean }> = ({ voice }) => {
   const f = useCurrentFrame();
   const at = (k: keyof typeof S, i: 0 | 1) => bar(S[k][i]);
   const P1 =
@@ -782,12 +797,25 @@ export const ClaudeGame: React.FC = () => {
   const notesType = at("notes", 0) + Math.round(BAR * 1.75);
   const notesSpin = notesType + typing(P2) + Math.round(BAR);
   const againLaptop = at("again", 0) + 12 + typing(P3) + Math.round(BAR);
-  const music = interpolate(
-    f,
-    [CLAUDE_GAME_FRAMES - 70, CLAUDE_GAME_FRAMES],
-    [0.52, 0],
-    clamp,
+  /* the voiceover: a line per scene, just after its caption rises; the music dips under each */
+  const vo = (voice ? VO : []).map(([k, file, secs]) => {
+    const start = at(k, 0) + (k === "title" ? 15 : 18);
+    return { file, start, end: start + Math.round(secs * FPS) };
+  });
+  const duck = Math.max(
+    0,
+    ...vo.map(({ start, end }) =>
+      interpolate(f, [start - 8, start, end, end + 14], [0, 1, 1, 0], clamp),
+    ),
   );
+  const music =
+    interpolate(
+      f,
+      [CLAUDE_GAME_FRAMES - 70, CLAUDE_GAME_FRAMES],
+      [0.52, 0],
+      clamp,
+    ) *
+    (1 - 0.6 * duck);
 
   return (
     <AbsoluteFill style={{ background: C.black }}>
@@ -806,6 +834,12 @@ export const ClaudeGame: React.FC = () => {
           volume={music * interpolate(f, [bar(32), bar(32) + 3], [0, 1], clamp)}
         />
       </Sequence>
+
+      {vo.map(({ file, start }) => (
+        <Sequence key={file} from={start}>
+          <Audio src={staticFile(`explainer/vo/${file}.mp3`)} />
+        </Sequence>
+      ))}
 
       {/* the title */}
       <Title from={at("title", 0)} to={at("title", 1)} />

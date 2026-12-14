@@ -16,7 +16,10 @@ import {
   DepthBreakdown,
   DEPTH_BREAKDOWN_FRAMES,
 } from "./hotel-film/stings/DepthBreakdown";
-import { ClaudeGame, CLAUDE_GAME_FRAMES } from "./hotel-film/explainer/ClaudeGame";
+import {
+  ClaudeGame,
+  CLAUDE_GAME_FRAMES,
+} from "./hotel-film/explainer/ClaudeGame";
 import {
   CircleC,
   CIRCLE_C_VARIANTS,
@@ -89,11 +92,38 @@ import {
 } from "./hotel-film/doodle/StickFlip";
 import { PostItList, POSTIT_FRAMES } from "./hotel-film/postit/PostItList";
 import { YearCalendar, YEAR_FRAMES } from "./hotel-film/calendar/YearCalendar";
-import { GlassBauble, BAUBLES, BAUBLE_FRAMES, BAUBLE_W, BAUBLE_H } from "./hotel-film/stings/GlassBauble";
-import { FeltOrnament, FELTS, FELT_FRAMES, FELT_W, FELT_H } from "./hotel-film/stings/FeltOrnament";
-import { BaublesReel, BAUBLES_REEL_FRAMES, BAUBLES_REEL_W, BAUBLES_REEL_H } from "./hotel-film/stings/BaublesReel";
-import { BaubleTree, BaubleTreeCheck, TREE_CHECK_FRAMES, TREE_FRAMES, TREE_W, TREE_H } from "./hotel-film/stings/BaubleTree";
-import { HatherleyChristmas, HATHERLEY_XMAS_FRAMES } from "./hotel-film/festive-stay/HatherleyChristmas";
+import {
+  GlassBauble,
+  BAUBLES,
+  BAUBLE_FRAMES,
+  BAUBLE_W,
+  BAUBLE_H,
+} from "./hotel-film/stings/GlassBauble";
+import {
+  FeltOrnament,
+  FELTS,
+  FELT_FRAMES,
+  FELT_W,
+  FELT_H,
+} from "./hotel-film/stings/FeltOrnament";
+import {
+  BaublesReel,
+  BAUBLES_REEL_FRAMES,
+  BAUBLES_REEL_W,
+  BAUBLES_REEL_H,
+} from "./hotel-film/stings/BaublesReel";
+import {
+  BaubleTree,
+  BaubleTreeCheck,
+  TREE_CHECK_FRAMES,
+  TREE_FRAMES,
+  TREE_W,
+  TREE_H,
+} from "./hotel-film/stings/BaubleTree";
+import {
+  HatherleyChristmas,
+  HATHERLEY_XMAS_FRAMES,
+} from "./hotel-film/festive-stay/HatherleyChristmas";
 import {
   ScreenTime,
   SCREEN_TIME_STORY_FRAMES,
@@ -321,23 +351,48 @@ export const RemotionRoot: React.FC = () => {
         width={BAUBLE_W}
         height={BAUBLE_H}
       />
-      {Object.keys(BAUBLES).filter((k) => k !== "cb").map((k) => (
-        <Composition
-          key={k}
-          id={`cbh-glass-bauble-${k}`}
-          component={GlassBauble}
-          durationInFrames={BAUBLE_FRAMES}
-          fps={FPS}
-          width={BAUBLE_W}
-          height={BAUBLE_H}
-          defaultProps={{ variant: k }}
-        />
-      ))}
+      {Object.keys(BAUBLES)
+        .filter((k) => k !== "cb")
+        .map((k) => (
+          <Composition
+            key={k}
+            id={`cbh-glass-bauble-${k}`}
+            component={GlassBauble}
+            durationInFrames={BAUBLE_FRAMES}
+            fps={FPS}
+            width={BAUBLE_W}
+            height={BAUBLE_H}
+            defaultProps={{ variant: k }}
+          />
+        ))}
       {/* the bauble tree: ornaments hung one a bar, the CB the star on top (for 1 Dec) */}
-      <Composition id="cbh-bauble-tree" component={BaubleTree} durationInFrames={TREE_FRAMES} fps={FPS} width={TREE_W} height={TREE_H} />
+      <Composition
+        id="cbh-bauble-tree"
+        component={BaubleTree}
+        durationInFrames={TREE_FRAMES}
+        fps={FPS}
+        width={TREE_W}
+        height={TREE_H}
+      />
       {/* the needle check: flat-colour masks of the tree (ornaments alone; ornaments with the needles red) */}
-      <Composition id="cbh-bauble-tree-check-o" component={BaubleTreeCheck} defaultProps={{ debug: "o" as const }} durationInFrames={TREE_CHECK_FRAMES} fps={FPS} width={TREE_W} height={TREE_H} />
-      <Composition id="cbh-bauble-tree-check-c" component={BaubleTreeCheck} defaultProps={{ debug: "c" as const }} durationInFrames={TREE_CHECK_FRAMES} fps={FPS} width={TREE_W} height={TREE_H} />
+      <Composition
+        id="cbh-bauble-tree-check-o"
+        component={BaubleTreeCheck}
+        defaultProps={{ debug: "o" as const }}
+        durationInFrames={TREE_CHECK_FRAMES}
+        fps={FPS}
+        width={TREE_W}
+        height={TREE_H}
+      />
+      <Composition
+        id="cbh-bauble-tree-check-c"
+        component={BaubleTreeCheck}
+        defaultProps={{ debug: "c" as const }}
+        durationInFrames={TREE_CHECK_FRAMES}
+        fps={FPS}
+        width={TREE_W}
+        height={TREE_H}
+      />
       {/* the glass and felt ornaments in one reel, cut on the downbeat, the CB bauble last */}
       <Composition
         id="cbh-baubles-reel"
@@ -349,10 +404,28 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* the video carousel (Scott: "start swinging if we want a video carousel"): one clip an ornament, swinging */}
       {["cb", "manor", "key", "tea"].map((k) => (
-        <Composition key={`g-${k}`} id={`cbh-carousel-glass-${k}`} component={GlassBauble} durationInFrames={BAUBLE_FRAMES} fps={FPS} width={BAUBLE_W} height={BAUBLE_H} defaultProps={{ variant: k, swing: true }} />
+        <Composition
+          key={`g-${k}`}
+          id={`cbh-carousel-glass-${k}`}
+          component={GlassBauble}
+          durationInFrames={BAUBLE_FRAMES}
+          fps={FPS}
+          width={BAUBLE_W}
+          height={BAUBLE_H}
+          defaultProps={{ variant: k, swing: true }}
+        />
       ))}
       {Object.keys(FELTS).map((k) => (
-        <Composition key={`f-${k}`} id={`cbh-carousel-felt-${k}`} component={FeltOrnament} durationInFrames={FELT_FRAMES} fps={FPS} width={FELT_W} height={FELT_H} defaultProps={{ variant: k, swing: true }} />
+        <Composition
+          key={`f-${k}`}
+          id={`cbh-carousel-felt-${k}`}
+          component={FeltOrnament}
+          durationInFrames={FELT_FRAMES}
+          fps={FPS}
+          width={FELT_W}
+          height={FELT_H}
+          defaultProps={{ variant: k, swing: true }}
+        />
       ))}
       {/* the felt companions: stitched wool felt ornaments on a light background */}
       {Object.keys(FELTS).map((k) => (
@@ -677,6 +750,15 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
       <Composition
+        id="claude-game-explainer-vo"
+        component={ClaudeGame}
+        durationInFrames={CLAUDE_GAME_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ voice: true }}
+      />
+      <Composition
         id="depth-breakdown"
         component={DepthBreakdown}
         defaultProps={{ aspect: "916" as const }}
@@ -944,12 +1026,52 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ wide: false }}
       />
       {/* Chris Kenny's SEO case study as a LinkedIn still, GN and CBH (1200 x 627) */}
-      <Composition id="seo-gap-gn" component={SEOGap} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ brand: "gn" as const }} />
-      <Composition id="seo-gap-cb" component={SEOGap} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ brand: "cb" as const }} />
+      <Composition
+        id="seo-gap-gn"
+        component={SEOGap}
+        durationInFrames={1}
+        fps={30}
+        width={1200}
+        height={627}
+        defaultProps={{ brand: "gn" as const }}
+      />
+      <Composition
+        id="seo-gap-cb"
+        component={SEOGap}
+        durationInFrames={1}
+        fps={30}
+        width={1200}
+        height={627}
+        defaultProps={{ brand: "cb" as const }}
+      />
       {/* Great National performance, year to date 2026: conversion and cancellations against the Access average */}
-      <Composition id="gn-performance" component={GNPerformance} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ video: false, look: "ours" as const }} />
-      <Composition id="gn-performance-gn" component={GNPerformance} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ video: false, look: "gn" as const }} />
-      <Composition id="gn-performance-gn-relative" component={GNPerformance} durationInFrames={1} fps={30} width={1200} height={627} defaultProps={{ video: false, look: "gn-relative" as const }} />
+      <Composition
+        id="gn-performance"
+        component={GNPerformance}
+        durationInFrames={1}
+        fps={30}
+        width={1200}
+        height={627}
+        defaultProps={{ video: false, look: "ours" as const }}
+      />
+      <Composition
+        id="gn-performance-gn"
+        component={GNPerformance}
+        durationInFrames={1}
+        fps={30}
+        width={1200}
+        height={627}
+        defaultProps={{ video: false, look: "gn" as const }}
+      />
+      <Composition
+        id="gn-performance-gn-relative"
+        component={GNPerformance}
+        durationInFrames={1}
+        fps={30}
+        width={1200}
+        height={627}
+        defaultProps={{ video: false, look: "gn-relative" as const }}
+      />
       <Composition
         id="gn-performance-gn-video"
         component={GNPerformance}
