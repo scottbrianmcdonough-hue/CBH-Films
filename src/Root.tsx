@@ -756,7 +756,16 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={1920}
         height={1080}
-        defaultProps={{ voice: true }}
+        defaultProps={{ voice: "emma" as const }}
+      />
+      <Composition
+        id="claude-game-explainer-vo-male"
+        component={ClaudeGame}
+        durationInFrames={CLAUDE_GAME_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ voice: "george" as const }}
       />
       <Composition
         id="depth-breakdown"

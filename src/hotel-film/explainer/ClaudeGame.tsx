@@ -757,23 +757,36 @@ const End: React.FC<{ from: number }> = ({ from }) => {
   );
 };
 
-/* the voiceover lines (scripts/game-demo/VOICEOVER.md), voiced with Kokoro (open model, British voice bf_emma,
-   speed 0.95), levelled to -16 LUFS: the scene each opens, its file in public/explainer/vo, its length in seconds */
-const VO: [keyof typeof S, string, number][] = [
-  ["title", "01-title", 2.33],
-  ["setup", "02-setup", 6.14],
-  ["describe", "03-context", 6.91],
-  ["build", "04-build", 4.82],
-  ["play", "05-test", 3.62],
-  ["notes", "06-iterate", 7.13],
-  ["again", "07-screens", 5.5],
-  ["share", "08-ship", 5.14],
-  ["tour", "09-tour", 2.16],
-  ["end", "10-end", 1.8],
+/* the voiceover lines (scripts/game-demo/VOICEOVER.md), voiced with Kokoro (an open model, British voices, speed
+   0.95) and levelled to -16 LUFS: the scene each line opens and its file, then each voice's folder in
+   public/explainer and its lines' lengths in seconds */
+const VO: [keyof typeof S, string][] = [
+  ["title", "01-title"],
+  ["setup", "02-setup"],
+  ["describe", "03-context"],
+  ["build", "04-build"],
+  ["play", "05-test"],
+  ["notes", "06-iterate"],
+  ["again", "07-screens"],
+  ["share", "08-ship"],
+  ["tour", "09-tour"],
+  ["end", "10-end"],
 ];
+const VOICES = {
+  emma: {
+    dir: "vo",
+    secs: [2.33, 6.14, 6.91, 4.82, 3.62, 7.13, 5.5, 5.14, 2.16, 1.8],
+  },
+  george: {
+    dir: "vo-george",
+    secs: [2.88, 7.32, 8.28, 5.9, 4.56, 8.14, 6.74, 6.29, 3.0, 2.35],
+  },
+};
 
 /* ========== The film ========== */
-export const ClaudeGame: React.FC<{ voice?: boolean }> = ({ voice }) => {
+export const ClaudeGame: React.FC<{ voice?: keyof typeof VOICES }> = ({
+  voice,
+}) => {
   const f = useCurrentFrame();
   const at = (k: keyof typeof S, i: 0 | 1) => bar(S[k][i]);
   const P1 =
@@ -798,9 +811,14 @@ export const ClaudeGame: React.FC<{ voice?: boolean }> = ({ voice }) => {
   const notesSpin = notesType + typing(P2) + Math.round(BAR);
   const againLaptop = at("again", 0) + 12 + typing(P3) + Math.round(BAR);
   /* the voiceover: a line per scene, just after its caption rises; the music dips under each */
-  const vo = (voice ? VO : []).map(([k, file, secs]) => {
+  const vo = (voice ? VO : []).map(([k, file], i) => {
     const start = at(k, 0) + (k === "title" ? 15 : 18);
-    return { file, start, end: start + Math.round(secs * FPS) };
+    const { dir, secs } = VOICES[voice ?? "emma"];
+    return {
+      src: `explainer/${dir}/${file}.mp3`,
+      start,
+      end: start + Math.round(secs[i] * FPS),
+    };
   });
   const duck = Math.max(
     0,
@@ -835,9 +853,9 @@ export const ClaudeGame: React.FC<{ voice?: boolean }> = ({ voice }) => {
         />
       </Sequence>
 
-      {vo.map(({ file, start }) => (
-        <Sequence key={file} from={start}>
-          <Audio src={staticFile(`explainer/vo/${file}.mp3`)} />
+      {vo.map(({ src, start }) => (
+        <Sequence key={src} from={start}>
+          <Audio src={staticFile(src)} />
         </Sequence>
       ))}
 
