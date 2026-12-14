@@ -12,14 +12,15 @@ import {
 import { colors, EASE_IN_OUT, progress, sans, serif } from "../theme";
 import { CODE } from "./code";
 
-// "How to make a game with Claude Code", for Scott's hour long class (14 Dec: "you don't need code experience to make
-// a game"). 16:9 for the screen in the room, CBH black and gold. Six steps on the prize wheel's real story, each a
-// caption on the left (gold caps, then a cream Cormorant line) and the thing itself on the right: 1 describe it (the
-// first request typed); 2 Claude builds it (the files written, the code scrolling past); 3 play it (the first
-// prototype spinning, filmed from the real page); 4 give notes (the note typed, then today's wheel spinning to the
-// jackpot); 5 keep going (cut off on a laptop, then the wide layout); 6 share it (one file, any browser); then the
-// Grand Tour, made the same way, and "Your idea, / Claude's code". Footage from scripts/explainer/capture.sh.
-// Tech House Vibes (Mixkit 130, 123 BPM, unused elsewhere), every scene on a bar; the lift at 15.67s opens step 3.
+// "Behind the build: how I make games with Claude Code", for Scott's hour long class (14 Dec). 16:9 for the screen in
+// the room, CBH black and gold. Scott: show the craft, "dont make it look like anybody can do it", the repo, GitHub and
+// APIs. Eight steps on the prize wheel's real story, each a caption on the left (gold caps, then a cream Cormorant line)
+// and the thing itself on the right: 1 set up the project (repo, branch, environment, secrets, connectors, rules);
+// 2 context first (brand files attached, the brief typed); 3 build and review (files written, checked against the
+// rules, committed); 4 test it (the first prototype, filmed from the real page); 5 iterate (earlier notes ticked, the
+// next typed, then today's wheel to the jackpot); 6 every screen (cut off on a laptop, then the wide layout); 7 live
+// data (prize stock shared across stands through the database); 8 ship it; then the Grand Tour and "The craft is /
+// in the notes". Footage from scripts/explainer/capture.sh. Tech House Vibes (Mixkit 130, 123 BPM), every scene on a bar.
 
 const mono = "JetBrains Mono";
 loadFont({
@@ -37,16 +38,18 @@ const bar = (n: number) => Math.round(FIRST + n * BAR);
 /* the scenes, in bars */
 const S = {
   title: [0, 2],
-  describe: [2, 5],
-  build: [5, 8],
-  play: [8, 13],
-  notes: [13, 20],
-  again: [20, 24],
-  share: [24, 28],
-  tour: [28, 30],
-  end: [30, 33.5],
+  setup: [2, 5],
+  describe: [5, 8],
+  build: [8, 11],
+  play: [11, 16],
+  notes: [16, 23],
+  again: [23, 27],
+  data: [27, 30],
+  share: [30, 34],
+  tour: [34, 36],
+  end: [36, 39.5],
 } as const;
-export const CLAUDE_GAME_FRAMES = bar(33.5);
+export const CLAUDE_GAME_FRAMES = bar(39.5);
 
 /* the colours: the 2026 palette's gold for the caps, the panels in the wheel's lacquer */
 const C = {
@@ -340,11 +343,12 @@ const Build: React.FC<{ from: number }> = ({ from }) => {
     ["Writing", "style.css"],
     ["Writing", "wheel.js"],
     ["Checking", "CLAUDE.md house rules"],
+    ["Committing", "to GitHub"],
   ];
   const scroll = interpolate(
     f,
     [from + 10, from + 3 * BAR],
-    [0, CODE.length * 34 - 330],
+    [0, CODE.length * 34 - 290],
     clamp,
   );
   return (
@@ -374,8 +378,8 @@ const Build: React.FC<{ from: number }> = ({ from }) => {
       </div>
       <div
         style={{
-          marginTop: 24,
-          height: 430,
+          marginTop: 22,
+          height: 360,
           overflow: "hidden",
           borderTop: `1px solid ${C.edge}`,
           maskImage:
@@ -399,6 +403,132 @@ const Build: React.FC<{ from: number }> = ({ from }) => {
             </div>
           ))}
         </div>
+      </div>
+    </Panel>
+  );
+};
+
+/* ========== Step 1: the project set up, each part ticked in turn ========== */
+const SETUP = [
+  ["Repository", "cbh-games, private on GitHub"],
+  ["Branch", "claude/prize-wheel"],
+  ["Environment", "cloud container, network allowlist"],
+  ["Secrets", "API keys stored, never in the code"],
+  ["Connectors", "GitHub, Canva, Gmail"],
+  ["Guardrails", "CLAUDE.md house rules loaded"],
+];
+const Setup: React.FC<{ from: number }> = ({ from }) => {
+  const f = useCurrentFrame();
+  return (
+    <Panel title="Claude Code · new project">
+      <div
+        style={{
+          fontFamily: mono,
+          fontSize: 27,
+          lineHeight: 2,
+          minHeight: 330,
+        }}
+      >
+        {SETUP.map(([k, v], i) => {
+          const at = from + 10 + i * BEAT * 0.9;
+          const o = progress(f, at, 8);
+          const done = f > at + BEAT * 0.8;
+          return (
+            <div
+              key={k}
+              style={{
+                opacity: o,
+                transform: `translateX(${(1 - o) * 12}px)`,
+                display: "flex",
+                gap: 18,
+              }}
+            >
+              <span style={{ color: done ? C.caps : C.dim, width: 22 }}>
+                {done ? "✓" : "●"}
+              </span>
+              <span style={{ color: C.dim, width: 200 }}>{k}</span>
+              <span style={{ color: C.cream }}>{v}</span>
+            </div>
+          );
+        })}
+      </div>
+    </Panel>
+  );
+};
+
+/* ========== Step 7: three stands share one prize stock through the database ========== */
+const Live: React.FC<{ from: number }> = ({ from }) => {
+  const f = useCurrentFrame();
+  const claim1 = from + Math.round(BAR * 1.1);
+  const claim2 = from + Math.round(BAR * 1.75);
+  const left = f < claim1 ? 2 : f < claim2 ? 1 : 0;
+  const LOG: [number, string, string, string][] = [
+    [from + 8, "→", "db.connect", "config/wheel · wins"],
+    [from + 8 + BEAT, "→", "subscribe", "live stock on 3 screens"],
+    [claim1 - BEAT * 0.6, "→", "lease", "Night away · Stand 2"],
+    [claim1, "✓", "claimed", "Night away · 1 left"],
+    [claim2, "✓", "claimed", "Night away · 0 left"],
+    [claim2 + BEAT, "●", "synced", "sold out on every stand"],
+  ];
+  return (
+    <Panel title="Claude Code · live data">
+      <div style={{ display: "flex", gap: 18, marginBottom: 28 }}>
+        {[1, 2, 3].map((n) => {
+          const hit =
+            (n === 2 && f >= claim1 && f < claim1 + 20) ||
+            (n === 3 && f >= claim2 && f < claim2 + 20);
+          return (
+            <div
+              key={n}
+              style={{
+                flex: 1,
+                padding: "16px 20px",
+                borderRadius: 12,
+                border: `1.5px solid ${hit ? C.caps : C.edge}`,
+                background: "#1b1915",
+                fontFamily: sans,
+              }}
+            >
+              <div
+                style={{
+                  fontWeight: 700,
+                  fontSize: 18,
+                  letterSpacing: "0.06em",
+                  color: C.caps,
+                }}
+              >
+                STAND {n}
+              </div>
+              <div
+                style={{
+                  marginTop: 8,
+                  fontFamily: serif,
+                  fontSize: 32,
+                  color: left ? C.cream : C.dim,
+                }}
+              >
+                {left ? `Night away · ${left} left` : "Night away · gone"}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ fontFamily: mono, fontSize: 25, lineHeight: 1.75 }}>
+        {LOG.map(([at, mark, verb, what]) => {
+          const o = progress(f, at, 8);
+          return (
+            <div
+              key={verb + what}
+              style={{ opacity: o, display: "flex", gap: 18 }}
+            >
+              <span style={{ color: mark === "→" ? C.dim : C.caps, width: 22 }}>
+                {mark}
+              </span>
+              <span style={{ color: C.dim, width: 150 }}>{verb}</span>
+              <span style={{ color: C.cream }}>{what}</span>
+            </div>
+          );
+        })}
       </div>
     </Panel>
   );
@@ -741,9 +871,21 @@ export const ClaudeGame: React.FC = () => {
       {/* the title */}
       <Title from={at("title", 0)} to={at("title", 1)} />
 
-      {/* 1 describe it */}
+      {/* 1 set up the project */}
       <Caption
         n="1"
+        caps="SET UP THE PROJECT"
+        line={"A repo, secrets and\nconnected tools"}
+        from={at("setup", 0)}
+        to={at("setup", 1)}
+      />
+      <Stage from={at("setup", 0)} to={at("setup", 1)}>
+        <Setup from={at("setup", 0)} />
+      </Stage>
+
+      {/* 2 describe it */}
+      <Caption
+        n="2"
         caps="CONTEXT FIRST"
         line={"Brand, rules and\nguardrails, up front"}
         from={at("describe", 0)}
@@ -760,9 +902,9 @@ export const ClaudeGame: React.FC = () => {
 
       {/* 2 Claude builds it */}
       <Caption
-        n="2"
+        n="3"
         caps="BUILD AND REVIEW"
-        line={"Every version checked\nagainst the brief"}
+        line={"Checked against\nthe brief, every time"}
         from={at("build", 0)}
         to={at("build", 1)}
       />
@@ -772,7 +914,7 @@ export const ClaudeGame: React.FC = () => {
 
       {/* 3 play it: the first version, as it came */}
       <Caption
-        n="3"
+        n="4"
         caps="TEST IT"
         line={"Play it, break it,\nfind what's wrong"}
         from={at("play", 0)}
@@ -788,7 +930,7 @@ export const ClaudeGame: React.FC = () => {
 
       {/* 4 give notes: the note typed, then today's wheel spinning to the jackpot */}
       <Caption
-        n="4"
+        n="5"
         caps="ITERATE"
         line={"Round after round\nof precise notes"}
         from={at("notes", 0)}
@@ -812,7 +954,7 @@ export const ClaudeGame: React.FC = () => {
 
       {/* 5 keep going */}
       <Caption
-        n="5"
+        n="6"
         caps="EVERY SCREEN"
         line={"Phone, laptop,\nbig screen"}
         from={at("again", 0)}
@@ -829,11 +971,23 @@ export const ClaudeGame: React.FC = () => {
         <Reflow at={againLaptop + Math.round(BAR * 0.9)} />
       </Stage>
 
-      {/* 6 share it */}
+      {/* 7 live data */}
       <Caption
-        n="6"
+        n="7"
+        caps="LIVE DATA"
+        line={"Prize stock shared\nacross every stand"}
+        from={at("data", 0)}
+        to={at("data", 1)}
+      />
+      <Stage from={at("data", 0)} to={at("data", 1)}>
+        <Live from={at("data", 0)} />
+      </Stage>
+
+      {/* 8 share it */}
+      <Caption
+        n="8"
         caps="SHIP IT"
-        line={"One tested file,\nopens in any browser"}
+        line={"Committed, tested,\nopens in any browser"}
         from={at("share", 0)}
         to={at("share", 1)}
       />
