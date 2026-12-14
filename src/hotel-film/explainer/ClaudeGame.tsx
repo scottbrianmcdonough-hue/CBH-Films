@@ -35,21 +35,21 @@ const BAR = BEAT * 4;
 const FIRST = Math.round(0.07 * FPS); // the track's first downbeat
 const bar = (n: number) => Math.round(FIRST + n * BAR);
 
-/* the scenes, in bars */
+/* the scenes, in bars: each holds a beat after its content lands (Scott: "a beat longer to register") */
 const S = {
-  title: [0, 2],
-  setup: [2, 5],
-  describe: [5, 8],
-  build: [8, 11],
-  play: [11, 16],
-  notes: [16, 23],
-  again: [23, 27],
-  data: [27, 30],
-  share: [30, 34],
-  tour: [34, 36],
-  end: [36, 39.5],
+  title: [0, 2.25],
+  setup: [2.25, 5.5],
+  describe: [5.5, 8.75],
+  build: [8.75, 12],
+  play: [12, 17.25],
+  notes: [17.25, 24.5],
+  again: [24.5, 28.75],
+  data: [28.75, 32],
+  share: [32, 36.25],
+  tour: [36.25, 38.5],
+  end: [38.5, 42],
 } as const;
-export const CLAUDE_GAME_FRAMES = bar(39.5);
+export const CLAUDE_GAME_FRAMES = bar(42);
 
 /* the colours: the 2026 palette's gold for the caps, the panels in the wheel's lacquer */
 const C = {
