@@ -40,7 +40,7 @@ const sec = (s: number) => Math.round(s * FPS);
 const STEPS = [
   { k: "title", vo: 4.34, min: 6.5 },
   { k: "setup", vo: 8.54 },
-  { k: "brand", vo: 5.57 },
+  { k: "brand", vo: 4.92 },
   { k: "brief", vo: 8.95, min: 12 },
   { k: "odds", vo: 8.33 },
   { k: "first", vo: 5.86, min: 9.6 },
@@ -351,7 +351,7 @@ const Brand: React.FC<{ from: number }> = ({ from }) => {
               color: C.cream,
             }}
           >
-            Cormorant Garamond
+            Headings
           </div>
           <div
             style={{
@@ -361,7 +361,7 @@ const Brand: React.FC<{ from: number }> = ({ from }) => {
               marginTop: 4,
             }}
           >
-            Prize names and headings
+            Prize names and titles
           </div>
         </div>
         <div style={{ ...card, flex: 1, padding: "20px 24px" }}>
@@ -375,7 +375,7 @@ const Brand: React.FC<{ from: number }> = ({ from }) => {
               marginTop: 6,
             }}
           >
-            OPEN SANS
+            CAPS
           </div>
           <div
             style={{
@@ -385,7 +385,7 @@ const Brand: React.FC<{ from: number }> = ({ from }) => {
               marginTop: 10,
             }}
           >
-            Caps, labels and small print
+            Labels and small print
           </div>
         </div>
       </div>
@@ -1293,9 +1293,7 @@ export const HowWeMadeWheel: React.FC = () => {
         title="Brand first"
         body={
           <>
-            The official CB monogram, <B>black and gold lead</B>, set in{" "}
-            <B>open source fonts</B>: Cormorant Garamond for names, Open Sans
-            for caps.
+            The official CB monogram, <B>black and gold lead</B>, and the fonts.
           </>
         }
         from={at("brand")}

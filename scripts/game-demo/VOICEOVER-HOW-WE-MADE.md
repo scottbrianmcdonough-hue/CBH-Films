@@ -6,7 +6,7 @@ One line a step, voiced by scripts/game-demo/voiceover.py (George). In a line, ~
 |---|---|---|---|
 | 00-title | - | - | Here's how we made the prize wheel, from a brief to a playable game. |
 | 01-setup | - | - | It starts with the setup: a private GitHub repo, a cloud environment, and a rules file Claude reads before every change. |
-| 02-brand | - | - | Brand first: the official monogram, black and gold, and open source fonts. |
+| 02-brand | - | - | Brand first: the official monogram, black and gold, and the fonts. |
 | 03-brief | - | - | Then the brief. A spin to win wheel for our event stand. Ten prizes, three spins a player, and it has to work on a phone. |
 | 04-odds | - | - | Every prize has a weight. A night for two comes up once in thirty two spins. A biscuit, five times. |
 | 05-first | - | - | Then test it.~~The first version works,~but it's nowhere near finished. |
