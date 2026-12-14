@@ -787,10 +787,11 @@ const VOICES = {
     secs: [2.93, 6.82, 7.1, 5.35, 4.25, 7.22, 6.1, 5.64, 2.86, 2.4],
   },
   /* Fable and George blended half and half, then 1.5 semitones lower at the same pace (Scott: "deeper ... he sounds
-     too young") */
+     too young"); voiced a sentence at a time with set pauses, a long beat after "Then test it." (Scott: "more of a
+     gap", "cadence polish"; scripts/game-demo/voiceover.py) */
   deep: {
     dir: "vo-deep",
-    secs: [2.69, 6.79, 7.39, 5.47, 4.18, 7.56, 6.29, 5.69, 2.74, 2.28],
+    secs: [2.4, 7.06, 8.95, 5.18, 5.78, 7.58, 7.22, 6.12, 2.4, 1.97],
   },
 };
 
