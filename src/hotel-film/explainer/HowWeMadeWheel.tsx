@@ -52,6 +52,7 @@ const STEPS = [
   { k: "tested", vo: 6.55, min: 10.5 },
   { k: "tidy", vo: 5.11, min: 8 },
   { k: "shipped", vo: 5.38, min: 9.5 },
+  { k: "tour", vo: 6.46, min: 10.5 },
   { k: "end", vo: 2.21, min: 6 },
 ] as const;
 type Key = (typeof STEPS)[number]["k"];
@@ -70,7 +71,8 @@ const VO_FILES: Record<Key, string> = {
   tested: "11-tested",
   tidy: "12-tidy",
   shipped: "13-shipped",
-  end: "14-end",
+  tour: "14-tour",
+  end: "15-end",
 };
 const LEAD = 15; // the line starts half a second into its scene
 const TAIL = 2.2; // and the scene holds this long after it
@@ -97,11 +99,12 @@ const B: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 const StepText: React.FC<{
   n: number;
+  caps?: string;
   title: string;
   body: React.ReactNode;
   from: number;
   to: number;
-}> = ({ n, title, body, from, to }) => {
+}> = ({ n, caps, title, body, from, to }) => {
   const a = useInOut(from, to, 14, 10);
   const b = useInOut(from + 5, to, 16, 10);
   const c = useInOut(from + 10, to, 16, 10);
@@ -132,7 +135,7 @@ const StepText: React.FC<{
           color: C.caps,
         }}
       >
-        STEP {String(n).padStart(2, "0")}
+        {caps ?? `STEP ${String(n).padStart(2, "0")}`}
       </div>
       <div
         style={{
@@ -1088,6 +1091,45 @@ const Tidy: React.FC<{ from: number }> = ({ from }) => {
   );
 };
 
+/* ========== The Grand Tour: its first frame held, the clip played to land near the scene's end, its last frame held ========== */
+const TOUR_CLIP = 126; // grand-tour.mp4 is 4.2s
+const Tour: React.FC<{ from: number; to: number }> = ({ from, to }) => {
+  const f = useCurrentFrame();
+  const play = Math.max(from + 20, to - TOUR_CLIP - 30);
+  const still =
+    f < play
+      ? "explainer/grand-tour-first.jpg"
+      : "explainer/grand-tour-last.jpg";
+  return (
+    <Panel title="The Grand Tour" width={700}>
+      <div
+        style={{
+          width: 632,
+          height: 625,
+          position: "relative",
+          borderRadius: 8,
+          overflow: "hidden",
+          imageRendering: "pixelated",
+        }}
+      >
+        <Img
+          src={staticFile(still)}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
+        />
+        <Sequence from={play} durationInFrames={TOUR_CLIP - 2} layout="none">
+          <Clip src="explainer/grand-tour.mp4" />
+        </Sequence>
+      </div>
+    </Panel>
+  );
+};
+
 /* ========== Step 13: shipped, ticked off on the left ========== */
 const Checks: React.FC<{ items: string[]; from: number; every: number }> = ({
   items,
@@ -1517,6 +1559,25 @@ export const HowWeMadeWheel: React.FC<{ voice?: boolean }> = ({
         <div style={{ transform: "scale(0.92)" }}>
           <Share from={at("shipped")} />
         </div>
+      </Right>
+
+      {/* the same steps, another game: the Grand Tour, held on its overnight stop, then driving */}
+      <StepText
+        n={step("tour")}
+        caps="SAME PROCESS, ANOTHER GAME"
+        title="The Grand Tour"
+        body={
+          <>
+            A working concept, built the same way: <B>the same house rules</B>,
+            notes one at a time, every change played in a headless browser and
+            saved to GitHub.
+          </>
+        }
+        from={at("tour")}
+        to={to("tour")}
+      />
+      <Right from={at("tour")} to={to("tour")}>
+        <Tour from={at("tour")} to={to("tour")} />
       </Right>
 
       <Centre

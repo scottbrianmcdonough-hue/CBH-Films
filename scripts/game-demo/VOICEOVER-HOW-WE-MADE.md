@@ -18,4 +18,5 @@ One line a step, voiced by scripts/game-demo/voiceover.py (George). In a line, ~
 | 11-tested | - | - | Every change was played in a headless browser, with the same spins every run, so nothing could hide. |
 | 12-tidy | - | - | Then the code was tidied, and checked pixel for pixel against the version before. |
 | 13-shipped | - | - | Then it shipped. One file, saved to GitHub, that opens in any browser. |
-| 14-end | - | - | Built one note at a time. |
+| 14-tour | - | - | Same process, another game. ~ The Grand Tour is a working concept, being built the same way. |
+| 15-end | - | - | Built one note at a time. |
