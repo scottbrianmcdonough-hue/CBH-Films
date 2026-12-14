@@ -768,6 +768,15 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ voice: "george" as const }}
       />
       <Composition
+        id="claude-game-explainer-vo-young"
+        component={ClaudeGame}
+        durationInFrames={CLAUDE_GAME_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ voice: "fable" as const }}
+      />
+      <Composition
         id="depth-breakdown"
         component={DepthBreakdown}
         defaultProps={{ aspect: "916" as const }}

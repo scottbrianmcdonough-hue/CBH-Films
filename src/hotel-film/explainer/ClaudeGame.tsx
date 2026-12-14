@@ -781,6 +781,11 @@ const VOICES = {
     dir: "vo-george",
     secs: [2.88, 7.32, 8.28, 5.9, 4.56, 8.14, 6.74, 6.29, 3.0, 2.35],
   },
+  /* younger and lighter (Scott: "a younger, more natural voice"), at normal speed */
+  fable: {
+    dir: "vo-fable",
+    secs: [2.93, 6.82, 7.1, 5.35, 4.25, 7.22, 6.1, 5.64, 2.86, 2.4],
+  },
 };
 
 /* ========== The film ========== */
