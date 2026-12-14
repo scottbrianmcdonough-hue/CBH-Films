@@ -420,7 +420,7 @@ const SETUP = [
   ["Repository", "cbh-games, private on GitHub"],
   ["Branch", "claude/prize-wheel"],
   ["Environment", "cloud container, network allowlist"],
-  ["Connectors", "GitHub, Canva, Gmail"],
+  ["Connectors", "GitHub, Canva"],
   ["Guardrails", "CLAUDE.md house rules loaded"],
 ];
 const Setup: React.FC<{ from: number }> = ({ from }) => {
