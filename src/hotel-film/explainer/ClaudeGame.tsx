@@ -14,12 +14,12 @@ import { CODE } from "./code";
 
 // "Behind the build: how to make games with Claude Code", for Scott's hour long class (14 Dec). 16:9 for the screen in
 // the room, CBH black and gold. Scott: show the craft, "dont make it look like anybody can do it", the repo, GitHub and
-// APIs. Eight steps on the prize wheel's real story, each a caption on the left (gold caps, then a cream Cormorant line)
+// APIs. Seven steps on the prize wheel's real story, each a caption on the left (gold caps, then a cream Cormorant line)
 // and the thing itself on the right: 1 set up the project (repo, branch, environment, connectors, rules);
 // 2 context first (brand files attached, the brief typed); 3 build and review (files written, checked against the
 // rules, committed); 4 test it (the first prototype, filmed from the real page); 5 iterate (earlier notes ticked, the
-// next typed, then today's wheel to the jackpot); 6 every screen (cut off on a laptop, then the wide layout); 7 live
-// data (prize stock shared across stands through the database); 8 ship it; then the Grand Tour and "The craft is /
+// next typed, then today's wheel to the jackpot); 6 every screen (cut off on a laptop, then the wide layout); 7 ship it
+// (the live data step is out until it is built); then the Grand Tour and "The craft is /
 // in the notes". Footage from scripts/explainer/capture.sh. Tech House Vibes (Mixkit 130, 123 BPM), every scene on a bar.
 
 const mono = "JetBrains Mono";
@@ -47,12 +47,11 @@ const S = {
   play: [18.5, 23.75],
   notes: [23.75, 34],
   again: [34, 40.5],
-  data: [40.5, 45.5],
-  share: [45.5, 50.5],
-  tour: [50.5, 53],
-  end: [53, 56.5],
+  share: [40.5, 45.5],
+  tour: [45.5, 48],
+  end: [48, 51.5],
 } as const;
-export const CLAUDE_GAME_FRAMES = bar(56.5);
+export const CLAUDE_GAME_FRAMES = bar(51.5);
 
 /* the colours: the 2026 palette's gold for the caps, the panels in the wheel's lacquer */
 const C = {
@@ -454,84 +453,6 @@ const Setup: React.FC<{ from: number }> = ({ from }) => {
               </span>
               <span style={{ color: C.dim, width: 200 }}>{k}</span>
               <span style={{ color: C.cream }}>{v}</span>
-            </div>
-          );
-        })}
-      </div>
-    </Panel>
-  );
-};
-
-/* ========== Step 7: three stands share one prize stock through the database ========== */
-const Live: React.FC<{ from: number }> = ({ from }) => {
-  const f = useCurrentFrame();
-  const claim1 = from + Math.round(BEAT * 5.5);
-  const claim2 = from + Math.round(BEAT * 8);
-  const left = f < claim1 ? 2 : f < claim2 ? 1 : 0;
-  const LOG: [number, string, string, string][] = [
-    [from + 8, "→", "db.connect", "config/wheel · wins"],
-    [from + 8 + BEAT * 1.5, "→", "subscribe", "live stock on 3 screens"],
-    [claim1 - BEAT * 1.5, "→", "lease", "Night away · Stand 2"],
-    [claim1, "✓", "claimed", "Night away · 1 left"],
-    [claim2, "✓", "claimed", "Night away · 0 left"],
-    [claim2 + BEAT * 2, "●", "synced", "sold out on every stand"],
-  ];
-  return (
-    <Panel title="Claude Code · live data">
-      <div style={{ display: "flex", gap: 18, marginBottom: 28 }}>
-        {[1, 2, 3].map((n) => {
-          const hit =
-            (n === 2 && f >= claim1 && f < claim1 + 20) ||
-            (n === 3 && f >= claim2 && f < claim2 + 20);
-          return (
-            <div
-              key={n}
-              style={{
-                flex: 1,
-                padding: "16px 20px",
-                borderRadius: 12,
-                border: `1.5px solid ${hit ? C.caps : C.edge}`,
-                background: "#1b1915",
-                fontFamily: sans,
-              }}
-            >
-              <div
-                style={{
-                  fontWeight: 700,
-                  fontSize: 18,
-                  letterSpacing: "0.06em",
-                  color: C.caps,
-                }}
-              >
-                STAND {n}
-              </div>
-              <div
-                style={{
-                  marginTop: 8,
-                  fontFamily: serif,
-                  fontSize: 32,
-                  color: left ? C.cream : C.dim,
-                }}
-              >
-                {left ? `Night away · ${left} left` : "Night away · gone"}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div style={{ fontFamily: mono, fontSize: 25, lineHeight: 1.75 }}>
-        {LOG.map(([at, mark, verb, what]) => {
-          const o = progress(f, at, 8);
-          return (
-            <div
-              key={verb + what}
-              style={{ opacity: o, display: "flex", gap: 18 }}
-            >
-              <span style={{ color: mark === "→" ? C.dim : C.caps, width: 22 }}>
-                {mark}
-              </span>
-              <span style={{ color: C.dim, width: 150 }}>{verb}</span>
-              <span style={{ color: C.cream }}>{what}</span>
             </div>
           );
         })}
@@ -985,21 +906,9 @@ export const ClaudeGame: React.FC = () => {
         <Reflow at={againLaptop + Math.round(BAR)} />
       </Stage>
 
-      {/* 7 live data */}
+      {/* 7 share it */}
       <Caption
         n="7"
-        caps="LIVE DATA"
-        line={"Prize stock shared\nacross every stand"}
-        from={at("data", 0)}
-        to={at("data", 1)}
-      />
-      <Stage from={at("data", 0)} to={at("data", 1)}>
-        <Live from={at("data", 0)} />
-      </Stage>
-
-      {/* 8 share it */}
-      <Caption
-        n="8"
         caps="SHIP IT"
         line={"Committed, tested,\nopens in any browser"}
         from={at("share", 0)}

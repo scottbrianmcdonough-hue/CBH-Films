@@ -1,6 +1,6 @@
 # Live demo: make a game with Claude Code
 
-The same eight steps as the explainer, rebuilding the prize wheel from scratch. Paste each prompt as it is.
+The same seven steps as the explainer, rebuilding the prize wheel from scratch. Paste each prompt as it is.
 Claude's results differ on every run, so it won't match the video exactly. That's fine: it's the process you're showing.
 
 ## Before the class (about 10 minutes)
@@ -36,7 +36,7 @@ While it writes the files, talk through what it's doing. Then:
 > Take screenshots at phone size (390 wide) and laptop size (1366 wide): before a spin, mid spin, and after it lands.
 > Show me them.
 
-If screenshots don't come through, ask it to bundle the file early (step 8), download it and open it in a browser.
+If screenshots don't come through, ask it to bundle the file early (step 7), download it and open it in a browser.
 Point out what's wrong out loud before you write the note.
 
 ## 5 Iterate
@@ -58,15 +58,7 @@ Pick two or three. Each one is a real note from building the wheel:
 > It's cut off on my laptop. On wide screens, put the wheel beside the buttons so it fills the screen. Check 390, 1366
 > and 1920 wide with screenshots.
 
-## 7 Live data (talk it through, don't run it live)
-
-Show this step in the video. It needs hosting and signed in screens, so it takes too long for the room. This is the
-prompt behind it:
-
-> For events with several screens: limit A night for two to 2 wins and the spa treat to 5 across every screen, using a
-> shared database, with a staff panel to change the limits and reset the stock.
-
-## 8 Ship it
+## 7 Ship it
 
 > Bundle it into one self contained HTML file called CBH-Prize-Wheel.html, with the fonts and logo inlined, that opens
 > offline in any browser. Commit and push.
