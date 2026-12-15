@@ -22,6 +22,9 @@ Low Wood Bay (lives restored), finish at Atholl Palace. Hotel names to check aga
 - `python3 build.py` builds from `src/`: `game.html` (the published Artifact page, and what mkrec.py copies),
   `out/grand-tour/the-grand-tour.html` (one standalone file to send round) and `out/grand-tour/site/` and `site-open/` + their zips (the
   tidy folders to host, with and without the code). Never edit `game.html` by hand.
+- Phones held upright (both editions; Bianca, 15 Dec: a right thumb steering on the screen covered the hazards coming in
+  from the right): a steering pad under the screen (`#pad`), its thirds the three lanes, a gold mark following the car;
+  steering on the road still works. Hidden on desktops and in landscape.
 - Levels: `STAGE_LEN` in game.js (3900, about 40 seconds a region, 2.5 minutes a full run); two set pieces a region
   (`EVENT_AT`). Miles to go are real road miles a leg (`LEGS`).
 - Trailer (9:16, 30s): `python3 mkrec.py` (a copy of the game with a recording hook), `node record.js` (an autopilot
