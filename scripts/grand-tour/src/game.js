@@ -794,7 +794,7 @@
   }
   /* open the ident; woke: called from a tap or key (the code screen's PLAY), which may wake the sound itself */
   function runIntro(woke) {
-    if (window.__REC) return;
+    if (window.__REC) return void (intro.hidden = true);
     intro.querySelector('.intro-name').hidden = !NAME[0];
     introOn = true;
     intro.hidden = false;
@@ -884,6 +884,7 @@
   });
   intro.addEventListener('click', introEnter);
   if (gateIn) runIntro();
+  else intro.hidden = true; // the code screen first; the ident follows its PLAY
 
   /* ========== How to play ==========
      A popup before the first run in this browser and from the HOW TO PLAY button (Lee, 15 Dec); opened mid run it pauses

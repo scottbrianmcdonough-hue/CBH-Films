@@ -73,7 +73,7 @@
       <!-- The opening ident, as the game opens (after the code screen where there is one): the GN mark develops from
            big pixels to sharp, the name types in, then "presents", with its own sound, and it fades to the title
            (game.js, The opening ident). Where the browser still has the sound asleep it first asks for a tap. -->
-      <div class="ov intro" id="intro" hidden>
+      <div class="ov intro" id="intro"><!-- shown from the first frame, so the title never flashes up before it -->
         <div class="intro-enter">
           <div class="blink"><span class="keys">CLICK</span><span class="touch">TAP</span> TO ENTER</div>
           <div class="sub">Sound on</div>
