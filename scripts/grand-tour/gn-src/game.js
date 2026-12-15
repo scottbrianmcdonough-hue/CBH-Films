@@ -386,16 +386,19 @@
   ];
   /* an overnight stop at the end of each region: a hotel by the road (drawn by BUILD, below), then its
      postcard (the hotel's own photo, from images/), a treat, and lives back to full */
-  /* names and places as on GN's own Our Hotels page (greatnationalhotels.com): check before it goes out */
+  /* names and places as on GN's own Our Hotels page (greatnationalhotels.com, checked by Scott 15 Dec); url is each
+     hotel's own page there (Ballyroe Lodge's is ballyroe-heights-hotel) */
   const STOPS = [
-    { place: 'TRALEE, CO. KERRY', name: 'BALLYROE LODGE', treat: 'A VIEW OVER TRALEE BAY', card: 'ballyroe', short: 'BALLYROE LODGE', url: 'ballyroe-lodge' },
+    { place: 'TRALEE, KERRY', name: 'BALLYROE LODGE', treat: 'A VIEW OVER TRALEE BAY', card: 'ballyroe', short: 'BALLYROE LODGE', url: 'ballyroe-heights-hotel' },
     { place: 'ENNIS, CO. CLARE', name: 'TEMPLE GATE HOTEL', treat: 'TEA IN THE COURTYARD', card: 'templeGate', short: 'TEMPLE GATE', url: 'temple-gate-hotel' },
-    { place: 'GORT, CO. GALWAY', name: 'LADY GREGORY HOTEL', treat: 'DINNER BY THE FIRE', card: 'ladyGregory', short: 'LADY GREGORY', url: 'lady-gregory-hotel' },
+    { place: 'GORT, GALWAY', name: 'LADY GREGORY HOTEL', treat: 'DINNER BY THE FIRE', card: 'ladyGregory', short: 'LADY GREGORY', url: 'lady-gregory-hotel' },
   ];
-  /* each hotel's page: GN's Our Hotels page for now, tagged so GA4 shows what the game sends (swap in each hotel's own
-     page once the links are confirmed: the url fields above are only names for the tags) */
+  /* each hotel's own page on GN's site, tagged so GA4 shows what the game sends */
   const hotelLink = h =>
-    'https://www.greatnationalhotels.com/our-hotels/?utm_source=wild-atlantic-tour&utm_medium=game&utm_campaign=' + h.url;
+    'https://www.greatnationalhotels.com/' +
+    h.url +
+    '/?utm_source=wild-atlantic-tour&utm_medium=game&utm_campaign=' +
+    h.url;
   /* links to the hotels, on the stop cards and the end screen; off on an event stand (a stand copy, or ?stand on the
      address), where a tap would leave the game on a website for the next player */
   const LINKS = !window.GRAND_TOUR_STAND && !/[?&]stand\b/.test(location.search);
@@ -2073,7 +2076,8 @@
       }
     }
     if (stage.mid === 'cottage') {
-      /* the Skelligs: Skellig Michael's two peaks with the monks' saddle between, Little Skellig white with gannets */
+      /* the Skelligs: Skellig Michael's two peaks with the monks' saddle between (Little Skellig and its gannets are out:
+         behind Kerry's loughs they read as a pale arrow full of dots, Scott, 15 Dec) */
       sea(lx - 70, lx + 70);
       g.fillStyle = dark;
       for (let x = -26; x <= 26; x++) {
@@ -2082,10 +2086,6 @@
         const top = Math.min(54 + a * 1.9, 59 + b * 2, 86);
         g.fillRect(lx + x, Math.round(top), 1, 88 - Math.round(top));
       }
-      g.fillStyle = haze;
-      for (let x = -12; x <= 12; x++) g.fillRect(lx + 44 + x, Math.round(72 + Math.abs(x) * 1.2), 1, 16);
-      g.fillStyle = COL.surf;
-      for (let i = 0; i < 9; i++) g.fillRect(lx + 36 + ((i * 7) % 17), 77 + ((i * 5) % 8), 1, 1);
     }
     if (stage.mid === 'tor') {
       /* the Cliffs of Moher: a sheer wall over the sea, layered rock, grass on top, O'Brien's Tower on the edge */
