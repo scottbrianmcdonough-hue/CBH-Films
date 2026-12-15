@@ -1197,7 +1197,7 @@
         want = t < CARD.hearts ? 0 : Math.min(3, S.restoreFrom + 1 + Math.floor((t - CARD.hearts) / CARD.heartEvery));
       if (want > S.lives) {
         S.lives = want;
-        blip(784 + S.lives * 120, 0.1);
+        heartBack();
       }
       if (S.pause <= 0) {
         S.lives = 3;
@@ -1424,13 +1424,26 @@
     S.items = [];
   }
 
+  /* a heart back: a soft note rising a third each heart, and a warm chord once all three are back */
+  function heartBack() {
+    blip([523, 659, 784][S.lives - 1] || 784, 0.22, 'triangle');
+    if (S.lives === 3)
+      setTimeout(() => {
+        blip(784, 0.7, 'triangle');
+        blip(988, 0.7, 'triangle');
+        blip(1175, 0.8, 'triangle');
+      }, 180);
+  }
+
   /* the stop's START LEVEL button, or Space: lives to full and on with the drive */
   function skipStop() {
     if (mode !== 'play' || S.pause <= 0 || STOP_TIME - S.pause < CARD.skip || S.go) return;
     S.go = true;
     S.pause = Math.min(S.pause, CARD.out);
+    const had = S.lives;
     S.lives = 3;
-    blip(988, 0.06);
+    if (had < 3) heartBack();
+    else blip(988, 0.06);
   }
 
   /* ========== The end of a run ========== */
@@ -1557,17 +1570,44 @@
   }
 
   /* ========== The HUD above the screen ========== */
+  /* three hearts, filled up to lv, changed in place so a heart mid pop isn't redrawn; the ones from `from` up to lv have
+     just come back at an overnight stop, so they pop in. from: null when none came back (a crash, a new card) */
+  function setHearts(el, lv, from) {
+    if (el.children.length !== 3) el.innerHTML = [0, 1, 2].map(() => '<i class="h">' + HEART_SVG + '</i>').join('');
+    [...el.children].forEach((h, k) => {
+      h.querySelector('path').setAttribute('fill', k < lv ? COL.red : COL.heartOff);
+      if (from == null) h.classList.remove('back');
+      else if (k >= from && k < lv) {
+        h.classList.remove('back');
+        void h.offsetWidth; // restart its pop
+        h.classList.add('back');
+      }
+    });
+    if (from == null) el.classList.remove('beat');
+  }
+  /* all three back: the row beats twice, like a sigh of relief (Lee and Scott, 15 Dec: more than just filling up) */
+  function relief(el) {
+    el.classList.remove('beat');
+    void el.offsetWidth; // restart the beat if it's still running
+    el.classList.add('beat');
+  }
+  /* miles to the next hotel, or to the finish after the last one (Lee wondered why 1,000 points was still Dartmoor) */
+  function toNextStop(x) {
+    const k = Math.max(0, Math.min(LEGS.length - 1, Math.floor(x / STAGE_LEN)));
+    return Math.max(0, Math.round(LEGS[k] * (1 - (x - k * STAGE_LEN) / STAGE_LEN)));
+  }
   function hud() {
     $('hScore').textContent = String(Math.floor(S.score)).padStart(5, '0');
     $('hKeys').textContent = String(S.keys).padStart(2, '0');
     const lv = Math.min(3, Math.max(0, S.lives));
     if (lv !== hud.lv) {
-      hud.lv = lv;
-      $('hLives').innerHTML = [0, 1, 2].map(k => HEART_SVG.replace('FILL', k < lv ? COL.red : COL.heartOff)).join('');
+      const back = hud.lv != null && lv > hud.lv && S.pause > 0; // hearts coming back at a stop
+      setHearts($('hLives'), lv, back ? hud.lv : null);
       $('hLives').setAttribute('aria-label', lv + (lv === 1 ? ' life' : ' lives'));
+      if (back && lv === 3) relief($('hLives'));
+      hud.lv = lv;
     }
-    $('hStage').textContent = STAGES[S.stage].name;
-    $('hMiles').textContent = milesLeft(S.x);
+    $('hMiles').textContent = toNextStop(S.x);
   }
 
   /* ========== Drawing: the hotels, the scenery, the road, the car, the weather and the panels ========== */
@@ -2180,10 +2220,10 @@
     on('in-miles', t >= CARD.miles);
     on('in-go', t >= CARD.skip + 0.6);
     if (heartsShown !== S.lives) {
+      const back = heartsShown >= 0 && S.lives > heartsShown;
+      setHearts($('sHearts'), S.lives, back ? heartsShown : null);
+      if (back && S.lives === 3) relief($('sHearts'));
       heartsShown = S.lives;
-      $('sHearts').innerHTML = [0, 1, 2]
-        .map(i => HEART_SVG.replace('FILL', i < S.lives ? COL.red : COL.heartOff))
-        .join('');
     }
   }
 
