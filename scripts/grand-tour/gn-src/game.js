@@ -1226,7 +1226,6 @@
     }
     showBest();
     $('oTitle').textContent = win ? "YOU'VE ARRIVED" : 'GAME OVER';
-    $('oWelcome').hidden = !win; // Céad míle fáilte, on arriving at Ballina
     /* the result, tallied up line by line (see tally), kept to three lines: what you collected (keys and the hearts
        cashed in) or how far you got, the score (hearts included, as in the HUD) large, then the best */
     const later = (id, html, cls) => '<span class="r later ' + (cls || '') + '" id="' + id + '">' + html + '</span>';
