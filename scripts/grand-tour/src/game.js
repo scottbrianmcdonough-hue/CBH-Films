@@ -672,7 +672,7 @@
      until a tap, so where it is still asleep the ident first asks for one (TAP TO ENTER); after the code screen the PLAY
      press has woken it. During the ident a tap, a click or a key skips it. The recording copy (mkrec.py) has none. */
   const INTRO = { steps: [4, 7, 12, 22], every: 0.16, sharp: 0.8, type: 1.05, each: 0.04, presents: 2.35, out: 3.6, fade: 0.5 }, // seconds
-    NAME = ['CLASSIC BRITISH', 'HOTELS'],
+    NAME = ['', ''], // none typed: the full logo carries the name (Lee, 15 Dec: the full logo alongside the monogram)
     KEY = 57, // the ident's key as a MIDI note: A, the Dartmoor tune's key
     intro = $('intro'),
     iMark = $('iMark'),
@@ -687,7 +687,7 @@
   const introImg = new Image();
   let introAspect = 1; // height over width, from the mark's own size or viewBox
   {
-    const m = document.querySelector('.mark');
+    const m = document.querySelector('.logo-full') || document.querySelector('.mark');
     if (m.tagName === 'IMG') {
       introImg.src = m.src;
       introAspect = +m.getAttribute('height') / +m.getAttribute('width') || 1;
@@ -795,6 +795,7 @@
   /* open the ident; woke: called from a tap or key (the code screen's PLAY), which may wake the sound itself */
   function runIntro(woke) {
     if (window.__REC) return;
+    intro.querySelector('.intro-name').hidden = !NAME[0];
     introOn = true;
     intro.hidden = false;
     intro.className = 'ov intro';
@@ -883,6 +884,46 @@
   });
   intro.addEventListener('click', introEnter);
   if (gateIn) runIntro();
+
+  /* ========== How to play ==========
+     A popup before the first run in this browser and from the HOW TO PLAY button (Lee, 15 Dec); opened mid run it pauses
+     the game, and LET'S GO (or Space, Enter or Esc) carries on, or starts the run from the title. */
+  const how = $('how'),
+    HOW_KEY = 'grandTourHow';
+  let howSeen = false;
+  try {
+    howSeen = !!localStorage.getItem(HOW_KEY);
+  } catch (e) {}
+  /* each line's sprite, from the game's own (drawn once, scaled up pixel sharp by the css) */
+  function howIcons() {
+    how.querySelectorAll('.ic').forEach(c => {
+      if (c.width > 1 && c.dataset.done) return;
+      const sp = sprite(c.dataset.s);
+      c.width = sp.width;
+      c.height = sp.height;
+      c.getContext('2d').drawImage(sp, 0, 0);
+      c.dataset.done = 1;
+    });
+  }
+  function howOpen() {
+    if (mode === 'play') togglePause();
+    howIcons();
+    how.hidden = false;
+    $('howGo').focus({ preventScroll: true });
+  }
+  function howClose() {
+    if (how.hidden) return;
+    how.hidden = true;
+    howSeen = true;
+    try {
+      localStorage.setItem(HOW_KEY, '1');
+    } catch (e) {}
+    if (mode === 'paused') togglePause();
+    else if (mode === 'title') start();
+  }
+  how.addEventListener('pointerdown', e => e.stopPropagation()); // a press on the panel never reaches the game
+  $('howGo').addEventListener('click', howClose);
+  $('howBtn').addEventListener('click', howOpen);
 
   /* ========== Best score, kept in this browser ========== */
   let best = 0;
@@ -979,14 +1020,21 @@
     }
     S.items.push(it);
   }
+  /* the warm up (Lee, 15 Dec: "start easy and get harder"): through the first 60% of the first region the road starts
+     quiet and fills up, 0 at the start to 1, and nothing moving crosses it until halfway (no ponies early on) */
+  function ease() {
+    return S.stage ? 1 : Math.max(0, Math.min(1, S.x / (STAGE_LEN * 0.6)));
+  }
   function wave(ox, free) {
     const D = HAZ[S.stage],
+      e = ease(),
       pick = a => a[Math.floor(rnd() * a.length)];
-    const blocked = [0, 1, 2].filter(l => l !== free && rnd() < D.two);
-    if (!blocked.length) blocked.push([0, 1, 2].filter(l => l !== free)[Math.floor(rnd() * 2)]);
+    const blocked = [0, 1, 2].filter(l => l !== free && rnd() < D.two * e);
+    /* at least one lane blocked, except now and then in the warm up, when a stretch is just keys */
+    if (!blocked.length && rnd() < 0.4 + 0.6 * e) blocked.push([0, 1, 2].filter(l => l !== free)[Math.floor(rnd() * 2)]);
     blocked.forEach((l, i) =>
       obstacle(
-        i === 0 && rnd() < D.mover ? pick(D.move) : S.rain && rnd() < 0.4 ? 'puddle' : pick(D.still),
+        i === 0 && e >= 0.5 && rnd() < D.mover ? pick(D.move) : S.rain && rnd() < 0.4 ? 'puddle' : pick(D.still),
         ox + i * Math.round(rnd() * 18),
         LANES[l],
       ),
@@ -994,7 +1042,7 @@
   }
   function spawn() {
     const D = HAZ[S.stage],
-      gap = (S.speed / PACE) * D.gap + rnd() * 60, // the same road on every screen: spacing by distance, not time
+      gap = ((S.speed / PACE) * D.gap + rnd() * 60) * (1 + 1.2 * (1 - ease())), // spacing by distance, not time; wider in the warm up
       ox = S.x + W + 20;
     const free = Math.floor(rnd() * 3);
     wave(ox, free);
@@ -1036,8 +1084,12 @@
     };
     if (k === 0) {
       /* a herd standing about on the moor road: thread the gaps */
-      for (let c = 0; c < 6; c++) {
-        const x = ox + c * 60;
+      /* the first one is shorter and roomier, as the first set piece of the game (Lee, 15 Dec: lots to avoid early) */
+      const first = S.evtN === 1,
+        cols = first ? 4 : 6,
+        gapX = first ? 80 : 60;
+      for (let c = 0; c < cols; c++) {
+        const x = ox + c * gapX;
         [0, 1, 2].filter(l => l !== free).forEach((l, j) => S.items.push({ t: 'pony', x: x + j * 4, y: LANES[l] }));
         keyAt(x + 2, free);
         step();
@@ -1090,8 +1142,10 @@
 
   /* ========== Playing: start, each frame, scoring ========== */
   function start() {
-    if (mode === 'play' || mode === 'paused' || !gateIn || introOn) return;
+    if (mode === 'play' || mode === 'paused' || !gateIn || introOn || !how.hidden) return;
+    if (!howSeen && mode === 'title') return howOpen(); // the first run in this browser: how to play first
     reset();
+    S.prevBest = best; // to say so when this run passes it
     mStep = 0;
     mode = 'play';
     $('pause').textContent = 'PAUSE';
@@ -1108,12 +1162,19 @@
       return;
     }
     if (mode === 'over') {
+      S.shake = 0; // the last crash's shake stops with the run (it kept the road juddering behind the result: Lee, 15 Dec)
       S.overT += dt; // the finish postcard sharpens behind the result, and the result tallies up
       tally();
       return;
     }
     if (mode !== 'play') return;
     S.t += dt;
+    /* passing your best during a run: said there and then (Lee, 15 Dec: "what happens when you get a high score?") */
+    if (!S.beat && !TEST.invincible && S.prevBest > 0 && S.score > S.prevBest) {
+      S.beat = true;
+      pop('NEW HIGH SCORE!', COL.gold, true);
+      [784, 988, 1175, 1568].forEach((f, i) => setTimeout(() => blip(f, 0.12), i * 90));
+    }
     S.warn = Math.max(0, S.warn - dt);
     if (S.pause <= 0) {
       S.mag = Math.max(0, S.mag - dt);
@@ -1150,7 +1211,7 @@
     } else if (!S.done) {
       const D = HAZ[S.stage],
         pr = Math.max(0, Math.min(1, (S.x - S.stage * STAGE_LEN) / STAGE_LEN));
-      S.speed = (D.v0 + (D.v1 - D.v0) * pr) * PACE;
+      S.speed = (D.v0 + (D.v1 - D.v0) * pr) * PACE * (S.stage ? 1 : 0.85 + 0.15 * ease()); // a gentler pace to begin
       const d = stopAt - S.x,
         v = S.speed * Math.max(0.18, Math.min(1, d / 70));
       S.x = Math.min(stopAt, S.x + v * wdt);
@@ -1197,7 +1258,7 @@
       S.pause <= 0 &&
       S.x > S.next &&
       S.evtN < EVENT_AT.length &&
-      S.x - S.stage * STAGE_LEN > STAGE_LEN * EVENT_AT[S.evtN] &&
+      S.x - S.stage * STAGE_LEN > STAGE_LEN * (S.stage || S.evtN ? EVENT_AT[S.evtN] : 0.45) && // the first one after the warm up
       S.x + 900 < Math.min(stopAt, total)
     )
       setPiece();
@@ -1382,7 +1443,8 @@
     $('pause').textContent = 'PAUSE';
     const bonus = win ? S.paid * HEART_BONUS : 0, // already in the score, cashed in at the finish
       score = Math.floor(S.score),
-      isBest = !TEST.invincible && score > best;
+      isBest = !TEST.invincible && score > best,
+      was = best;
     if (isBest) {
       best = score;
       try {
@@ -1390,7 +1452,7 @@
       } catch (e) {}
     }
     showBest();
-    $('oTitle').textContent = win ? "YOU'VE ARRIVED" : 'GAME OVER';
+    $('oTitle').textContent = win ? "YOU'VE ARRIVED" : isBest ? 'NEW HIGH SCORE!' : 'GAME OVER';
     /* the result, tallied up line by line (see tally), kept to three lines: what you collected (keys and the hearts
        cashed in) or how far you got, the score (hearts included, as in the HUD) large, then the best */
     const later = (id, html, cls) => '<span class="r later ' + (cls || '') + '" id="' + id + '">' + html + '</span>';
@@ -1404,8 +1466,12 @@
       '<br>' +
       later(
         'rBest',
-        TEST.invincible ? 'TOUR MODE' : isBest ? '<span>NEW BEST!</span>' : 'BEST <span>' + best + '</span>',
-        'small',
+        TEST.invincible
+          ? 'TOUR MODE'
+          : isBest
+            ? '<span class="newbest">NEW HIGH SCORE!</span>' + (was ? ' WAS <span>' + was + '</span>' : '')
+            : 'BEST <span>' + best + '</span>',
+        isBest ? '' : 'small',
       );
     S.R = { win, keys: S.keys, paid: win ? S.paid : 0, score, isBest, done: {}, tick: 0, lit: -1 };
     S.R.at = win ? TALLY.win : TALLY.lose;
@@ -2291,6 +2357,13 @@
     });
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return; // typing the code
+    if (!how.hidden) {
+      if (['Space', 'Enter', 'Escape'].includes(e.code)) {
+        e.preventDefault();
+        howClose();
+      }
+      return;
+    }
     if (introOn) {
       e.preventDefault();
       if (introWait) introEnter(); // a key wakes the sound and plays the ident,
@@ -2324,7 +2397,7 @@
   $('again').addEventListener('click', start);
   $('mute').addEventListener('click', () => {
     muted = !muted;
-    $('mute').textContent = muted ? 'SOUND OFF' : 'SOUND ON';
+    $('mute').textContent = muted ? 'UNMUTE' : 'MUTE'; // what a press does (SOUND ON read as an instruction: Lee, 15 Dec)
     $('mute').setAttribute('aria-pressed', muted);
   });
   /* pause: the button, P or Esc; the game also pauses itself if the tab is hidden */

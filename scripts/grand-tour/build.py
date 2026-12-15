@@ -39,6 +39,9 @@ def build(src, name, site, mark, page):
     paths = ''.join(re.findall(r'<path[^>]*/>', svg))
     inline = '<svg class="mark" viewBox="' + box + '" aria-hidden="true">' + paths + '</svg>'
     single = re.sub(r'<img class="mark"[^>]*>', inline, html)
+    # any other svg image (the CBH edition's full logo) goes in as a data URI
+    single = re.sub(r'src="(images/[a-z0-9-]+\.svg)"',
+                    lambda m: 'src="data:image/svg+xml;base64,' + base64.b64encode(read(m.group(1)).encode()).decode() + '"', single)
 
     # the fonts go in as data URIs too
     def inline_font(m):

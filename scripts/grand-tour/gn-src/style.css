@@ -33,6 +33,7 @@
 /* ========== Colours ========== */
 :root {
   color-scheme: dark;
+  --how-font: 'Source Serif 4', Georgia, serif;
   --bg: #0f1e2b; /* the page: GN navy, deeper */
   --gold: #afbd37; /* GN lime (the name kept from the CBH edition: the accent) */
   --pale: #ffffff; /* white */
@@ -501,6 +502,59 @@ button:focus-visible,
     opacity: 0;
   }
 }
+/* ========== How to play ========== */
+.how {
+  z-index: 4;
+  padding: clamp(8px, 2vw, 20px);
+}
+.how-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 16px);
+  max-width: 640px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(12px, 2.4vw, 24px);
+  background: var(--panel-solid);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+}
+.how-ttl {
+  font-size: clamp(13px, 2.6vw, 24px);
+}
+.how-list {
+  display: grid;
+  gap: clamp(6px, 1.2vw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.how-list li {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 14px);
+}
+/* the game's own sprites, drawn by game.js, kept pixel sharp */
+.how-list .ic {
+  position: static;
+  flex: none;
+  width: clamp(26px, 4.4vw, 40px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.how-list li > span {
+  font:
+    500 clamp(14px, 2.2vw, 20px)/1.25 var(--how-font);
+  color: var(--pale);
+}
+/* the new high score on the result: bigger and flashing */
+.newbest {
+  font-size: 1.35em;
+  animation: blink 0.6s steps(2) 4;
+}
+
 /* ========== The opening ident: GN presents ==========
    Solid over everything, so the title only shows once it fades (game.js, The opening ident) */
 .intro {

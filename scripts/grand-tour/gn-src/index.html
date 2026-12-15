@@ -54,6 +54,22 @@
         <div class="best wrong" id="gWrong" hidden>NOT QUITE, TRY AGAIN</div>
       </form>
 
+      <!-- How to play: before the first run in this browser, and from the HOW TO PLAY button (Lee, 15 Dec: the
+           instructions under the game were small and easy to miss); each line has its own sprite (game.js, How to play) -->
+      <div class="ov how" id="how" role="dialog" aria-labelledby="howTtl" hidden>
+        <div class="how-panel">
+          <div class="ttl how-ttl" id="howTtl">HOW TO PLAY</div>
+          <ul class="how-list">
+            <li><canvas class="ic" data-s="car"></canvas><span><span class="keys">Move your cursor up and down to steer, or use the arrow keys</span><span class="touch">Slide your thumb on the pad, or on the road, to steer</span></span></li>
+            <li><canvas class="ic" data-s="key"></canvas><span>Collect the keys: keys in a row build a combo</span></li>
+            <li><canvas class="ic" data-s="sheep"></canvas><span>Dodge what's on the road: a crash costs a heart</span></li>
+            <li><canvas class="ic" data-s="tea"></canvas><span>Bubbles are power ups: a cuppa shields you, champagne pulls in keys, a spa robe slows time</span></li>
+            <li><canvas class="ic" data-s="heart"></canvas><span>Stop overnight at our hotels to get your hearts back, and drive on to Ballina</span></li>
+          </ul>
+          <button id="howGo" type="button">LET'S GO</button>
+        </div>
+      </div>
+
       <!-- The opening ident, as the game opens (after the code screen where there is one): the GN mark develops from
            big pixels to sharp, the name types in, then "presents", with its own sound, and it fades to the title
            (game.js, The opening ident). Where the browser still has the sound asleep it first asks for a tap. -->
@@ -111,8 +127,9 @@
       <span class="touch">SLIDE ON THE PAD OR THE ROAD TO STEER</span>
       <span class="btns">
         <button id="skip" type="button" hidden>SKIP</button>
+        <button id="howBtn" type="button">HOW TO PLAY</button>
         <button id="pause" type="button">PAUSE</button>
-        <button id="mute" type="button" aria-pressed="false">SOUND ON</button>
+        <button id="mute" type="button" aria-pressed="false">MUTE</button>
       </span>
     </div>
 

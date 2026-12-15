@@ -37,6 +37,7 @@
 /* ========== Colours ========== */
 :root {
   color-scheme: dark;
+  --how-font: 'Cormorant Garamond', Georgia, serif;
   --bg: #000; /* the page */
   --gold: #c7ab77; /* CBH gold */
   --pale: #f2f0f0; /* 2026 palette pale */
@@ -502,6 +503,67 @@ button:focus-visible,
     opacity: 0;
   }
 }
+/* ========== The full logo, under the cabinet ========== */
+.logo-full {
+  display: block;
+  width: clamp(70px, 9vw, 96px);
+  height: auto;
+  margin: 18px auto 0;
+}
+
+/* ========== How to play ========== */
+.how {
+  z-index: 4;
+  padding: clamp(8px, 2vw, 20px);
+}
+.how-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 16px);
+  max-width: 640px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(12px, 2.4vw, 24px);
+  background: var(--panel-solid);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+}
+.how-ttl {
+  font-size: clamp(13px, 2.6vw, 24px);
+}
+.how-list {
+  display: grid;
+  gap: clamp(6px, 1.2vw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.how-list li {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 14px);
+}
+/* the game's own sprites, drawn by game.js, kept pixel sharp */
+.how-list .ic {
+  position: static;
+  flex: none;
+  width: clamp(26px, 4.4vw, 40px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.how-list li > span {
+  font:
+    500 clamp(14px, 2.2vw, 20px)/1.25 var(--how-font);
+  color: var(--pale);
+}
+/* the new high score on the result: bigger and flashing */
+.newbest {
+  font-size: 1.35em;
+  animation: blink 0.6s steps(2) 4;
+}
+
 /* ========== The opening ident: CBH presents ==========
    Solid over everything, so the title only shows once it fades (game.js, The opening ident) */
 .intro {
@@ -635,6 +697,22 @@ button:focus-visible,
         <div class="best wrong" id="gWrong" hidden>NOT QUITE, TRY AGAIN</div>
       </form>
 
+      <!-- How to play: before the first run in this browser, and from the HOW TO PLAY button (Lee, 15 Dec: the
+           instructions under the game were small and easy to miss); each line has its own sprite (game.js, How to play) -->
+      <div class="ov how" id="how" role="dialog" aria-labelledby="howTtl" hidden>
+        <div class="how-panel">
+          <div class="ttl how-ttl" id="howTtl">HOW TO PLAY</div>
+          <ul class="how-list">
+            <li><canvas class="ic" data-s="car"></canvas><span><span class="keys">Move your cursor up and down to steer, or use the arrow keys</span><span class="touch">Slide your thumb on the pad, or on the road, to steer</span></span></li>
+            <li><canvas class="ic" data-s="key"></canvas><span>Collect the keys: keys in a row build a combo</span></li>
+            <li><canvas class="ic" data-s="sheep"></canvas><span>Dodge what's on the road: a crash costs a heart</span></li>
+            <li><canvas class="ic" data-s="tea"></canvas><span>Bubbles are power ups: tea shields you, champagne pulls in keys, a spa robe slows time</span></li>
+            <li><canvas class="ic" data-s="heart"></canvas><span>Stop overnight at our hotels to get your hearts back, and drive on to Pitlochry</span></li>
+          </ul>
+          <button id="howGo" type="button">LET'S GO</button>
+        </div>
+      </div>
+
       <!-- The opening ident, as the game opens (after the code screen where there is one): the CBH mark develops from
            big pixels to sharp, the name types in, then "presents", with its own sound, and it fades to the title
            (game.js, The opening ident). Where the browser still has the sound asleep it first asks for a tap. -->
@@ -692,14 +770,18 @@ button:focus-visible,
       <span class="touch">SLIDE ON THE PAD OR THE ROAD TO STEER</span>
       <span class="btns">
         <button id="skip" type="button" hidden>SKIP</button>
+        <button id="howBtn" type="button">HOW TO PLAY</button>
         <button id="pause" type="button">PAUSE</button>
-        <button id="mute" type="button" aria-pressed="false">SOUND ON</button>
+        <button id="mute" type="button" aria-pressed="false">MUTE</button>
       </span>
     </div>
 
   </div>
 
   <!-- Footnote: how the scoring works, and the best score in this browser -->
+  <!-- The full Classic British Hotels logo under the cabinet (Lee, 15 Dec: the monogram with the full logo present) -->
+  <img class="logo-full" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MzQuMjUgNjU1LjY5Ij48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6I2ZmZjt9LmNscy0ye2ZpbGw6I2MzOWU1NTt9PC9zdHlsZT48L2RlZnM+PGcgaWQ9IkxheWVyXzEtMiI+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJtMzU2Ljg4LDc0Ljc5Yy01LjktOS4zMi0xMi44Ny0xOC4yOS0yMC45Mi0yNi45LTguNjQtOS4yNC0xOC40OC0xNy4zOS0yOS41Mi0yNC40NS0xMS4wNS03LjA2LTIzLjI5LTEyLjczLTM2Ljc0LTE3LjAyLTEzLjQ1LTQuMjgtMjguMTMtNi40Mi00NC4wNi02LjQycy0zMi4zOCwxLjkxLTQ3LjEsNS43NWMtMTQuNzMsMy44My0yOC4yOSw5LjI0LTQwLjY4LDE2LjIzLTEyLjQsNi45OC0yMy41MiwxNS4zMy0zMy4zNiwyNS4wMS05Ljg1LDkuNy0xOC4xOSwyMC4zNi0yNS4wMiwzMi02Ljg0LDExLjY1LTEyLjA2LDI0LjEyLTE1LjY2LDM3LjQxLTMuNjEsMTMuMy01LjQxLDI2LjkzLTUuNDEsNDAuOTEsMCwyMS4wNCwzLjk0LDQwLjk4LDExLjgzLDU5Ljg0LDcuODgsMTguODYsMTkuMDQsMzUuMzQsMzMuNDcsNDkuNDcsMTQuMjIsMTMuOTIsNDkuMzMsMzguNjUsMTA4LjY1LDM5LjM1LDEuNDEuMDIsMi41OC0xLjE0LDIuNTgtMi41NHYtMTIuNjFjMC0xLjE3LS44My0yLjE2LTEuOTgtMi40LTcuMy0xLjUtMTQuMzUtMy42Mi0yMS4xNC02LjM2LTE1LjAyLTYuMDktMjguMDYtMTQuODctMzkuMS0yNi4zNy0xMS4wNS0xMS40OS0xOS43Mi0yNS41NC0yNi4wMy00Mi4xNC02LjMxLTE2LjYtOS40Ny0zNS4zNS05LjQ3LTU2LjIzczMuMTktMzkuOTMsOS41OC01Ni42OGM2LjM5LTE2Ljc1LDE1LjE4LTMwLjk5LDI2LjM3LTQyLjcxLDMuNDktMy42NSw3LjE4LTcuMDEsMTEuMDQtMTAuMTQsMy4zMi0yLjQ3LDIzLjI5LTE2LjU1LDUxLjM0LTIxLjcyaDBjNC4yMi0uNzgsOC42My0xLjM1LDEzLjItMS42NS40NC0uMDMuODctLjA2LDEuMzItLjA4Ljg0LS4wNSwxLjY5LS4wOCwyLjU0LS4xMS42MS0uMDIsMS4yMy0uMDMsMS44NS0uMDQuNzYtLjAxLDEuNTMtLjAyLDIuMy0uMDIsMS4wOSwwLDIuMTkuMDQsMy4zLjA4LjY1LjAyLDEuMy4wNiwxLjk2LjEsMS4xMS4wNiwyLjIyLjE0LDMuMzMuMjMuNTEuMDQsMS4wMy4xLDEuNTQuMTYsMS4wOC4xMSwyLjE2LjI0LDMuMjUuMzkuNDYuMDYuOTIuMTIsMS4zOC4xOSwxLjQuMjEsMi44MS40NCw0LjIyLjcxLjE0LjAzLjI3LjA1LjQuMDcsMS42Ny4zMywzLjM1LjcsNS4wNCwxLjExLjA5LjAyLjE3LjA1LjI2LjA3LDEuNTYuMzksMy4xMy44Miw0LjcxLDEuMy4yNC4wNy40OS4xNS43My4yMiwxLjU1LjQ4LDMuMTEuOTksNC42NywxLjU1LjEyLjA0LjIzLjA4LjM1LjEyLDEuNzQuNjMsMy40OCwxLjMxLDUuMjQsMi4wNSwxNi44Nyw4LjIzLDMyLjg3LDE2Ljg3LDQ5LjI2LDQxLjUsMi45NCw0LjY0LDUuODMsOS41MSw4LjYyLDE0LjgyLjcsMS4zMywyLjI4LDEuNzgsMy41NC45NSw0LjI5LTIuODMsMTMuNTEtOC45MSwxNy41OS0xMS42MSwxLjEzLS43NCwxLjQ1LTIuMjUuNzMtMy4zOVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im00NzEuMzgsMzQzLjIxYy0zLjMxLTguMzQtOC4wMS0xNS42Mi0xNC4wOS0yMS44Ny02LjA5LTYuMjMtMTMuNDEtMTEuMzgtMjEuOTctMTUuNDMtNi45NS0zLjMtMTQuNi01LjgtMjIuOTQtNy41MS0uMDYsMC0uMTMtLjAxLS4xOC0uMDQtMS4wNS0uMjUtMS44NC0xLjItMS44NC0yLjMzLDAtLjkuNS0xLjY4LDEuMjItMi4wOS4wOC0uMDUuMTYtLjA4LjI1LS4xMi4xOC0uMS4zNy0uMTkuNTYtLjI4LDguMDYtNC4xLDE0LjkyLTguMTMsMjAuNTctMTIuMDgsNi45OS00Ljg4LDEyLjU4LTEwLjA2LDE2Ljc5LTE1LjU1LDQuMjEtNS40OCw3LjE0LTExLjQ2LDguNzktMTcuOTIsMS42NS02LjQ2LDIuNDgtMTMuODIsMi40OC0yMi4wOSwwLTEwLjgyLTIuNjMtMjAuNzMtNy44OS0yOS43NS01LjI1LTkuMDEtMTIuNjYtMTYuNzUtMjIuMi0yMy4yMS05LjU0LTYuNDYtMjAuOTUtMTEuNDYtMzQuMjYtMTQuOTktMTMuMy0zLjUzLTI3LjkxLTUuMy00My44My01LjNoLTExNy44N2MtMS4zNywwLTIuNDgsMS4xLTIuNDgsMi40OHYyOTMuOWMwLDEuMzYsMS4xLDIuNDgsMi40OCwyLjQ4aDEzNy4wM2MxNS45MywwLDMwLjMxLTIuMSw0My4xNS02LjMxLDEyLjg1LTQuMjEsMjMuODItOS45NSwzMi45MS0xNy4yNCw5LjA5LTcuMjgsMTYuMDctMTUuODUsMjAuOTctMjUuNjksNC44Ny05Ljg0LDcuMzItMjAuNCw3LjMyLTMxLjY3LDAtOS45MS0xLjY1LTE5LjA0LTQuOTYtMjcuMzhabS01NC4yLDUyLjRjLTMuMzksNy4wNi04LjU2LDEzLjExLTE1LjU2LDE4LjE0LTYuOTgsNS4wNC0xNS44NSw4Ljk1LTI2LjU5LDExLjcyLTEwLjc1LDIuNzktMjMuNCw0LjE3LTM3Ljk4LDQuMTdoLTUxLjg0Yy0xLjM2LDAtMi40Ny0xLjExLTIuNDctMi40OHYtMjUyLjIxYzAtMS4zNiwxLjEtMi40OCwyLjQ3LTIuNDhoMzguOTljMTUuMDMsMCwyNy45MSwxLjM1LDM4LjY2LDQuMDYsMTAuNzQsMi43LDE5LjYxLDYuNjEsMjYuNTksMTEuNzIsNi45OSw1LjExLDEyLjE0LDExLjI0LDE1LjQ0LDE4LjM3LDMuMzEsNy4xNCw0Ljk2LDE1LjA2LDQuOTYsMjMuNzgsMCw4LjExLTEuMzksMTUuNjYtNC4xNywyMi42NS0yLjc4LDYuOTgtNi44NywxMy0xMi4yOCwxOC4wMy01LjQxLDUuMDQtMTIuMDIsOC45Ny0xOS44MywxMS44My03LjgxLDIuODYtMTYuNzUsNC4yOS0yNi44Miw0LjI5aC00NGMtMS4zNiwwLTIuNDgsMS4xLTIuNDgsMi40N3YxMy41NGMwLDEuMzYsMS4xMSwyLjQ4LDIuNDgsMi40OGgzMi43NGMxNi4wNywwLDI5LjYzLDEuNzMsNDAuNjgsNS4xOCwxMS4wMywzLjQ1LDE5Ljk4LDguMTUsMjYuODEsMTQuMDgsNi44NCw1Ljk0LDExLjc2LDEyLjk2LDE0Ljc3LDIxLjA3LDMuMDEsOC4xMiw0LjUsMTYuOTEsNC41LDI2LjM3LDAsOC40Mi0xLjY5LDE2LjE1LTUuMDYsMjMuMjJaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJtOTIuNDgsNjMxLjgyaC0yMy41NnYtMTkuNzdoLTQuMDh2NDIuOThoNC4wOHYtMTkuNTNoMjMuNTZ2MTkuNTNoNC4wNXYtNDIuOThoLTQuMDV2MTkuNzdaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJtMTE4Ljg4LDYyNS4xN2MtOC4zLDAtMTUuMDksNi4wNi0xNS4wOSwxNS4yNnM2LjgyLDE1LjI2LDE1LjA5LDE1LjI2LDE1LjE5LTYuMDYsMTUuMTktMTUuMjYtNi45My0xNS4yNi0xNS4xOS0xNS4yNlptMCwyNi44M2MtNi4xNCwwLTExLjIxLTQuNjgtMTEuMjEtMTEuNTRzNS4wOC0xMS40NCwxMS4yMS0xMS40NCwxMS4zMiw0LjU4LDExLjMyLDExLjQ0LTUuMjUsMTEuNTQtMTEuMzIsMTEuNTRaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJtMTQ1Ljc3LDYxNC45OGgtMy45MXYxMC45MmgtNS4yOHYzLjM3aDUuMjh2MjUuNzZoMy45MXYtMjUuNzZoNi42NXYtMy4zN2gtNi42NXYtMTAuOTJaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJtMTkzLjY4LDYxMC4wNmgtMy45OHY0NC45OGgzLjk4di00NC45OFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0yMTMuNSw2MzguOTVsLTQuMjktMS4wN2MtMi4wNi0uNDUtNC40Mi0xLjY5LTQuNDItNC4zN3MyLjMtNC44Niw1LjY2LTQuODZjMi44NCwwLDUuMzUsMS43Niw1LjU5LDQuMzdoMy44NGMtLjE0LTUuMjMtNC42Ni03LjkyLTkuNS03LjkyLTUuNTIsMC05LjU3LDMuNTUtOS41Nyw4LjNzMy4yOSw2Ljk5LDcuNDQsNy45OWw0LjE1LDFjMi45OC42OSw0LjYsMi4zMSw0LjYsNC42OCwwLDIuOTMtMi41NCw1LjA2LTYuNzIsNS4wNnMtNi40NS0yLjQ1LTYuODktNC45M2gtMy42Yy40NSw1LjU1LDUuNTIsOC40NCwxMC40OSw4LjQ0LDYuMDMsMCwxMC43LTMuMzgsMTAuNy04LjYxLDAtMy4zMS0xLjc1LTYuNzktNy40NC04LjE2bC0uMDMuMDdaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJtMjc0LjA2LDY1MS44N2MtNC4zOSwwLTUuOTMtNC40MS01LjkzLTkuNzh2LTkuM2g1LjY2di0zLjM0aC01LjY2di01LjFoLTMuOTF2NS4xaC05LjE2Yy00LjYsMC03LjY4LTMuMjQtNy42OC03LjM0czIuOTEtNy4wNiw3LjAzLTcuMDZjMi42NCwwLDUuMDcsMS4yNyw2LjUyLDMuMzRsMy4yMi0yLjA3Yy0xLjk1LTMuMDMtNS40NS01LjEtOS43NC01LjEtNi4zNSwwLTExLjAxLDQuNTgtMTEuMDEsMTAuNTcsMCwzLjgyLDEuNzUsNy42NSw0Ljk3LDkuMTktNS4xOCwxLjg2LTguMyw2LjU0LTguMywxMi4wNSwwLDcuMDYsNS4xOCwxMi42LDEzLjI0LDEyLjYsNS4wNywwLDEwLjE1LTIuMTQsMTIuMjgtNi41NC42OSw0LjMsNC4wOCw2LjQ3LDguMzcsNi40N2gxLjA2di0zLjcyaC0uOTZabS05Ljg0LTkuNGMtLjMxLDUuNTgtNC4zOSw5LjUxLTEwLjMyLDkuNTFzLTkuODQtNC05Ljg0LTkuM2MwLTUuNzgsNC42LTkuODgsMTEuMTEtOS44OGg5LjA1djkuNjhaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJtMzEwLjg5LDYzOC4xOWM4LjM3LDAsMTItNi41OCwxMi0xMy4wMnMtMy40LTEzLjEyLTEyLjM4LTEzLjEyaC0xNS44OHY0Mi45OGg0LjA4di0xNi44NGg3LjFsMTEuNjksMTYuODRoNC45N2wtMTEuOC0xNi44NGguMjFabS0xMi4xNy0zLjgydi0xOC40OWgxMS45YzUuNDUsMCw4LjIsNC4yLDguMiw5LjNzLTIuNTQsOS4yLTkuMjYsOS4yaC0xMC44NFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0zNTUuOTIsNjQwLjMzYzAtOS4xOS02LjAzLTE1LjE1LTE0LjMzLTE1LjE1cy0xNC44MSw1Ljk2LTE0LjgxLDE1LjE1LDYuNjIsMTUuMzYsMTQuODEsMTUuMzZjNS40NSwwLDEwLjQyLTIuNjUsMTIuOTYtNy4zM2wtMy4zOS0xLjU1Yy0xLjk2LDMuMjQtNS40NSw1LjItOS40Nyw1LjItNS44NiwwLTEwLjIyLTMuNjEtMTAuOS05Ljg4aDI0Ljk3Yy4xLS41OS4yMS0xLjE3LjIxLTEuNzZsLS4wMy0uMDNabS0yNS4wMy0xLjY1Yy44OS02LjI3LDQuOTctOS42OCwxMC43NC05LjY4czkuODQsMy42MSwxMC4zMiw5LjY4aC0yMS4wNloiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0zNzQuMDYsNjM4Ljk1bC00LjI5LTEuMDdjLTIuMDYtLjQ1LTQuNDItMS42OS00LjQyLTQuMzdzMi4zLTQuODYsNS42Ni00Ljg2YzIuODUsMCw1LjM1LDEuNzYsNS41OSw0LjM3aDMuODRjLS4xNC01LjIzLTQuNjYtNy45Mi05LjUtNy45Mi01LjUyLDAtOS41NywzLjU1LTkuNTcsOC4zczMuMjksNi45OSw3LjQ0LDcuOTlsNC4xNSwxYzIuOTguNjksNC41OSwyLjMxLDQuNTksNC42OCwwLDIuOTMtMi41NCw1LjA2LTYuNzIsNS4wNnMtNi40MS0yLjQ1LTYuODktNC45M2gtMy42N2MuNTUsNS41NSw1LjU5LDguNDQsMTAuNTYsOC40NCw2LjA0LDAsMTAuNzQtMy4zOCwxMC43NC04LjYxLDAtMy4zMS0xLjc1LTYuNzktNy40NC04LjE2bC0uMDcuMDdaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJtNDAxLjksNjI1LjE3Yy04LjMsMC0xNS4xMiw2LjA2LTE1LjEyLDE1LjI2czYuODIsMTUuMjYsMTUuMTIsMTUuMjYsMTUuMjktNi4wNiwxNS4yOS0xNS4yNi03LjAzLTE1LjI2LTE1LjI5LTE1LjI2Wm0wLDI2LjgzYy02LjE0LDAtMTEuMTEtNC42OC0xMS4xMS0xMS41NHM0Ljk3LTExLjQ0LDExLjExLTExLjQ0LDExLjMyLDQuNTgsMTEuMzIsMTEuNDQtNS4xOCwxMS41NC0xMS4zMiwxMS41NFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im00MjUuNjMsNjMyLjk2di03LjA2aC0zLjk4djI5LjE0aDMuOTh2LTEwLjk5YzAtNy4xNiwyLjE2LTE1LjA4LDkuMDItMTUuMDgsMS4wNiwwLDIuNDMuMjQsMy45MS44NmwuNzUtMy44NmMtMS4xMy0uNTUtMi45OC0uODYtNC42LS44Ni00LjUzLDAtNy42NSwyLjkzLTkuMTIsNy44NWguMDNaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJtNDUxLjg3LDYxNC45OGgtMy45MXYxMC45MmgtNS4yOHYzLjM3aDUuMjh2MjUuNzZoMy45MXYtMjUuNzZoNi42NXYtMy4zN2gtNi42NXYtMTAuOTJaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJtNDczLjY1LDYzOC45NWwtNC4yOS0xLjA3Yy0yLjE2LS40NS00LjUzLTEuNjktNC41My00LjM3czIuMy00Ljg2LDUuNjYtNC44NmMyLjg1LDAsNS40MiwxLjc2LDUuNTksNC4zN2gzLjg0Yy0uMTQtNS4yMy00LjU5LTcuOTItOS41LTcuOTItNS41MiwwLTkuNTcsMy41NS05LjU3LDguM3MzLjI5LDYuOTksNy40NCw3Ljk5bDQuMTUsMWMyLjk4LjY5LDQuNiwyLjMxLDQuNiw0LjY4LDAsMi45My0yLjU0LDUuMDYtNi42NSw1LjA2cy02LjUyLTIuNDUtNi44OS00LjkzaC0zLjY3Yy40NSw1LjU1LDUuNTIsOC40NCwxMC41Niw4LjQ0LDUuOTcsMCwxMC42My0zLjM4LDEwLjYzLTguNjEsMC0zLjMxLTEuNzUtNi43OS03LjM0LTguMTZsLS4wMy4wN1oiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0xODMuNDksNjQwLjMzYzAtOS4xOS02LjE0LTE1LjE1LTE0LjQ0LTE1LjE1cy0xNC42MSw1Ljk2LTE0LjYxLDE1LjE1LDYuNDUsMTUuMzYsMTQuNjEsMTUuMzZjNS41NiwwLDEwLjUzLTIuNjUsMTMuMDctNy4zM2wtMy40LTEuNTVjLTEuOTUsMy4yNC01LjQ1LDUuMi05LjQ2LDUuMi01Ljg2LDAtMTAuMjItMy42MS0xMC45MS05Ljg4aDI0Ljk3Yy4xLS41OS4yMS0xLjE3LjIxLTEuNzZsLS4wMy0uMDNabS0yNS4wMy0xLjY1Yy43OS02LjI3LDQuOTctOS42OCwxMC42My05LjY4czkuODQsMy42MSwxMC40Myw5LjY4aC0yMS4wNloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im0xMS45LDU0MS4xOGMwLDQuMjQuNjUsOC4wNiwxLjkyLDExLjQsMS4yNywzLjM4LDMuMDIsNi4yMyw1LjI1LDguNTQsMi4yMywyLjMxLDQuODcsNC4xMyw3Ljg5LDUuMzQsMy4wMiwxLjIxLDYuMzQsMS44Niw5Ljg4LDEuODYsMi4xMywwLDQuMTgtLjQxLDYuMTQtMS4yNCwxLjk5LS44MywzLjgxLTEuODksNS40OS0zLjI0LDEuNjgtMS4zNCwzLjE5LTIuODIsNC41My00LjQ4LDEuMzQtMS42NSwyLjQzLTMuMzQsMy4yOS01LjA2bDQuMjksMi43NmMtMS4yMywyLjAzLTIuNzEsMy45OS00LjQyLDUuODktMS43MSwxLjg2LTMuNjcsMy41NS01LjksNC45OS0yLjIzLDEuNDUtNC43NywyLjYyLTcuNTQsMy40NC0yLjgxLjg2LTUuOTMsMS4yNy05LjQsMS4yNy01LjAxLDAtOS41Ny0uODMtMTMuNjUtMi41MS00LjA4LTEuNjktNy41OC0zLjk2LTEwLjQ5LTYuODItMi45MS0yLjg2LTUuMTgtNi4yLTYuNzYtMTAuMDYtMS41OC0zLjgyLTIuNC03Ljg5LTIuNC0xMi4xNiwwLTIuODIuMzgtNS42MSwxLjEtOC4zLjcyLTIuNjksMS43OC01LjIzLDMuMTUtNy41OCwxLjM3LTIuMzgsMy4wNS00LjU1LDUuMDQtNi41MSwxLjk5LTEuOTYsNC4yNS0zLjY1LDYuNzYtNS4wNiwyLjUtMS40MSw1LjI1LTIuNTEsOC4yMy0zLjMxLDIuOTgtLjc5LDYuMTQtMS4xNyw5LjUzLTEuMTdzNi4xNy40NSw4LjkyLDEuMzFjMi43NC44Niw1LjE4LDIuMDMsNy40MSwzLjQ0LDIuMjMsMS40NSw0LjIyLDMuMSw1Ljk3LDQuOTYsMS43NSwxLjg2LDMuMjYsMy44Miw0LjQ5LDUuODlsLTQuNDIsMi45M2MtMi41LTQuOTItNS4zNS04LjUxLTguNDctMTAuNzgtMy4xMi0yLjI3LTYuNzItMy40MS0xMC44LTMuNDEtMy41LDAtNi43Ni42Ni05LjgxLDEuOTMtMy4wNSwxLjI3LTUuNjksMy4xLTcuOTYsNS40OC0yLjI2LDIuMzgtNC4wNSw1LjI3LTUuMzIsOC42OC0xLjMsMy40MS0xLjkyLDcuMjMtMS45MiwxMS41di4wN1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im03Ny45MSw1NzEuMjhoLTkuMjl2LTY4LjA1bDYuNjItMi42NWgyLjY3djcwLjdaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJtMTE3LjIxLDU3MS4yOGMtMS4yLS42Mi0yLjIzLTEuNDgtMy4wOS0yLjU4LS44Ni0xLjEtMS4yNy0yLjM4LTEuMjctMy44Mi0xLjEuODMtMi4xNiwxLjY5LTMuMjIsMi41NS0xLjA2Ljg2LTIuMTksMS42OS0zLjQzLDIuNDEtMS4yMy43Mi0yLjYxLDEuMzEtNC4xMiwxLjc2LTEuNTEuNDUtMy4yNi42OS01LjIxLjY5LTEuODIsMC0zLjQ2LS4zMS00Ljk0LS44OS0xLjQ3LS41OS0yLjcxLTEuNDEtMy43NC0yLjQ1LTEuMDMtMS4wMy0xLjgyLTIuMjctMi4zNy0zLjcyLS41NS0xLjQ1LS44Ni0yLjk2LS44Ni00LjYyLDAtMiwuMzgtMy44MiwxLjItNS40NC44Mi0xLjYyLDEuODktMy4wNywzLjI2LTQuMzQsMS4zNy0xLjI3LDIuOTgtMi40MSw0LjgtMy4zOCwxLjgyLTEsMy43Ny0xLjg2LDUuODMtMi42NSwyLjA2LS43OSw0LjE4LTEuNDgsNi4zOC0yLjA3LDIuMTktLjU5LDQuMzItMS4xNyw2LjM4LTEuNjl2LTIuOTNjMC0yLjE0LS4xNC0zLjkzLS40NS01LjQxLS4zMS0xLjQ4LS43OS0yLjY1LTEuNDEtMy41NS0uNjUtLjg5LTEuNDQtMS41NS0yLjQzLTEuOTMtLjk5LS4zOC0yLjE2LS41OC0zLjUzLS41OHMtMi41LjI0LTMuNi43OWMtMS4xLjUyLTIuMDYsMS4yMS0yLjg4LDIuMDctLjgyLjg2LTEuNTEsMS44OS0yLjA2LDMuMDYtLjU1LDEuMTctLjg5LDIuNDEtMS4wNiwzLjcyaC04LjQ3Yy4yNC0yLC45My0zLjgyLDIuMDYtNS40MSwxLjEzLTEuNTgsMi41Ny0yLjkzLDQuMzItMy45OSwxLjcxLTEuMDcsMy43LTEuOTMsNS45LTIuNDgsMi4xOS0uNTgsNC40OS0uODYsNi44Ni0uODYsMy4wNSwwLDUuNTkuMzEsNy42NS44OSwyLjA2LjU4LDMuNywxLjQxLDQuOTcsMi40OCwxLjIzLDEuMDcsMi4xMywyLjM4LDIuNjcsMy45Mi41NSwxLjU1Ljc5LDMuMjQuNzksNS4xdjI4Ljg5YzAsMS40NS40MSwyLjcyLDEuMjcsMy44Mi44NiwxLjEsMS44NSwxLjk2LDMuMDksMi41OGgtOS4yOXYuMDNabS00LjMyLTI3LjI4Yy0xLjM0LjQxLTIuNzEuOTMtNC4xNSwxLjQ1LTEuNDQuNTUtMi44MSwxLjE3LTQuMTgsMS44Ni0xLjM3LjY5LTIuNjcsMS40MS0zLjkxLDIuMi0xLjIzLjc5LTIuMzMsMS42NS0zLjI5LDIuNTUtLjkzLjkzLTEuNjgsMS44Ni0yLjIzLDIuODktLjU1LDEtLjgyLDIuMDctLjgyLDMuMTcsMCwxLjE3LjIxLDIuMjQuNjUsMy4yNy40NSwxLjAzLjk5LDEuOTMsMS42OCwyLjY4LjY5Ljc2LDEuNTEsMS4zOCwyLjQsMS44My44OS40NSwxLjg1LjY1LDIuODEuNjUsMS4wMywwLDIuMDItLjE0LDIuOTUtLjQxLjkzLS4yOCwxLjg1LS42NSwyLjc0LTEuMTQuODktLjQ4LDEuNzUtMSwyLjY0LTEuNjIuODktLjYyLDEuNzgtMS4yNywyLjY3LTEuOTZ2LTE3LjQ2bC4wMy4wM1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im0xNDUuMTYsNTY5LjA0YzEuMjMsMCwyLjQtLjIxLDMuNDYtLjU5LDEuMDYtLjM4LDEuOTktLjg5LDIuNzQtMS41Mi43OS0uNjUsMS4zNy0xLjM4LDEuNzgtMi4yLjQxLS44My42NS0xLjY5LjY1LTIuNTgsMC0xLjQ1LS4zNC0yLjY4LTEuMDYtMy43NS0uNzItMS4wNy0xLjY1LTIuMDMtMi44MS0yLjg2LTEuMTctLjgzLTIuNS0xLjYyLTMuOTgtMi4zMS0xLjQ3LS42OS0zLjAyLTEuNDEtNC41Ni0yLjE3LTEuNTQtLjc2LTMuMDUtMS41NS00LjU2LTIuMzgtMS40Ny0uODMtMi44MS0xLjgzLTMuOTgtMi45Ni0xLjE3LTEuMTQtMi4xMy0yLjQ1LTIuODEtMy45My0uNzItMS40OC0xLjA2LTMuMi0xLjA2LTUuMiwwLTEuODYuMzgtMy41OCwxLjE3LTUuMi43OS0xLjYyLDEuODktMywzLjI5LTQuMTMsMS40MS0xLjE3LDMuMDktMi4wNyw1LjA0LTIuNzIsMS45NS0uNjUsNC4wOC0uOTYsNi4zOC0uOTYsMS41NCwwLDIuOTguMSw0LjMyLjMxLDEuMzQuMjEsMi42NC42MiwzLjk0LDEuMjQsMS4zLjYyLDIuNTcsMS40OCwzLjg0LDIuNjIsMS4yNywxLjE0LDIuNjQsMi42Miw0LjA1LDQuNDRsLTMuNDMsMy4wNmMtMS43NS0yLjg5LTMuNzQtNS4wNi01LjktNi40Ny0yLjE2LTEuNDEtNC40OS0yLjE0LTYuOTYtMi4xNC0xLjM0LDAtMi41NC4xNy0zLjY0LjQ4LTEuMS4zMS0yLjAyLjc2LTIuODEsMS4zNC0uNzkuNTktMS4zNywxLjI0LTEuODIsMi0uNDUuNzYtLjY1LDEuNTgtLjY1LDIuNDEsMCwxLjQxLjM4LDIuNjIsMS4xNywzLjY1Ljc5LDEuMDMsMS43OCwxLjk2LDMuMDksMi44MywxLjMuODYsMi43MSwxLjYyLDQuMzYsMi4zMSwxLjYxLjY5LDMuMjksMS40MSw0Ljk3LDIuMTQsMS42OC43MiwzLjMzLDEuNTIsNC45NywyLjM4LDEuNjEuODYsMy4wOSwxLjgzLDQuMzYsMi45NiwxLjI3LDEuMTQsMi4zLDIuNDEsMy4wOSwzLjg2Ljc5LDEuNDUsMS4xNywzLjE3LDEuMTcsNS4xM3MtLjM4LDMuODItMS4xLDUuNTVjLS43MiwxLjcyLTEuODIsMy4yLTMuMjksNC40OC0xLjQ3LDEuMjctMy4zMywyLjI3LTUuNTIsMy0yLjIzLjcyLTQuODQsMS4xLTcuODIsMS4xLTEuMzcsMC0yLjc4LS4xLTQuMjItLjMxLTEuNDQtLjIxLTIuODgtLjYyLTQuMzYtMS4yNC0xLjQ3LS42Mi0yLjkxLTEuNTItNC4zOS0yLjYyLTEuNDctMS4xNC0yLjg4LTIuNjItNC4yOS00LjQ0bDMuNzctMy40NGMxLjEzLDEuNTgsMi4xOSwyLjkzLDMuMjIsNC4wNiwxLjAzLDEuMSwyLjA5LDIuMDMsMy4xNSwyLjc1LDEuMDYuNzIsMi4xOSwxLjI0LDMuMzMsMS41NSwxLjEzLjMxLDIuMzcuNDgsMy43LjQ4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0ibTE4NC4wMiw1NjkuMDRjMS4yMywwLDIuNC0uMjEsMy40Ni0uNTksMS4wNi0uMzgsMS45OS0uODksMi43NC0xLjUyLjc5LS42NSwxLjM3LTEuMzgsMS43OC0yLjIuNDEtLjgzLjY1LTEuNjkuNjUtMi41OCwwLTEuNDUtLjM0LTIuNjgtMS4wNi0zLjc1LS43Mi0xLjA3LTEuNjUtMi4wMy0yLjgxLTIuODYtMS4xNy0uODMtMi41LTEuNjItMy45OC0yLjMxLTEuNDctLjY5LTMuMDItMS40MS00LjU2LTIuMTctMS41NC0uNzYtMy4wNS0xLjU1LTQuNTYtMi4zOC0xLjQ3LS44My0yLjgxLTEuODMtMy45OC0yLjk2LTEuMTctMS4xNC0yLjEzLTIuNDUtMi44MS0zLjkzLS43Mi0xLjQ4LTEuMDYtMy4yLTEuMDYtNS4yLDAtMS44Ni4zOC0zLjU4LDEuMTctNS4yLjc5LTEuNjIsMS44OS0zLDMuMjktNC4xMywxLjQxLTEuMTcsMy4wOS0yLjA3LDUuMDQtMi43MiwxLjk1LS42NSw0LjA4LS45Niw2LjM4LS45NiwxLjU0LDAsMi45OC4xLDQuMzIuMzEsMS4zNC4yMSwyLjY0LjYyLDMuOTQsMS4yNCwxLjMuNjIsMi41NywxLjQ4LDMuODQsMi42MiwxLjI3LDEuMTQsMi42NCwyLjYyLDQuMDUsNC40NGwtMy40MywzLjA2Yy0xLjc1LTIuODktMy43NC01LjA2LTUuOS02LjQ3LTIuMTYtMS40MS00LjQ5LTIuMTQtNi45Ni0yLjE0LTEuMzQsMC0yLjU0LjE3LTMuNjQuNDgtMS4xLjMxLTIuMDIuNzYtMi44MSwxLjM0LS43OS41OS0xLjM3LDEuMjQtMS44MiwyLS40NS43Ni0uNjUsMS41OC0uNjUsMi40MSwwLDEuNDEuMzgsMi42MiwxLjE3LDMuNjUuNzksMS4wMywxLjc4LDEuOTYsMy4wOSwyLjgzLDEuMy44NiwyLjcxLDEuNjIsNC4zNiwyLjMxLDEuNjEuNjksMy4yOSwxLjQxLDQuOTcsMi4xNCwxLjY4LjcyLDMuMzMsMS41Miw0Ljk3LDIuMzgsMS42MS44NiwzLjA5LDEuODMsNC4zNSwyLjk2LDEuMjcsMS4xNCwyLjMsMi40MSwzLjA5LDMuODYuNzksMS40NSwxLjE3LDMuMTcsMS4xNyw1LjEzcy0uMzgsMy44Mi0xLjEsNS41NWMtLjcyLDEuNzItMS44MiwzLjItMy4yOSw0LjQ4LTEuNDgsMS4yNy0zLjMzLDIuMjctNS41MiwzLTIuMjMuNzItNC44NCwxLjEtNy44MiwxLjEtMS4zNywwLTIuNzgtLjEtNC4yMi0uMzEtMS40NC0uMjEtMi44OC0uNjItNC4zNi0xLjI0LTEuNDctLjYyLTIuOTEtMS41Mi00LjM5LTIuNjItMS40Ny0xLjE0LTIuODgtMi42Mi00LjI5LTQuNDRsMy43Ny0zLjQ0YzEuMTMsMS41OCwyLjE5LDIuOTMsMy4yMiw0LjA2LDEuMDMsMS4xLDIuMDksMi4wMywzLjE1LDIuNzUsMS4wNi43MiwyLjE5LDEuMjQsMy4zMywxLjU1LDEuMTMuMzEsMi4zNy40OCwzLjcuNDhaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJtMjA4Ljg1LDUwNi41YzAtLjcyLjE0LTEuNDEuNDEtMi4wNy4yNy0uNjYuNjUtMS4yMSwxLjEzLTEuNjkuNDgtLjQ4LDEuMDYtLjg2LDEuNjgtMS4xNC42Mi0uMjgsMS4zLS40MSwyLjA2LS40MXMxLjQxLjE0LDIuMDYuNDFjLjY1LjI4LDEuMi42NiwxLjY4LDEuMTQuNDguNDguODYsMS4wNywxLjEzLDEuNjkuMjcuNjUuNDEsMS4zNC40MSwyLjA3cy0uMTQsMS40MS0uNDEsMi4wN2MtLjI3LjY2LS42NSwxLjIxLTEuMTMsMS42OS0uNDguNDgtMS4wNi44Ni0xLjY4LDEuMTQtLjYyLjI4LTEuMzQuNDEtMi4wNi40MXMtMS40MS0uMTQtMi4wNi0uNDFjLS42NS0uMjctMS4yLS42NS0xLjY4LTEuMTRzLS44Ni0xLjA3LTEuMTMtMS42OWMtLjI4LS42NS0uNDEtMS4zNC0uNDEtMi4wN1ptLjcyLDE5LjdsNi41Mi0yLjY1aDIuNjh2NDcuN2gtOS4xOXYtNDUuMDVaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJtMjYwLjMyLDUzNy42Yy0uMzQtMS4yMS0uNzktMi40NS0xLjM3LTMuNzItLjU4LTEuMjQtMS4zLTIuMzgtMi4xOS0zLjQxLS44OS0xLjAzLTEuOTUtMS44Ni0zLjE1LTIuNDgtMS4yLS42NS0yLjY0LS45Ni00LjI5LS45Ni0yLjA5LDAtMy45OC40MS01LjY2LDEuMjctMS42OC44Ni0zLjA5LDItNC4yNSwzLjQ4LTEuMTYsMS40NS0yLjAyLDMuMTctMi42NCw1LjEzLS42MiwxLjk2LS45Myw0LjAzLS45Myw2LjIzLDAsMywuMzgsNS44MiwxLjE3LDguNDcuNzksMi42NSwxLjg1LDUsMy4yOSw3LjAzLDEuNDQsMi4wMywzLjEyLDMuNjIsNS4xMSw0Ljc5LDEuOTksMS4xNyw0LjIyLDEuNzYsNi42OSwxLjc2LDIuMTYsMCw0LjA1LS4zNSw1LjYyLTEuMDMsMS42MS0uNjksMi45OC0xLjYyLDQuMTUtMi43NSwxLjE2LTEuMTcsMi4xNi0yLjUyLDMuMDItNC4wMy44Ni0xLjU1LDEuNjEtMy4xNywyLjI2LTQuODVsMi43OCwxLjE0Yy0uNzksMi45My0xLjg1LDUuNTUtMy4xOSw3Ljg1LTEuMzQsMi4zMS0yLjkxLDQuMjctNC43LDUuODktMS44MiwxLjU4LTMuODQsMi44Mi02LjEsMy42NS0yLjI2LjgzLTQuNywxLjI3LTcuMzcsMS4yNy0zLjA1LDAtNS45My0uNjItOC42MS0xLjc5LTIuNjgtMS4yMS01LjAxLTIuODYtNi45Ni00Ljk2LTEuOTktMi4xLTMuNTMtNC41NS00LjctNy4zNy0xLjE3LTIuNzktMS43MS01LjgyLTEuNzEtOS4wMiwwLTIuMzQuMjctNC42Mi44Ni02Ljc5LjU4LTIuMTcsMS40MS00LjIsMi40NC02LjEsMS4wNi0xLjg5LDIuMy0zLjYxLDMuNzctNS4xNywxLjQ4LTEuNTUsMy4xMi0yLjg5LDQuOS0zLjk5LDEuNzgtMS4xLDMuNy0xLjk2LDUuNzYtMi41OCwyLjA2LS42Miw0LjE4LS45Myw2LjQxLS45MywxLjg1LDAsMy42NC4yMSw1LjMyLjY2LDEuNzEuNDEsMy4yNiwxLjAzLDQuNywxLjgyLDEuNDQuNzksMi42OCwxLjcyLDMuNzcsMi44OSwxLjEsMS4xNCwxLjk1LDIuNDEsMi41NCwzLjgybC02Ljc1LDQuODkuMDMtLjFaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJtMjkzLjc5LDUxMC42M2gyNC4zMWMzLjIyLDAsNi4xNy4zNCw4Ljg1LDEuMDcsMi42OC43Miw1LjAxLDEuNzIsNi45MywzLjAzLDEuOTIsMS4zMSwzLjQzLDIuODksNC40OSw0LjcyLDEuMDYsMS44MiwxLjYxLDMuODYsMS42MSw2LjAzLDAsMS42OS0uMTcsMy4xNy0uNTEsNC40OC0uMzQsMS4zMS0uOTMsMi41MS0xLjc4LDMuNjUtLjg2LDEuMS0xLjk5LDIuMTctMy4zOSwzLjE3LTEuNDEsMS0zLjE5LDItNS4zNSwzLjAzdi4xN2MyLjE2LjM1LDQuMTIuOTMsNS44MywxLjcyLDEuNzEuODMsMy4yMiwxLjg2LDQuNDYsMy4xMywxLjIzLDEuMjcsMi4xNiwyLjc1LDIuODUsNC40NC42OSwxLjY5LDEsMy41NSwxLDUuNTUsMCwyLjI3LS40OCw0LjQ0LTEuNDgsNi40NC0xLDItMi40LDMuNzYtNC4yNSw1LjItMS44NSwxLjQ4LTQuMDUsMi42NS02LjY1LDMuNTEtMi42MS44Ni01LjQ5LDEuMjctOC43MSwxLjI3aC0yOC4xOXYtNjAuNjUuMDNabTEwLjE1LDI3LjMxaDEyLjkzYzIuMDIsMCwzLjg0LS4yOCw1LjQyLS44NiwxLjU4LS41OCwyLjkxLTEuMzgsNC4wMS0yLjQxLDEuMS0xLjAzLDEuOTItMi4yNCwyLjQ3LTMuNjUuNTUtMS40MS44Ni0yLjk2Ljg2LTQuNTgsMC0xLjc2LS4zNC0zLjM4LTEtNC44Mi0uNjUtMS40NS0xLjcxLTIuNjktMy4xMi0zLjcyLTEuNDEtMS4wMy0zLjE5LTEuODItNS4zOC0yLjM4LTIuMTYtLjU1LTQuNzctLjgzLTcuODItLjgzaC04LjM3djIzLjI4LS4wM1ptMCwyOC44OWgxMC45N2MyLjk1LDAsNS40OS0uMjgsNy42OC0uODYsMi4xNi0uNTUsMy45OC0xLjM0LDUuMzgtMi4zOCwxLjQxLTEuMDMsMi40Ny0yLjI0LDMuMTYtMy42OC42OS0xLjQ1LDEuMDMtMywxLjAzLTQuNzIsMC0xLjkzLS4zMS0zLjcyLS45My01LjM0LS42Mi0xLjY1LTEuNjEtMy4wNi0yLjk4LTQuMjctMS4zNy0xLjIxLTMuMTktMi4xNy01LjQyLTIuODYtMi4yMy0uNjktNC45Ny0xLjA3LTguMjMtMS4wN2gtMTAuNjd2MjUuMThaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJtMzU2LDUyMy41OGgxLjQxbDEuMjMsOS41N2MuNzItMS40MSwxLjY1LTIuNjksMi43NC0zLjg2LDEuMS0xLjE3LDIuMy0yLjE3LDMuNjQtMy4wMywxLjM0LS44NiwyLjcxLTEuNTEsNC4xOC0yLDEuNDgtLjQ4LDIuOTgtLjcyLDQuNDktLjcyLDEuMzcsMCwyLjcxLjE3LDQuMDUuNTUsMS4zLjM4LDIuNTcuOTMsMy43LDEuNzJsLTIuOTEsNy44MmMtLjYyLS42Ni0xLjI0LTEuMjEtMS45Mi0xLjYyLS42NS0uNDEtMS4zNC0uNzItMi4wNi0uOTYtLjcyLS4yNC0xLjQxLS4zOC0yLjEzLS40NS0uNzItLjA3LTEuNDgtLjEtMi4xOS0uMS0xLjE3LDAtMi4zLjE3LTMuNC41MS0xLjEuMzUtMi4xNi44My0zLjE1LDEuNDgtMSwuNjYtMS45MiwxLjQ4LTIuNzgsMi41Mi0uODYsMS4wMy0xLjU4LDIuMi0yLjIzLDMuNTh2MzIuNjFoLTkuMjZ2LTQ1LjE1bDYuNjItMi41NS0uMDMuMDdaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJtMzgzLjYsNTA2LjVjMC0uNzIuMTQtMS40MS40MS0yLjA3LjI3LS42Ni42NS0xLjIxLDEuMTMtMS42OS40OC0uNDgsMS4wNi0uODYsMS42OC0xLjE0LjYyLS4yOCwxLjMtLjQxLDIuMDYtLjQxczEuNDEuMTQsMi4wNi40MWMuNjUuMjgsMS4yLjY2LDEuNjgsMS4xNC40OC40OC44NiwxLjA3LDEuMTMsMS42OS4yNy42NS40MSwxLjM0LjQxLDIuMDdzLS4xNCwxLjQxLS40MSwyLjA3Yy0uMjguNjYtLjY1LDEuMjEtMS4xMywxLjY5LS40OC40OC0xLjA2Ljg2LTEuNjgsMS4xNC0uNjIuMjgtMS4zNC40MS0yLjA2LjQxcy0xLjQxLS4xNC0yLjA2LS40MWMtLjY1LS4yNy0xLjItLjY1LTEuNjgtMS4xNC0uNDgtLjQ4LS44Ni0xLjA3LTEuMTMtMS42OS0uMjctLjY1LS40MS0xLjM0LS40MS0yLjA3Wm0uNzIsMTkuN2w2LjUyLTIuNjVoMi42OHY0Ny43aC05LjE5di00NS4wNVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im00MTQuMjksNTA4LjUzaDIuNjR2MTUuOTFoMTAuMzl2My45OWgtMTAuMzl2MzIuOTljMCwuNjkuMTQsMS4zNC4zOCwxLjk2LjI3LjYyLjYyLDEuMTQsMS4wNiwxLjYyLjQ1LjQ1Ljk2LjgzLDEuNTgsMS4wNy42Mi4yNCwxLjI3LjM4LDEuOTkuMzgsMS4wMywwLDEuOTktLjI4LDIuODEtLjc5Ljg2LS41MiwxLjYxLTEuMTcsMi4yMy0xLjkzbDIuMzMsMS41NWMtMS4yNywyLjE3LTIuOTEsMy44Ni00Ljk3LDUuMTMtMi4wMiwxLjI0LTQuNTYsMS44Ni03LjU1LDEuODYtMS41NCwwLTIuOTEtLjI4LTQuMDUtLjc5LTEuMTYtLjU1LTIuMDktMS4yNy0yLjg1LTIuMjQtLjc1LS45Ni0xLjMtMi4xLTEuNjUtMy40NC0uMzQtMS4zNC0uNTUtMi43OS0uNTUtNC40MXYtMzIuOTloLTguMDl2LTEuNzJsOC4wOS0yLjI0di0xMy4yOWw2LjYyLTIuNjJoLS4wM1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im00MzUuNDUsNTA2LjVjMC0uNzIuMTQtMS40MS40MS0yLjA3LjI3LS42Ni42NS0xLjIxLDEuMTMtMS42OS40OC0uNDgsMS4wNi0uODYsMS42OC0xLjE0LjYyLS4yOCwxLjMtLjQxLDIuMDYtLjQxczEuNDEuMTQsMi4wNi40MWMuNjUuMjgsMS4yLjY2LDEuNjgsMS4xNC40OC40OC44NiwxLjA3LDEuMTMsMS42OS4yOC42NS40MSwxLjM0LjQxLDIuMDdzLS4xNCwxLjQxLS40MSwyLjA3Yy0uMjcuNjYtLjY1LDEuMjEtMS4xMywxLjY5LS40OC40OC0xLjA2Ljg2LTEuNjgsMS4xNC0uNjIuMjgtMS4zNC40MS0yLjA2LjQxcy0xLjQxLS4xNC0yLjA2LS40MWMtLjY1LS4yNy0xLjItLjY1LTEuNjgtMS4xNC0uNDgtLjQ4LS44Ni0xLjA3LTEuMTMtMS42OS0uMjctLjY1LS40MS0xLjM0LS40MS0yLjA3Wm0uNzIsMTkuN2w2LjUyLTIuNjVoMi42OHY0Ny43aC05LjE5di00NS4wNVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im00NzAuNDMsNTY5LjA0YzEuMjMsMCwyLjQtLjIxLDMuNDYtLjU5LDEuMDYtLjM4LDEuOTktLjg5LDIuNzQtMS41Mi43OS0uNjUsMS4zNy0xLjM4LDEuNzgtMi4yLjQxLS44My42NS0xLjY5LjY1LTIuNTgsMC0xLjQ1LS4zNC0yLjY4LTEuMDYtMy43NS0uNzItMS4wNy0xLjY1LTIuMDMtMi44MS0yLjg2LTEuMTYtLjgzLTIuNS0xLjYyLTMuOTgtMi4zMS0xLjQ4LS42OS0zLjAyLTEuNDEtNC41Ni0yLjE3LTEuNTQtLjc2LTMuMDUtMS41NS00LjU2LTIuMzgtMS40Ny0uODMtMi44MS0xLjgzLTMuOTgtMi45Ni0xLjE3LTEuMTQtMi4xMy0yLjQ1LTIuODEtMy45My0uNzItMS40OC0xLjA2LTMuMi0xLjA2LTUuMiwwLTEuODYuMzgtMy41OCwxLjE2LTUuMi43OS0xLjYyLDEuODktMywzLjI5LTQuMTMsMS40MS0xLjE3LDMuMDktMi4wNyw1LjA0LTIuNzIsMS45NS0uNjUsNC4wOC0uOTYsNi4zOC0uOTYsMS41NCwwLDIuOTguMSw0LjMyLjMxLDEuMzQuMjEsMi42NC42MiwzLjk0LDEuMjQsMS4zLjYyLDIuNTcsMS40OCwzLjg0LDIuNjIsMS4yNywxLjE0LDIuNjQsMi42Miw0LjA1LDQuNDRsLTMuNDMsMy4wNmMtMS43NS0yLjg5LTMuNzQtNS4wNi01LjktNi40Ny0yLjE2LTEuNDEtNC40OS0yLjE0LTYuOTYtMi4xNC0xLjM0LDAtMi41NC4xNy0zLjY0LjQ4LTEuMS4zMS0yLjAyLjc2LTIuODEsMS4zNC0uNzkuNTktMS4zNywxLjI0LTEuODIsMnMtLjY1LDEuNTgtLjY1LDIuNDFjMCwxLjQxLjM4LDIuNjIsMS4xNiwzLjY1Ljc5LDEuMDMsMS43OCwxLjk2LDMuMDksMi44MywxLjMuODYsMi43MSwxLjYyLDQuMzUsMi4zMSwxLjYxLjY5LDMuMjksMS40MSw0Ljk3LDIuMTQsMS42OC43MiwzLjMzLDEuNTIsNC45NywyLjM4LDEuNjEuODYsMy4wOSwxLjgzLDQuMzUsMi45NiwxLjI3LDEuMTQsMi4zLDIuNDEsMy4wOSwzLjg2Ljc5LDEuNDUsMS4xNywzLjE3LDEuMTcsNS4xM3MtLjM4LDMuODItMS4xLDUuNTVjLS43MiwxLjcyLTEuODIsMy4yLTMuMjksNC40OC0xLjQ4LDEuMjctMy4zMywyLjI3LTUuNTIsMy0yLjIzLjcyLTQuODQsMS4xLTcuODIsMS4xLTEuMzcsMC0yLjc4LS4xLTQuMjItLjMxLTEuNDQtLjIxLTIuODgtLjYyLTQuMzUtMS4yNC0xLjQ3LS42Mi0yLjkxLTEuNTItNC4zOS0yLjYyLTEuNDctMS4xNC0yLjg4LTIuNjItNC4yOS00LjQ0bDMuNzctMy40NGMxLjEzLDEuNTgsMi4xOSwyLjkzLDMuMjIsNC4wNiwxLjAzLDEuMSwyLjA5LDIuMDMsMy4xNiwyLjc1czIuMTksMS4yNCwzLjMzLDEuNTVjMS4xMy4zMSwyLjM2LjQ4LDMuNy40OFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im01MDQuNTIsNTMzLjAyYzIuNzgtMy4xNyw1LjY5LTUuNTUsOC43NC03LjEzLDMuMDUtMS41OCw2LjE3LTIuMzQsOS4yOS0yLjM0LDEuNjUsMCwzLjE1LjM4LDQuNTYsMS4xLDEuNDEuNzIsMi42NCwxLjc2LDMuNzEsMy4wMywxLjA2LDEuMjcsMS44OSwyLjc5LDIuNSw0LjUxLjYyLDEuNzIuOTMsMy41NS45Myw1LjUxdjMzLjU4aC05LjI2di0zMS45NmMwLTMuMS0uNjktNS40OC0yLjA5LTcuMDYtMS40MS0xLjU4LTMuMTktMi40MS01LjM4LTIuNDEtLjk2LDAtMS45OS4xNy0zLjA5LjUyLTEuMS4zNS0yLjE5Ljc5LTMuMzMsMS40MS0xLjEzLjU5LTIuMjYsMS4zMS0zLjM2LDIuMTQtMS4xMy44My0yLjE5LDEuNzItMy4yMiwyLjc2djM0LjY4aC05LjI5di02OC4wNWw2LjY1LTIuNjVoMi42NHYzMi40OC0uMVoiLz48L2c+PC9zdmc+" alt="Classic British Hotels" width="534" height="656">
+
   <div class="foot">Collect keys, keep your hearts, beat your best. Tea shields you, champagne pulls in keys, a spa robe slows time. Best score: <span id="best">0</span></div>
 
   <script>
@@ -1377,7 +1459,7 @@ button:focus-visible,
      until a tap, so where it is still asleep the ident first asks for one (TAP TO ENTER); after the code screen the PLAY
      press has woken it. During the ident a tap, a click or a key skips it. The recording copy (mkrec.py) has none. */
   const INTRO = { steps: [4, 7, 12, 22], every: 0.16, sharp: 0.8, type: 1.05, each: 0.04, presents: 2.35, out: 3.6, fade: 0.5 }, // seconds
-    NAME = ['CLASSIC BRITISH', 'HOTELS'],
+    NAME = ['', ''], // none typed: the full logo carries the name (Lee, 15 Dec: the full logo alongside the monogram)
     KEY = 57, // the ident's key as a MIDI note: A, the Dartmoor tune's key
     intro = $('intro'),
     iMark = $('iMark'),
@@ -1392,7 +1474,7 @@ button:focus-visible,
   const introImg = new Image();
   let introAspect = 1; // height over width, from the mark's own size or viewBox
   {
-    const m = document.querySelector('.mark');
+    const m = document.querySelector('.logo-full') || document.querySelector('.mark');
     if (m.tagName === 'IMG') {
       introImg.src = m.src;
       introAspect = +m.getAttribute('height') / +m.getAttribute('width') || 1;
@@ -1500,6 +1582,7 @@ button:focus-visible,
   /* open the ident; woke: called from a tap or key (the code screen's PLAY), which may wake the sound itself */
   function runIntro(woke) {
     if (window.__REC) return;
+    intro.querySelector('.intro-name').hidden = !NAME[0];
     introOn = true;
     intro.hidden = false;
     intro.className = 'ov intro';
@@ -1588,6 +1671,46 @@ button:focus-visible,
   });
   intro.addEventListener('click', introEnter);
   if (gateIn) runIntro();
+
+  /* ========== How to play ==========
+     A popup before the first run in this browser and from the HOW TO PLAY button (Lee, 15 Dec); opened mid run it pauses
+     the game, and LET'S GO (or Space, Enter or Esc) carries on, or starts the run from the title. */
+  const how = $('how'),
+    HOW_KEY = 'grandTourHow';
+  let howSeen = false;
+  try {
+    howSeen = !!localStorage.getItem(HOW_KEY);
+  } catch (e) {}
+  /* each line's sprite, from the game's own (drawn once, scaled up pixel sharp by the css) */
+  function howIcons() {
+    how.querySelectorAll('.ic').forEach(c => {
+      if (c.width > 1 && c.dataset.done) return;
+      const sp = sprite(c.dataset.s);
+      c.width = sp.width;
+      c.height = sp.height;
+      c.getContext('2d').drawImage(sp, 0, 0);
+      c.dataset.done = 1;
+    });
+  }
+  function howOpen() {
+    if (mode === 'play') togglePause();
+    howIcons();
+    how.hidden = false;
+    $('howGo').focus({ preventScroll: true });
+  }
+  function howClose() {
+    if (how.hidden) return;
+    how.hidden = true;
+    howSeen = true;
+    try {
+      localStorage.setItem(HOW_KEY, '1');
+    } catch (e) {}
+    if (mode === 'paused') togglePause();
+    else if (mode === 'title') start();
+  }
+  how.addEventListener('pointerdown', e => e.stopPropagation()); // a press on the panel never reaches the game
+  $('howGo').addEventListener('click', howClose);
+  $('howBtn').addEventListener('click', howOpen);
 
   /* ========== Best score, kept in this browser ========== */
   let best = 0;
@@ -1684,14 +1807,21 @@ button:focus-visible,
     }
     S.items.push(it);
   }
+  /* the warm up (Lee, 15 Dec: "start easy and get harder"): through the first 60% of the first region the road starts
+     quiet and fills up, 0 at the start to 1, and nothing moving crosses it until halfway (no ponies early on) */
+  function ease() {
+    return S.stage ? 1 : Math.max(0, Math.min(1, S.x / (STAGE_LEN * 0.6)));
+  }
   function wave(ox, free) {
     const D = HAZ[S.stage],
+      e = ease(),
       pick = a => a[Math.floor(rnd() * a.length)];
-    const blocked = [0, 1, 2].filter(l => l !== free && rnd() < D.two);
-    if (!blocked.length) blocked.push([0, 1, 2].filter(l => l !== free)[Math.floor(rnd() * 2)]);
+    const blocked = [0, 1, 2].filter(l => l !== free && rnd() < D.two * e);
+    /* at least one lane blocked, except now and then in the warm up, when a stretch is just keys */
+    if (!blocked.length && rnd() < 0.4 + 0.6 * e) blocked.push([0, 1, 2].filter(l => l !== free)[Math.floor(rnd() * 2)]);
     blocked.forEach((l, i) =>
       obstacle(
-        i === 0 && rnd() < D.mover ? pick(D.move) : S.rain && rnd() < 0.4 ? 'puddle' : pick(D.still),
+        i === 0 && e >= 0.5 && rnd() < D.mover ? pick(D.move) : S.rain && rnd() < 0.4 ? 'puddle' : pick(D.still),
         ox + i * Math.round(rnd() * 18),
         LANES[l],
       ),
@@ -1699,7 +1829,7 @@ button:focus-visible,
   }
   function spawn() {
     const D = HAZ[S.stage],
-      gap = (S.speed / PACE) * D.gap + rnd() * 60, // the same road on every screen: spacing by distance, not time
+      gap = ((S.speed / PACE) * D.gap + rnd() * 60) * (1 + 1.2 * (1 - ease())), // spacing by distance, not time; wider in the warm up
       ox = S.x + W + 20;
     const free = Math.floor(rnd() * 3);
     wave(ox, free);
@@ -1741,8 +1871,12 @@ button:focus-visible,
     };
     if (k === 0) {
       /* a herd standing about on the moor road: thread the gaps */
-      for (let c = 0; c < 6; c++) {
-        const x = ox + c * 60;
+      /* the first one is shorter and roomier, as the first set piece of the game (Lee, 15 Dec: lots to avoid early) */
+      const first = S.evtN === 1,
+        cols = first ? 4 : 6,
+        gapX = first ? 80 : 60;
+      for (let c = 0; c < cols; c++) {
+        const x = ox + c * gapX;
         [0, 1, 2].filter(l => l !== free).forEach((l, j) => S.items.push({ t: 'pony', x: x + j * 4, y: LANES[l] }));
         keyAt(x + 2, free);
         step();
@@ -1795,8 +1929,10 @@ button:focus-visible,
 
   /* ========== Playing: start, each frame, scoring ========== */
   function start() {
-    if (mode === 'play' || mode === 'paused' || !gateIn || introOn) return;
+    if (mode === 'play' || mode === 'paused' || !gateIn || introOn || !how.hidden) return;
+    if (!howSeen && mode === 'title') return howOpen(); // the first run in this browser: how to play first
     reset();
+    S.prevBest = best; // to say so when this run passes it
     mStep = 0;
     mode = 'play';
     $('pause').textContent = 'PAUSE';
@@ -1813,12 +1949,19 @@ button:focus-visible,
       return;
     }
     if (mode === 'over') {
+      S.shake = 0; // the last crash's shake stops with the run (it kept the road juddering behind the result: Lee, 15 Dec)
       S.overT += dt; // the finish postcard sharpens behind the result, and the result tallies up
       tally();
       return;
     }
     if (mode !== 'play') return;
     S.t += dt;
+    /* passing your best during a run: said there and then (Lee, 15 Dec: "what happens when you get a high score?") */
+    if (!S.beat && !TEST.invincible && S.prevBest > 0 && S.score > S.prevBest) {
+      S.beat = true;
+      pop('NEW HIGH SCORE!', COL.gold, true);
+      [784, 988, 1175, 1568].forEach((f, i) => setTimeout(() => blip(f, 0.12), i * 90));
+    }
     S.warn = Math.max(0, S.warn - dt);
     if (S.pause <= 0) {
       S.mag = Math.max(0, S.mag - dt);
@@ -1855,7 +1998,7 @@ button:focus-visible,
     } else if (!S.done) {
       const D = HAZ[S.stage],
         pr = Math.max(0, Math.min(1, (S.x - S.stage * STAGE_LEN) / STAGE_LEN));
-      S.speed = (D.v0 + (D.v1 - D.v0) * pr) * PACE;
+      S.speed = (D.v0 + (D.v1 - D.v0) * pr) * PACE * (S.stage ? 1 : 0.85 + 0.15 * ease()); // a gentler pace to begin
       const d = stopAt - S.x,
         v = S.speed * Math.max(0.18, Math.min(1, d / 70));
       S.x = Math.min(stopAt, S.x + v * wdt);
@@ -1902,7 +2045,7 @@ button:focus-visible,
       S.pause <= 0 &&
       S.x > S.next &&
       S.evtN < EVENT_AT.length &&
-      S.x - S.stage * STAGE_LEN > STAGE_LEN * EVENT_AT[S.evtN] &&
+      S.x - S.stage * STAGE_LEN > STAGE_LEN * (S.stage || S.evtN ? EVENT_AT[S.evtN] : 0.45) && // the first one after the warm up
       S.x + 900 < Math.min(stopAt, total)
     )
       setPiece();
@@ -2087,7 +2230,8 @@ button:focus-visible,
     $('pause').textContent = 'PAUSE';
     const bonus = win ? S.paid * HEART_BONUS : 0, // already in the score, cashed in at the finish
       score = Math.floor(S.score),
-      isBest = !TEST.invincible && score > best;
+      isBest = !TEST.invincible && score > best,
+      was = best;
     if (isBest) {
       best = score;
       try {
@@ -2095,7 +2239,7 @@ button:focus-visible,
       } catch (e) {}
     }
     showBest();
-    $('oTitle').textContent = win ? "YOU'VE ARRIVED" : 'GAME OVER';
+    $('oTitle').textContent = win ? "YOU'VE ARRIVED" : isBest ? 'NEW HIGH SCORE!' : 'GAME OVER';
     /* the result, tallied up line by line (see tally), kept to three lines: what you collected (keys and the hearts
        cashed in) or how far you got, the score (hearts included, as in the HUD) large, then the best */
     const later = (id, html, cls) => '<span class="r later ' + (cls || '') + '" id="' + id + '">' + html + '</span>';
@@ -2109,8 +2253,12 @@ button:focus-visible,
       '<br>' +
       later(
         'rBest',
-        TEST.invincible ? 'TOUR MODE' : isBest ? '<span>NEW BEST!</span>' : 'BEST <span>' + best + '</span>',
-        'small',
+        TEST.invincible
+          ? 'TOUR MODE'
+          : isBest
+            ? '<span class="newbest">NEW HIGH SCORE!</span>' + (was ? ' WAS <span>' + was + '</span>' : '')
+            : 'BEST <span>' + best + '</span>',
+        isBest ? '' : 'small',
       );
     S.R = { win, keys: S.keys, paid: win ? S.paid : 0, score, isBest, done: {}, tick: 0, lit: -1 };
     S.R.at = win ? TALLY.win : TALLY.lose;
@@ -2996,6 +3144,13 @@ button:focus-visible,
     });
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return; // typing the code
+    if (!how.hidden) {
+      if (['Space', 'Enter', 'Escape'].includes(e.code)) {
+        e.preventDefault();
+        howClose();
+      }
+      return;
+    }
     if (introOn) {
       e.preventDefault();
       if (introWait) introEnter(); // a key wakes the sound and plays the ident,
@@ -3029,7 +3184,7 @@ button:focus-visible,
   $('again').addEventListener('click', start);
   $('mute').addEventListener('click', () => {
     muted = !muted;
-    $('mute').textContent = muted ? 'SOUND OFF' : 'SOUND ON';
+    $('mute').textContent = muted ? 'UNMUTE' : 'MUTE'; // what a press does (SOUND ON read as an instruction: Lee, 15 Dec)
     $('mute').setAttribute('aria-pressed', muted);
   });
   /* pause: the button, P or Esc; the game also pauses itself if the tab is hidden */
