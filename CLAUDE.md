@@ -1011,6 +1011,14 @@ with no history and no renders:
   - More inspiration: split into "More itineraries" and "More inspiration" (spa hotels, golf hotels etc.).
   - Attractions: a top attractions list on the page (pages of their own later). Regional food and yearly events later.
   - For Lee to build, note only: a CMS field for each hotel's region focused snippet; site wide mapping.
+- Yorkshire itinerary (15 Dec, Scott: "build the Yorkshire itinerary next since the Lake District is done"): first draft,
+  `scripts/itineraries/make_yorkshire_page.sh` (`build_yorkshire_page_site.py` from the Lake District build, `yorkshire_map.py`,
+  photos and PHOTOS.md in `public/itineraries/yorkshire/`; tidy_site, scan_bold, pdfit and compare now take the region).
+  One night: Halifax (The Piece Hall, Hebden Bridge, Hardcastle Crags), Holdsworth House Hotel, Haworth. Two nights: Yorkshire
+  Sculpture Park and The Hepworth Wakefield, Waterton Park Hotel & Spa (or Holdsworth), Whitby, Gisborough Hall, Roseberry
+  Topping. To check: hotel place lines and CBH page links (site pages unreadable from the session), the facts in the tips and
+  FAQs, overlap with the Yorkshire destination page's FAQs; six attraction photos are "Photo to come" (Commons was rate
+  limited); the Google My Map is to make from `yorkshire-map-pins.csv`.
 - Tickets and post copy: no hyphens in the wording (Scott, 30 Oct: "avoid too many hyphens ... in general"):
   "screen time report", "sleeping in", "canopied bed", not "screen-time", "lie-in", "four-poster".
 - Screen time Stories `cbh-screen-time-<region>-story` (30 Oct): the top three apps (Yorkshire drops the second
