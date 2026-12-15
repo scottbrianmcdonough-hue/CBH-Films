@@ -359,10 +359,17 @@
      postcard (the hotel's own photo, from images/), a treat, and lives back to full */
   /* names and places as on the collection's own pages: check against classicbritishhotels.com before it goes out */
   const STOPS = [
-    { place: 'DARTMOOR', name: 'ILSINGTON COUNTRY HOUSE HOTEL', treat: 'CREAM TEA BY THE FIRE', card: 'ilsington' },
-    { place: 'COTSWOLDS', name: 'HATHERLEY MANOR HOTEL & SPA', treat: 'AN AFTERNOON AT THE SPA', card: 'hatherley' },
-    { place: 'WINDERMERE', name: 'LOW WOOD BAY RESORT & SPA', treat: 'DINNER WITH A LAKE VIEW', card: 'lowWood' },
+    { place: 'DARTMOOR', name: 'ILSINGTON COUNTRY HOUSE HOTEL', treat: 'CREAM TEA BY THE FIRE', card: 'ilsington', short: 'ILSINGTON', url: 'ilsington-country-house-hotel' },
+    { place: 'COTSWOLDS', name: 'HATHERLEY MANOR HOTEL & SPA', treat: 'AN AFTERNOON AT THE SPA', card: 'hatherley', short: 'HATHERLEY MANOR', url: 'hatherley-manor-hotel-spa' },
+    { place: 'WINDERMERE', name: 'LOW WOOD BAY RESORT & SPA', treat: 'DINNER WITH A LAKE VIEW', card: 'lowWood', short: 'LOW WOOD BAY', url: 'low-wood-bay-resort-spa' },
   ];
+  /* each hotel's page on the CBH site, tagged so GA4 shows what the game sends (slugs as the site's /hotels/ pages:
+     Low Wood Bay's is confirmed; Ilsington's, Hatherley's and Atholl Palace's follow the pattern and need checking) */
+  const hotelLink = h =>
+    'https://classicbritishhotels.com/hotels/' + h.url + '/?utm_source=scenic-route&utm_medium=game&utm_campaign=' + h.url;
+  /* links to the hotels, on the stop cards and the end screen; off on an event stand (a stand copy, or ?stand on the
+     address), where a tap would leave the game on a website for the next player */
+  const LINKS = !window.GRAND_TOUR_STAND && !/[?&]stand\b/.test(location.search);
   const STOP_TIME = 5.5; // seconds at each stop; a tap or Space moves on after the first second
   /* the postcard's timing, in seconds from the stop: the photo sharpens, then the words, then the hearts */
   const CARD = { sharp: 0.9, name: 1.1, treat: 1.4, miles: 1.6, hearts: 1.8, heartEvery: 0.4, skip: 1, out: 0.4 };
@@ -1476,6 +1483,15 @@
       );
     S.R = { win, keys: S.keys, paid: win ? S.paid : 0, score, isBest, done: {}, tick: 0, lit: -1 };
     S.R.at = win ? TALLY.win : TALLY.lose;
+    /* the hotels on this run's route, each a link to its page (the finish's too on a win) */
+    const route = STOPS.slice(0, S.stopsDone).concat(win ? [FINISH] : []);
+    $('oFind').hidden = !LINKS;
+    $('oRoute').hidden = !LINKS || !route.length;
+    $('oRoute').innerHTML =
+      '<span class="lbl">STAY ON YOUR ROUTE</span> ' +
+      route
+        .map(h => '<a href="' + hotelLink(h) + '" target="_blank" rel="noopener">' + h.short + '</a>')
+        .join('<span class="dot"> · </span>');
     if (win) heartsLit(-1);
     $('over').hidden = false;
     /* anyone who has asked their device for less motion gets the result at once */
@@ -1943,7 +1959,7 @@
     im.src = CARDS[k];
     CARDS[k] = im;
   }
-  const FINISH = { card: 'atholl' };
+  const FINISH = { card: 'atholl', short: 'ATHOLL PALACE', url: 'atholl-palace' };
   const COLS = [10, 20, 40, 80]; // the photo's columns of blocks at each step of its reveal, then sharp
   const stopEl = $('stop'),
     photoCv = $('sPhoto'),
@@ -1995,6 +2011,8 @@
     $('sName').textContent = sp.name;
     $('sTreat').textContent = sp.treat;
     $('sMiles').textContent = milesLeft(S.x) + ' MI TO PITLOCHRY';
+    $('sView').href = hotelLink(sp);
+    $('sView').hidden = !LINKS;
     $('sGo').textContent = 'START LEVEL ' + (k + 2);
     $('sGo').setAttribute('aria-label', 'Start level ' + (k + 2) + ', ' + STAGES[k + 1].name.toLowerCase());
     cardFor = k;
@@ -2414,6 +2432,7 @@
   }
   $('pause').addEventListener('click', togglePause);
   $('sGo').addEventListener('click', skipStop);
+  $('sView').addEventListener('pointerdown', e => e.stopPropagation()); // opens the page; the stop waits for START LEVEL
   $('skip').addEventListener('click', skipAhead);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && mode === 'play') togglePause();

@@ -62,6 +62,11 @@ def build(src, name, site, mark, page, gate):
     with open(os.path.join(OUT, name + '.html'), 'w') as f:
         f.write(single)
 
+    # a stand copy for an event iPad: no links out to the hotels' pages (see LINKS in game.js)
+    stand = single.replace('<script>\n', '<script>\nwindow.GRAND_TOUR_STAND = true;\n</script>\n<script>\n', 1)
+    with open(os.path.join(OUT, name + '-stand.html'), 'w') as f:
+        f.write(stand)
+
     # a test copy for seeing the whole tour: no crashes count, N skips to the next stop (see TEST in game.js)
     test = single.replace('<script>\n', '<script>\nwindow.GRAND_TOUR_TEST = { invincible: true };\n</script>\n<script>\n', 1)
     test = test.replace('<div class="foot">', '<div class="foot">TEST COPY: crashes cost nothing, N skips ahead. ', 1)

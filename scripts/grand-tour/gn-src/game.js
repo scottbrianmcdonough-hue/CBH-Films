@@ -388,10 +388,17 @@
      postcard (the hotel's own photo, from images/), a treat, and lives back to full */
   /* names and places as on GN's own Our Hotels page (greatnationalhotels.com): check before it goes out */
   const STOPS = [
-    { place: 'TRALEE, CO. KERRY', name: 'BALLYROE LODGE', treat: 'A VIEW OVER TRALEE BAY', card: 'ballyroe' },
-    { place: 'ENNIS, CO. CLARE', name: 'TEMPLE GATE HOTEL', treat: 'TEA IN THE COURTYARD', card: 'templeGate' },
-    { place: 'GORT, CO. GALWAY', name: 'LADY GREGORY HOTEL', treat: 'DINNER BY THE FIRE', card: 'ladyGregory' },
+    { place: 'TRALEE, CO. KERRY', name: 'BALLYROE LODGE', treat: 'A VIEW OVER TRALEE BAY', card: 'ballyroe', short: 'BALLYROE LODGE', url: 'ballyroe-lodge' },
+    { place: 'ENNIS, CO. CLARE', name: 'TEMPLE GATE HOTEL', treat: 'TEA IN THE COURTYARD', card: 'templeGate', short: 'TEMPLE GATE', url: 'temple-gate-hotel' },
+    { place: 'GORT, CO. GALWAY', name: 'LADY GREGORY HOTEL', treat: 'DINNER BY THE FIRE', card: 'ladyGregory', short: 'LADY GREGORY', url: 'lady-gregory-hotel' },
   ];
+  /* each hotel's page: GN's Our Hotels page for now, tagged so GA4 shows what the game sends (swap in each hotel's own
+     page once the links are confirmed: the url fields above are only names for the tags) */
+  const hotelLink = h =>
+    'https://www.greatnationalhotels.com/our-hotels/?utm_source=wild-atlantic-tour&utm_medium=game&utm_campaign=' + h.url;
+  /* links to the hotels, on the stop cards and the end screen; off on an event stand (a stand copy, or ?stand on the
+     address), where a tap would leave the game on a website for the next player */
+  const LINKS = !window.GRAND_TOUR_STAND && !/[?&]stand\b/.test(location.search);
   const STOP_TIME = 5.5; // seconds at each stop; a tap or Space moves on after the first second
   /* the postcard's timing, in seconds from the stop: the photo sharpens, then the words, then the hearts */
   const CARD = { sharp: 0.9, name: 1.1, treat: 1.4, miles: 1.6, hearts: 1.8, heartEvery: 0.4, skip: 1, out: 0.4 };
@@ -1535,6 +1542,15 @@
       );
     S.R = { win, keys: S.keys, paid: win ? S.paid : 0, score, isBest, done: {}, tick: 0, lit: -1 };
     S.R.at = win ? TALLY.win : TALLY.lose;
+    /* the hotels on this run's route, each a link to its page (the finish's too on a win) */
+    const route = STOPS.slice(0, S.stopsDone).concat(win ? [FINISH] : []);
+    $('oFind').hidden = !LINKS;
+    $('oRoute').hidden = !LINKS || !route.length;
+    $('oRoute').innerHTML =
+      '<span class="lbl">STAY ON YOUR ROUTE</span> ' +
+      route
+        .map(h => '<a href="' + hotelLink(h) + '" target="_blank" rel="noopener">' + h.short + '</a>')
+        .join('<span class="dot"> · </span>');
     if (win) heartsLit(-1);
     $('over').hidden = false;
     /* anyone who has asked their device for less motion gets the result at once */
@@ -2188,7 +2204,7 @@
     im.src = CARDS[k];
     CARDS[k] = im;
   }
-  const FINISH = { card: 'ballina' };
+  const FINISH = { card: 'ballina', short: 'BALLINA', url: 'great-national-hotel-ballina' };
   const COLS = [10, 20, 40, 80]; // the photo's columns of blocks at each step of its reveal, then sharp
   const stopEl = $('stop'),
     photoCv = $('sPhoto'),
@@ -2240,6 +2256,8 @@
     $('sName').textContent = sp.name;
     $('sTreat').textContent = sp.treat;
     $('sMiles').textContent = milesLeft(S.x) + ' KM TO BALLINA';
+    $('sView').href = hotelLink(sp);
+    $('sView').hidden = !LINKS;
     $('sGo').textContent = 'START LEVEL ' + (k + 2);
     $('sGo').setAttribute('aria-label', 'Start level ' + (k + 2) + ', ' + STAGES[k + 1].name.toLowerCase());
     cardFor = k;
@@ -2663,6 +2681,7 @@
   }
   $('pause').addEventListener('click', togglePause);
   $('sGo').addEventListener('click', skipStop);
+  $('sView').addEventListener('pointerdown', e => e.stopPropagation()); // opens the page; the stop waits for START LEVEL
   $('skip').addEventListener('click', skipAhead);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && mode === 'play') togglePause();

@@ -331,6 +331,24 @@ button:focus-visible,
   justify-content: space-between;
   gap: 12px;
 }
+/* the end screen's hotels, each a link to its page */
+.route {
+  font-size: clamp(8px, 1.3vw, 11px);
+  line-height: 2;
+  color: var(--dim-pale);
+}
+.route[hidden],
+.cta[hidden] {
+  display: none;
+}
+.route a {
+  color: var(--gold);
+}
+.route a:hover,
+.route a:focus-visible {
+  color: var(--pale);
+}
+
 .stop .place {
   color: var(--gold);
 }
@@ -349,8 +367,25 @@ button:focus-visible,
   margin-left: 0.2em;
   vertical-align: -0.1em;
 }
-.stop #sGo {
+.stop .go {
   flex: none;
+  display: flex;
+  gap: 8px;
+}
+.stop .view[hidden] {
+  display: none;
+}
+/* a narrow screen (a phone held upright): the treat line on top, the two buttons in a row beneath it */
+@media (max-width: 620px) {
+  .band.bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .stop .go > * {
+    flex: 1;
+    justify-content: center;
+  }
 }
 /* each part shows in its turn (classes set by game.js); the finish shows the photo alone */
 .stop.in .band {
@@ -359,13 +394,15 @@ button:focus-visible,
 .stop .name,
 .stop .treat,
 .stop .miles,
-.stop #sGo {
+.stop #sGo,
+.stop .view {
   visibility: hidden;
 }
 .stop.in.in-name .name,
 .stop.in.in-treat .treat,
 .stop.in.in-miles .miles,
-.stop.in.in-go #sGo {
+.stop.in.in-go #sGo,
+.stop.in.in-go .view {
   visibility: visible;
 }
 .stop.bare .band {
@@ -742,7 +779,10 @@ button:focus-visible,
             <div class="treat" id="sTreat"></div>
             <div class="miles"><span id="sMiles"></span> <span class="hearts" id="sHearts"></span></div>
           </div>
-          <button id="sGo" type="button">START LEVEL 2</button>
+          <div class="go">
+            <a class="cta view" id="sView" target="_blank" rel="noopener">VIEW HOTEL</a>
+            <button id="sGo" type="button">START LEVEL 2</button>
+          </div>
         </div>
       </div>
 
@@ -751,8 +791,9 @@ button:focus-visible,
         <div class="big" id="oText"></div>
         <div class="row">
           <button id="again" type="button">PLAY AGAIN</button>
-          <a class="cta" href="https://www.classicbritishhotels.com/" target="_blank" rel="noopener">FIND YOUR STAY</a>
+          <a class="cta" id="oFind" href="https://www.classicbritishhotels.com/" target="_blank" rel="noopener">FIND YOUR STAY</a>
         </div>
+        <div class="route" id="oRoute" hidden></div>
       </div>
     </div>
 
@@ -1146,10 +1187,17 @@ button:focus-visible,
      postcard (the hotel's own photo, from images/), a treat, and lives back to full */
   /* names and places as on the collection's own pages: check against classicbritishhotels.com before it goes out */
   const STOPS = [
-    { place: 'DARTMOOR', name: 'ILSINGTON COUNTRY HOUSE HOTEL', treat: 'CREAM TEA BY THE FIRE', card: 'ilsington' },
-    { place: 'COTSWOLDS', name: 'HATHERLEY MANOR HOTEL & SPA', treat: 'AN AFTERNOON AT THE SPA', card: 'hatherley' },
-    { place: 'WINDERMERE', name: 'LOW WOOD BAY RESORT & SPA', treat: 'DINNER WITH A LAKE VIEW', card: 'lowWood' },
+    { place: 'DARTMOOR', name: 'ILSINGTON COUNTRY HOUSE HOTEL', treat: 'CREAM TEA BY THE FIRE', card: 'ilsington', short: 'ILSINGTON', url: 'ilsington-country-house-hotel' },
+    { place: 'COTSWOLDS', name: 'HATHERLEY MANOR HOTEL & SPA', treat: 'AN AFTERNOON AT THE SPA', card: 'hatherley', short: 'HATHERLEY MANOR', url: 'hatherley-manor-hotel-spa' },
+    { place: 'WINDERMERE', name: 'LOW WOOD BAY RESORT & SPA', treat: 'DINNER WITH A LAKE VIEW', card: 'lowWood', short: 'LOW WOOD BAY', url: 'low-wood-bay-resort-spa' },
   ];
+  /* each hotel's page on the CBH site, tagged so GA4 shows what the game sends (slugs as the site's /hotels/ pages:
+     Low Wood Bay's is confirmed; Ilsington's, Hatherley's and Atholl Palace's follow the pattern and need checking) */
+  const hotelLink = h =>
+    'https://classicbritishhotels.com/hotels/' + h.url + '/?utm_source=scenic-route&utm_medium=game&utm_campaign=' + h.url;
+  /* links to the hotels, on the stop cards and the end screen; off on an event stand (a stand copy, or ?stand on the
+     address), where a tap would leave the game on a website for the next player */
+  const LINKS = !window.GRAND_TOUR_STAND && !/[?&]stand\b/.test(location.search);
   const STOP_TIME = 5.5; // seconds at each stop; a tap or Space moves on after the first second
   /* the postcard's timing, in seconds from the stop: the photo sharpens, then the words, then the hearts */
   const CARD = { sharp: 0.9, name: 1.1, treat: 1.4, miles: 1.6, hearts: 1.8, heartEvery: 0.4, skip: 1, out: 0.4 };
@@ -2263,6 +2311,15 @@ button:focus-visible,
       );
     S.R = { win, keys: S.keys, paid: win ? S.paid : 0, score, isBest, done: {}, tick: 0, lit: -1 };
     S.R.at = win ? TALLY.win : TALLY.lose;
+    /* the hotels on this run's route, each a link to its page (the finish's too on a win) */
+    const route = STOPS.slice(0, S.stopsDone).concat(win ? [FINISH] : []);
+    $('oFind').hidden = !LINKS;
+    $('oRoute').hidden = !LINKS || !route.length;
+    $('oRoute').innerHTML =
+      '<span class="lbl">STAY ON YOUR ROUTE</span> ' +
+      route
+        .map(h => '<a href="' + hotelLink(h) + '" target="_blank" rel="noopener">' + h.short + '</a>')
+        .join('<span class="dot"> · </span>');
     if (win) heartsLit(-1);
     $('over').hidden = false;
     /* anyone who has asked their device for less motion gets the result at once */
@@ -2730,7 +2787,7 @@ button:focus-visible,
     im.src = CARDS[k];
     CARDS[k] = im;
   }
-  const FINISH = { card: 'atholl' };
+  const FINISH = { card: 'atholl', short: 'ATHOLL PALACE', url: 'atholl-palace' };
   const COLS = [10, 20, 40, 80]; // the photo's columns of blocks at each step of its reveal, then sharp
   const stopEl = $('stop'),
     photoCv = $('sPhoto'),
@@ -2782,6 +2839,8 @@ button:focus-visible,
     $('sName').textContent = sp.name;
     $('sTreat').textContent = sp.treat;
     $('sMiles').textContent = milesLeft(S.x) + ' MI TO PITLOCHRY';
+    $('sView').href = hotelLink(sp);
+    $('sView').hidden = !LINKS;
     $('sGo').textContent = 'START LEVEL ' + (k + 2);
     $('sGo').setAttribute('aria-label', 'Start level ' + (k + 2) + ', ' + STAGES[k + 1].name.toLowerCase());
     cardFor = k;
@@ -3201,6 +3260,7 @@ button:focus-visible,
   }
   $('pause').addEventListener('click', togglePause);
   $('sGo').addEventListener('click', skipStop);
+  $('sView').addEventListener('pointerdown', e => e.stopPropagation()); // opens the page; the stop waits for START LEVEL
   $('skip').addEventListener('click', skipAhead);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && mode === 'play') togglePause();
