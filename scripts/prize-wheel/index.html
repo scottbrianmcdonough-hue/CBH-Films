@@ -42,6 +42,18 @@
 
 </main>
 
+<!-- The opening ident, as the page opens, like the road trip games': the full logo develops from big pixels to sharp,
+     then "presents", with its own sound, and it fades to the wheel (wheel.js, The opening ident). Where the browser still
+     has the sound asleep it first asks for a tap. -->
+<div class="intro" id="intro" hidden>
+  <div class="intro-enter">
+    <div class="caps blink" id="iEnter">CLICK TO ENTER</div>
+    <div class="intro-sub">Sound on</div>
+  </div>
+  <canvas class="intro-mark" id="iMark" aria-hidden="true"></canvas>
+  <div class="intro-sub intro-presents" id="iPresents">presents</div>
+</div>
+
 <!-- The result: what you won (or the haul at the end of a go), over the stand, with rays behind the jackpot -->
 <div class="result" id="result" hidden>
   <div class="rays" aria-hidden="true"></div>

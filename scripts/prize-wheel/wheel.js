@@ -780,6 +780,187 @@
     $('sound').textContent = muted ? 'UNMUTE' : 'MUTE'; // says what a press does (Lee, 15 Dec)
     $('sound').setAttribute('aria-pressed', String(muted));
   });
+  /* ========== The opening ident: CBH presents ==========
+     As the page opens, the same as the road trip games' (Scott, 15 Dec): the full logo develops from big pixels to sharp,
+     then "presents", and it fades to the wheel, about four seconds, each moment with its own sound. Browsers keep sound
+     asleep until a tap, so where it is still asleep the ident first asks for one (CLICK or TAP TO ENTER). During the
+     ident a tap, a click or a key skips it. */
+  const INTRO = { steps: [4, 7, 12, 22], every: 0.16, sharp: 0.8, presents: 2.0, out: 3.4, fade: 0.5 }, // seconds
+    KEY = 60, // the ident's key as a MIDI note: C, the fanfare's key
+    intro = $('intro'),
+    iMark = $('iMark'),
+    ig = iMark.getContext('2d'),
+    iBlk = document.createElement('canvas'),
+    ib = iBlk.getContext('2d'),
+    logo = document.querySelector('.head .logo'),
+    introImg = new Image(),
+    introAspect = +logo.getAttribute('height') / +logo.getAttribute('width') || 1;
+  introImg.src = logo.src;
+  let introOn = false,
+    introWait = false,
+    introTimers = [],
+    introBus = null;
+  /* the logo n blocks across, or sharp (n = 0), at its own proportions */
+  function introMark(n) {
+    const r = Math.min(2, devicePixelRatio || 1),
+      w = Math.round((iMark.clientWidth || 160) * r),
+      h = Math.round(w * introAspect);
+    iMark.width = w;
+    iMark.height = h;
+    if (!n) {
+      ig.imageSmoothingEnabled = true;
+      ig.imageSmoothingQuality = 'high';
+      ig.drawImage(introImg, 0, 0, w, h);
+      return;
+    }
+    const rows = Math.max(1, Math.round((n * h) / w));
+    iBlk.width = n;
+    iBlk.height = rows;
+    ib.clearRect(0, 0, n, rows);
+    ib.imageSmoothingQuality = 'high';
+    ib.drawImage(introImg, 0, 0, n, rows);
+    ig.imageSmoothingEnabled = false;
+    ig.drawImage(iBlk, 0, 0, n, rows, 0, 0, w, h);
+  }
+  /* ---------- the ident's sound: all through one bus, so a skip can fade it out ---------- */
+  const midi = m => 440 * Math.pow(2, (m - 69) / 12);
+  function introTone(m, t, d, type, vol, slide) {
+    const o = ac.createOscillator(),
+      v = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(midi(m), t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(midi(m) * slide, t + d);
+    v.gain.setValueAtTime(0.0001, t);
+    v.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(v).connect(introBus);
+    o.start(t);
+    o.stop(t + d + 0.02);
+  }
+  /* a sparkle as the logo turns sharp: noise through a filter sweeping up, then away */
+  function introSparkle(t) {
+    const len = 0.9,
+      buf = ac.createBuffer(1, Math.round(ac.sampleRate * len), ac.sampleRate),
+      d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource(),
+      f = ac.createBiquadFilter(),
+      v = ac.createGain();
+    src.buffer = buf;
+    f.type = 'bandpass';
+    f.Q.value = 6;
+    f.frequency.setValueAtTime(2500, t);
+    f.frequency.exponentialRampToValueAtTime(9000, t + len);
+    v.gain.setValueAtTime(0.0001, t);
+    v.gain.exponentialRampToValueAtTime(0.05, t + 0.05);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    src.connect(f).connect(v).connect(introBus);
+    src.start(t);
+    src.stop(t + len);
+  }
+  /* the whole score of the ident, laid on the sound's clock from now */
+  function introScore() {
+    introBus = ac.createGain();
+    introBus.connect(ac.destination);
+    const t0 = ac.currentTime + 0.03,
+      t = t0 + INTRO.sharp;
+    /* each pixel step: a chip note climbing the chord, with a little lift */
+    [0, 4, 7, 12].forEach((s, i) => introTone(KEY + s, t0 + i * INTRO.every, 0.12, 'square', 0.045, 1.015));
+    /* sharp: a low thump, a bright ping, the chord ringing out, and the sparkle */
+    introTone(KEY - 12, t, 0.5, 'triangle', 0.16, 0.5);
+    introTone(KEY + 24, t, 0.22, 'square', 0.03);
+    [12, 16, 19, 24].forEach((s, i) => introTone(KEY + s, t + i * 0.025, 1.8, 'triangle', 0.05));
+    introSparkle(t);
+    /* "presents": two soft bell notes, then the root low as it all fades */
+    introTone(KEY + 19, t0 + INTRO.presents, 1.1, 'triangle', 0.05);
+    introTone(KEY + 24, t0 + INTRO.presents + 0.14, 1.4, 'triangle', 0.045);
+    introTone(KEY, t0 + INTRO.presents + 0.14, 1.6, 'triangle', 0.06);
+  }
+  const introAt = (sec, fn) => introTimers.push(setTimeout(fn, sec * 1000));
+  function runIntro() {
+    introOn = true;
+    intro.hidden = false;
+    $('iEnter').textContent = (matchMedia('(pointer: coarse)').matches ? 'TAP' : 'CLICK') + ' TO ENTER';
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    } catch (e) {}
+    if (ac && ac.state !== 'running') {
+      introWait = true;
+      intro.classList.add('enter'); // the sound is asleep: ask for a tap first
+      return;
+    }
+    introPlay();
+  }
+  /* the tap or key that wakes the sound (it has to be inside the gesture), then the ident */
+  function introEnter() {
+    if (!introWait) return;
+    introWait = false;
+    intro.classList.remove('enter');
+    let woke = Promise.resolve();
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') woke = ac.resume();
+    } catch (e) {}
+    /* waits for the sound to wake, but never more than half a second */
+    Promise.race([woke.catch(() => {}), new Promise(r => setTimeout(r, 500))]).then(introPlay);
+  }
+  function introPlay() {
+    const go = () => {
+      if (!introOn) return;
+      if (!muted && ac && ac.state === 'running') introScore();
+      if (reduced) {
+        introMark(0);
+        $('iPresents').classList.add('show');
+        introAt(2.6, skipIntro);
+        return;
+      }
+      INTRO.steps.forEach((n, i) => introAt(i * INTRO.every, () => introMark(n)));
+      introAt(INTRO.sharp, () => {
+        introMark(0);
+        intro.classList.add('glow');
+      });
+      introAt(INTRO.presents, () => $('iPresents').classList.add('show'));
+      introAt(INTRO.out, skipIntro);
+    };
+    introImg.decode ? introImg.decode().then(go, go) : (introImg.onload = go);
+  }
+  /* fade to the wheel (a tap or a key ends it early); its sound fades with it */
+  function skipIntro() {
+    if (!introOn || introWait || intro.classList.contains('out')) return;
+    introTimers.forEach(clearTimeout);
+    introTimers = [];
+    intro.classList.add('out');
+    if (introBus && ac) {
+      const t = ac.currentTime;
+      introBus.gain.cancelScheduledValues(t);
+      introBus.gain.setValueAtTime(introBus.gain.value, t);
+      introBus.gain.linearRampToValueAtTime(0, t + INTRO.fade);
+    }
+    introAt(INTRO.fade, () => {
+      intro.hidden = true;
+      introOn = false;
+      $('spin').focus();
+    });
+  }
+  /* a press never reaches the wheel underneath; a click (as a tap ends, when iPhones allow sound) enters */
+  intro.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    if (!introWait) skipIntro();
+  });
+  intro.addEventListener('click', introEnter);
+  /* a key wakes the sound and plays the ident, or skips it, and never spins the wheel behind it */
+  addEventListener(
+    'keydown',
+    e => {
+      if (!introOn) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (introWait) introEnter();
+      else skipIntro();
+    },
+    true,
+  );
+
   addEventListener('keydown', e => {
     if (e.code !== 'Space' && e.code !== 'Enter') return;
     if (e.target.tagName === 'BUTTON' || e.target.tagName === 'SUMMARY') return; // the focused button does its own job
@@ -795,4 +976,5 @@
   refresh();
   connect();
   requestAnimationFrame(lightsFrame);
+  runIntro();
 }

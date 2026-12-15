@@ -670,6 +670,94 @@ body.shake .stand {
     transform: translateY(18px) scale(0.96);
   }
 }
+/* ========== The opening ident: the full logo, then "presents" ==========
+   Solid black over everything, so the wheel only shows once it fades (wheel.js, The opening ident) */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 26px);
+  background: var(--black);
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+}
+.intro[hidden] {
+  display: none;
+}
+.intro.out {
+  opacity: 0;
+}
+/* the first step where the sound is still asleep: only the prompt shows */
+.intro-enter {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.intro.enter .intro-enter {
+  display: flex;
+}
+.intro.enter > :not(.intro-enter) {
+  display: none;
+}
+.intro .blink {
+  font-size: clamp(15px, 2.2vw, 20px);
+  animation: intro-blink 1.2s steps(2) infinite;
+}
+@keyframes intro-blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* the mark: drawn in big pixels first, then sharp, with a glow as it lands */
+.intro-mark {
+  width: clamp(120px, 22vw, 190px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.intro.glow .intro-mark {
+  animation: intro-glow 0.9s ease-out;
+}
+@keyframes intro-glow {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(1);
+  }
+  25% {
+    filter: drop-shadow(0 0 16px var(--gold));
+    transform: scale(1.05);
+  }
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(1);
+  }
+}
+.intro-sub {
+  font:
+    italic 500 clamp(20px, 3vw, 28px) / 1.2 'Cormorant Garamond',
+    Georgia,
+    serif;
+  color: var(--cream);
+}
+.intro-presents {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.intro-presents.show {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro.glow .intro-mark,
+  .intro .blink {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card .icon,
