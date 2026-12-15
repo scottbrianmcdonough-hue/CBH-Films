@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Grand Tour</title>
+  <title>The Scenic Route</title>
   <meta name="description" content="A retro pixel arcade game: drive a vintage car across Britain from the moors to the Highlands, steering round each region's own hazards (sheep, ponies, tractors, pheasants, oncoming cars, Highland cows, stags) while collecting gold keys. Keys in a row build a combo multiplier, close shaves score, 50 keys without a crash fill a gold meter for a gold run (a few seconds untouchable, smashing through hazards for points), and power ups float in gold bubbles that say what they do: a cup of tea is a shield, champagne pulls in keys, a spa robe slows time. Each region has a set piece (ponies on the road, a tractor convoy, Lakeland rain, a Highland cow stampede on slippery snow), an original chiptune tune for each region, and a pause button. Four stages with an overnight stop at a real Classic British hotel, drawn in pixels from its own photo, ending in Pitlochry. Looks like an 8-bit cabinet in black and gold. Also an endless runner, car game, road trip game.">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -25,7 +25,7 @@
       <div class="ov" id="title">
         <!-- the CB, with a wide tap zone round it: holding it (or five quick taps) turns on tour mode (game.js, Tour mode) -->
         <div class="tour-tap"><img class="mark" src="images/cb-monogram.svg" alt="" width="64" height="56"></div>
-        <div class="ttl">THE GRAND TOUR</div>
+        <div class="ttl">THE SCENIC ROUTE</div>
         <div class="sub">Moors to Highlands, one key at a time</div>
         <div class="blink"><span class="keys">CLICK</span><span class="touch">TAP</span> TO START</div>
         <div class="best" id="tBest" hidden>BEST SCORE <span id="tBestN">0</span></div>
@@ -45,7 +45,7 @@
       <!-- The code screen: only in a hosted preview, where build.py sets the code (game.js, The code screen) -->
       <form class="ov gate" id="gate" hidden>
         <img class="mark" src="images/cb-monogram.svg" alt="" width="64" height="56">
-        <div class="ttl">THE GRAND TOUR</div>
+        <div class="ttl">THE SCENIC ROUTE</div>
         <label class="best" for="gCode">ENTER THE CODE TO PLAY</label>
         <div class="row">
           <input id="gCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">

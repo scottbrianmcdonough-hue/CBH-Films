@@ -1,4 +1,4 @@
-/* The Grand Tour: a retro road trip game for Classic British Hotels.
+/* The Scenic Route (was The Grand Tour, renamed 15 Dec for the Amazon trademark): a retro road trip game for Classic British Hotels.
    Everything sits in one block so nothing leaks into the page. */
 {
   /* ========== Setup: the canvas, its size and the road ========== */
