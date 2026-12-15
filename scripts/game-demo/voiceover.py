@@ -14,6 +14,22 @@ LONG, STOP, COLON = 0.85, 0.42, 0.3
 SCRIPT = {
     '05-test': 'Then test it.[||]The first version works,[|]but it\'s nowhere near finished.',
 }
+# Kokoro drags short phrases ("Then test it." came out 28% slower than its line; Scott: "slows weirdly on certain
+# words"), so each phrase is held to the pace of its whole line voiced in one go: sounds a second, by phoneme count
+def phones(t):
+    return len(re.sub(r'[^a-zA-Z\u0250-\u02af\u00e6\u00f0\u014b\u03b8]', '', k.tokenizer.phonemize(t, 'en-gb')))
+def voiced(a, sr, th=0.008):
+    idx = np.where(np.abs(a) > th)[0]
+    return (idx[-1] - idx[0]) / sr
+def paced(text, ref, target=0.97):
+    s = speed
+    for _ in range(3):
+        a, sr = k.create(text, voice=voice, speed=s, lang='en-gb')
+        ratio = phones(text) / voiced(a, sr) / ref
+        if ratio >= target - 0.03:
+            break
+        s = min(speed * 1.45, s * target / ratio)
+    return a, sr
 def trim(a, sr, th=0.008):
     idx = np.where(np.abs(a) > th)[0]
     return a[max(0, idx[0] - int(0.02 * sr)):idx[-1] + int(0.06 * sr)] if len(idx) else a
@@ -26,8 +42,11 @@ for l in rows:
         text = re.sub(r': ', ':[:]', text)
     parts = re.split(r'(\[\|\|\]|\[\|\]|\[\.\]|\[:\])', text)
     out, sr = [], 24000
+    whole = ' '.join(parts[i].strip() for i in range(0, len(parts), 2))
+    a, sr = k.create(whole, voice=voice, speed=speed, lang='en-gb')
+    ref = phones(whole) / voiced(a, sr)
     for i in range(0, len(parts), 2):
-        a, sr = k.create(parts[i].strip(), voice=voice, speed=speed, lang='en-gb')
+        a, sr = paced(parts[i].strip(), ref)
         out.append(trim(a, sr))
         if i + 1 < len(parts):
             gap = {'[||]': LONG, '[|]': 0.18, '[.]': STOP, '[:]': COLON}[parts[i + 1]]
