@@ -1,5 +1,5 @@
 <title>The Scenic Route</title>
-  <meta name="claude:search" content="A retro pixel arcade game: drive a vintage car across Britain from the moors to the Highlands, steering round each region's own hazards (sheep, ponies, tractors, pheasants, oncoming cars, Highland cows, stags) while collecting gold keys. Keys in a row build a combo multiplier, close shaves score, 50 keys without a crash fill a gold meter for a gold run (a few seconds untouchable, smashing through hazards for points), and power ups float in gold bubbles that say what they do: a cup of tea is a shield, champagne pulls in keys, a spa robe slows time. Each region has a set piece (ponies on the road, a tractor convoy, Lakeland rain, a Highland cow stampede on slippery snow), an original chiptune tune for each region, and a pause button. Four stages with an overnight stop at a real Classic British hotel, drawn in pixels from its own photo, ending in Pitlochry. Looks like an 8-bit cabinet in black and gold. Also an endless runner, car game, road trip game.">
+  <meta name="claude:search" content="A retro pixel arcade game: drive a vintage car across Britain from the moors to the Highlands, steering round each region's own hazards (Dartmoor ponies, pheasants, tractors, Herdwicks, oncoming cars, Highland cows, stags) while collecting gold keys. Keys in a row build a combo multiplier, close shaves score, 50 keys without a crash fill a gold meter for a gold run (a few seconds untouchable, smashing through hazards for points), and power ups float in gold bubbles that say what they do: a cup of tea is a shield, champagne pulls in keys, a spa robe slows time. Each region has a set piece (ponies on the road, a tractor convoy, Lakeland rain, a Highland cow stampede on slippery snow), an original chiptune tune for each region, and a pause button. Four stages with an overnight stop at a real Classic British hotel, drawn in pixels from its own photo, ending in Pitlochry. Looks like an 8-bit cabinet in black and gold. Also an endless runner, car game, road trip game.">
   <meta name="claude:viewport-fit-sides" content="cover">
   <style>
 /* The Grand Tour: styles
@@ -72,7 +72,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center; /* safe: a page taller than the window scrolls from its top, never cut off above it */
   padding-block: 16px;
   padding-left: max(4vw, 16px, env(safe-area-inset-left, 0px));
   padding-right: max(4vw, 16px, env(safe-area-inset-right, 0px));
@@ -81,6 +81,7 @@ body {
 /* ========== Cabinet ========== */
 .cab {
   width: min(100%, 960px);
+  flex: none;
   border: 3px solid var(--gold);
   border-radius: 14px;
   padding: 12px;
@@ -88,6 +89,15 @@ body {
   box-shadow:
     inset 0 0 0 6px var(--bg),
     inset 0 0 0 8px var(--cabinet-rim);
+}
+
+/* on a wide screen the cabinet also fits the window's height, so the HUD, the controls and the logo are all in view
+   (a laptop window is often under 800px tall): the screen gets what's left after about 370px of cabinet, logo and
+   footnote, and the cabinet is that 16:9 plus its 30px of padding and border; never narrower than 480px */
+@media (min-width: 621px) {
+  .cab {
+    width: min(100%, 960px, max(480px, calc((100dvh - 390px) * 16 / 9 + 30px)));
+  }
 }
 
 /* ========== HUD: score, keys, lives, region and miles ========== */
@@ -547,6 +557,13 @@ button:focus-visible,
   height: auto;
   margin: 18px auto 0;
 }
+/* a short window: a smaller logo, closer in, so more of the height goes to the game */
+@media (max-height: 800px) {
+  .logo-full {
+    width: 64px;
+    margin-top: 10px;
+  }
+}
 
 /* ========== How to play ========== */
 .how {
@@ -742,7 +759,7 @@ button:focus-visible,
           <ul class="how-list">
             <li><canvas class="ic" data-s="car"></canvas><span><span class="keys">Move your cursor up and down to steer, or use the arrow keys</span><span class="touch">Slide your thumb on the pad, or on the road, to steer</span></span></li>
             <li><canvas class="ic" data-s="key"></canvas><span>Collect the keys: keys in a row build a combo</span></li>
-            <li><canvas class="ic" data-s="sheep"></canvas><span>Dodge what's on the road: a crash costs a heart</span></li>
+            <li><canvas class="ic" data-s="cow"></canvas><span>Dodge what's on the road: a crash costs a heart</span></li>
             <li><canvas class="ic" data-s="tea"></canvas><span>Bubbles are power ups: tea shields you, champagne pulls in keys, a spa robe slows time</span></li>
             <li><canvas class="ic" data-s="heart"></canvas><span>Stop overnight at our hotels to get your hearts back, and drive on to Pitlochry</span></li>
           </ul>
@@ -929,7 +946,6 @@ button:focus-visible,
     g: '#c7ab77', // gold
     h: '#f3dc9f', // bright gold: the shine on the keys
     k: '#111', // outline black
-    m: '#787670', // a sheep's grey face and legs
     w: '#f2f0f0', // pale
     W: '#c9c4bd', // pale in shadow
     r: '#a05272', // red: the car, hearts
@@ -961,19 +977,6 @@ button:focus-visible,
       '....kswsk.......kswsk...',
       '....kkskk.......kkskk...',
       '.....kkk.........kkk....',
-    ],
-    /* a sheep: woolly fleece, a grey face and legs (black ones vanish on the dark road), a pale eye */
-    sheep: [
-      '..ww.www.ww.....',
-      '.wwwwwwwwwww....',
-      'wwWwwwwwwWwwm...',
-      'wwwwwWwwwwwmmmm.',
-      'wwWwwwwwwWwmmwmm',
-      '.wwwwwwwwwwwmmmk',
-      '..WwwWwwWwW..mm.',
-      '...WWWWWWWW.....',
-      '...m.m..m.m.....',
-      '...m.m..m.m.....',
     ],
     cone: ['..oo..', '..ww..', '.oooo.', '.wwww.', 'oooooo', 'ssssss'],
     /* a key with a round bow, lit along the top so it shines against the road */
@@ -1144,7 +1147,7 @@ button:focus-visible,
    how often two lanes are blocked, how often a moving hazard comes, how often a second wave follows close behind */
   const HAZ = [
     {
-      still: ['sheep', 'boulder', 'puddle', 'cone'],
+      still: ['pony', 'boulder', 'puddle', 'cone'],
       move: ['pony'],
       v0: 92,
       v1: 108,
@@ -1154,7 +1157,7 @@ button:focus-visible,
       dbl: 0,
     },
     {
-      still: ['sheep', 'bale', 'cone', 'puddle'],
+      still: ['pheasant', 'bale', 'cone', 'puddle'],
       move: ['pheasant', 'tractor'],
       v0: 108,
       v1: 126,
@@ -1828,9 +1831,9 @@ button:focus-visible,
     hud();
   }
   reset();
-  /* the title screen's posed moment: keys weaving between a sheep and a cone */
+  /* the title screen's posed moment: keys weaving between a Highland cow and a cone */
   S.items = [
-    { t: 'sheep', x: 150, y: LANES[1] },
+    { t: 'cow', x: 150, y: LANES[1] },
     { t: 'key', x: 110, y: LANES[1] },
     { t: 'key', x: 124, y: LANES[0] + 4 },
     { t: 'key', x: 138, y: LANES[0] },
@@ -1840,14 +1843,16 @@ button:focus-visible,
   ];
 
   /* ========== Spawning: hazards, keys, power ups and set pieces ========== */
-  function obstacle(t, x, y) {
+  /* moving: picked from the region's movers. A pony or a pheasant from the still list stands in the road (Dartmoor's
+     ponies graze the verges, the Cotswolds' pheasants just stand there) */
+  function obstacle(t, x, y, moving) {
     if (t === 'puddle' || t === 'drift') return S.items.push({ t, x, y, w: 18 + rnd() * 10 });
     const it = { t, x, y, vx: 0, vy: 0 };
     // ponies, stags and some Herdwicks wander across the lanes
-    if (t === 'pony' || t === 'stag' || (t === 'herdwick' && S.stage === 2 && rnd() < 0.5))
+    if ((t === 'pony' && moving) || t === 'stag' || (t === 'herdwick' && S.stage === 2 && rnd() < 0.5))
       it.vy = (rnd() < 0.5 ? -1 : 1) * (12 + S.stage * 3);
     // pheasants dart from side to side
-    if (t === 'pheasant') it.vy = (rnd() < 0.5 ? -1 : 1) * 42;
+    if (t === 'pheasant' && moving) it.vy = (rnd() < 0.5 ? -1 : 1) * 42;
     // tractors trundle along ahead of you
     if (t === 'tractor') it.vx = 48;
     // oncoming cars come the other way, from further off
@@ -1869,13 +1874,15 @@ button:focus-visible,
     const blocked = [0, 1, 2].filter(l => l !== free && rnd() < D.two * e);
     /* at least one lane blocked, except now and then in the warm up, when a stretch is just keys */
     if (!blocked.length && rnd() < 0.4 + 0.6 * e) blocked.push([0, 1, 2].filter(l => l !== free)[Math.floor(rnd() * 2)]);
-    blocked.forEach((l, i) =>
+    blocked.forEach((l, i) => {
+      const moving = i === 0 && e >= 0.5 && rnd() < D.mover;
       obstacle(
-        i === 0 && e >= 0.5 && rnd() < D.mover ? pick(D.move) : S.rain && rnd() < 0.4 ? 'puddle' : pick(D.still),
+        moving ? pick(D.move) : S.rain && rnd() < 0.4 ? 'puddle' : pick(D.still),
         ox + i * Math.round(rnd() * 18),
         LANES[l],
-      ),
-    );
+        moving,
+      );
+    });
   }
   function spawn() {
     const D = HAZ[S.stage],

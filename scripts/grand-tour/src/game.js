@@ -101,7 +101,6 @@
     g: '#c7ab77', // gold
     h: '#f3dc9f', // bright gold: the shine on the keys
     k: '#111', // outline black
-    m: '#787670', // a sheep's grey face and legs
     w: '#f2f0f0', // pale
     W: '#c9c4bd', // pale in shadow
     r: '#a05272', // red: the car, hearts
@@ -133,19 +132,6 @@
       '....kswsk.......kswsk...',
       '....kkskk.......kkskk...',
       '.....kkk.........kkk....',
-    ],
-    /* a sheep: woolly fleece, a grey face and legs (black ones vanish on the dark road), a pale eye */
-    sheep: [
-      '..ww.www.ww.....',
-      '.wwwwwwwwwww....',
-      'wwWwwwwwwWwwm...',
-      'wwwwwWwwwwwmmmm.',
-      'wwWwwwwwwWwmmwmm',
-      '.wwwwwwwwwwwmmmk',
-      '..WwwWwwWwW..mm.',
-      '...WWWWWWWW.....',
-      '...m.m..m.m.....',
-      '...m.m..m.m.....',
     ],
     cone: ['..oo..', '..ww..', '.oooo.', '.wwww.', 'oooooo', 'ssssss'],
     /* a key with a round bow, lit along the top so it shines against the road */
@@ -316,7 +302,7 @@
    how often two lanes are blocked, how often a moving hazard comes, how often a second wave follows close behind */
   const HAZ = [
     {
-      still: ['sheep', 'boulder', 'puddle', 'cone'],
+      still: ['pony', 'boulder', 'puddle', 'cone'],
       move: ['pony'],
       v0: 92,
       v1: 108,
@@ -326,7 +312,7 @@
       dbl: 0,
     },
     {
-      still: ['sheep', 'bale', 'cone', 'puddle'],
+      still: ['pheasant', 'bale', 'cone', 'puddle'],
       move: ['pheasant', 'tractor'],
       v0: 108,
       v1: 126,
@@ -1000,9 +986,9 @@
     hud();
   }
   reset();
-  /* the title screen's posed moment: keys weaving between a sheep and a cone */
+  /* the title screen's posed moment: keys weaving between a Highland cow and a cone */
   S.items = [
-    { t: 'sheep', x: 150, y: LANES[1] },
+    { t: 'cow', x: 150, y: LANES[1] },
     { t: 'key', x: 110, y: LANES[1] },
     { t: 'key', x: 124, y: LANES[0] + 4 },
     { t: 'key', x: 138, y: LANES[0] },
@@ -1012,14 +998,16 @@
   ];
 
   /* ========== Spawning: hazards, keys, power ups and set pieces ========== */
-  function obstacle(t, x, y) {
+  /* moving: picked from the region's movers. A pony or a pheasant from the still list stands in the road (Dartmoor's
+     ponies graze the verges, the Cotswolds' pheasants just stand there) */
+  function obstacle(t, x, y, moving) {
     if (t === 'puddle' || t === 'drift') return S.items.push({ t, x, y, w: 18 + rnd() * 10 });
     const it = { t, x, y, vx: 0, vy: 0 };
     // ponies, stags and some Herdwicks wander across the lanes
-    if (t === 'pony' || t === 'stag' || (t === 'herdwick' && S.stage === 2 && rnd() < 0.5))
+    if ((t === 'pony' && moving) || t === 'stag' || (t === 'herdwick' && S.stage === 2 && rnd() < 0.5))
       it.vy = (rnd() < 0.5 ? -1 : 1) * (12 + S.stage * 3);
     // pheasants dart from side to side
-    if (t === 'pheasant') it.vy = (rnd() < 0.5 ? -1 : 1) * 42;
+    if (t === 'pheasant' && moving) it.vy = (rnd() < 0.5 ? -1 : 1) * 42;
     // tractors trundle along ahead of you
     if (t === 'tractor') it.vx = 48;
     // oncoming cars come the other way, from further off
@@ -1041,13 +1029,15 @@
     const blocked = [0, 1, 2].filter(l => l !== free && rnd() < D.two * e);
     /* at least one lane blocked, except now and then in the warm up, when a stretch is just keys */
     if (!blocked.length && rnd() < 0.4 + 0.6 * e) blocked.push([0, 1, 2].filter(l => l !== free)[Math.floor(rnd() * 2)]);
-    blocked.forEach((l, i) =>
+    blocked.forEach((l, i) => {
+      const moving = i === 0 && e >= 0.5 && rnd() < D.mover;
       obstacle(
-        i === 0 && e >= 0.5 && rnd() < D.mover ? pick(D.move) : S.rain && rnd() < 0.4 ? 'puddle' : pick(D.still),
+        moving ? pick(D.move) : S.rain && rnd() < 0.4 ? 'puddle' : pick(D.still),
         ox + i * Math.round(rnd() * 18),
         LANES[l],
-      ),
-    );
+        moving,
+      );
+    });
   }
   function spawn() {
     const D = HAZ[S.stage],
