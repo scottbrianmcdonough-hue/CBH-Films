@@ -1735,13 +1735,23 @@
       g.fillRect(cx - w, cy + y, w * 2, 1);
     }
   }
+  /* a column from a fractional top down: the top pixel drawn part see through by how much of it the slope covers, so
+     gentle slopes don't step in hard stairs (Scott, 15 Dec: "it's jagged"); uses the fill colour already set */
+  function edge(x, top, h) {
+    const iy = Math.floor(top),
+      cover = iy + 1 - top;
+    g.fillRect(x, iy + 1, 1, h);
+    g.globalAlpha = cover;
+    g.fillRect(x, iy, 1, 1);
+    g.globalAlpha = 1;
+  }
   function hills(off, base, amp, freq, col, seedOff) {
     g.fillStyle = col;
     /* a pixel a column, so slopes step a pixel at a time (2 pixel columns read as jagged stairs: Scott, 15 Dec) */
     for (let x = 0; x < W; x++) {
       const wx = x + off;
       const h = Math.sin(wx * freq + seedOff) * amp + Math.sin(wx * freq * 2.3 + seedOff * 2) * amp * 0.4;
-      g.fillRect(x, Math.round(base - h), 1, H);
+      edge(x, base - h, H);
     }
   }
   /* ---------- the parallax: layers further off move slower ----------
@@ -1804,9 +1814,10 @@
       const v = R.sharp
         ? tri(wx + seed) * 0.6 + tri(wx * 2.3 + seed * 1.7) * 0.28 + tri(wx * 5.1) * 0.12
         : (Math.sin(wx * 3.14 + seed) + 1) * 0.35 + (Math.sin(wx * 7.2 + seed * 2) + 1) * 0.15;
-      const top = Math.round(R.base - v * R.amp);
+      const exact = R.base - v * R.amp,
+        top = Math.round(exact);
       g.fillStyle = col;
-      g.fillRect(x, top, 1, R.base + 20 - top);
+      edge(x, exact, R.base + 20 - Math.floor(exact));
       if (R.snow && v > 0.74) {
         g.fillStyle = snow;
         g.fillRect(x, top, 1, Math.round((v - 0.74) * R.amp * 1.4));
