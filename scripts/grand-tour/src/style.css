@@ -367,6 +367,64 @@ button:focus-visible,
   display: none;
 }
 
+/* ========== Steering pad: phones held upright ==========
+   On a phone the thumb steering on the screen covered the hazards coming in from the right, so a pad under the screen
+   takes the thumb instead; its height maps to the road's three lanes. Hidden everywhere else. */
+.pad {
+  display: none;
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  .pad {
+    display: block;
+    position: relative;
+    height: clamp(110px, 22vh, 220px);
+    margin-top: 10px;
+    border: 2px solid var(--cabinet-rim);
+    border-radius: 10px;
+    background: var(--bg);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+/* the two lane lines, where the road's dashes run between the lanes */
+.pad .lane {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  border-top: 2px dashed var(--cabinet-rim);
+}
+.pad .lane:first-child {
+  top: 33.3%;
+}
+.pad .lane:nth-child(2) {
+  top: 66.6%;
+}
+/* the car's place on the road, following it (game.js sets --f, 0 at the top to 1 at the bottom), kept inside the pad */
+.pad .dot {
+  --f: 0.5;
+  position: absolute;
+  left: 50%;
+  top: calc(9px + (100% - 18px) * var(--f));
+  width: 64px;
+  height: 14px;
+  margin: -7px 0 0 -32px;
+  border-radius: 7px;
+  background: var(--gold);
+}
+.pad .label {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 8px;
+  line-height: 1.9;
+  text-align: center;
+  color: var(--dim);
+  pointer-events: none;
+}
+
 /* ========== Controls: the steering hint, pause and sound ========== */
 .ctl {
   display: flex;

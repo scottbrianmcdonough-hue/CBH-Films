@@ -2007,6 +2007,7 @@
     last = t;
     update(dt);
     draw();
+    padShow();
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop); // start (mkrec.py swaps this line for a recording hook)
@@ -2019,19 +2020,55 @@
     const y = ((e.clientY - r.top) / r.height) * H;
     target = Math.max(MINY, Math.min(MAXY, y + 4));
   }
+  /* the steering pad under the screen on phones held upright: its height stands for the road's, so the thumb steers
+     there and never covers the road ahead; the pointer it holds is left out of the screen's steering */
+  const pad = $('pad'),
+    padDot = $('padDot');
+  let padPointer = null;
+  function padAim(e) {
+    const r = pad.getBoundingClientRect();
+    if (!r.height) return;
+    /* the pad's thirds are the three lanes: a thumb in the middle of a third sits the car in the middle of its lane */
+    const f = (e.clientY - r.top) / r.height;
+    target = Math.max(MINY, Math.min(MAXY, LANES[0] + (f - 1 / 6) * 1.5 * (LANES[2] - LANES[0])));
+  }
+  /* the pad's gold mark follows the car (called from draw's loop) */
+  function padShow() {
+    if (!pad.offsetHeight) return;
+    const f = 1 / 6 + (S.y - LANES[0]) / (1.5 * (LANES[2] - LANES[0]));
+    padDot.style.setProperty('--f', Math.max(0, Math.min(1, f)).toFixed(3));
+  }
   addEventListener('pointermove', e => {
-    if (mode === 'play') aim(e);
+    if (mode === 'play' && e.pointerId !== padPointer) aim(e);
   });
-  $('screen').addEventListener('pointerdown', e => {
+  /* a press on the screen or the pad: skips the tally, resumes from pause, starts from the title */
+  function press() {
     if (tallying()) S.overT = S.R.at.end;
-    if (mode === 'over') return;
+    if (mode === 'over') return false;
     if (mode === 'paused') {
       togglePause();
-      return;
+      return false;
     }
     if (mode === 'title') start();
-    aim(e);
+    return true;
+  }
+  $('screen').addEventListener('pointerdown', e => {
+    if (press()) aim(e);
   });
+  pad.addEventListener('pointerdown', e => {
+    padPointer = e.pointerId;
+    try {
+      pad.setPointerCapture(e.pointerId);
+    } catch (err) {}
+    if (press()) padAim(e);
+  });
+  pad.addEventListener('pointermove', e => {
+    if (mode === 'play' && e.pointerId === padPointer) padAim(e);
+  });
+  for (const ev of ['pointerup', 'pointercancel'])
+    pad.addEventListener(ev, e => {
+      if (e.pointerId === padPointer) padPointer = null;
+    });
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return; // typing the code
     if (/^Key[A-Z]$/.test(e.code)) tourCode(e.code[3]);

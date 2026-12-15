@@ -371,6 +371,64 @@ button:focus-visible,
   display: none;
 }
 
+/* ========== Steering pad: phones held upright ==========
+   On a phone the thumb steering on the screen covered the hazards coming in from the right, so a pad under the screen
+   takes the thumb instead; its height maps to the road's three lanes. Hidden everywhere else. */
+.pad {
+  display: none;
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  .pad {
+    display: block;
+    position: relative;
+    height: clamp(110px, 22vh, 220px);
+    margin-top: 10px;
+    border: 2px solid var(--cabinet-rim);
+    border-radius: 10px;
+    background: var(--bg);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+/* the two lane lines, where the road's dashes run between the lanes */
+.pad .lane {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  border-top: 2px dashed var(--cabinet-rim);
+}
+.pad .lane:first-child {
+  top: 33.3%;
+}
+.pad .lane:nth-child(2) {
+  top: 66.6%;
+}
+/* the car's place on the road, following it (game.js sets --f, 0 at the top to 1 at the bottom), kept inside the pad */
+.pad .dot {
+  --f: 0.5;
+  position: absolute;
+  left: 50%;
+  top: calc(9px + (100% - 18px) * var(--f));
+  width: 64px;
+  height: 14px;
+  margin: -7px 0 0 -32px;
+  border-radius: 7px;
+  background: var(--gold);
+}
+.pad .label {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 8px;
+  line-height: 1.9;
+  text-align: center;
+  color: var(--dim);
+  pointer-events: none;
+}
+
 /* ========== Controls: the steering hint, pause and sound ========== */
 .ctl {
   display: flex;
@@ -525,10 +583,18 @@ button:focus-visible,
       </div>
     </div>
 
+    <!-- The steering pad: phones held upright only (style.css), so a thumb steers below the screen and never covers
+         the road ahead; the pad's height stands for the road's, top lane at the top (game.js, Controls) -->
+    <div class="pad" id="pad" aria-hidden="true">
+      <span class="lane"></span><span class="lane"></span>
+      <span class="dot" id="padDot"></span>
+      <span class="label">&#9650;<br>SLIDE HERE<br>TO STEER<br>&#9660;</span>
+    </div>
+
     <!-- Controls: the steering hint, pause and sound -->
     <div class="ctl">
       <span class="keys">MOVE YOUR CURSOR UP AND DOWN TO STEER · ARROW KEYS WORK TOO</span>
-      <span class="touch">DRAG UP AND DOWN TO STEER</span>
+      <span class="touch">SLIDE ON THE PAD OR THE ROAD TO STEER</span>
       <span class="btns">
         <button id="skip" type="button" hidden>SKIP</button>
         <button id="pause" type="button">PAUSE</button>
@@ -2551,6 +2617,7 @@ button:focus-visible,
     last = t;
     update(dt);
     draw();
+    padShow();
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop); // start (mkrec.py swaps this line for a recording hook)
@@ -2563,19 +2630,55 @@ button:focus-visible,
     const y = ((e.clientY - r.top) / r.height) * H;
     target = Math.max(MINY, Math.min(MAXY, y + 4));
   }
+  /* the steering pad under the screen on phones held upright: its height stands for the road's, so the thumb steers
+     there and never covers the road ahead; the pointer it holds is left out of the screen's steering */
+  const pad = $('pad'),
+    padDot = $('padDot');
+  let padPointer = null;
+  function padAim(e) {
+    const r = pad.getBoundingClientRect();
+    if (!r.height) return;
+    /* the pad's thirds are the three lanes: a thumb in the middle of a third sits the car in the middle of its lane */
+    const f = (e.clientY - r.top) / r.height;
+    target = Math.max(MINY, Math.min(MAXY, LANES[0] + (f - 1 / 6) * 1.5 * (LANES[2] - LANES[0])));
+  }
+  /* the pad's gold mark follows the car (called from draw's loop) */
+  function padShow() {
+    if (!pad.offsetHeight) return;
+    const f = 1 / 6 + (S.y - LANES[0]) / (1.5 * (LANES[2] - LANES[0]));
+    padDot.style.setProperty('--f', Math.max(0, Math.min(1, f)).toFixed(3));
+  }
   addEventListener('pointermove', e => {
-    if (mode === 'play') aim(e);
+    if (mode === 'play' && e.pointerId !== padPointer) aim(e);
   });
-  $('screen').addEventListener('pointerdown', e => {
+  /* a press on the screen or the pad: skips the tally, resumes from pause, starts from the title */
+  function press() {
     if (tallying()) S.overT = S.R.at.end;
-    if (mode === 'over') return;
+    if (mode === 'over') return false;
     if (mode === 'paused') {
       togglePause();
-      return;
+      return false;
     }
     if (mode === 'title') start();
-    aim(e);
+    return true;
+  }
+  $('screen').addEventListener('pointerdown', e => {
+    if (press()) aim(e);
   });
+  pad.addEventListener('pointerdown', e => {
+    padPointer = e.pointerId;
+    try {
+      pad.setPointerCapture(e.pointerId);
+    } catch (err) {}
+    if (press()) padAim(e);
+  });
+  pad.addEventListener('pointermove', e => {
+    if (mode === 'play' && e.pointerId === padPointer) padAim(e);
+  });
+  for (const ev of ['pointerup', 'pointercancel'])
+    pad.addEventListener(ev, e => {
+      if (e.pointerId === padPointer) padPointer = null;
+    });
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return; // typing the code
     if (/^Key[A-Z]$/.test(e.code)) tourCode(e.code[3]);
