@@ -2565,10 +2565,11 @@ button:focus-visible,
   }
   function hills(off, base, amp, freq, col, seedOff) {
     g.fillStyle = col;
-    for (let x = 0; x < W; x += 2) {
+    /* a pixel a column, so slopes step a pixel at a time (2 pixel columns read as jagged stairs: Scott, 15 Dec) */
+    for (let x = 0; x < W; x++) {
       const wx = x + off;
       const h = Math.sin(wx * freq + seedOff) * amp + Math.sin(wx * freq * 2.3 + seedOff * 2) * amp * 0.4;
-      g.fillRect(x, Math.round(base - h), 2, H);
+      g.fillRect(x, Math.round(base - h), 1, H);
     }
   }
   /* ---------- the parallax: layers further off move slower ----------
