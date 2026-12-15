@@ -502,7 +502,7 @@ button:focus-visible,
   }
 }
 /* ========== The opening ident: GN presents ==========
-   Solid navy over everything, so the title only shows once it fades (game.js, The opening ident) */
+   Solid over everything, so the title only shows once it fades (game.js, The opening ident) */
 .intro {
   z-index: 5;
   background: var(--cabinet);
@@ -513,12 +513,29 @@ button:focus-visible,
 .intro.out {
   opacity: 0;
 }
-/* the roundel: drawn in big pixels first, then sharp, with a lime glow as it lands */
+/* the first step where the sound is still asleep: only the prompt shows */
+.intro-enter {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 14px);
+}
+.intro.enter .intro-enter {
+  display: flex;
+}
+.intro-enter .blink {
+  font-size: clamp(10px, 1.9vw, 16px);
+  color: var(--gold);
+}
+.intro.enter > :not(.intro-enter) {
+  display: none;
+}
+/* the mark: drawn in big pixels first, then sharp, with a glow as it lands */
 .intro-mark {
   position: static; /* not the game canvas's full cover */
   flex: none;
   width: clamp(64px, 16vw, 140px);
-  height: clamp(64px, 16vw, 140px);
+  height: auto;
   image-rendering: pixelated;
 }
 .intro.glow .intro-mark {
@@ -538,7 +555,7 @@ button:focus-visible,
     transform: scale(1);
   }
 }
-/* the name, typed in: GREAT NATIONAL, then HOTELS & RESORTS smaller */
+/* the name, typed in: the first line, then the second smaller */
 .intro-name {
   min-height: 3.2em;
   font-size: clamp(11px, 2.6vw, 24px);

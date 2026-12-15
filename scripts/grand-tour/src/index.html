@@ -54,6 +54,22 @@
         <div class="best wrong" id="gWrong" hidden>NOT QUITE, TRY AGAIN</div>
       </form>
 
+      <!-- The opening ident, as the game opens (after the code screen where there is one): the CBH mark develops from
+           big pixels to sharp, the name types in, then "presents", with its own sound, and it fades to the title
+           (game.js, The opening ident). Where the browser still has the sound asleep it first asks for a tap. -->
+      <div class="ov intro" id="intro" hidden>
+        <div class="intro-enter">
+          <div class="blink"><span class="keys">CLICK</span><span class="touch">TAP</span> TO ENTER</div>
+          <div class="sub">Sound on</div>
+        </div>
+        <canvas class="intro-mark" id="iMark" aria-hidden="true"></canvas>
+        <div class="intro-name" aria-label="Classic British Hotels">
+          <span id="iLine1"></span>
+          <span class="small" id="iLine2"></span>
+        </div>
+        <div class="sub intro-presents" id="iPresents">presents</div>
+      </div>
+
       <!-- The overnight stop: the hotel's own photo develops from blocks to sharp, then its name, the treat, the hearts
            coming back and a button for the next level, which the game waits for (game.js, stopCard) -->
       <div class="stop" id="stop" hidden>

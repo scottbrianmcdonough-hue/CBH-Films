@@ -498,7 +498,86 @@ button:focus-visible,
     opacity: 0;
   }
 }
+/* ========== The opening ident: CBH presents ==========
+   Solid over everything, so the title only shows once it fades (game.js, The opening ident) */
+.intro {
+  z-index: 5;
+  background: var(--cabinet);
+  gap: clamp(10px, 2.4vw, 22px);
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+}
+.intro.out {
+  opacity: 0;
+}
+/* the first step where the sound is still asleep: only the prompt shows */
+.intro-enter {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 14px);
+}
+.intro.enter .intro-enter {
+  display: flex;
+}
+.intro-enter .blink {
+  font-size: clamp(10px, 1.9vw, 16px);
+  color: var(--gold);
+}
+.intro.enter > :not(.intro-enter) {
+  display: none;
+}
+/* the mark: drawn in big pixels first, then sharp, with a glow as it lands */
+.intro-mark {
+  position: static; /* not the game canvas's full cover */
+  flex: none;
+  width: clamp(64px, 16vw, 140px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.intro.glow .intro-mark {
+  animation: intro-glow 0.9s ease-out;
+}
+@keyframes intro-glow {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(1);
+  }
+  25% {
+    filter: drop-shadow(0 0 14px var(--gold));
+    transform: scale(1.06);
+  }
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(1);
+  }
+}
+/* the name, typed in: the first line, then the second smaller */
+.intro-name {
+  min-height: 3.2em;
+  font-size: clamp(11px, 2.6vw, 24px);
+  line-height: 1.6;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--title-shadow);
+}
+.intro-name span {
+  display: block;
+}
+.intro-name .small {
+  font-size: 0.62em;
+}
+.intro-presents {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.intro-presents.show {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .intro.glow .intro-mark {
+    animation: none;
+  }
   .blink,
   .pop {
     animation: none;

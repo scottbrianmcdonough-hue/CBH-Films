@@ -721,64 +721,138 @@
     try {
       localStorage.setItem('grandTourGNIn', GATE);
     } catch (e) {}
-    runIntro(); // the PLAY press woke the sound, so the ident chimes here
+    runIntro(true); // the PLAY press can wake the sound, so the ident plays with it straight away
   });
 
   /* ========== The opening ident: GN presents ==========
      As the game opens, like a console game's logo before its title (Scott, 15 Dec), and after the code screen where
-     there is one: the GN roundel develops from big pixels to sharp (a rising chime, if the sound is already awake:
-     browsers keep it asleep until a tap), GREAT NATIONAL / HOTELS & RESORTS types in, then "presents", and it fades to
-     the title. About four seconds; a tap, a click or a key skips it. The recording copy (mkrec.py) has none. */
-  const INTRO = { steps: [4, 7, 12, 22], every: 0.16, sharp: 0.8, type: 1.05, presents: 2.35, out: 3.5, fade: 0.5 }, // seconds
+     there is one: the mark develops from big pixels to sharp, the name types in, then "presents", and it fades to the
+     title, about four seconds, each moment with its own sound (made live, like the game's). Browsers keep sound asleep
+     until a tap, so where it is still asleep the ident first asks for one (TAP TO ENTER); after the code screen the PLAY
+     press has woken it. During the ident a tap, a click or a key skips it. The recording copy (mkrec.py) has none. */
+  const INTRO = { steps: [4, 7, 12, 22], every: 0.16, sharp: 0.8, type: 1.05, each: 0.04, presents: 2.35, out: 3.6, fade: 0.5 }, // seconds
     NAME = ['GREAT NATIONAL', 'HOTELS & RESORTS'],
-    CHIME = [587, 740, 880, 1175], // D, F#, A, D: one a step, the last as it turns sharp
+    KEY = 62, // the ident's key as a MIDI note: D, the Kerry reel's key
     intro = $('intro'),
     iMark = $('iMark'),
     ig = iMark.getContext('2d'),
     iBlk = document.createElement('canvas'),
     ib = iBlk.getContext('2d');
   let introOn = false,
-    introTimers = [];
-  /* the roundel as an image: the page's own mark (an img in the tidy folder, an inline svg in the single files) */
+    introWait = false,
+    introTimers = [],
+    introBus = null;
+  /* the mark as an image: the page's own (an img in the tidy folder, an inline svg in the single files) */
   const introImg = new Image();
+  let introAspect = 1; // height over width, from the mark's own size or viewBox
   {
     const m = document.querySelector('.mark');
-    if (m.tagName === 'IMG') introImg.src = m.src;
-    else {
-      const c = m.cloneNode(true);
+    if (m.tagName === 'IMG') {
+      introImg.src = m.src;
+      introAspect = +m.getAttribute('height') / +m.getAttribute('width') || 1;
+    } else {
+      const c = m.cloneNode(true),
+        box = (c.getAttribute('viewBox') || '0 0 1 1').split(/[\s,]+/).map(Number);
       c.removeAttribute('class');
       c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-      c.setAttribute('width', '240');
-      c.setAttribute('height', '240');
+      c.setAttribute('width', 240);
+      c.setAttribute('height', Math.round((240 * box[3]) / box[2]));
+      introAspect = box[3] / box[2] || 1;
       introImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
     }
   }
-  /* the roundel n blocks across, or sharp (n = 0) */
+  /* the mark n blocks across, or sharp (n = 0), at its own proportions */
   function introMark(n) {
     const r = Math.min(2, devicePixelRatio || 1),
-      w = Math.round((iMark.clientWidth || 120) * r);
-    iMark.width = iMark.height = w;
+      w = Math.round((iMark.clientWidth || 120) * r),
+      h = Math.round(w * introAspect);
+    iMark.width = w;
+    iMark.height = h;
     if (!n) {
       ig.imageSmoothingEnabled = true;
       ig.imageSmoothingQuality = 'high';
-      ig.drawImage(introImg, 0, 0, w, w);
+      ig.drawImage(introImg, 0, 0, w, h);
       return;
     }
-    iBlk.width = iBlk.height = n;
-    ib.clearRect(0, 0, n, n);
+    const rows = Math.max(1, Math.round((n * h) / w));
+    iBlk.width = n;
+    iBlk.height = rows;
+    ib.clearRect(0, 0, n, rows);
     ib.imageSmoothingQuality = 'high';
-    ib.drawImage(introImg, 0, 0, n, n);
+    ib.drawImage(introImg, 0, 0, n, rows);
     ig.imageSmoothingEnabled = false;
-    ig.drawImage(iBlk, 0, 0, n, n, 0, 0, w, w);
+    ig.drawImage(iBlk, 0, 0, n, rows, 0, 0, w, h);
   }
-  /* a note only when the sound is already running: notes queued on sleeping sound would all play at once on waking */
-  function introNote(f, d) {
-    if (ac && ac.state === 'running' && !muted) blip(f, d);
+
+  /* ---------- the ident's sound: all through one bus, so a skip can fade it out ---------- */
+  const tone = m => 440 * Math.pow(2, (m - 69) / 12);
+  function introSound() {
+    return !muted && ac && ac.state === 'running';
   }
+  /* one note: a wave at a pitch, starting at time t (seconds on the sound's own clock), fading over d */
+  function introTone(m, t, d, type, vol, slide) {
+    const o = ac.createOscillator(),
+      v = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(tone(m), t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(tone(m) * slide, t + d);
+    v.gain.setValueAtTime(0.0001, t);
+    v.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(v).connect(introBus);
+    o.start(t);
+    o.stop(t + d + 0.02);
+  }
+  /* a sparkle as the mark turns sharp: noise through a filter sweeping up, then away */
+  function introSparkle(t) {
+    const len = 0.9,
+      buf = ac.createBuffer(1, Math.round(ac.sampleRate * len), ac.sampleRate),
+      d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource(),
+      f = ac.createBiquadFilter(),
+      v = ac.createGain();
+    src.buffer = buf;
+    f.type = 'bandpass';
+    f.Q.value = 6;
+    f.frequency.setValueAtTime(2500, t);
+    f.frequency.exponentialRampToValueAtTime(9000, t + len);
+    v.gain.setValueAtTime(0.0001, t);
+    v.gain.exponentialRampToValueAtTime(0.05, t + 0.05);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    src.connect(f).connect(v).connect(introBus);
+    src.start(t);
+    src.stop(t + len);
+  }
+  /* the whole score of the ident, laid on the sound's clock from now */
+  function introScore() {
+    introBus = ac.createGain();
+    introBus.gain.value = 1;
+    introBus.connect(ac.destination);
+    const t0 = ac.currentTime + 0.03,
+      all = NAME.join('');
+    /* each pixel step: a chip note climbing the chord, with a little lift */
+    [0, 4, 7, 12].forEach((s, i) => introTone(KEY + s, t0 + i * INTRO.every, 0.12, 'square', 0.045, 1.015));
+    /* sharp: a low thump, a bright ping, the chord ringing out on triangles, and the sparkle */
+    const t = t0 + INTRO.sharp;
+    introTone(KEY - 12, t, 0.5, 'triangle', 0.16, 0.5);
+    introTone(KEY + 24, t, 0.22, 'square', 0.03);
+    [12, 16, 19, 24].forEach((s, i) => introTone(KEY + s, t + i * 0.025, 1.8, 'triangle', 0.05));
+    introSparkle(t);
+    /* the typing: a soft tick a letter, none for the spaces */
+    for (let k = 0; k < all.length; k++)
+      if (all[k] !== ' ') introTone(KEY + (k % 2 ? 31 : 36), t0 + INTRO.type + (k + 1) * INTRO.each, 0.03, 'square', 0.012);
+    /* "presents": two soft bell notes, then the root low as it all fades */
+    introTone(KEY + 19, t0 + INTRO.presents, 1.1, 'triangle', 0.05);
+    introTone(KEY + 24, t0 + INTRO.presents + 0.14, 1.4, 'triangle', 0.045);
+    introTone(KEY, t0 + INTRO.presents + 0.14, 1.6, 'triangle', 0.06);
+  }
+
   function introAt(sec, fn) {
     introTimers.push(setTimeout(fn, sec * 1000));
   }
-  function runIntro() {
+  /* open the ident; woke: called from a tap or key (the code screen's PLAY), which may wake the sound itself */
+  function runIntro(woke) {
     if (window.__REC) return;
     introOn = true;
     intro.hidden = false;
@@ -786,34 +860,56 @@
     $('iLine1').textContent = $('iLine2').textContent = '';
     $('iPresents').classList.remove('show');
     ig.clearRect(0, 0, iMark.width, iMark.height);
+    if (woke) {
+      introWait = true;
+      introEnter();
+      return;
+    }
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    } catch (e) {}
+    if (!muted && ac && ac.state !== 'running') {
+      introWait = true;
+      intro.classList.add('enter'); // the sound is asleep: ask for a tap first
+      return;
+    }
+    introPlay();
+  }
+  /* the tap or key that wakes the sound (it has to be inside the gesture), then the ident */
+  function introEnter() {
+    if (!introWait) return;
+    introWait = false;
+    intro.classList.remove('enter');
+    let wake = Promise.resolve();
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended' && !muted) wake = ac.resume();
+    } catch (e) {}
+    /* waits for the sound to wake, but never more than half a second */
+    Promise.race([wake.catch(() => {}), new Promise(r => setTimeout(r, 500))]).then(introPlay);
+  }
+  function introPlay() {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const go = () => {
       if (!introOn) return;
+      if (introSound()) introScore();
       if (still) {
         introMark(0);
         $('iLine1').textContent = NAME[0];
         $('iLine2').textContent = NAME[1];
         $('iPresents').classList.add('show');
-        introAt(2.2, skipIntro);
+        introAt(2.6, skipIntro);
         return;
       }
-      INTRO.steps.forEach((n, i) =>
-        introAt(i * INTRO.every, () => {
-          introMark(n);
-          introNote(CHIME[i] / 2, 0.06);
-        }),
-      );
+      INTRO.steps.forEach((n, i) => introAt(i * INTRO.every, () => introMark(n)));
       introAt(INTRO.sharp, () => {
         introMark(0);
         intro.classList.add('glow');
-        introNote(CHIME[3], 0.35);
-        introAt(0.08, () => introNote(CHIME[2], 0.3));
       });
       /* the name, a letter at a time across both lines */
-      const all = NAME.join(''),
-        each = 0.04;
+      const all = NAME.join('');
       for (let k = 1; k <= all.length; k++)
-        introAt(INTRO.type + k * each, () => {
+        introAt(INTRO.type + k * INTRO.each, () => {
           $('iLine1').textContent = all.slice(0, Math.min(k, NAME[0].length));
           $('iLine2').textContent = all.slice(NAME[0].length, Math.max(NAME[0].length, k));
         });
@@ -822,21 +918,29 @@
     };
     introImg.decode ? introImg.decode().then(go, go) : (introImg.onload = go);
   }
-  /* fade to the title (a tap or a key ends it early) */
+  /* fade to the title (a tap or a key ends it early); its sound fades with it */
   function skipIntro() {
-    if (!introOn || intro.classList.contains('out')) return;
+    if (!introOn || introWait || intro.classList.contains('out')) return;
     introTimers.forEach(clearTimeout);
     introTimers = [];
     intro.classList.add('out');
+    if (introBus && ac) {
+      const t = ac.currentTime;
+      introBus.gain.cancelScheduledValues(t);
+      introBus.gain.setValueAtTime(introBus.gain.value, t);
+      introBus.gain.linearRampToValueAtTime(0, t + INTRO.fade);
+    }
     introAt(INTRO.fade, () => {
       intro.hidden = true;
       introOn = false;
     });
   }
+  /* a press never reaches the game underneath; a click (as a tap ends, when iPhones allow sound) enters */
   intro.addEventListener('pointerdown', e => {
-    e.stopPropagation(); // the skip never starts the game
-    skipIntro();
+    e.stopPropagation();
+    if (!introWait) skipIntro();
   });
+  intro.addEventListener('click', introEnter);
   if (gateIn) runIntro();
 
   /* ========== Best score, kept in this browser ========== */
@@ -2438,7 +2542,8 @@
     if (e.target.tagName === 'INPUT') return; // typing the code
     if (introOn) {
       e.preventDefault();
-      skipIntro(); // a key skips the ident, and does nothing else
+      if (introWait) introEnter(); // a key wakes the sound and plays the ident,
+      else skipIntro(); // or skips it, and does nothing else
       return;
     }
     if (/^Key[A-Z]$/.test(e.code)) tourCode(e.code[3]);

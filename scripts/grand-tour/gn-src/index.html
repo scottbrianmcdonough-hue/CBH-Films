@@ -54,10 +54,14 @@
         <div class="best wrong" id="gWrong" hidden>NOT QUITE, TRY AGAIN</div>
       </form>
 
-      <!-- The opening ident, as the game opens (after the code screen where there is one): the GN roundel develops from
-           big pixels to sharp, GREAT NATIONAL HOTELS & RESORTS types in, then "presents", and it fades to the title
-           (game.js, The opening ident); a tap, a click or a key skips it -->
+      <!-- The opening ident, as the game opens (after the code screen where there is one): the GN mark develops from
+           big pixels to sharp, the name types in, then "presents", with its own sound, and it fades to the title
+           (game.js, The opening ident). Where the browser still has the sound asleep it first asks for a tap. -->
       <div class="ov intro" id="intro" hidden>
+        <div class="intro-enter">
+          <div class="blink"><span class="keys">CLICK</span><span class="touch">TAP</span> TO ENTER</div>
+          <div class="sub">Sound on</div>
+        </div>
         <canvas class="intro-mark" id="iMark" aria-hidden="true"></canvas>
         <div class="intro-name" aria-label="Great National Hotels and Resorts">
           <span id="iLine1"></span>

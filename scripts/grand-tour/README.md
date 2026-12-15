@@ -25,6 +25,11 @@ Low Wood Bay (lives restored), finish at Atholl Palace. Hotel names to check aga
 - Phones held upright (both editions; Bianca, 15 Dec: a right thumb steering on the screen covered the hazards coming in
   from the right): a steering pad under the screen (`#pad`), its thirds the three lanes, a gold mark following the car;
   steering on the road still works. Hidden on desktops and in landscape.
+- Opening ident (both editions, Scott 15 Dec): the mark develops from big pixels to sharp, the name types in,
+  "presents", then the title, about four seconds, with its own sound made live (chip notes climbing the chord as the
+  pixels sharpen, a thump, ping, ringing chord and sparkle as it lands, a tick a letter, two bells on "presents"; GN in
+  D, CBH in A). Browsers keep sound asleep until a tap, so where it is asleep the ident first shows CLICK / TAP TO ENTER;
+  after the code screen the PLAY press wakes it. A tap or key during it skips to the title (the sound fades with it).
 - Levels: `STAGE_LEN` in game.js (3900, about 40 seconds a region, 2.5 minutes a full run); two set pieces a region
   (`EVENT_AT`). Miles to go are real road miles a leg (`LEGS`).
 - Trailer (9:16, 30s): `python3 mkrec.py` (a copy of the game with a recording hook), `node record.js` (an autopilot
@@ -42,10 +47,8 @@ Ballina; each hotel drawn from its photo (`public/campaigns/gn-key/hotels/`). Ke
 fuchsia hedges, the Burren's limestone and a dolmen in Clare, a Connemara lough and turf in Galway's rain, tower
 houses under the northern lights in Mayo; a blue car, a red tractor, white wrapped bales, blackface sheep, Hereford
 cattle on the road. Four new tunes: a reel (Kerry), a jig (Clare), a slow air (Galway), a driving A dorian (Mayo).
-Its own best score and code memory in the browser. It opens on an ident (Scott, 15 Dec: "GN presents, like EA"): the roundel
-develops from big pixels to sharp, GREAT NATIONAL / HOTELS & RESORTS types in, "presents", then the title; about four
-seconds, a tap or key skips it; after the code screen where there is one, and chiming only when the sound is already
-awake (browsers keep it asleep until a tap, so the open single file plays it silent). Names and places to check on greatnationalhotels.com.
+Its own best score and code memory in the browser. It opens on an ident (Scott, 15 Dec: "GN presents, like EA"; the CBH edition
+has its own, "Classic British Hotels presents" with the CB): see "Opening ident" below. Names and places to check on greatnationalhotels.com.
 Changes to the game itself made in src/ need copying across by hand.
 
 GN launch trailer (Scott, 15 Dec; 9:16, 31.3s, `out/grand-tour/the-wild-atlantic-tour-trailer.mp4` + `-silent`): `python3
