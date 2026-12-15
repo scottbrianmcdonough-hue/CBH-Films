@@ -44,3 +44,11 @@ houses under the northern lights in Mayo; a blue car, a red tractor, white wrapp
 cattle on the road. Four new tunes: a reel (Kerry), a jig (Clare), a slow air (Galway), a driving A dorian (Mayo).
 Its own best score and code memory in the browser. Names and places to check on greatnationalhotels.com.
 Changes to the game itself made in src/ need copying across by hand.
+
+GN launch trailer (Scott, 15 Dec; 9:16, 31.3s, `out/grand-tour/the-wild-atlantic-tour-trailer.mp4` + `-silent`): `python3
+mkrec.py gn` (rec-gn.html from the built GN single file), `node record.js gn` (the autopilot, pressing START LEVEL at
+each stop, into /dev/shm/gt-gn), `node music-gn.js` (the game's own Kerry reel, all sixteen bars, rendered offline by
+its own engine), then `python3 trailer-gn.py | ffmpeg -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -i
+/dev/shm/gt-gn/music.wav ...` with the audio at `volume=14.2dB,alimiter=limit=0.84:level=false` (-16 LUFS). Needs
+Press Start 2P and Source Serif 4 Italic as TTFs in /dev/shm/gt-gn/font (fontTools from gn-src/fonts) and the roundel
+as /dev/shm/gt-gn/roundel.png. Cuts on the reel's bars (`CUTS`), ends on PLAY NOW.
