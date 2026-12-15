@@ -501,7 +501,69 @@ button:focus-visible,
     opacity: 0;
   }
 }
+/* ========== The opening ident: GN presents ==========
+   Solid navy over everything, so the title only shows once it fades (game.js, The opening ident) */
+.intro {
+  z-index: 5;
+  background: var(--cabinet);
+  gap: clamp(10px, 2.4vw, 22px);
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+}
+.intro.out {
+  opacity: 0;
+}
+/* the roundel: drawn in big pixels first, then sharp, with a lime glow as it lands */
+.intro-mark {
+  position: static; /* not the game canvas's full cover */
+  flex: none;
+  width: clamp(64px, 16vw, 140px);
+  height: clamp(64px, 16vw, 140px);
+  image-rendering: pixelated;
+}
+.intro.glow .intro-mark {
+  animation: intro-glow 0.9s ease-out;
+}
+@keyframes intro-glow {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(1);
+  }
+  25% {
+    filter: drop-shadow(0 0 14px var(--gold));
+    transform: scale(1.06);
+  }
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(1);
+  }
+}
+/* the name, typed in: GREAT NATIONAL, then HOTELS & RESORTS smaller */
+.intro-name {
+  min-height: 3.2em;
+  font-size: clamp(11px, 2.6vw, 24px);
+  line-height: 1.6;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--title-shadow);
+}
+.intro-name span {
+  display: block;
+}
+.intro-name .small {
+  font-size: 0.62em;
+}
+.intro-presents {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.intro-presents.show {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .intro.glow .intro-mark {
+    animation: none;
+  }
   .blink,
   .pop {
     animation: none;

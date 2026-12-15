@@ -42,7 +42,10 @@ Ballina; each hotel drawn from its photo (`public/campaigns/gn-key/hotels/`). Ke
 fuchsia hedges, the Burren's limestone and a dolmen in Clare, a Connemara lough and turf in Galway's rain, tower
 houses under the northern lights in Mayo; a blue car, a red tractor, white wrapped bales, blackface sheep, Hereford
 cattle on the road. Four new tunes: a reel (Kerry), a jig (Clare), a slow air (Galway), a driving A dorian (Mayo).
-Its own best score and code memory in the browser. Names and places to check on greatnationalhotels.com.
+Its own best score and code memory in the browser. It opens on an ident (Scott, 15 Dec: "GN presents, like EA"): the roundel
+develops from big pixels to sharp, GREAT NATIONAL / HOTELS & RESORTS types in, "presents", then the title; about four
+seconds, a tap or key skips it; after the code screen where there is one, and chiming only when the sound is already
+awake (browsers keep it asleep until a tap, so the open single file plays it silent). Names and places to check on greatnationalhotels.com.
 Changes to the game itself made in src/ need copying across by hand.
 
 GN launch trailer (Scott, 15 Dec; 9:16, 31.3s, `out/grand-tour/the-wild-atlantic-tour-trailer.mp4` + `-silent`): `python3

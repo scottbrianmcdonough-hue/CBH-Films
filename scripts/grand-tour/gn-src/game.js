@@ -721,7 +721,123 @@
     try {
       localStorage.setItem('grandTourGNIn', GATE);
     } catch (e) {}
+    runIntro(); // the PLAY press woke the sound, so the ident chimes here
   });
+
+  /* ========== The opening ident: GN presents ==========
+     As the game opens, like a console game's logo before its title (Scott, 15 Dec), and after the code screen where
+     there is one: the GN roundel develops from big pixels to sharp (a rising chime, if the sound is already awake:
+     browsers keep it asleep until a tap), GREAT NATIONAL / HOTELS & RESORTS types in, then "presents", and it fades to
+     the title. About four seconds; a tap, a click or a key skips it. The recording copy (mkrec.py) has none. */
+  const INTRO = { steps: [4, 7, 12, 22], every: 0.16, sharp: 0.8, type: 1.05, presents: 2.35, out: 3.5, fade: 0.5 }, // seconds
+    NAME = ['GREAT NATIONAL', 'HOTELS & RESORTS'],
+    CHIME = [587, 740, 880, 1175], // D, F#, A, D: one a step, the last as it turns sharp
+    intro = $('intro'),
+    iMark = $('iMark'),
+    ig = iMark.getContext('2d'),
+    iBlk = document.createElement('canvas'),
+    ib = iBlk.getContext('2d');
+  let introOn = false,
+    introTimers = [];
+  /* the roundel as an image: the page's own mark (an img in the tidy folder, an inline svg in the single files) */
+  const introImg = new Image();
+  {
+    const m = document.querySelector('.mark');
+    if (m.tagName === 'IMG') introImg.src = m.src;
+    else {
+      const c = m.cloneNode(true);
+      c.removeAttribute('class');
+      c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      c.setAttribute('width', '240');
+      c.setAttribute('height', '240');
+      introImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+    }
+  }
+  /* the roundel n blocks across, or sharp (n = 0) */
+  function introMark(n) {
+    const r = Math.min(2, devicePixelRatio || 1),
+      w = Math.round((iMark.clientWidth || 120) * r);
+    iMark.width = iMark.height = w;
+    if (!n) {
+      ig.imageSmoothingEnabled = true;
+      ig.imageSmoothingQuality = 'high';
+      ig.drawImage(introImg, 0, 0, w, w);
+      return;
+    }
+    iBlk.width = iBlk.height = n;
+    ib.clearRect(0, 0, n, n);
+    ib.imageSmoothingQuality = 'high';
+    ib.drawImage(introImg, 0, 0, n, n);
+    ig.imageSmoothingEnabled = false;
+    ig.drawImage(iBlk, 0, 0, n, n, 0, 0, w, w);
+  }
+  /* a note only when the sound is already running: notes queued on sleeping sound would all play at once on waking */
+  function introNote(f, d) {
+    if (ac && ac.state === 'running' && !muted) blip(f, d);
+  }
+  function introAt(sec, fn) {
+    introTimers.push(setTimeout(fn, sec * 1000));
+  }
+  function runIntro() {
+    if (window.__REC) return;
+    introOn = true;
+    intro.hidden = false;
+    intro.className = 'ov intro';
+    $('iLine1').textContent = $('iLine2').textContent = '';
+    $('iPresents').classList.remove('show');
+    ig.clearRect(0, 0, iMark.width, iMark.height);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const go = () => {
+      if (!introOn) return;
+      if (still) {
+        introMark(0);
+        $('iLine1').textContent = NAME[0];
+        $('iLine2').textContent = NAME[1];
+        $('iPresents').classList.add('show');
+        introAt(2.2, skipIntro);
+        return;
+      }
+      INTRO.steps.forEach((n, i) =>
+        introAt(i * INTRO.every, () => {
+          introMark(n);
+          introNote(CHIME[i] / 2, 0.06);
+        }),
+      );
+      introAt(INTRO.sharp, () => {
+        introMark(0);
+        intro.classList.add('glow');
+        introNote(CHIME[3], 0.35);
+        introAt(0.08, () => introNote(CHIME[2], 0.3));
+      });
+      /* the name, a letter at a time across both lines */
+      const all = NAME.join(''),
+        each = 0.04;
+      for (let k = 1; k <= all.length; k++)
+        introAt(INTRO.type + k * each, () => {
+          $('iLine1').textContent = all.slice(0, Math.min(k, NAME[0].length));
+          $('iLine2').textContent = all.slice(NAME[0].length, Math.max(NAME[0].length, k));
+        });
+      introAt(INTRO.presents, () => $('iPresents').classList.add('show'));
+      introAt(INTRO.out, skipIntro);
+    };
+    introImg.decode ? introImg.decode().then(go, go) : (introImg.onload = go);
+  }
+  /* fade to the title (a tap or a key ends it early) */
+  function skipIntro() {
+    if (!introOn || intro.classList.contains('out')) return;
+    introTimers.forEach(clearTimeout);
+    introTimers = [];
+    intro.classList.add('out');
+    introAt(INTRO.fade, () => {
+      intro.hidden = true;
+      introOn = false;
+    });
+  }
+  intro.addEventListener('pointerdown', e => {
+    e.stopPropagation(); // the skip never starts the game
+    skipIntro();
+  });
+  if (gateIn) runIntro();
 
   /* ========== Best score, kept in this browser ========== */
   let best = 0;
@@ -929,7 +1045,7 @@
 
   /* ========== Playing: start, each frame, scoring ========== */
   function start() {
-    if (mode === 'play' || mode === 'paused' || !gateIn) return;
+    if (mode === 'play' || mode === 'paused' || !gateIn || introOn) return;
     reset();
     mStep = 0;
     mode = 'play';
@@ -2320,6 +2436,11 @@
     });
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return; // typing the code
+    if (introOn) {
+      e.preventDefault();
+      skipIntro(); // a key skips the ident, and does nothing else
+      return;
+    }
     if (/^Key[A-Z]$/.test(e.code)) tourCode(e.code[3]);
     if (['ArrowUp', 'KeyW'].includes(e.code)) {
       e.preventDefault();
