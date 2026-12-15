@@ -111,6 +111,7 @@
     g: '#afbd37', // GN lime
     h: '#e2ea98', // bright lime: the shine on the keys
     k: '#111', // outline black
+    m: '#787670', // a sheep's grey face and legs
     w: '#f4f4f1', // white
     W: '#c9c4bd', // pale in shadow
     r: '#d2464b', // red: hearts, the tractor
@@ -145,15 +146,18 @@
       '....kkskk.......kkskk...',
       '.....kkk.........kkk....',
     ],
+    /* a sheep: woolly fleece, a grey face and legs (black ones vanish on the dark road), a pale eye */
     sheep: [
-      '..wwwwwww...',
-      '.wwwwwwwwwkk',
-      'wwwwwwwwwkkk',
-      'wwwwwwwwwwkk',
-      'wwwwwwwwww..',
-      '.WWWWWWWW...',
-      '..k.k..k.k..',
-      '..k.k..k.k..',
+      '..ww.www.ww.....',
+      '.wwwwwwwwwww....',
+      'wwWwwwwwwWwwm...',
+      'wwwwwWwwwwwmmmm.',
+      'wwWwwwwwwWwmmwmm',
+      '.wwwwwwwwwwwmmmk',
+      '..WwwWwwWwW..mm.',
+      '...WWWWWWWW.....',
+      '...m.m..m.m.....',
+      '...m.m..m.m.....',
     ],
     cone: ['..oo..', '..ww..', '.oooo.', '.wwww.', 'oooooo', 'ssssss'],
     /* a key with a round bow, lit along the top so it shines against the road */

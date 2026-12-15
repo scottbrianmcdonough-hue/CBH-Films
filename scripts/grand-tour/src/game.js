@@ -100,6 +100,7 @@
     g: '#c7ab77', // gold
     h: '#f3dc9f', // bright gold: the shine on the keys
     k: '#111', // outline black
+    m: '#787670', // a sheep's grey face and legs
     w: '#f2f0f0', // pale
     W: '#c9c4bd', // pale in shadow
     r: '#a05272', // red: the car, hearts
@@ -132,15 +133,18 @@
       '....kkskk.......kkskk...',
       '.....kkk.........kkk....',
     ],
+    /* a sheep: woolly fleece, a grey face and legs (black ones vanish on the dark road), a pale eye */
     sheep: [
-      '..wwwwwww...',
-      '.wwwwwwwwwkk',
-      'wwwwwwwwwkkk',
-      'wwwwwwwwwwkk',
-      'wwwwwwwwww..',
-      '.WWWWWWWW...',
-      '..k.k..k.k..',
-      '..k.k..k.k..',
+      '..ww.www.ww.....',
+      '.wwwwwwwwwww....',
+      'wwWwwwwwwWwwm...',
+      'wwwwwWwwwwwmmmm.',
+      'wwWwwwwwwWwmmwmm',
+      '.wwwwwwwwwwwmmmk',
+      '..WwwWwwWwW..mm.',
+      '...WWWWWWWW.....',
+      '...m.m..m.m.....',
+      '...m.m..m.m.....',
     ],
     cone: ['..oo..', '..ww..', '.oooo.', '.wwww.', 'oooooo', 'ssssss'],
     /* a key with a round bow, lit along the top so it shines against the road */
