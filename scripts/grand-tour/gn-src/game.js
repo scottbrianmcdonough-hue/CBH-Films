@@ -1798,19 +1798,23 @@
   function clouds(stage, off) {
     const period = 150;
     g.fillStyle = stage.mid === 'lake' ? COL.cloudSunset : stage.mid === 'cottage' ? COL.cloudMoor : COL.cloud;
-    g.globalAlpha = 0.85;
+    const top = mix(g.fillStyle, stage.sky[1], 0.12),
+      shade = mix(g.fillStyle, stage.sky[1], 0.45);
     for (let n = Math.floor(off / period) - 1; n <= Math.floor((off + W) / period) + 1; n++) {
       const v = hash(n * 7 + 3);
       if (v < 0.3) continue;
       const w = Math.round(18 + v * 26),
         x = Math.round(n * period - off + v * 40),
-        y = Math.round(10 + v * 34);
-      g.fillRect(x, y, w, 5);
-      g.fillRect(x + Math.round(w * 0.2), y - 3, Math.round(w * 0.45), 3);
-      g.fillRect(x + Math.round(w * 0.5), y - 2, Math.round(w * 0.3), 2);
-      g.fillRect(x - 3, y + 2, w + 6, 3);
+        y = Math.round(14 + v * 30);
+      /* a pixel cumulus: round puffs on a flat base, its underside a shade darker (Scott, 15 Dec: no flat slabs) */
+      g.fillStyle = shade;
+      g.fillRect(x + 2, y + 3, w - 4, 2);
+      disc(x + Math.round(w * 0.28), y, 3 + Math.round(v * 2), top);
+      disc(x + Math.round(w * 0.55), y - 2, 4 + Math.round(v * 3), top);
+      disc(x + Math.round(w * 0.8), y + 1, 2 + Math.round(v * 2), top);
+      g.fillStyle = top;
+      g.fillRect(x + 2, y, w - 4, 3);
     }
-    g.globalAlpha = 1;
   }
   function aurora() {
     for (let x = 0; x < W; x += 2) {
@@ -1944,22 +1948,21 @@
       const x = Math.round(n * period - off),
         v = (Math.abs(n * 9301 + 49297) % 233) / 233;
       if (k === 'tor' && v > 0.25) {
-        /* the Burren's limestone: wide grey terraces stepping up, and now and then the Poulnabrone dolmen */
-        const s = [
-          [-10, 52, 4],
-          [-2, 40, 4],
-          [4, 30, 4],
-          [10, 18, 3],
-        ];
-        let y = 104;
-        for (const [dx, w, h] of s) {
-          y -= h;
+        /* the Burren's limestone: a rounded grey hill banded with terraces, like Mullaghmore (Scott, 15 Dec: the stepped
+           blocks read as a pyramid), and now and then the Poulnabrone dolmen */
+        const cx = x + 46,
+          rx = 34 + Math.round(v * 16),
+          ht = 9 + Math.round(v * 5),
+          rock = mix(COL.torTop, '#ffffff', 0.15),
+          shade = mix(COL.torTop, COL.torStone, 0.5);
+        for (let dx = -rx; dx <= rx; dx++) {
+          const f = 1 - (dx / rx) * (dx / rx),
+            top = Math.round(106 - ht * Math.pow(f, 0.35)); // a broad flat topped hill
+          g.fillStyle = dx > rx * 0.45 ? shade : rock;
+          g.fillRect(cx + dx, top, 1, 106 - top);
+          /* the limestone pavement: broken ledges, a gap now and then like the grikes between the clints */
           g.fillStyle = COL.torStone;
-          g.fillRect(x + 20 + dx, y, w, h);
-          g.fillStyle = COL.torTop;
-          g.fillRect(x + 21 + dx, y, w - 2, 1);
-          g.fillStyle = COL.torBase;
-          g.fillRect(x + 20 + dx, y + h - 1, w, 1);
+          for (let y = top + 2; y < 105; y += 3) if ((dx + y * 5) % 9 < 6) g.fillRect(cx + dx, y, 1, 1);
         }
         if (v > 0.7) {
           g.fillStyle = COL.dolmen;

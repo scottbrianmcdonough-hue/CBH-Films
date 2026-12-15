@@ -71,6 +71,7 @@
     cottageDoor: '#3d3022',
     drystoneWall: '#b9a27a',
     lakeShine: '#e9b07a', // the Lakes at sunset
+    funnel: '#a05272', // the Windermere steamer's funnel (2026 palette red)
     pine: '#2c3b2f',
     castle: '#0f1520', // the Highlands at night
     moon: '#e9e2c8',
@@ -1764,19 +1765,23 @@
   function clouds(stage, off) {
     const period = 150;
     g.fillStyle = stage.mid === 'lake' ? COL.cloudSunset : stage.mid === 'tor' ? COL.cloudMoor : COL.cloud;
-    g.globalAlpha = 0.85;
+    const top = mix(g.fillStyle, stage.sky[1], 0.12),
+      shade = mix(g.fillStyle, stage.sky[1], 0.45);
     for (let n = Math.floor(off / period) - 1; n <= Math.floor((off + W) / period) + 1; n++) {
       const v = hash(n * 7 + 3);
       if (v < 0.3) continue;
       const w = Math.round(18 + v * 26),
         x = Math.round(n * period - off + v * 40),
-        y = Math.round(10 + v * 34);
-      g.fillRect(x, y, w, 5);
-      g.fillRect(x + Math.round(w * 0.2), y - 3, Math.round(w * 0.45), 3);
-      g.fillRect(x + Math.round(w * 0.5), y - 2, Math.round(w * 0.3), 2);
-      g.fillRect(x - 3, y + 2, w + 6, 3);
+        y = Math.round(14 + v * 30);
+      /* a pixel cumulus: round puffs on a flat base, its underside a shade darker (Scott, 15 Dec: no flat slabs) */
+      g.fillStyle = shade;
+      g.fillRect(x + 2, y + 3, w - 4, 2);
+      disc(x + Math.round(w * 0.28), y, 3 + Math.round(v * 2), top);
+      disc(x + Math.round(w * 0.55), y - 2, 4 + Math.round(v * 3), top);
+      disc(x + Math.round(w * 0.8), y + 1, 2 + Math.round(v * 2), top);
+      g.fillStyle = top;
+      g.fillRect(x + 2, y, w - 4, 3);
     }
-    g.globalAlpha = 1;
   }
   function aurora() {
     for (let x = 0; x < W; x += 2) {
@@ -1883,6 +1888,124 @@
       }
     }
   }
+  /* a granite tor: rounded slabs stacked a little off true, a joint under each, lit from the left, a crack or two
+     (Scott, 15 Dec: the even stacks read as pagodas). pal is its stone, light and shadow */
+  function tor(x, base, sc, seed, pal) {
+    const n = 3 + Math.floor(hash(seed) * 2);
+    let y = base;
+    for (let i = 0; i < n; i++) {
+      const w = Math.max(6, Math.round((24 - i * 4.5 + hash(seed + i) * 6) * sc)),
+        h = Math.max(2, Math.round((3 + hash(seed + i * 3) * 3) * sc)),
+        x0 = x + Math.round((hash(seed + i * 7) - 0.5) * 7 * sc) - (w >> 1);
+      y -= h;
+      g.fillStyle = pal[0];
+      g.fillRect(x0 + 1, y, w - 2, h);
+      g.fillRect(x0, y + 1, w, Math.max(1, h - 2));
+      g.fillStyle = pal[1];
+      g.fillRect(x0 + 1, y, Math.round(w * 0.55), 1);
+      g.fillRect(x0, y + 1, 1, Math.max(1, h - 2));
+      g.fillStyle = pal[2];
+      g.fillRect(x0 + 1, y + h - 1, w - 2, 1);
+      if (w > 9) g.fillRect(x0 + Math.round(w * (0.3 + hash(seed + i * 5) * 0.4)), y + 1, 1, Math.max(1, h - 2));
+    }
+  }
+  /* a low rounded mound, for a tor to stand on */
+  function mound(cx, base, rx, ht, c) {
+    g.fillStyle = c;
+    for (let dx = -rx; dx <= rx; dx++) {
+      const top = Math.round(base - ht * Math.sqrt(1 - (dx / rx) * (dx / rx)));
+      g.fillRect(cx + dx, top, 1, base - top + 4);
+    }
+  }
+  /* the Lakes: the water itself between the fells and the near shore, the sky in it, the sun's road across it, and
+     glints drifting by */
+  function lakeWater(stage, off) {
+    for (let y = 98; y < 114; y++) {
+      g.fillStyle = mix(stage.sky[3], stage.sky[2], (y - 98) / 16); // the sky upside down: brightest at the far shore
+      g.fillRect(0, y, W, 1);
+    }
+    g.fillStyle = mix(stage.far, stage.sky[2], 0.3); // the far shore's reflection, a dark line under the hills
+    g.fillRect(0, 98, W, 1);
+    g.fillStyle = COL.sunsetSun;
+    for (let y = 100; y < 113; y += 2) {
+      const w = 10 - Math.round((y - 100) * 0.4) + ((Math.floor(S.t * 4) + y) % 3);
+      g.fillRect(W - 64 - (w >> 1) + (((y * 7 + Math.floor(S.t * 3)) % 5) - 2), y, w, 1);
+    }
+    g.fillStyle = COL.lakeShine;
+    g.globalAlpha = 0.6;
+    for (let i = 0; i < 14; i++) {
+      const gx = Math.round((((i * 53 - off * 0.6) % W) + W) % W);
+      g.fillRect(gx, 101 + ((i * 5) % 11), 3 + (i % 3), 1);
+    }
+    g.globalAlpha = 1;
+  }
+  /* ---------- the landmarks ----------
+     One for each region, passing slowly behind the road over the level, as in the GN edition (Scott, 15 Dec: "better
+     backgrounds"): Haytor on Dartmoor, Broadway Tower on its Cotswold hill, a steamer on Windermere (in mid), and a
+     stag on a crag under the Highland sky. In front of the far hills, behind the middle distance. */
+  function landmark(stage) {
+    const p = S.x - S.stage * STAGE_LEN,
+      lx = Math.round(W + 75 - p * 0.13), // in from the right at the start of the level, gone by its end
+      haze = mix(stage.sky[3], stage.far, 0.35),
+      dark = mix(stage.sky[3], stage.far, 0.7);
+    if (lx < -90 || lx > W + 90) return;
+    if (stage.mid === 'tor') {
+      /* Haytor: a long moorland hill with its two great granite outcrops on the top */
+      mound(lx, 96, 70, 22, haze);
+      const pal = [mix(stage.sky[3], COL.torStone, 0.75), mix(stage.sky[3], COL.torTop, 0.75), mix(stage.sky[3], COL.torBase, 0.8)];
+      tor(lx - 16, 76, 1.5, 11, pal);
+      tor(lx + 18, 75, 1.2, 23, pal);
+    }
+    if (stage.mid === 'cottage') {
+      /* Broadway Tower: the folly on its hill, honey stone, three round turrets with battlements, the tallest at the back */
+      mound(lx, 98, 64, 18, haze);
+      const stone = mix(stage.sky[3], COL.cottageWall, 0.7),
+        shade = mix(stage.sky[3], COL.cottageThatch, 0.7);
+      g.fillStyle = stone;
+      g.fillRect(lx - 7, 62, 14, 20);
+      g.fillRect(lx - 11, 66, 5, 16);
+      g.fillRect(lx + 6, 66, 5, 16);
+      g.fillRect(lx - 3, 56, 6, 8);
+      for (const [bx, by, bw] of [
+        [-11, 64, 5],
+        [6, 64, 5],
+        [-3, 54, 6],
+        [-7, 60, 14],
+      ])
+        for (let i = 0; i < bw; i += 2) g.fillRect(lx + bx + i, by, 1, 2);
+      g.fillStyle = shade;
+      g.fillRect(lx + 6, 66, 1, 16);
+      g.fillRect(lx - 2, 68, 2, 3);
+      g.fillRect(lx - 2, 74, 2, 3);
+      g.fillRect(lx + 2, 70, 1, 2);
+    }
+    if (stage.mid === 'castle') {
+      /* a stag on a crag, dark against the northern lights */
+      const c = COL.castle;
+      g.fillStyle = mix(stage.sky[3], stage.far, 0.85);
+      for (let dx = -40; dx <= 30; dx++) {
+        const top = Math.round(66 + Math.abs(dx + 4) * 0.55 + (dx > 0 ? dx * 0.25 : 0) + ((dx * 7) % 3));
+        g.fillRect(lx + dx, top, 1, 100 - top);
+      }
+      g.fillStyle = c;
+      const sx = lx - 6,
+        sy = 63; // the stag's back
+      g.fillRect(sx, sy, 9, 3); // body
+      g.fillRect(sx, sy + 3, 1, 4); // legs
+      g.fillRect(sx + 2, sy + 3, 1, 4);
+      g.fillRect(sx + 7, sy + 3, 1, 4);
+      g.fillRect(sx + 8, sy + 3, 1, 4);
+      g.fillRect(sx + 8, sy - 3, 2, 4); // neck
+      g.fillRect(sx + 9, sy - 4, 3, 2); // head
+      g.fillRect(sx + 9, sy - 8, 1, 4); // antlers
+      g.fillRect(sx + 11, sy - 8, 1, 4);
+      g.fillRect(sx + 8, sy - 7, 1, 1);
+      g.fillRect(sx + 12, sy - 7, 1, 1);
+      g.fillRect(sx + 7, sy - 9, 1, 1);
+      g.fillRect(sx + 13, sy - 9, 1, 1);
+      g.fillRect(sx - 1, sy, 1, 1); // tail
+    }
+  }
   function mid(stage, off) {
     const k = stage.mid,
       period = 160;
@@ -1890,22 +2013,10 @@
       const x = Math.round(n * period - off),
         v = (Math.abs(n * 9301 + 49297) % 233) / 233;
       if (k === 'tor' && v > 0.25) {
-        const s = [
-          [0, 26, 6],
-          [3, 20, 6],
-          [1, 22, 5],
-          [6, 12, 5],
-        ];
-        let y = 104;
-        for (const [dx, w, h] of s) {
-          y -= h;
-          g.fillStyle = COL.torStone;
-          g.fillRect(x + 20 + dx, y, w, h);
-          g.fillStyle = COL.torTop;
-          g.fillRect(x + 21 + dx, y, w - 2, 1);
-          g.fillStyle = COL.torBase;
-          g.fillRect(x + 20 + dx, y + h - 1, w, 1);
-        }
+        /* a tor on its rise, now and then a smaller one beside it */
+        mound(x + 34, 108, 30, 6 + Math.round(v * 4), mix(stage.far, stage.near, 0.45));
+        tor(x + 34, 103 - Math.round(v * 3), 0.95 + v * 0.4, n * 3 + 1, [COL.torStone, COL.torTop, COL.torBase]);
+        if (v > 0.65) tor(x + 66, 106, 0.6, n * 5 + 2, [COL.torStone, COL.torTop, COL.torBase]);
       }
       if (k === 'cottage') {
         g.fillStyle = COL.cottageWall;
@@ -1921,26 +2032,50 @@
         for (let i = 0; i < period; i += 4) g.fillRect(x + i, 114 - (i % 8 ? 0 : 1), 3, 3);
       }
       if (k === 'lake') {
-        g.fillStyle = COL.lakeShine;
-        g.globalAlpha = 0.25;
-        g.fillRect(x, 108, period, 3);
-        g.globalAlpha = 1;
+        if (v < 0.3) {
+          /* a Windermere steamer: white upper deck, dark hull, a red funnel with a black top, a wisp of steam */
+          const bx = x + 20,
+            rock = Math.round(Math.sin(S.t * 1.4 + n) * 0.5);
+          g.fillStyle = COL.castle;
+          g.fillRect(bx, 106 + rock, 26, 2);
+          g.fillRect(bx + 2, 108 + rock, 22, 1);
+          g.fillStyle = COL.pale;
+          g.fillRect(bx + 3, 103 + rock, 19, 3);
+          g.fillRect(bx + 6, 101 + rock, 12, 2);
+          g.fillStyle = COL.pine;
+          for (let i = 0; i < 5; i++) g.fillRect(bx + 5 + i * 3, 104 + rock, 1, 1);
+          g.fillStyle = COL.funnel;
+          g.fillRect(bx + 12, 96 + rock, 3, 5);
+          g.fillStyle = COL.castle;
+          g.fillRect(bx + 12, 96 + rock, 3, 1);
+          g.fillStyle = COL.cloudSunset;
+          g.globalAlpha = 0.6;
+          g.fillRect(bx + 10 - Math.floor(S.t * 3) % 3, 93 + rock, 3, 2);
+          g.fillRect(bx + 6 - Math.floor(S.t * 3) % 3, 91 + rock, 3, 1);
+          g.globalAlpha = 1;
+        }
         if (v > 0.5) {
           g.fillStyle = COL.pine;
           g.fillRect(x + 60, 90, 3, 18);
           for (let i = 0; i < 9; i++) g.fillRect(x + 61 - i / 1.5, 90 + i * 1.6, 2 + i * 1.3, 2);
         }
       }
-      if (k === 'castle' && v > 0.4) {
+      if (k === 'castle' && v > 0.3) {
+        /* a Scottish baronial castle: a hall with crow stepped gables, round towers under candle snuffer roofs */
         g.fillStyle = COL.castle;
-        g.fillRect(x + 30, 78, 44, 30);
-        g.fillRect(x + 24, 70, 12, 38);
-        g.fillRect(x + 68, 70, 12, 38);
-        for (let i = 0; i < 5; i++) g.fillRect(x + 30 + i * 9, 74, 5, 4);
+        g.fillRect(x + 32, 80, 36, 28);
+        for (let i = 0; i < 4; i++) g.fillRect(x + 32 + i * 2, 76 - i * 2, 8 - i * 2 + 2, 4); // a crow stepped gable
+        for (let i = 0; i < 4; i++) g.fillRect(x + 58 + i * 2, 76 - i * 2, 10 - i * 4, 4);
+        g.fillRect(x + 24, 72, 10, 36);
+        g.fillRect(x + 66, 76, 9, 32);
+        for (let i = 0; i < 9; i++) g.fillRect(x + 29 - Math.round(i * 0.7), 63 + i, 1 + Math.round(i * 1.4), 1);
+        for (let i = 0; i < 8; i++) g.fillRect(x + 70 - Math.round(i * 0.65), 68 + i, 1 + Math.round(i * 1.3), 1);
+        g.fillRect(x + 29, 60, 1, 3); // a flagpole
         g.fillStyle = LIT;
-        g.fillRect(x + 44, 88, 3, 4);
-        g.fillRect(x + 56, 88, 3, 4);
-        g.fillRect(x + 28, 78, 2, 3);
+        g.fillRect(x + 40, 88, 2, 3);
+        g.fillRect(x + 50, 88, 2, 3);
+        g.fillRect(x + 28, 80, 2, 3);
+        if (v > 0.6) g.fillRect(x + 60, 96, 2, 3);
       }
     }
   }
@@ -2082,6 +2217,8 @@
     /* the layers, back to front, each slower the further off it is */
     ridge(st, S.x * 0.07);
     hills(S.x * 0.15, 92, 12, 0.02, st.far, S.stage * 3);
+    if (st.mid === 'lake') lakeWater(st, S.x * 0.4);
+    landmark(st);
     if (st.mid !== 'castle') birds(S.x * 0.25);
     mid(st, S.x * 0.4);
     hills(S.x * 0.55, 116, 5, 0.045, st.near, S.stage * 5 + 1);
