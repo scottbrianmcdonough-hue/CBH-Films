@@ -558,6 +558,7 @@
     $('rPrize').textContent = p.name;
     $('rTerms').textContent = p.terms;
     $('rList').hidden = true;
+    $('rClaim').hidden = true;
     $('next').textContent = p.again ? 'SPIN AGAIN' : spinsLeft > 0 ? 'NEXT SPIN' : 'SEE YOUR HAUL';
     r.hidden = false;
     play(tier.song);
@@ -573,15 +574,52 @@
     $('rPrize').textContent = haul.length
       ? haul.length + (haul.length === 1 ? ' prize' : ' prizes')
       : 'Better luck next time';
-    $('rTerms').textContent = haul.length ? 'Take a screenshot and show our team to claim your prizes' : 'Thanks for playing';
+    $('rTerms').textContent = haul.length ? 'Show this screen to our team to claim your prizes' : 'Thanks for playing';
     $('rList').innerHTML = haul.map(p => '<li><span>' + svgIcon(p.icon) + '</span>' + p.name + '</li>').join('');
     $('rList').hidden = !haul.length;
+    showClaim();
     $('next').textContent = 'NEW PLAYER';
     r.hidden = false;
     play('chime');
     if (haul.length) confetti(70, [], false);
     $('next').focus();
   }
+  /* ========== The claim: a code for this go, and a QR holding the code, the time and the prizes ========== */
+  const CODE_CHARS = 'ACDEFGHJKMNPQRTUVWXY34679'; // no 0/O, 1/I/L, 2/Z, 5/S, 8/B: easy to read out
+  function claimCode() {
+    const n = new Uint32Array(6);
+    crypto.getRandomValues(n);
+    const c = Array.from(n, v => CODE_CHARS[v % CODE_CHARS.length]).join('');
+    return c.slice(0, 3) + ' ' + c.slice(3);
+  }
+  function showClaim() {
+    const box = $('rClaim');
+    box.hidden = !haul.length;
+    if (!haul.length) return;
+    const code = claimCode();
+    const now = new Date();
+    const when =
+      now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) +
+      ', ' +
+      now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    $('rCode').textContent = code;
+    $('rWhen').textContent = 'Won ' + when;
+    $('rQr').innerHTML = '';
+    if (typeof qrcode !== 'function') return void ($('rQr').hidden = true); // the library didn't load: the code alone
+    const text = ['Classic British Hotels prize claim', 'Code ' + code, 'Won ' + when]
+      .concat(haul.map(p => p.name))
+      .join('\n');
+    const qr = qrcode(0, 'M');
+    qr.addData(unescape(encodeURIComponent(text))); // UTF-8 bytes
+    qr.make();
+    const n = qr.getModuleCount();
+    let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+    $('rQr').innerHTML =
+      '<svg viewBox="-3 -3 ' + (n + 6) + ' ' + (n + 6) + '" shape-rendering="crispEdges"><path d="' + d + '"/></svg>';
+    $('rQr').hidden = false;
+  }
+
   function close() {
     $('result').hidden = true;
     document.body.classList.remove('shake');

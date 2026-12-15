@@ -48,6 +48,7 @@ def build():
         shutil.copy(HERE / name, site / name)
     shutil.copytree(HERE / 'fonts', site / 'fonts')
     shutil.copytree(HERE / 'images', site / 'images')
+    shutil.copytree(HERE / 'vendor', site / 'vendor')
     zip_path = OUT / 'prize-wheel-site.zip'
     zip_path.unlink(missing_ok=True)
     shutil.make_archive(str(zip_path.with_suffix('')), 'zip', site)
@@ -63,7 +64,9 @@ def build():
         page = page.replace('src="images/' + svg.name + '"', 'src="' + b64(svg, 'image/svg+xml') + '"')
     single = page.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css + '</style>')
     single = single.replace('<script src="wheel.js"></script>', '<script>\n' + js + '</script>')
-    assert 'href="style.css"' not in single and 'src="wheel.js"' not in single
+    qr = (HERE / 'vendor' / 'qrcode.js').read_text()
+    single = single.replace('<script src="vendor/qrcode.js"></script>', '<script>\n' + qr + '</script>')
+    assert 'href="style.css"' not in single and 'src="wheel.js"' not in single and 'src="vendor/' not in single
     (OUT / 'CBH-Prize-Wheel.html').write_text(single)
     print('built', site.relative_to(OUT.parents[1]), zip_path.name, 'and CBH-Prize-Wheel.html')
 

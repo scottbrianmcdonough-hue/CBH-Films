@@ -587,6 +587,50 @@ svg.glyph {
   vertical-align: -0.15em;
 }
 
+/* the claim: the QR on a cream tile beside the code */
+.claim {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: -6px auto 24px;
+  text-align: left;
+}
+.claim[hidden],
+.qr[hidden] {
+  display: none;
+}
+.qr {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  background: var(--cream);
+  border-radius: 8px;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--black);
+}
+.claim .caps {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.claim .code {
+  font:
+    700 26px/1.2 'Open Sans',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  white-space: nowrap;
+}
+.claim .when {
+  font-size: 13px;
+  color: var(--dim);
+}
+
 /* the tiers: the jackpot gets a gold card, turning rays behind it and a shaking screen */
 .tier-jackpot .card,
 .tier-big .card {

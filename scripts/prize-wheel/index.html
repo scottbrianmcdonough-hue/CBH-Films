@@ -64,6 +64,15 @@
     <div class="prize" id="rPrize"></div>
     <div class="terms" id="rTerms"></div>
     <ul class="haul" id="rList" hidden></ul>
+    <!-- the claim: a code unique to this go and a QR for the team to scan (the haul only) -->
+    <div class="claim" id="rClaim" hidden>
+      <div class="qr" id="rQr" aria-hidden="true"></div>
+      <div class="claim-text">
+        <div class="caps">CLAIM CODE</div>
+        <div class="code" id="rCode"></div>
+        <div class="when" id="rWhen"></div>
+      </div>
+    </div>
     <button class="spin" id="next" type="button">NEXT SPIN</button>
   </div>
 </div>
@@ -88,4 +97,5 @@
   </div>
 </div>
 
+<script src="vendor/qrcode.js"></script>
 <script src="wheel.js"></script>
