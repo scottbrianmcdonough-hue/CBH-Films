@@ -13,10 +13,13 @@ import hashlib
 import io
 import pathlib
 import re
+import os
 import sys
 
 from PIL import Image
 
+THE = os.environ.get("REGION_THE", "the Lake District")  # the region as the page names it: "About {THE}"
+REGION = THE.removeprefix("the ")
 SRC, IMG_DIR, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
 html = SRC.read_text()
 
@@ -51,7 +54,7 @@ SECTIONS = [  # first selector of each group -> its heading
     (":root", "Colours"), ("*", "Base"), (".note", "Draft banner"), ("header", "Site header"),
     (".pill", "Buttons"), (".wrap", "Layout"), (".crumb", "Breadcrumb"), (".hero", "Hero"),
     (".titleblock", "Title and intro"), ("h2", "Type"), (".toc", "Contents"), (".quick", "Quick view"),
-    (".about", "About the Lake District"), (".thumbs", "About the Lake District: hotel thumbnails"), (".thumb", "About the Lake District: hotel thumbnails"),
+    (".about", f"About {THE}"), (".thumbs", f"About {THE}: hotel thumbnails"), (".thumb", f"About {THE}: hotel thumbnails"),
     (".day", "Itineraries"), (".dayhead", "Itineraries"), (".group", "Itineraries: time of day"), 
     (".attractions", "Top attractions"), (".attr", "Top attractions"), (".tip", "Top tips"),
     (".stop", "Itineraries: stops"), (".when", "Itineraries: stops"), (".fit", "Itineraries"),
@@ -129,8 +132,8 @@ VOID = {"meta", "link", "img", "br", "hr", "input", "source", "path", "circle", 
 INLINE = {"a", "span", "strong", "b", "em", "i", "small", "br", "img", "sup", "sub", "u", "code", "label", "time", "tspan"}
 LABELS = {  # comment shown above each top-level block, by id or class; sections without one use their eyebrow
     "header": "Site header", "hero": "Hero", "titleblock": "Title, the line under it and the jump buttons",
-    "about": "About the Lake District, quick view and hotel thumbnails", "attractions": "Top attractions",
-    "statement": "Statement", "split": "About the Lake District", "one": "1 night itinerary",
+    "about": f"About {THE}, quick view and hotel thumbnails", "attractions": "Top attractions",
+    "statement": "Statement", "split": f"About {THE}", "one": "1 night itinerary",
     "two": "2 night itinerary", "map": "Map", "stay": "Where to stay", "tips": "Top tips", "faqs": "FAQs",
     "rain": "Rainy day alternative", "footer": "Footer", "note": "Draft banner (mock-up only)",
 }
@@ -237,7 +240,7 @@ def tidy(doc):
 linked = re.sub(r"data:image/[a-z+]+;base64,[A-Za-z0-9+/=]+", to_file, html)
 linked = re.sub(r"<style>.*?</style>", "", linked, flags=re.S).replace("</head>", '<link rel="stylesheet" href="css/itinerary.css"></head>', 1)
 (OUT / "index.html").write_text(tidy(linked))
-(OUT / "css" / "itinerary.css").write_text("/* Lake District itinerary page: mock-up styles (draft for review) */\n\n" + css)
+(OUT / "css" / "itinerary.css").write_text(f"/* {REGION} itinerary page: mock-up styles (draft for review) */\n\n" + css)
 
 inlined = re.sub(r"<style>.*?</style>", "", html, flags=re.S).replace("</head>", "<style>\n" + "".join("  " + l + "\n" if l else "\n" for l in css.rstrip("\n").split("\n")) + "</style></head>", 1)
 SRC.write_text(tidy(inlined))

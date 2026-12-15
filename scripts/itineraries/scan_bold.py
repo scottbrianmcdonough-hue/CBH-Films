@@ -12,16 +12,28 @@ SKIP = {"h1", "h2", "h3", "h4", "figcaption", "summary", "a", "title", "dt", "na
 parts = re.split(r"(<[^>]+>)", h)
 stack = []
 out = []
+# Yorkshire (make_yorkshire_page.sh passes "yorkshire"): its hotels, sights and places in place of the Lake District's
+YORKSHIRE = len(sys.argv) > 2 and sys.argv[2] == "yorkshire"
+if YORKSHIRE:
+    HOT = [r"Holdsworth House Hotel", r"Waterton Park Hotel &amp; Spa", r"Gisborough Hall"]
+    SIGHTS = ["National Coal Mining Museum for England", "Brontë Parsonage Museum", "Yorkshire Sculpture Park", "The Hepworth Wakefield",
+              "Keighley &amp; Worth Valley Railway", "North Yorkshire Moors Railway", "Hardcastle Crags", "Roseberry Topping",
+              "Whitby Abbey", "The Piece Hall", "Gibson Mill"]
 def full(t):
+    if YORKSHIRE:
+        t = re.sub(r"Holdsworth House(?! Hotel)", "Holdsworth House Hotel", t)
+        return re.sub(r"Waterton Park(?! Hotel)", "Waterton Park Hotel &amp; Spa", t)
     t = re.sub(r"Low Wood Bay(?! Resort)", "Low Wood Bay Resort &amp; Spa", t)
     t = re.sub(r"(?<!District )Castle Inn(?! Tavern| Hotel)", "Lake District Castle Inn Hotel &amp; Spa", t)
     return t
 # the main destinations only (Scott, 8 Dec: bold the most important places and sights for scanning, not every name)
 PLACES = ["Bassenthwaite Lake", "Windermere", "Bowness", "Ambleside", "Grasmere", "Keswick", "Derwentwater", "Hawkshead"]
+if YORKSHIRE:
+    PLACES = ["Halifax", "Hebden Bridge", "Haworth", "Wakefield", "Whitby", "Guisborough", "North York Moors"]
 def bold(t, places=True):
     for term in (PLACES if places else []):
         # a destination once a paragraph, its first mention; not inside a longer name (Windermere Lake Cruises, Low Wood Bay)
-        t = re.sub(r"(?<![\w>&;])(" + term + r")(?![\w<]| Lake Cruise| Jetty| Gingerbread| Launch| Resort| Stone)", r"<strong>\1</strong>", t, count=1)
+        t = re.sub(r"(?<![\w>&;])(?<!Hepworth )(" + term + r")(?![\w<]| Lake Cruise| Jetty| Gingerbread| Launch| Resort| Stone| Abbey| Westgate)", r"<strong>\1</strong>", t, count=1)
     # each hotel and sight once a paragraph, its first mention, so the bold picks things out rather than filling the line
     for term in HOT + SIGHTS:
         if "<strong>" + term not in t and term + "</strong>" not in t:

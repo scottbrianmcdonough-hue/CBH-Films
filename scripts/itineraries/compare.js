@@ -1,8 +1,9 @@
 const {chromium} = require('playwright');
+const region = process.argv[2] || 'lake-district';
 const pages = {
   before: '/dev/shm/before.html',
-  single: '/home/user/CBH-Films/out/itineraries/lake-district-itinerary-page-mockup.html',
-  site: '/home/user/CBH-Films/out/itineraries/lake-district-itinerary-site/index.html',
+  single: `/home/user/CBH-Films/out/itineraries/${region}-itinerary-page-mockup.html`,
+  site: `/home/user/CBH-Films/out/itineraries/${region}-itinerary-site/index.html`,
 };
 (async () => {
   const b = await chromium.launch();
@@ -12,7 +13,7 @@ const pages = {
       await p.goto('file://' + path, {waitUntil: 'load'});
       await p.addStyleTag({content: 'header{position:static!important}'});
       await p.waitForTimeout(300);
-      await p.screenshot({path: `/dev/shm/cmp-${name}-${width}.png`, fullPage: true});
+      await p.screenshot({path: `/dev/shm/cmp-${region}-${name}-${width}.png`, fullPage: true});
       await p.close();
     }
   }
