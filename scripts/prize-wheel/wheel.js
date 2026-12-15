@@ -99,6 +99,16 @@
       tier: 'treat',
     },
     {
+      id: 'nexttime',
+      name: 'Better luck next time',
+      wheel: ['BETTER LUCK', 'NEXT TIME'],
+      icon: 'clover',
+      caps: 'NOT THIS TIME', // its own line on the card in place of the tier's
+      terms: 'Not a winner this time. Thanks for playing.',
+      weight: 4,
+      tier: 'miss',
+    },
+    {
       id: 'breakfast',
       name: 'Breakfast in bed',
       wheel: ['BREAKFAST', 'IN BED'],
@@ -137,6 +147,8 @@
     upgrade: 'M2.5 20V9 M2.5 16h19v4 M21.5 16v-3a2 2 0 0 0-2-2H10v5 M4.5 13.5h3.5 M15.5 8V2.5 M13 5l2.5-2.5L18 5',
     egg: 'M12 4c4 0 4.5 3 7 4.5s1.5 7-2 8.5-4.5 4-8.5 2.5-5.5-4.5-4.5-8 3.5-7.5 8-7.5z' + circ(11.5, 12, 3),
     gift: 'M4 9.5h16v4H4z M5.5 13.5h13V21h-13z M12 9.5V21 M12 9.5c-2-4-6.5-4-6.5-1.5S9.5 9.5 12 9.5z M12 9.5c2-4 6.5-4 6.5-1.5S14.5 9.5 12 9.5z',
+    clover: // four leaves and a stem, for luck
+      circ(12, 6.2, 3.4) + circ(16.6, 10.6, 3.4) + circ(12, 15, 3.4) + circ(7.4, 10.6, 3.4) + 'M12 18.4c0 1.8.8 3.2 2.6 4.2',
     sparkle: 'M12 2c.8 5.2 4.8 9.2 10 10c-5.2.8-9.2 4.8-10 10c-.8-5.2-4.8-9.2-10-10c5.2-.8 9.2-4.8 10-10z',
   };
   /* an icon as a small inline svg, coloured by the text around it */
@@ -542,7 +554,7 @@
     const r = $('result');
     r.className = 'result tier-' + p.tier;
     $('rIcon').innerHTML = svgIcon(p.icon);
-    $('rCaps').textContent = tier.caps;
+    $('rCaps').textContent = p.caps || tier.caps;
     $('rPrize').textContent = p.name;
     $('rTerms').textContent = p.terms;
     $('rList').hidden = true;
@@ -561,7 +573,7 @@
     $('rPrize').textContent = haul.length
       ? haul.length + (haul.length === 1 ? ' prize' : ' prizes')
       : 'Better luck next time';
-    $('rTerms').textContent = haul.length ? 'Take a screenshot to claim your prizes' : 'Thanks for playing';
+    $('rTerms').textContent = haul.length ? 'Take a screenshot and show our team to claim your prizes' : 'Thanks for playing';
     $('rList').innerHTML = haul.map(p => '<li><span>' + svgIcon(p.icon) + '</span>' + p.name + '</li>').join('');
     $('rList').hidden = !haul.length;
     $('next').textContent = 'NEW PLAYER';
@@ -765,8 +777,8 @@
   });
   $('sound').addEventListener('click', () => {
     muted = !muted;
-    $('sound').textContent = muted ? 'SOUND OFF' : 'SOUND ON';
-    $('sound').setAttribute('aria-pressed', String(!muted));
+    $('sound').textContent = muted ? 'UNMUTE' : 'MUTE'; // says what a press does (Lee, 15 Dec)
+    $('sound').setAttribute('aria-pressed', String(muted));
   });
   addEventListener('keydown', e => {
     if (e.code !== 'Space' && e.code !== 'Enter') return;

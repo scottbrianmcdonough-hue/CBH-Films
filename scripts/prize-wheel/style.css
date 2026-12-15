@@ -74,9 +74,15 @@ body {
   padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
 }
 
-/* ========== Heading: gold caps over the cream title ========== */
+/* ========== Heading: the full logo over the cream title ========== */
 .head {
   text-align: center;
+}
+.head .logo {
+  display: block;
+  width: clamp(64px, 8vw, 92px);
+  height: auto;
+  margin: 0 auto 10px;
 }
 .caps {
   font-weight: 700;

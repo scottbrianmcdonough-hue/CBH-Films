@@ -59,6 +59,8 @@ def build():
     js = (HERE / 'wheel.js').read_text().replace(
         'images/cb-monogram.svg', b64(HERE / 'images' / 'cb-monogram.svg', 'image/svg+xml')
     )
+    for svg in (HERE / 'images').glob('*.svg'):  # the page's own images (the logo), inlined too
+        page = page.replace('src="images/' + svg.name + '"', 'src="' + b64(svg, 'image/svg+xml') + '"')
     single = page.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css + '</style>')
     single = single.replace('<script src="wheel.js"></script>', '<script>\n' + js + '</script>')
     assert 'href="style.css"' not in single and 'src="wheel.js"' not in single
