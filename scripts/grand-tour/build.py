@@ -16,15 +16,15 @@ import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'out', 'grand-tour')
-GATE = 'GRANDTOUR'
 EDITIONS = [
-    # source folder, file name, site folder name, its monogram, and whether it makes the Artifact page
-    dict(src='src', name='the-grand-tour', site='site', mark='cb-monogram.svg', page=True),
-    dict(src='gn-src', name='the-grand-tour-gn', site='site-gn', mark='gn-roundel.svg', page=False),
+    # source folder, file name, site folder name, its monogram, whether it makes the Artifact page, and the hosted
+    # preview's code (each game its own; was GRANDTOUR for both until the CBH game became The Scenic Route, 15 Dec)
+    dict(src='src', name='the-grand-tour', site='site', mark='cb-monogram.svg', page=True, gate='SCENIC'),
+    dict(src='gn-src', name='the-grand-tour-gn', site='site-gn', mark='gn-roundel.svg', page=False, gate='WILDATLANTIC'),
 ]
 
 
-def build(src, name, site, mark, page):
+def build(src, name, site, mark, page, gate):
     SRC = os.path.join(HERE, src)
 
     def read(*p):
@@ -81,7 +81,7 @@ def build(src, name, site, mark, page):
 
     # the tidy folders and their zips: one asks for a code (a private preview), the -open one plays straight away;
     # both are kept out of search engines while the game is a preview
-    for folder, gate in ((site, GATE), (site + '-open', '')):
+    for folder, code in ((site, gate), (site + '-open', '')):
         path = os.path.join(OUT, folder)
         shutil.rmtree(path, ignore_errors=True)
         shutil.copytree(SRC, path)
@@ -89,9 +89,9 @@ def build(src, name, site, mark, page):
             text = f.read()
         text = text.replace('<link rel="stylesheet" href="style.css">',
                             '<meta name="robots" content="noindex, nofollow">\n  <link rel="stylesheet" href="style.css">', 1)
-        if gate:
+        if code:
             text = text.replace('<script src="game.js"></script>',
-                                "<script>window.GRAND_TOUR_GATE = '" + gate + "';</script>\n  <script src=\"game.js\"></script>", 1)
+                                "<script>window.GRAND_TOUR_GATE = '" + code + "';</script>\n  <script src=\"game.js\"></script>", 1)
         with open(os.path.join(path, 'index.html'), 'w') as f:
             f.write(text)
         shutil.make_archive(os.path.join(OUT, 'the-grand-tour-' + folder), 'zip', path)

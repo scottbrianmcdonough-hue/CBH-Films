@@ -13,7 +13,7 @@ Low Wood Bay (lives restored), finish at Atholl Palace. Hotel names to check aga
   overnight stop an HTML card (`#stop`) shows the real photo developing from blocks to sharp, then place, name,
   treat, miles and hearts, and waits for its START LEVEL button (or Space; Bianca, 10 Dec). Atholl Palace's photo
   sits behind the result at the end.
-- The hosted folder (`site/`, for Netlify or Lee) opens on a code screen, code GRANDTOUR (set in build.py), remembered
+- The hosted folder (`site/`, for Netlify or Lee) opens on a code screen, code SCENIC (the GN folder WILDATLANTIC; set in build.py), remembered
   in the browser once right, and asks search engines not to list it. `site-open/` is the same folder with no code
   screen (it still asks search engines not to list it). The single files have no code.
 - Tour mode: type CBH at any time, or on a phone hold the CB on the title or pause screen for two seconds (or tap it five times quickly); crashes cost nothing, N (or the SKIP
