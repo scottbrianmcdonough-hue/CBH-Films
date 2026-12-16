@@ -113,7 +113,7 @@ const LAYOUTS: Record<"tall" | "wide", Layout> = {
       bars: { x: 560, base: 1170, w: 180, gap: 40, h: 640 },
     },
     quote: { x: 72, y: 460, size: 76, w: 936 },
-    logo: { x: 72, y: 1040, w: 300 },
+    logo: { x: 72, y: 1040, w: 460 },
   },
   wide: {
     header: { x: 120, y: 64, badge: 76, text: 36 },
@@ -128,7 +128,7 @@ const LAYOUTS: Record<"tall" | "wide", Layout> = {
       bars: { x: 1020, base: 960, w: 240, gap: 70, h: 640 },
     },
     quote: { x: 120, y: 220, size: 92, w: 1400 },
-    logo: { x: 120, y: 780, w: 320 },
+    logo: { x: 120, y: 770, w: 500 },
   },
 };
 
@@ -714,7 +714,7 @@ export const GNSeoCase: React.FC<{ wide?: boolean; sound?: boolean }> = ({ wide 
         </div>
       </div>
       <Img
-        src={staticFile("brand/gn/gnh-logo-white.svg")}
+        src={staticFile("brand/gn/gng-logo-horizontal-white.png")}
         style={{
           position: "absolute",
           left: L.logo.x,

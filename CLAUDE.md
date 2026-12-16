@@ -1177,7 +1177,7 @@ with no history and no renders:
   2.8), "But AI now answers first" (an AI Overview opens and catches three clicks in five, clicks -40%), "So we measure
   every channel" (booking page views +66.4%, "supported by paid activity" on screen), Chris's line. Paced to read
   (Scott: "too fast to read"): each beat holds about 2s once it settles, the booking page views screen about 3.5s; 28.3s. Quote credited "Christopher Kenny / Chief Marketing & Communications
-  Officer, Great National Group" on flat navy (the page's light fades with it). LinkedIn gets the landscape, `gn-seo-case-wide`.
+  Officer, Great National Group" on flat navy (the page's light fades with it)., over the current Great National Group Hotels & Resorts logo (`gng-logo-horizontal-white.png`, from Scott, 16 Dec; stacked and centred versions beside it; the old "Great National Hotels & Resorts" lockup is out). LinkedIn gets the landscape, `gn-seo-case-wide`.
   The results page drawn like Google's (Scott: "more like google look"): Arial, blue titles, tabs, AI Overview with source
   cards; no real site, hotel or URL (names and URLs are grey bars, titles generic), no Google logo; no background light or bar glow (Scott: "get rid of the gradient halo"). Post
   `out/gn-seo-case-post.txt`, Thu 17 Dec. The ripple engine's corner CB is now solid brand cream over the film finish
