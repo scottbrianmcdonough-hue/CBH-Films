@@ -113,8 +113,8 @@ const LAYOUTS: Record<"tall" | "wide", Layout> = {
       note: { x: 72, y: 716, w: 430 },
       bars: { x: 560, base: 1170, w: 180, gap: 40, h: 640 },
     },
-    quote: { x: 72, y: 430, size: 76, w: 936 },
-    logo: { x: 72, y: 1110, w: 300 },
+    quote: { x: 72, y: 460, size: 76, w: 936 },
+    logo: { x: 72, y: 1040, w: 300 },
   },
   wide: {
     header: { x: 120, y: 64, badge: 76, text: 36 },
@@ -128,8 +128,8 @@ const LAYOUTS: Record<"tall" | "wide", Layout> = {
       note: { x: 120, y: 750, w: 600 },
       bars: { x: 1020, base: 960, w: 240, gap: 70, h: 640 },
     },
-    quote: { x: 120, y: 330, size: 92, w: 1400 },
-    logo: { x: 120, y: 800, w: 320 },
+    quote: { x: 120, y: 220, size: 92, w: 1400 },
+    logo: { x: 120, y: 780, w: 320 },
   },
 };
 
@@ -680,7 +680,12 @@ export const GNSeoCase: React.FC<{ wide?: boolean; sound?: boolean }> = ({ wide 
             ...rise(f, ATTRIB, 16),
           }}
         >
-          Christopher Kenny, Great National Group
+          <div style={{ color: "#FFFFFF" }}>Christopher Kenny</div>
+          {/* his title (Scott, 16 Dec); one line in the wide cut, the company on its own line in the 4:5 */}
+          <div style={{ fontWeight: 400, marginTop: 6 }}>
+            {wide ? "Chief Marketing & Communications Officer, Great National Group" : "Chief Marketing & Communications Officer"}
+          </div>
+          {wide ? null : <div style={{ fontWeight: 400 }}>Great National Group</div>}
         </div>
       </div>
       <Img
