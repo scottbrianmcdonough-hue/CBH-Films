@@ -87,7 +87,7 @@ type Layout = {
   header: { x: number; y: number; badge: number; text: number };
   line: { x: number; y: number; size: number };
   page: { x: number; y: number; scale: number };
-  stat: { x: number; y: number; label: number; value: number };
+  stat: { x: number; y: number; label: number; value: number; note?: number };
   chips: { x: number; y: number };
   growth: {
     label: { x: number; y: number };
@@ -117,14 +117,14 @@ const LAYOUTS: Record<"tall" | "wide", Layout> = {
   },
   wide: {
     header: { x: 120, y: 64, badge: 76, text: 36 },
-    line: { x: 120, y: 250, size: 50 },
+    line: { x: 120, y: 300, size: 50 },
     page: { x: 900, y: 120, scale: 1.02 },
-    stat: { x: 120, y: 560, label: 24, value: 96 },
-    chips: { x: 120, y: 360 },
+    stat: { x: 120, y: 420, label: 26, value: 150, note: 600 },
+    chips: { x: 120, y: 410 },
     growth: {
-      label: { x: 120, y: 520 },
-      value: { x: 120, y: 560, size: 150 },
-      note: { x: 120, y: 750, w: 600 },
+      label: { x: 120, y: 560 },
+      value: { x: 120, y: 600, size: 150 },
+      note: { x: 120, y: 790, w: 600 },
       bars: { x: 1020, base: 960, w: 240, gap: 70, h: 640 },
     },
     quote: { x: 120, y: 220, size: 92, w: 1400 },
@@ -446,7 +446,8 @@ const Stat: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
   const clicks = Math.round(40 * ramp(f, CLICKS_FROM, CLICKS_LEN, io));
   const swap = ramp(f, L2 + 4, 14, io);
   const gone = ramp(f, L3, 14, io);
-  const item = (label: string, value: string, o: number, y: number) => (
+  // the wide cut has room for a line of context under each figure
+  const item = (label: string, value: string, note: string, o: number, y: number) => (
     <div
       style={{
         position: "absolute",
@@ -470,12 +471,17 @@ const Stat: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
       >
         {value}
       </div>
+      {L.stat.note ? (
+        <div style={{ fontFamily: sans, fontSize: 28, lineHeight: 1.4, color: soft, marginTop: 18, width: L.stat.note, whiteSpace: "pre-line" }}>
+          {note}
+        </div>
+      ) : null}
     </div>
   );
   return (
     <>
-      {item("AVERAGE POSITION", pos.toFixed(1), 1 - swap, -20 * swap)}
-      {item("ORGANIC CLICKS", clicks ? `−${clicks}%` : "0%", swap, 20 * (1 - swap))}
+      {item("AVERAGE POSITION", pos.toFixed(1), "Across five generic search terms,\nyear on year", 1 - swap, -20 * swap)}
+      {item("ORGANIC CLICKS", clicks ? `−${clicks}%` : "0%", "Year on year, as AI Overviews\nanswer more searches", swap, 20 * (1 - swap))}
     </>
   );
 };
