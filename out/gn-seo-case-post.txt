@@ -1,7 +1,7 @@
 [LI] GN: Page 1 isn't what it used to be (Chris Kenny's SEO case study, animation)
 
-Video: gn-seo-case.mp4 (4:5, with sound) or gn-seo-case-wide.mp4 (16:9); silent cuts gn-seo-case-silent.mp4 /
-gn-seo-case-wide-silent.mp4. Cover: the opening frame (the results page with "Our client" at 7th).
+Video: gn-seo-case-wide.mp4 (16:9, with sound; Scott: landscape for LinkedIn). Cover: the opening frame (the results
+page with "Our client" at 7th).
 
 Copy:
 Page 1 isn't what it used to be.
@@ -12,7 +12,8 @@ Fewer people clicked through. AI Overviews now answer many searches before anyon
 
 So we don't judge search on its own. Across every channel, supported by paid activity, the hotel's booking page views rose 66.4% year on year.
 
-"SEO is not becoming less important. Its role is evolving." [tag Christopher Kenny]
+"SEO is not becoming less important. Its role is evolving."
+[tag Christopher Kenny], Chief Marketing & Communications Officer
 
 Talk to our Digital Growth team: [link]
 
