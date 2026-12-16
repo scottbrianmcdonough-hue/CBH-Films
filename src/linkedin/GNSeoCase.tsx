@@ -211,15 +211,16 @@ const g = {
   line: "#DADCE0",
   wash: "#F1F3F4",
 };
+// no real site, hotel or URL (Scott, 16 Dec): the site name and URL are grey bars, the titles generic
 const RESULTS = [
-  { site: "Spa Breaks Guide", url: "spabreaksguide.co.uk", title: "The best country spa breaks for 2026" },
-  { site: "Travel Weekly Picks", url: "travelpicks.co.uk › spa", title: "Top 10 country house hotels with spas" },
-  { site: "Escape Deals", url: "escapedeals.co.uk › uk", title: "Country spa break deals and offers" },
-  { site: "Hotel Compare", url: "hotelcompare.co.uk", title: "Compare spa hotel prices in the UK" },
-  { site: "Weekend Away", url: "weekendaway.co.uk › spa", title: "Romantic countryside spa weekends" },
-  { site: "Stay Finder", url: "stayfinder.co.uk", title: "Spa hotels near you: book online" },
+  { siteW: 130, urlW: 170, title: "The best country spa breaks for 2026" },
+  { siteW: 150, urlW: 140, title: "Top 10 country house hotels with spas" },
+  { siteW: 110, urlW: 160, title: "Country spa break deals and offers" },
+  { siteW: 140, urlW: 130, title: "Compare spa hotel prices in the UK" },
+  { siteW: 120, urlW: 175, title: "Romantic countryside spa weekends" },
+  { siteW: 100, urlW: 120, title: "Spa hotels near you: book online" },
 ];
-const CLIENT = { site: "Country House Hotel & Spa", url: "countryhousehotel.co.uk › spa", title: "Spa breaks at our country house hotel" };
+const CLIENT = { siteW: 170, urlW: 190, title: "Spa breaks at our country house hotel" };
 
 const GMagnifier: React.FC<{ color: string; size?: number }> = ({ color, size = 26 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24">
@@ -246,9 +247,9 @@ const Result: React.FC<{ r: (typeof RESULTS)[number]; fav: string }> = ({ r, fav
       >
         <div style={{ width: 14, height: 14, borderRadius: 4, background: fav }} />
       </div>
-      <div style={{ lineHeight: 1.15 }}>
-        <div style={{ fontSize: 17, color: g.text }}>{r.site}</div>
-        <div style={{ fontSize: 14, color: g.grey }}>{r.url}</div>
+      <div>
+        <div style={{ width: r.siteW, height: 12, borderRadius: 6, background: "rgba(32,33,36,0.45)" }} />
+        <div style={{ width: r.urlW, height: 9, borderRadius: 5, background: "rgba(32,33,36,0.2)", marginTop: 7 }} />
       </div>
     </div>
     <div style={{ fontSize: 25, color: g.link, marginTop: 7, whiteSpace: "nowrap" }}>{r.title}</div>

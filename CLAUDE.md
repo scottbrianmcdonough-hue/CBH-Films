@@ -1179,7 +1179,7 @@ with no history and no renders:
   (Scott: "too fast to read"): each beat holds about 2s once it settles, the booking page views screen about 3.5s; 28.3s. Quote credited "Christopher Kenny / Chief Marketing & Communications
   Officer, Great National Group" on flat navy (the page's light fades with it). LinkedIn gets the landscape, `gn-seo-case-wide`.
   The results page drawn like Google's (Scott: "more like google look"): Arial, blue titles, tabs, AI Overview with source
-  cards; generic made-up sites, no Google logo; no background light or bar glow (Scott: "get rid of the gradient halo"). Post
+  cards; no real site, hotel or URL (names and URLs are grey bars, titles generic), no Google logo; no background light or bar glow (Scott: "get rid of the gradient halo"). Post
   `out/gn-seo-case-post.txt`, Thu 17 Dec. The ripple engine's corner CB is now solid brand cream over the film finish
   (`cb-watermark-cream.png`; the 72% white read grey), and its caps have no underline and regular tracking (Scott, 16 Dec).
 - `the-kingfisher`, `whittlebury-park-stay-dine` (+ `-story` cuts): done.
