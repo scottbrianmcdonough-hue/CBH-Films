@@ -57,7 +57,6 @@ const ink = "#192B40";
 const lime = "#AFBD37";
 const white = "#FFFFFF";
 const soft = "rgba(255,255,255,0.72)";
-const ninkA = (a: number) => `rgba(25,43,64,${a})`;
 const limeA = (a: number) => `rgba(175,189,55,${a})`;
 
 /* Motion */
@@ -76,7 +75,7 @@ const rise = (f: number, start: number, y = 24): React.CSSProperties => {
 
 /* The results page, in its own coordinates (the same in both layouts) */
 const PAGE = { w: 900, h: 820 };
-const RES_TOP = 140; // first result, under the search box
+const RES_TOP = 146; // first result, under the search box and tabs
 const ROW_H = 86;
 const STEP = 96;
 const AI_H = 300;
@@ -142,23 +141,6 @@ const Caps: React.FC<{ size: number; color?: string; children: React.ReactNode }
   <div style={{ fontFamily: sans, fontWeight: 700, fontSize: size, letterSpacing: "0.06em", color }}>{children}</div>
 );
 
-const Bar: React.FC<{ w: number; h: number; a: number; style?: React.CSSProperties }> = ({ w, h, a, style }) => (
-  <div style={{ width: w, height: h, borderRadius: h / 2, background: ninkA(a), ...style }} />
-);
-
-const Sparkle: React.FC<{ size: number }> = ({ size }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24">
-    <path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill={lime} />
-  </svg>
-);
-
-const Magnifier: React.FC = () => (
-  <svg width={34} height={34} viewBox="0 0 24 24">
-    <circle cx={10} cy={10} r={6.5} stroke={ninkA(0.55)} strokeWidth={2.4} fill="none" />
-    <line x1={15} y1={15} x2={21} y2={21} stroke={ninkA(0.55)} strokeWidth={2.4} strokeLinecap="round" />
-  </svg>
-);
-
 // where the client's listing sits (as a row index, 6 to 2) at frame f
 const oursAt = (f: number) => OURS - SWAPS.reduce((s, at) => s + ramp(f, at, SWAP_LEN, io), 0);
 // the results' top edge: pushed down as the AI Overview opens
@@ -217,88 +199,172 @@ const Dots: React.FC<{ f: number }> = ({ f }) => (
   </>
 );
 
-/* The results page */
+/* The results page, drawn like Google's (Scott, 16 Dec: "more like google look"): its type, colours, the tabs, the
+   AI Overview and result layout, with no Google logo or brand marks. Only generic sites; the client stays anonymous. */
+const g = {
+  font: "Arial, 'Liberation Sans', Helvetica, sans-serif",
+  text: "#202124",
+  grey: "#4D5156",
+  faint: "#70757A",
+  link: "#1A0DAB",
+  blue: "#1A73E8",
+  line: "#DADCE0",
+  wash: "#F1F3F4",
+};
+const RESULTS = [
+  { site: "Spa Breaks Guide", url: "spabreaksguide.co.uk", title: "The best country spa breaks for 2026" },
+  { site: "Travel Weekly Picks", url: "travelpicks.co.uk › spa", title: "Top 10 country house hotels with spas" },
+  { site: "Escape Deals", url: "escapedeals.co.uk › uk", title: "Country spa break deals and offers" },
+  { site: "Hotel Compare", url: "hotelcompare.co.uk", title: "Compare spa hotel prices in the UK" },
+  { site: "Weekend Away", url: "weekendaway.co.uk › spa", title: "Romantic countryside spa weekends" },
+  { site: "Stay Finder", url: "stayfinder.co.uk", title: "Spa hotels near you: book online" },
+];
+const CLIENT = { site: "Country House Hotel & Spa", url: "countryhousehotel.co.uk › spa", title: "Spa breaks at our country house hotel" };
+
+const GMagnifier: React.FC<{ color: string; size?: number }> = ({ color, size = 26 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24">
+    <circle cx={10} cy={10} r={6.5} stroke={color} strokeWidth={2.4} fill="none" />
+    <line x1={15} y1={15} x2={21} y2={21} stroke={color} strokeWidth={2.4} strokeLinecap="round" />
+  </svg>
+);
+
+const Result: React.FC<{ r: (typeof RESULTS)[number]; fav: string }> = ({ r, fav }) => (
+  <div style={{ fontFamily: g.font }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <div
+        style={{
+          width: 30,
+          height: 30,
+          borderRadius: 15,
+          background: g.wash,
+          border: `1px solid ${g.line}`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          flexShrink: 0,
+        }}
+      >
+        <div style={{ width: 14, height: 14, borderRadius: 4, background: fav }} />
+      </div>
+      <div style={{ lineHeight: 1.15 }}>
+        <div style={{ fontSize: 17, color: g.text }}>{r.site}</div>
+        <div style={{ fontSize: 14, color: g.grey }}>{r.url}</div>
+      </div>
+    </div>
+    <div style={{ fontSize: 25, color: g.link, marginTop: 7, whiteSpace: "nowrap" }}>{r.title}</div>
+  </div>
+);
+
+const FAVS = ["#7FA7C9", "#C98F7F", "#8FB08A", "#B9A06B", "#9C8FC0", "#7FB5B0"];
+const TABS = ["All", "Images", "Maps", "News", "Videos", "More"];
+
 const Page: React.FC<{ f: number }> = ({ f }) => {
   const p = oursAt(f);
   const ai = ramp(f, AI_OPEN, AI_LEN, io);
   const top = resTop(f);
-  // the listing is lit from frame one (LinkedIn's preview shows it)
-  const lit = 1;
   return (
     <div
       style={{
         position: "absolute",
         width: PAGE.w,
         height: PAGE.h,
-        borderRadius: 36,
+        borderRadius: 24,
         background: white,
         boxShadow: "0 40px 100px rgba(0,0,0,0.45), 0 6px 18px rgba(0,0,0,0.2)",
         overflow: "hidden",
       }}
     >
-      {/* the search box */}
+      {/* the search box: query, clear, divider, search */}
       <div
         style={{
           position: "absolute",
           left: 36,
           right: 36,
-          top: 30,
-          height: 74,
-          borderRadius: 37,
-          border: `2px solid ${ninkA(0.16)}`,
+          top: 22,
+          height: 62,
+          borderRadius: 31,
+          background: white,
+          boxShadow: "0 1px 6px rgba(32,33,36,0.28)",
           display: "flex",
           alignItems: "center",
-          gap: 16,
-          padding: "0 28px",
-          fontFamily: sans,
-          fontSize: 30,
-          color: ink,
+          padding: "0 22px 0 28px",
+          fontFamily: g.font,
+          fontSize: 24,
+          color: g.text,
         }}
       >
-        <Magnifier />
-        {QUERY}
+        <div style={{ flex: 1 }}>{QUERY}</div>
+        <div style={{ fontSize: 30, color: g.faint, lineHeight: 1, marginRight: 16 }}>×</div>
+        <div style={{ width: 1, height: 30, background: g.line, marginRight: 16 }} />
+        <GMagnifier color={g.blue} />
       </div>
+      {/* the tabs, All selected */}
+      <div style={{ position: "absolute", left: 50, top: 96, display: "flex", gap: 30, fontFamily: g.font, fontSize: 17 }}>
+        {TABS.map((t, i) => (
+          <div key={t} style={{ color: i === 0 ? g.blue : g.grey, paddingBottom: 9, borderBottom: i === 0 ? `3px solid ${g.blue}` : "3px solid transparent" }}>
+            {t}
+          </div>
+        ))}
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 128, height: 1, background: g.line }} />
       {/* the AI Overview, opening above the results */}
       <div
         style={{
           position: "absolute",
           left: 36,
           right: 36,
-          top: RES_TOP - 14,
+          top: RES_TOP - 10,
           height: Math.max(0, AI_H - 22) * ai,
-          borderRadius: 24,
-          background: "#F2F4EA",
-          border: ai > 0 ? `2px solid ${limeA(0.55)}` : "none",
+          borderRadius: 18,
+          background: "#F0F4F9",
           overflow: "hidden",
           opacity: Math.min(1, ai * 3),
         }}
       >
-        <div style={{ position: "absolute", left: 28, top: 26, display: "flex", alignItems: "center", gap: 14 }}>
-          <Sparkle size={34} />
-          <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 28, color: ink }}>AI Overview</span>
+        <div style={{ position: "absolute", left: 26, top: 22, display: "flex", alignItems: "center", gap: 12 }}>
+          <svg width={28} height={28} viewBox="0 0 24 24">
+            <path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill={g.blue} />
+          </svg>
+          <span style={{ fontFamily: g.font, fontWeight: 700, fontSize: 22, color: g.text }}>AI Overview</span>
         </div>
+        {/* its answer, then its sources */}
         {[1, 0.94, 0.86, 0.6].map((w, i) => (
-          <Bar
+          <div
             key={i}
-            w={(PAGE.w - 72 - 56) * w * ramp(f, AI_OPEN + 10 + i * 5, 14)}
-            h={20}
-            a={0.14}
-            style={{ position: "absolute", left: 28, top: 96 + i * 38 }}
+            style={{
+              position: "absolute",
+              left: 26,
+              top: 80 + i * 32,
+              width: 470 * w * ramp(f, AI_OPEN + 10 + i * 5, 14),
+              height: 14,
+              borderRadius: 7,
+              background: "rgba(32,33,36,0.16)",
+            }}
           />
         ))}
-        <div style={{ position: "absolute", left: 28, top: 226, display: "flex", gap: 12 }}>
+        <div style={{ position: "absolute", right: 24, top: 70, display: "flex", flexDirection: "column", gap: 12 }}>
           {[0, 1, 2].map((i) => (
             <div
               key={i}
               style={{
-                width: [150, 120, 170][i],
-                height: 34,
-                borderRadius: 17,
+                width: 260,
+                height: 52,
+                borderRadius: 12,
                 background: white,
-                border: `2px solid ${ninkA(0.1)}`,
-                opacity: ramp(f, AI_OPEN + 26 + i * 4, 10),
+                border: `1px solid ${g.line}`,
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                padding: "0 10px",
+                opacity: ramp(f, AI_OPEN + 22 + i * 4, 10),
               }}
-            />
+            >
+              <div style={{ width: 34, height: 34, borderRadius: 8, background: FAVS[i + 1], opacity: 0.55 }} />
+              <div>
+                <div style={{ width: 150, height: 10, borderRadius: 5, background: "rgba(32,33,36,0.2)" }} />
+                <div style={{ width: 100, height: 8, borderRadius: 4, background: "rgba(32,33,36,0.1)", marginTop: 7 }} />
+              </div>
+            </div>
           ))}
         </div>
       </div>
@@ -308,89 +374,52 @@ const Page: React.FC<{ f: number }> = ({ f }) => {
           key={k}
           style={{
             position: "absolute",
-            left: 26,
-            width: 40,
-            top: top + k * STEP + ROW_H / 2 - 18,
+            left: 18,
+            width: 36,
+            top: top + k * STEP + ROW_H / 2 - 14,
             textAlign: "center",
-            fontFamily: sans,
-            fontWeight: 600,
-            fontSize: 26,
-            color: ninkA(0.35),
+            fontFamily: g.font,
+            fontSize: 20,
+            color: "rgba(32,33,36,0.3)",
           }}
         >
           {k + 1}
         </div>
       ))}
       {/* the other results: each drops a place as the listing passes it */}
-      {Array.from({ length: 6 }, (_, k) => {
+      {RESULTS.map((r, k) => {
         const slot = k + Math.min(1, Math.max(0, k + 1 - p));
         return (
           <div
             key={k}
-            style={{
-              position: "absolute",
-              left: 80,
-              right: 36,
-              top: top + slot * STEP,
-              height: ROW_H,
-              display: "flex",
-              alignItems: "center",
-              gap: 20,
-              padding: "0 20px",
-            }}
+            style={{ position: "absolute", left: 66, right: 36, top: top + slot * STEP, height: ROW_H, display: "flex", alignItems: "center", padding: "0 16px" }}
           >
-            <div style={{ width: 42, height: 42, borderRadius: 21, background: ninkA(0.1), flexShrink: 0 }} />
-            <div>
-              <Bar w={[360, 300, 410, 330, 380, 280][k]} h={20} a={0.3} />
-              <Bar w={[230, 260, 200, 250, 210, 240][k]} h={14} a={0.12} style={{ marginTop: 12 }} />
-            </div>
+            <Result r={r} fav={FAVS[k]} />
           </div>
         );
       })}
-      {/* the client's listing */}
+      {/* the client's listing, marked in GN's lime */}
       <div
         style={{
           position: "absolute",
-          left: 80,
+          left: 66,
           right: 36,
           top: top + p * STEP,
           height: ROW_H,
-          borderRadius: 20,
-          background: `rgba(244,247,226,${lit})`,
-          border: `3px solid ${limeA(lit)}`,
+          borderRadius: 14,
+          background: "#F7F9EA",
+          border: `3px solid ${lime}`,
           display: "flex",
           alignItems: "center",
-          gap: 20,
-          padding: "0 18px",
-          boxShadow: `0 ${10 * lit}px ${26 * lit}px rgba(25,43,64,${0.14 * lit})`,
-          transform: `scale(${1 + 0.02 * lit})`,
+          padding: "0 14px",
+          boxShadow: "0 10px 26px rgba(25,43,64,0.14)",
+          transform: "scale(1.02)",
         }}
       >
-        <div
-          style={{
-            width: 42,
-            height: 42,
-            borderRadius: 21,
-            flexShrink: 0,
-            background: "linear-gradient(135deg, #1F3550 0%, #2E4A68 60%, #6E7F3A 100%)",
-          }}
-        />
         <div style={{ flex: 1 }}>
-          <Bar w={380} h={20} a={0.55} />
-          <Bar w={250} h={14} a={0.16} style={{ marginTop: 12 }} />
+          <Result r={CLIENT} fav={navy} />
         </div>
-        <div
-          style={{
-            fontFamily: sans,
-            fontWeight: 700,
-            fontSize: 24,
-            color: ink,
-            background: lime,
-            padding: "6px 18px",
-            borderRadius: 24,
-            opacity: lit,
-          }}
-        >
+        <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 20, color: ink, background: lime, padding: "5px 16px", borderRadius: 20 }}>
           Our client
         </div>
       </div>
@@ -534,7 +563,6 @@ const Growth: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
                 height: k === 1 ? Math.max(h, base * show) : h,
                 borderRadius: "14px 14px 0 0",
                 background: k === 0 ? "rgba(255,255,255,0.22)" : lime,
-                boxShadow: k === 1 ? `0 0 ${40 * landed}px ${limeA(0.35 * landed)}` : "none",
                 opacity: show,
               }}
             />
@@ -570,16 +598,6 @@ export const GNSeoCase: React.FC<{ wide?: boolean; sound?: boolean }> = ({ wide 
   return (
     <AbsoluteFill style={{ backgroundColor: navy }}>
       {sound ? <Audio src={staticFile(`campaigns/gn-seo/soundtrack.wav`)} /> : null}
-      {/* a soft light behind the search page; it goes with the page, so the quote sits on GN's flat navy
-          (Scott: on its own it read as a stark circle) */}
-      <AbsoluteFill
-        style={{
-          opacity: 1 - quote,
-          background: wide
-            ? "radial-gradient(ellipse 1000px 760px at 1350px 540px, rgba(70,110,150,0.42) 0%, rgba(40,70,100,0.16) 50%, rgba(21,44,61,0) 80%)"
-            : "radial-gradient(ellipse 900px 760px at 540px 700px, rgba(70,110,150,0.45) 0%, rgba(40,70,100,0.18) 50%, rgba(21,44,61,0) 80%)",
-        }}
-      />
       {/* GN's badge and name, from frame one (LinkedIn's preview); away for the logo at the end */}
       <div
         style={{
