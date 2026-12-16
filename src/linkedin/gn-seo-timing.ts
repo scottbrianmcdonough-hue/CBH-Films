@@ -3,33 +3,41 @@
 
 export const GN_SEO_FPS = 30;
 
+// Paced to read (Scott, 16 Dec: "too fast to read"): each beat holds about two seconds after its last move.
+
+// the clicks: a lime dot drops from the search box every DOT_EVERY frames from DOT_START until beat 3, each falling
+// DOT_FALL frames
+export const DOT_START = 18;
+export const DOT_EVERY = 6;
+export const DOT_FALL = 16;
+
 // beat 1, the climb: the hotel's listing moves up a place on each swap, 7th to 3rd
-export const SWAPS = [34, 54, 74, 94];
-export const SWAP_LEN = 14;
+export const SWAPS = [45, 75, 105, 135];
+export const SWAP_LEN = 16;
 export const CLIMB_END = SWAPS[SWAPS.length - 1] + SWAP_LEN;
 
 // beat 2, AI answers first: the AI Overview opens above the results and catches most of the clicks
-export const L2 = 128; // the line changes
-export const AI_OPEN = 140; // the box starts to open
-export const AI_LEN = 26;
-export const CLICKS_FROM = 176; // the clicks counter runs down to -40%
-export const CLICKS_LEN = 40;
+export const L2 = 205; // the line changes
+export const AI_OPEN = 222; // the box starts to open
+export const AI_LEN = 30;
+export const CLICKS_FROM = 268; // the clicks counter runs down to -40%
+export const CLICKS_LEN = 50;
 export const CLICK_TICKS = [0, 10, 20, 30, 40].map((p) => CLICKS_FROM + Math.round((p / 40) * CLICKS_LEN)); // 0, -10 ... -40
 
 // beat 3, every channel: the page steps back, the channels come in, booking page views climb to +66.4%
-export const L3 = 246;
-export const CHIPS = [262, 270, 278]; // Search, Paid, Direct
-export const BARS = 292; // last year's bar comes up
-export const GROW = 304; // this year's bar grows and the counter climbs
-export const GROW_LEN = 48;
+export const L3 = 380;
+export const CHIPS = [400, 412, 424]; // Search, Paid, Direct
+export const BARS = 444; // last year's bar comes up
+export const GROW = 460; // this year's bar grows and the counter climbs
+export const GROW_LEN = 60;
 export const LAND = GROW + GROW_LEN; // +66.4% lands
 
-// beat 4, Chris's line
-export const QUOTE = 392;
-export const QUOTE2 = 414; // "Its role is evolving."
-export const ATTRIB = 436;
-export const LOGO = 452;
-export const GN_SEO_FRAMES = 540; // the end held about 2.5s
+// beat 4, Chris's line (the booking page views screen holds about 3.5s before it: Scott, "too fast to read this screen")
+export const QUOTE = 640;
+export const QUOTE2 = 675; // "Its role is evolving."
+export const ATTRIB = 710;
+export const LOGO = 730;
+export const GN_SEO_FRAMES = 850; // the end held about 4s
 
 // the counter's ticks on the climb: one a step of 10 points, quickening as the bar grows (ease out)
 export const growTicks = () => {

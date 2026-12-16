@@ -140,14 +140,12 @@ for at in T["SWAPS"]:
     put(detent(0.32), sec(at + T["SWAP_LEN"] * 0.5))
 
 # the clicks: every other dot, a soft tap far down; caught ones muffled
-for i in range(44):
-    t = 18 + i * 5
-    if t >= T["L3"] - 6:
-        break
+for i in range((T["L3"] - 6 - T["DOT_START"]) // T["DOT_EVERY"]):
+    t = T["DOT_START"] + i * T["DOT_EVERY"]
     if i % 2:
         continue
-    caught = t + 16 > T["AI_OPEN"] + 10 and i % 5 in (0, 1, 3)
-    put(tap(0.07 if caught else 0.1, caught), sec(t + 16), (rng.random() - 0.5) * 0.5)
+    caught = t + T["DOT_FALL"] > T["AI_OPEN"] + 10 and i % 5 in (0, 1, 3)
+    put(tap(0.07 if caught else 0.1, caught), sec(t + T["DOT_FALL"]), (rng.random() - 0.5) * 0.5)
 
 # the AI Overview: air as it opens, a felt settle as it lands
 put(air(sec(T["AI_LEN"]) + 0.25, 0.09), sec(T["AI_OPEN"]) - 0.1)

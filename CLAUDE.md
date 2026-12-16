@@ -1175,7 +1175,8 @@ with no history and no renders:
   `src/linkedin/GNSeoCase.tsx`, timings `gn-seo-timing.ts`, sound `scripts/gn-seo-sfx.py`, UI ticks only, no music).
   Scott: leading with "clicks fell 40%" looks like the SEO failed, so it runs climb (7th to 3rd, average position 7.3 to
   2.8), "But AI now answers first" (an AI Overview opens and catches three clicks in five, clicks -40%), "So we measure
-  every channel" (booking page views +66.4%, "supported by paid activity" on screen), Chris's line. 18s. Post
+  every channel" (booking page views +66.4%, "supported by paid activity" on screen), Chris's line. Paced to read
+  (Scott: "too fast to read"): each beat holds about 2s once it settles, the booking page views screen about 3.5s; 28.3s. Post
   `out/gn-seo-case-post.txt`, Thu 17 Dec. The ripple engine's corner CB is now solid brand cream over the film finish
   (`cb-watermark-cream.png`; the 72% white read grey), and its caps have no underline and regular tracking (Scott, 16 Dec).
 - `the-kingfisher`, `whittlebury-park-stay-dine` (+ `-story` cuts): done.

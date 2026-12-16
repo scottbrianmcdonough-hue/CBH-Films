@@ -18,6 +18,9 @@ import {
   CHIPS,
   CLICKS_FROM,
   CLICKS_LEN,
+  DOT_EVERY,
+  DOT_FALL,
+  DOT_START,
   GROW,
   GROW_LEN,
   L2,
@@ -164,12 +167,12 @@ const rowY = (f: number, slot: number) => resTop(f) + slot * STEP;
 
 /* Clicks: lime dots falling from the search box. Before the AI Overview every one lands on the listing; after it,
    three in five land in the AI Overview, so two in five get through (clicks down 40%). */
-const DOTS = Array.from({ length: 44 }, (_, i) => {
-  const t = 18 + i * 5;
-  const ai = t + 16 > AI_OPEN + 10 && [0, 1, 3].includes(i % 5);
+const DOTS = Array.from({ length: Math.floor((L3 - 6 - DOT_START) / DOT_EVERY) }, (_, i) => {
+  const t = DOT_START + i * DOT_EVERY;
+  const ai = t + DOT_FALL > AI_OPEN + 10 && [0, 1, 3].includes(i % 5);
   return { t, ai, x: 140 + random(`seo-x-${i}`) * 640, y: random(`seo-y-${i}`) };
 }).filter((d) => d.t < L3 - 6);
-const FALL = 16;
+const FALL = DOT_FALL;
 
 const Dots: React.FC<{ f: number }> = ({ f }) => (
   <>
