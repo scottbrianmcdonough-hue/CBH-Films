@@ -1172,7 +1172,7 @@ with no history and no renders:
   no rule under it (Scott: a Claude tell). 4:5 and 16:9, indie rock or Driving Ambition, ring kept low. Posted 27 Nov
   with Shannon Springs as the cover; post copy without hashtags or triads.
 - `gn-seo-case` (+ `-wide`, `-silent`, `-wide-silent`): Chris Kenny's SEO case study as a GN LinkedIn animation (16 Dec,
-  `src/linkedin/GNSeoCase.tsx`, timings `gn-seo-timing.ts`, sound `scripts/gn-seo-sfx.py`, UI ticks only, no music).
+  `src/linkedin/GNSeoCase.tsx`, timings `gn-seo-timing.ts`, sound `scripts/gn-seo-sfx.py`, soft electronic UI pips and ticks over a quiet pad, no music; Scott: the felt taps read "like knocking").
   Scott: leading with "clicks fell 40%" looks like the SEO failed, so it runs climb (7th to 3rd, average position 7.3 to
   2.8), "But AI now answers first" (an AI Overview opens and catches three clicks in five, clicks -40%), "So we measure
   every channel" (booking page views +66.4%, "supported by paid activity" on screen), Chris's line. Paced to read
