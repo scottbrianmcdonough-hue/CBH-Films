@@ -381,8 +381,12 @@ export const RippleFilm: React.FC<{ film: RippleSpec }> = ({ film }) => {
           style={{ background: GLOW, mixBlendMode: "soft-light" }}
         />
       ) : null}
+      <FilmFinish />
+      {/* solid brand cream, as the end card line (Scott: the 72% see-through white watermark read grey
+          on the black end card; "make sure it's the brand colour cream white"), over the
+          film finish so the vignette doesn't dim it */}
       <Img
-        src={staticFile("brand/cb-watermark.png")}
+        src={staticFile("brand/cb-watermark-cream.png")}
         style={{
           position: "absolute",
           left: film.wide ? 1740 : 920,
@@ -391,7 +395,6 @@ export const RippleFilm: React.FC<{ film: RippleSpec }> = ({ film }) => {
           height: 108,
         }}
       />
-      <FilmFinish />
     </AbsoluteFill>
   );
 };
