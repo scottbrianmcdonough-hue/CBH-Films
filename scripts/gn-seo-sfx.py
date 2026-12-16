@@ -2,18 +2,17 @@
 """Sound for the GN SEO case study animation (GNSeoCase.tsx; Scott, 16 Dec: "an animation with sound effects", then
 "more premium and corporate, not arcade").
 
-Understated and unpitched where it moves, warm underneath; no music, no whooshes, no chimes, nothing that steps up a
+Understated and unpitched where it moves (Scott, 16 Dec: the knocks, more subtle; soft electronic pips were tried and
+were "annoying"), so every knock is quieter and softer than the first pass, warm underneath; no music, no whooshes, no chimes, nothing that steps up a
 scale (the first version's rising tocks read as a game):
   - a warm pad under it all (a low D with a fifth and a ninth, slow detuned sines through a soft low pass), very quiet,
     breathing up as the AI Overview opens, swelling as +66.4% lands and resolving under the logo
-  - soft electronic UI throughout (Scott: the felt taps and detents were "like knocking", "not gavel"): clean sines
-    with a millisecond attack, each sound on one pitch
-  - the climb: a short high digital tick on each place the listing moves up, the same each time
-  - the clicks: a soft blip for every other dot; the ones the AI Overview catches lower and muffled
-  - the AI Overview opening: a quiet scatter of tiny pips as it writes (processing), a soft UI pop as it lands
-  - the clicks counter and the booking page views counter: the same ticks as they tick over
-  - the channels: three soft pops
-  - +66.4% landing: a short soft confirm (one fifth, 90 ms) over a sub sine
+  - the climb: a fine detent on each place the listing moves up, like a good dial: a tiny dry click, the same each time
+  - the clicks: a soft trackpad tap for every other dot, far down; the ones the AI Overview catches muffled
+  - the AI Overview opening: a soft air swell (filtered noise) as it slides open, a felt settle as it lands
+  - the clicks counter and the booking page views counter: the same fine detents as they tick over
+  - the channels: three low felt taps
+  - +66.4% landing: a deep soft bloom (a sub sine under the pad's swell)
 Timings come from src/linkedin/gn-seo-timing.ts through node, so they match the picture.
 Writes public/campaigns/gn-seo/soundtrack.wav (48 kHz stereo), about -18 LUFS, peaks at most -1.5 dBFS.
 Usage: python3 scripts/gn-seo-sfx.py
@@ -55,57 +54,38 @@ def lp(x, hi, order=2):
     return sosfilt(butter(order, hi, "low", fs=SR, output="sos"), x)
 
 
-# the sounds are soft electronic UI (Scott, 16 Dec: the felt taps and detents were "like knocking", "more subtle
-# electronic ... not gavel"): short clean sines with a millisecond attack, one pitch each, nothing that rings on
-
-def _env(n, dec, att=0.0008):
+# a fine detent: a tiny dry click with a whisper of body, unpitched, the same every time
+def detent(gain):
+    n = int(0.025 * SR)
     t = np.arange(n) / SR
-    return t, np.minimum(1, t / att) * np.exp(-t / dec)
+    tick = bp(rng.standard_normal(n), 2000, 6000) * np.exp(-t / 0.0008)
+    body = lp(rng.standard_normal(n), 700) * np.exp(-t / 0.003) * 0.35
+    return gain * (tick + body)
 
 
-# a digital tick: a very short high sine, the same each time
-def tick(gain, f=2400, dec=0.006):
-    n = int(0.04 * SR)
-    t, e = _env(n, dec)
-    return gain * np.sin(2 * np.pi * f * t) * e
-
-
-# a soft blip: a rounder sine, a little lower; muffled (low passed and lower) when the AI Overview catches it
-def blip(gain, muffled=False):
-    n = int(0.06 * SR)
-    f = 1100 if muffled else 1650
-    t, e = _env(n, 0.012 if muffled else 0.009)
-    x = np.sin(2 * np.pi * f * t) * e
-    return gain * (lp(x, 1400) if muffled else x)
-
-
-# a UI pop: a sine falling quickly in pitch, like a bubble on a screen
-def pop(gain, f0=900, f1=520, dec=0.03):
-    n = int(0.12 * SR)
-    t, e = _env(n, dec, 0.0015)
-    f = f1 + (f0 - f1) * np.exp(-t / 0.012)
-    return gain * np.sin(2 * np.pi * np.cumsum(f) / SR) * e
-
-
-# processing: a scatter of tiny high pips over `length`, quiet, rising and falling, as the AI writes its answer
-def shimmer(length, gain, count=26):
-    n = int(length * SR)
-    x = np.zeros(n)
-    for i in range(count):
-        at = int((i + rng.random() * 0.8) / count * (n - int(0.03 * SR)))
-        env = np.sin(np.pi * at / n) ** 1.5
-        p = tick(1.0, f=2200 + rng.random() * 1800, dec=0.004)
-        x[at:at + len(p)] += p[: n - at] * env * (0.5 + 0.5 * rng.random())
+# a trackpad tap: softer and rounder than a mouse
+def tap(gain, muffled=False):
+    n = int(0.03 * SR)
+    t = np.arange(n) / SR
+    x = bp(rng.standard_normal(n), 800, 4000 if not muffled else 1600) * np.exp(-t / 0.0025)
     return gain * x
 
 
-# a soft confirm: a short fifth (one moment, not a melody) over a sub sine easing in and out
-def confirm(gain):
-    n = int(1.4 * SR)
-    t, e = _env(n, 0.09, 0.002)
-    tone = (np.sin(2 * np.pi * 880 * t) + 0.6 * np.sin(2 * np.pi * 1320 * t)) * e
-    sub = np.sin(2 * np.pi * 55 * t) * (1 - np.exp(-t / 0.03)) * np.exp(-t / 0.45)
-    return gain * (0.5 * tone + sub)
+# a low felt tap: damped, no pitch to speak of
+def felt(gain):
+    n = int(0.12 * SR)
+    t = np.arange(n) / SR
+    x = lp(rng.standard_normal(n), 380, 4) * np.exp(-t / 0.012)
+    return gain * x / (np.max(np.abs(x)) + 1e-9)
+
+
+# a soft air swell: band limited noise rising and falling over `length`
+def air(length, gain):
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    env = np.sin(np.pi * np.clip(t / length, 0, 1)) ** 2
+    x = bp(rng.standard_normal(n), 300, 3200, 3)
+    return gain * x * env / np.max(np.abs(x))
 
 
 # a deep soft bloom: a sub sine easing in and out
@@ -156,44 +136,45 @@ curve = level([
 L += bed * curve
 R += bed * curve
 
-# the climb: a digital tick as each place is passed
+# the climb: a detent as each place is passed
 for at in T["SWAPS"]:
-    put(tick(0.22), sec(at + T["SWAP_LEN"] * 0.5))
+    put(detent(0.17), sec(at + T["SWAP_LEN"] * 0.5))
 
-# the clicks: every other dot, a soft blip; caught ones muffled
+# the clicks: every other dot, a soft tap far down; caught ones muffled
 for i in range((T["L3"] - 6 - T["DOT_START"]) // T["DOT_EVERY"]):
     t = T["DOT_START"] + i * T["DOT_EVERY"]
     if i % 2:
         continue
     caught = t + T["DOT_FALL"] > T["AI_OPEN"] + 10 and i % 5 in (0, 1, 3)
-    put(blip(0.05 if caught else 0.075, caught), sec(t + T["DOT_FALL"]), (rng.random() - 0.5) * 0.5)
+    put(tap(0.04 if caught else 0.055, caught), sec(t + T["DOT_FALL"]), (rng.random() - 0.5) * 0.5)
 
-# the AI Overview: a quiet processing shimmer as it opens, a soft pop as it lands
-put(shimmer(sec(T["AI_LEN"]) + 0.3, 0.06), sec(T["AI_OPEN"]) - 0.05)
-put(pop(0.2), sec(T["AI_OPEN"] + T["AI_LEN"]))
+# the AI Overview: air as it opens, a felt settle as it lands
+put(air(sec(T["AI_LEN"]) + 0.25, 0.07), sec(T["AI_OPEN"]) - 0.1)
+put(felt(0.16), sec(T["AI_OPEN"] + T["AI_LEN"]))
 
-# the counters: ticks as they tick over
+# the counters: detents as they tick over
 for at in T["CLICK_TICKS"][1:]:
-    put(tick(0.13), sec(at))
+    put(detent(0.11), sec(at))
 for at in T["GROW_TICKS"]:
-    put(tick(0.15), sec(at))
+    put(detent(0.13), sec(at))
 
-# the channels: three soft pops
+# the channels: three felt taps
 for at in T["CHIPS"]:
-    put(pop(0.16, 1000, 600), sec(at + 4))
+    put(felt(0.12), sec(at + 4))
 
-# the landing: a soft confirm under the pad's swell
-put(confirm(0.2), sec(T["LAND"]))
+# the landing: the bloom under the pad's swell
+put(bloom(0.16), sec(T["LAND"]))
+put(felt(0.13), sec(T["LAND"]))
 
 # the logo: a quieter bloom as the pad resolves
 put(bloom(0.12, 2.0), sec(T["LOGO"] + 6))
 
 
-# a small clean room: a short, open tail so the pips stay crisp
-def room(x, decay=0.6, wet=0.14):
+# a larger, softer room than the first version: a longer tail, darker
+def room(x, decay=0.9, wet=0.22):
     n = int(SR * decay * 2)
     ir = rng.standard_normal(n) * np.exp(-np.arange(n) / (SR * decay / 6.9))
-    ir = bp(ir, 200, 7000)
+    ir = bp(ir, 150, 4500)
     ir /= np.sqrt(np.sum(ir ** 2))
     return x + wet * np.convolve(x, ir)[: len(x)]
 
