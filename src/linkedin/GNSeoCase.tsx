@@ -481,7 +481,7 @@ const Stat: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
   return (
     <>
       {item("AVERAGE POSITION", pos.toFixed(1), "Across five generic search terms,\nyear on year", 1 - swap, -20 * swap)}
-      {item("ORGANIC CLICKS", clicks ? `−${clicks}%` : "0%", "Year on year, as AI Overviews\nanswer more searches", swap, 20 * (1 - swap))}
+      {item("ORGANIC CLICKS", clicks ? `−${clicks}%` : "0%", "Same five search terms,\nyear on year", swap, 20 * (1 - swap))}
     </>
   );
 };
