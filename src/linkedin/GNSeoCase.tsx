@@ -570,8 +570,11 @@ export const GNSeoCase: React.FC<{ wide?: boolean; sound?: boolean }> = ({ wide 
   return (
     <AbsoluteFill style={{ backgroundColor: navy }}>
       {sound ? <Audio src={staticFile(`campaigns/gn-seo/soundtrack.wav`)} /> : null}
+      {/* a soft light behind the search page; it goes with the page, so the quote sits on GN's flat navy
+          (Scott: on its own it read as a stark circle) */}
       <AbsoluteFill
         style={{
+          opacity: 1 - quote,
           background: wide
             ? "radial-gradient(ellipse 1000px 760px at 1350px 540px, rgba(70,110,150,0.42) 0%, rgba(40,70,100,0.16) 50%, rgba(21,44,61,0) 80%)"
             : "radial-gradient(ellipse 900px 760px at 540px 700px, rgba(70,110,150,0.45) 0%, rgba(40,70,100,0.18) 50%, rgba(21,44,61,0) 80%)",
@@ -677,7 +680,7 @@ export const GNSeoCase: React.FC<{ wide?: boolean; sound?: boolean }> = ({ wide 
             ...rise(f, ATTRIB, 16),
           }}
         >
-          Chris Kenny, Great National Group
+          Christopher Kenny, Great National Group
         </div>
       </div>
       <Img
