@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""Sound for the GN SEO case study animation (GNSeoCase.tsx; Scott, 16 Dec: "an animation with sound effects").
+"""Sound for the GN SEO case study animation (GNSeoCase.tsx; Scott, 16 Dec: "an animation with sound effects", then
+"more premium and corporate, not arcade").
 
-UI sounds only, no music, no whooshes or chimes, in a small soft room:
-  - the climb: a soft tock on each place the listing moves up, each a step higher (it is going up the page)
-  - the clicks: a faint mouse click as each lime dot lands; the ones caught by the AI Overview duller and quieter
-  - the AI Overview opening: a low breath of filtered noise and a soft settle as it lands
-  - the clicks counter running down: four low ticks, each a step lower
-  - the channels coming in: three small pops, rising
-  - the booking page views climbing: a tick each 10 points, rising, then a warm low thump as +66.4% lands
-  - the GN logo: a soft settle
+Understated and unpitched where it moves, warm underneath; no music, no whooshes, no chimes, nothing that steps up a
+scale (the first version's rising tocks read as a game):
+  - a warm pad under it all (a low D with a fifth and a ninth, slow detuned sines through a soft low pass), very quiet,
+    breathing up as the AI Overview opens, swelling as +66.4% lands and resolving under the logo
+  - the climb: a fine detent on each place the listing moves up, like a good dial: a tiny dry click, the same each time
+  - the clicks: a soft trackpad tap for every other dot, far down; the ones the AI Overview catches muffled
+  - the AI Overview opening: a soft air swell (filtered noise) as it slides open, a felt settle as it lands
+  - the clicks counter and the booking page views counter: the same fine detents as they tick over
+  - the channels: three low felt taps
+  - +66.4% landing: a deep soft bloom (a sub sine under the pad's swell)
 Timings come from src/linkedin/gn-seo-timing.ts through node, so they match the picture.
-Writes public/campaigns/gn-seo/soundtrack.wav (48 kHz stereo), peaks -1.5 dBFS.
+Writes public/campaigns/gn-seo/soundtrack.wav (48 kHz stereo), about -18 LUFS, peaks at most -1.5 dBFS.
 Usage: python3 scripts/gn-seo-sfx.py
 """
 import json
 import os
+import re
 import subprocess
 import wave
 
@@ -34,71 +38,85 @@ import('./src/linkedin/gn-seo-timing.ts').then((m) => {
 """
 T = json.loads(subprocess.run(["node", "--no-warnings", "--experimental-strip-types", "-e", js],
                               capture_output=True, text=True, check=True).stdout)
-N = int(T["GN_SEO_FRAMES"] / FPS * SR)
+DUR = T["GN_SEO_FRAMES"] / FPS
+N = int(DUR * SR)
+tt = np.arange(N) / SR
 rng = np.random.default_rng(16)
+sec = lambda frame: frame / FPS
 
 
-def bp(x, lo, hi):
-    return sosfilt(butter(2, [lo, hi], "band", fs=SR, output="sos"), x)
+def bp(x, lo, hi, order=2):
+    return sosfilt(butter(order, [lo, hi], "band", fs=SR, output="sos"), x)
 
 
-def lp(x, hi):
-    return sosfilt(butter(2, hi, "low", fs=SR, output="sos"), x)
+def lp(x, hi, order=2):
+    return sosfilt(butter(order, hi, "low", fs=SR, output="sos"), x)
 
 
-# a soft wooden tock: a short sine with a pitch drop and a breath of noise
-def tock(freq, gain, length=0.09):
-    t = np.arange(int(length * SR)) / SR
-    f = freq * (1 + 0.25 * np.exp(-t / 0.006))
-    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.025)
-    click = bp(rng.standard_normal(len(t)), 1500, 5000) * np.exp(-t / 0.0025) * 0.35
-    return gain * (body + click)
+# a fine detent: a tiny dry click with a whisper of body, unpitched, the same every time
+def detent(gain):
+    n = int(0.025 * SR)
+    t = np.arange(n) / SR
+    tick = bp(rng.standard_normal(n), 2500, 9000) * np.exp(-t / 0.0009)
+    body = lp(rng.standard_normal(n), 900) * np.exp(-t / 0.004) * 0.5
+    return gain * (tick + body)
 
 
-# a mouse click: two tiny plastic clicks a few ms apart
-def mouse(gain, bright=6000):
+# a trackpad tap: softer and rounder than a mouse
+def tap(gain, muffled=False):
     n = int(0.03 * SR)
     t = np.arange(n) / SR
-    x = np.zeros(n)
-    for dt, g in [(0, 1.0), (0.007, 0.5)]:
-        i = int(dt * SR)
-        k = n - i
-        x[i:] += g * bp(rng.standard_normal(k), bright * 0.35, bright) * np.exp(-t[:k] / 0.0018)
+    x = bp(rng.standard_normal(n), 800, 4000 if not muffled else 1600) * np.exp(-t / 0.0025)
     return gain * x
 
 
-# a low breath: filtered noise swelling over `length`, then away
-def breath(length, gain):
+# a low felt tap: damped, no pitch to speak of
+def felt(gain):
+    n = int(0.12 * SR)
+    t = np.arange(n) / SR
+    x = lp(rng.standard_normal(n), 420, 4) * np.exp(-t / 0.018)
+    return gain * x / (np.max(np.abs(x)) + 1e-9)
+
+
+# a soft air swell: band limited noise rising and falling over `length`
+def air(length, gain):
     n = int(length * SR)
     t = np.arange(n) / SR
     env = np.sin(np.pi * np.clip(t / length, 0, 1)) ** 2
-    return gain * lp(bp(rng.standard_normal(n), 120, 1400), 900) * env
+    x = bp(rng.standard_normal(n), 300, 3200, 3)
+    return gain * x * env / np.max(np.abs(x))
 
 
-# a warm low thump: a soft sine at 70 Hz under a felt tap
-def thump(gain):
-    n = int(0.45 * SR)
+# a deep soft bloom: a sub sine easing in and out
+def bloom(gain, length=1.6):
+    n = int(length * SR)
     t = np.arange(n) / SR
-    body = np.sin(2 * np.pi * 70 * t) * np.exp(-t / 0.12)
-    felt = lp(rng.standard_normal(n), 700) * np.exp(-t / 0.02) * 0.6
-    return gain * (body + felt)
+    env = (1 - np.exp(-t / 0.03)) * np.exp(-t / 0.55)
+    return gain * np.sin(2 * np.pi * 55 * t) * env
 
 
-# a small room: decaying noise as the impulse response
-def room(x, decay=0.35, wet=0.18):
-    n = int(SR * decay * 2)
-    ir = rng.standard_normal(n) * np.exp(-np.arange(n) / (SR * decay / 6.9))
-    ir = bp(ir, 250, 6000)
-    ir /= np.sqrt(np.sum(ir ** 2))
-    return x + wet * np.convolve(x, ir)[: len(x)]
+# the pad: D2, A2, D3, E3 (a ninth over the octave), two slightly detuned sines each, softened
+def pad():
+    x = np.zeros(N)
+    for f, g in [(73.42, 0.5), (110.0, 0.4), (146.83, 0.32), (164.81, 0.18), (220.0, 0.14)]:
+        for d in (-0.6, 0.6):
+            x += g * np.sin(2 * np.pi * (f + d) * tt + rng.random() * 6.28)
+    x += 0.06 * lp(rng.standard_normal(N), 500)  # a little air in it
+    return lp(x, 900, 4)
+
+
+def level(points):
+    """A smooth gain curve through (seconds, gain) points."""
+    xs, ys = zip(*points)
+    return np.interp(tt, xs, ys)
 
 
 L = np.zeros(N)
 R = np.zeros(N)
 
 
-def put(x, frame, pan=0.0, dt=0.0):
-    i = int((frame / FPS + dt) * SR)
+def put(x, at, pan=0.0):
+    i = int(at * SR)
     if i >= N:
         return
     x = x[: N - i]
@@ -106,55 +124,89 @@ def put(x, frame, pan=0.0, dt=0.0):
     R[i:i + len(x)] += x * (1 + min(0, pan))
 
 
-semis = lambda base, k: base * 2 ** (k / 12)
+# the pad, very quiet: in over the first second, up a little with the AI Overview, swelling into the landing, settling
+# under the quote and resolving with the logo, out over the last second
+bed = pad()
+curve = level([
+    (0, 0), (1.2, 0.05), (sec(T["AI_OPEN"]), 0.055), (sec(T["AI_OPEN"] + T["AI_LEN"]), 0.075),
+    (sec(T["L3"]), 0.06), (sec(T["GROW"]), 0.07), (sec(T["LAND"]), 0.09), (sec(T["LAND"]) + 1.2, 0.08),
+    (sec(T["QUOTE"]), 0.07), (sec(T["LOGO"]), 0.1), (DUR - 1.0, 0.08), (DUR, 0),
+])
+L += bed * curve
+R += bed * curve
 
-# the climb: a tock on each swap, a step higher each time (a major pentatonic up from G4)
-for k, at in enumerate(T["SWAPS"]):
-    put(tock(semis(392, [0, 2, 4, 7][k]), 0.5), at + T["SWAP_LEN"] * 0.55)
+# the climb: a detent as each place is passed
+for at in T["SWAPS"]:
+    put(detent(0.32), sec(at + T["SWAP_LEN"] * 0.5))
 
-# the clicks: the same dots as the picture (one every 5 frames from 18, landing 16 frames later; after the AI
-# Overview opens, three in five are caught by it)
+# the clicks: every other dot, a soft tap far down; caught ones muffled
 for i in range(44):
     t = 18 + i * 5
     if t >= T["L3"] - 6:
         break
+    if i % 2:
+        continue
     caught = t + 16 > T["AI_OPEN"] + 10 and i % 5 in (0, 1, 3)
-    pan = (rng.random() - 0.5) * 0.6
-    put(lp(mouse(0.12), 2200) if caught else mouse(0.2), t + 16, pan)
+    put(tap(0.07 if caught else 0.1, caught), sec(t + 16), (rng.random() - 0.5) * 0.5)
 
-# the AI Overview: a breath as it opens, a soft settle as it lands
-put(breath(T["AI_LEN"] / FPS + 0.2, 0.22), T["AI_OPEN"] - 3)
-put(tock(150, 0.45, 0.2), T["AI_OPEN"] + T["AI_LEN"] - 2)
+# the AI Overview: air as it opens, a felt settle as it lands
+put(air(sec(T["AI_LEN"]) + 0.25, 0.09), sec(T["AI_OPEN"]) - 0.1)
+put(felt(0.32), sec(T["AI_OPEN"] + T["AI_LEN"]))
 
-# the clicks counter: a tick on each 10 points down, a step lower each time
-for k, at in enumerate(T["CLICK_TICKS"][1:]):
-    put(tock(semis(330, [0, -2, -5, -7][k]), 0.28), at)
+# the counters: detents as they tick over
+for at in T["CLICK_TICKS"][1:]:
+    put(detent(0.2), sec(at))
+for at in T["GROW_TICKS"]:
+    put(detent(0.24), sec(at))
 
-# the channels: three small pops, rising
-for k, at in enumerate(T["CHIPS"]):
-    put(tock(semis(523, [0, 4, 7][k]), 0.3, 0.07), at + 4)
+# the channels: three felt taps
+for at in T["CHIPS"]:
+    put(felt(0.22), sec(at + 4))
 
-# the booking page views: a tick each 10 points, rising, then the landing
-for k, at in enumerate(T["GROW_TICKS"]):
-    put(tock(semis(440, [0, 2, 4, 7, 9, 12][k]), 0.26, 0.07), at)
-put(thump(0.75), T["LAND"])
-put(tock(220, 0.3, 0.2), T["LAND"])
+# the landing: the bloom under the pad's swell
+put(bloom(0.22), sec(T["LAND"]))
+put(felt(0.25), sec(T["LAND"]))
 
-# the logo
-put(thump(0.35), T["LOGO"] + 6)
+# the logo: a quieter bloom as the pad resolves
+put(bloom(0.12, 2.0), sec(T["LOGO"] + 6))
+
+
+# a larger, softer room than the first version: a longer tail, darker
+def room(x, decay=0.9, wet=0.22):
+    n = int(SR * decay * 2)
+    ir = rng.standard_normal(n) * np.exp(-np.arange(n) / (SR * decay / 6.9))
+    ir = bp(ir, 150, 4500)
+    ir /= np.sqrt(np.sum(ir ** 2))
+    return x + wet * np.convolve(x, ir)[: len(x)]
+
 
 mix = np.stack([room(L), room(R)], axis=1)
-# soft limiting so the ticks come up and the thump doesn't stick out, then peaks at -1.5 dBFS (about -20 LUFS: sparse
-# sounds, no bed under them)
-mix *= 2.2 / np.max(np.abs(mix))
+# gentle limiting only (the first version's tanh drive was part of what made it sound hard), peaks at -1.5 dBFS
+mix *= 1.3 / np.max(np.abs(mix))
 mix = np.tanh(mix)
-mix *= 10 ** (-1.5 / 20) / np.max(np.abs(mix))
 
 os.makedirs("public/campaigns/gn-seo", exist_ok=True)
 out = "public/campaigns/gn-seo/soundtrack.wav"
-with wave.open(out, "wb") as w:
-    w.setnchannels(2)
-    w.setsampwidth(2)
-    w.setframerate(SR)
-    w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def write(x):
+    with wave.open(out, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def lufs():
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", out, "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", err)[-1])
+
+
+# about -18 LUFS (quiet under the feed, a brand piece, not a track), peaks no higher than -1.5 dBFS
+mix *= 0.5 / np.max(np.abs(mix))
+write(mix)
+mix *= 10 ** ((-18 - lufs()) / 20)
+mix *= min(1.0, 10 ** (-1.5 / 20) / np.max(np.abs(mix)))
+write(mix)
 print(f"wrote {out}, {T['GN_SEO_FRAMES']} frames")
