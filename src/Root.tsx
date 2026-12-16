@@ -158,6 +158,8 @@ import { UnwrapFilm } from "./hotel-film/unwrap/UnwrapFilm";
 import { GN_FPS, GN_HEIGHT, GN_STATS, GN_WIDTH } from "./linkedin/GNStats";
 import { GNSearchDemo, GN_SEARCH_FRAMES } from "./linkedin/GNSearchDemo";
 import { GNContactCentre, gnContactFrames } from "./linkedin/GNContactCentre";
+import { GNSeoCase } from "./linkedin/GNSeoCase";
+import { GN_SEO_FRAMES } from "./linkedin/gn-seo-timing";
 import { GNRevenue, GN_REVENUE_FRAMES } from "./linkedin/GNRevenue";
 import { GNWebsiteTips } from "./linkedin/GNWebsiteTips";
 import { SEOGap } from "./linkedin/SEOGap";
@@ -1081,6 +1083,21 @@ export const RemotionRoot: React.FC = () => {
           />
         </Fragment>
       ))}
+      {/* Great National Group: Chris Kenny's SEO case study (page 1 isn't what it used to be), with sound and silent */}
+      {([false, true] as const).map((wide) =>
+        ([true, false] as const).map((sound) => (
+          <Composition
+            key={`${wide}-${sound}`}
+            id={`gn-seo-case${wide ? "-wide" : ""}${sound ? "" : "-silent"}`}
+            component={GNSeoCase}
+            durationInFrames={GN_SEO_FRAMES}
+            fps={GN_FPS}
+            width={wide ? 1920 : GN_WIDTH}
+            height={wide ? 1080 : GN_HEIGHT}
+            defaultProps={{ wide, sound }}
+          />
+        )),
+      )}
       {/* Great National Group: Revenue Management (a calendar: December full, January set ready) */}
       <Composition
         id="gn-revenue"

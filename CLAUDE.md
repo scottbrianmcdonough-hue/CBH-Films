@@ -1171,4 +1171,11 @@ with no history and no renders:
   lifting on the track's hit, "We do. / In your hotel's name." (GN's dedicated dial in number), end card with the hours,
   no rule under it (Scott: a Claude tell). 4:5 and 16:9, indie rock or Driving Ambition, ring kept low. Posted 27 Nov
   with Shannon Springs as the cover; post copy without hashtags or triads.
+- `gn-seo-case` (+ `-wide`, `-silent`, `-wide-silent`): Chris Kenny's SEO case study as a GN LinkedIn animation (16 Dec,
+  `src/linkedin/GNSeoCase.tsx`, timings `gn-seo-timing.ts`, sound `scripts/gn-seo-sfx.py`, UI ticks only, no music).
+  Scott: leading with "clicks fell 40%" looks like the SEO failed, so it runs climb (7th to 3rd, average position 7.3 to
+  2.8), "But AI now answers first" (an AI Overview opens and catches three clicks in five, clicks -40%), "So we measure
+  every channel" (booking page views +66.4%, "supported by paid activity" on screen), Chris's line. 18s. Post
+  `out/gn-seo-case-post.txt`, Thu 17 Dec. The ripple engine's corner CB is now solid brand cream over the film finish
+  (`cb-watermark-cream.png`; the 72% white read grey), and its caps have no underline and regular tracking (Scott, 16 Dec).
 - `the-kingfisher`, `whittlebury-park-stay-dine` (+ `-story` cuts): done.

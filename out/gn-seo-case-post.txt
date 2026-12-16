@@ -1,0 +1,29 @@
+[LI] GN: Page 1 isn't what it used to be (Chris Kenny's SEO case study, animation)
+
+Video: gn-seo-case.mp4 (4:5, with sound) or gn-seo-case-wide.mp4 (16:9); silent cuts gn-seo-case-silent.mp4 /
+gn-seo-case-wide-silent.mp4. Cover: the opening frame (the results page with "Our client" at 7th).
+
+Copy:
+Page 1 isn't what it used to be.
+
+We moved one of our UK hotel clients up Google. Across five generic search terms, its average position rose from 7.3 to 2.8 year on year.
+
+Fewer people clicked through. AI Overviews now answer many searches before anyone reaches the results. Pew Research Center found people clicked a traditional result on 8% of searches that showed an AI Overview, against 15% when none appeared.
+
+So we don't judge search on its own. Across every channel, supported by paid activity, the hotel's booking page views rose 66.4% year on year.
+
+"SEO is not becoming less important. Its role is evolving." [tag Chris Kenny]
+
+Talk to our Digital Growth team: [link]
+
+Time slot: Thu 17 Dec, 9 AM
+
+Notes:
+- Figures from Chris's case study only ("Google Page 1: Better SEO Doesn't Mean More Traffic"); the hotel stays anonymous.
+- Chris asked to be quoted and tagged (16 Dec).
+- Scott: leading with "clicks fell 40%" made the SEO look like it failed, so the post and the video run climb, AI,
+  every channel, result. The 66.4% says "supported by paid activity" (Chris's own wording) in both.
+- The still (out/seo-gap/) is replaced by the video for GN; the CBH post can stay a still or use the same idea later.
+
+To confirm:
+- The link: the case study if GN publishes it, else GN's Digital Growth page.
