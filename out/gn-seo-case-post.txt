@@ -8,7 +8,7 @@ Copy:
 
 We moved one of our UK hotel clients up Google. Across five generic search terms, its average position rose from 𝟳.𝟯 𝘁𝗼 𝟮.𝟴 year on year.
 
-Fewer people clicked through: organic clicks on those terms fell 𝟰𝟬%. AI Overviews now answer many searches before anyone reaches the results. Pew Research Center found people clicked a traditional result on 𝟴% of searches that showed an AI Overview, against 𝟭𝟱% when none appeared.
+Fewer people clicked through: organic clicks on those terms fell 𝟰𝟬%. Ads, AI Overviews, maps and hotel carousels now sit above the results, so 3rd place can be off the first screen. Pew Research Center found people clicked a traditional result on 𝟴% of searches that showed an AI Overview, against 𝟭𝟱% when none appeared.
 
 So we don't judge search on its own. Across every channel, supported by paid activity, the hotel's 𝗯𝗼𝗼𝗸𝗶𝗻𝗴 𝗽𝗮𝗴𝗲 𝘃𝗶𝗲𝘄𝘀 𝗿𝗼𝘀𝗲 𝟲𝟲.𝟰% year on year 📈
 
@@ -24,6 +24,9 @@ Notes:
 - Chris asked to be quoted and tagged (16 Dec).
 - Scott: leading with "clicks fell 40%" made the SEO look like it failed, so the post and the video run climb, AI,
   every channel, result. The 66.4% says "supported by paid activity" (Chris's own wording) in both.
+- Chris (17 Dec): make the page position more pronounced ("AI, paid, potentially Google Maps, a carousel"): the video's
+  second beat now stacks sponsored results, the AI Overview, a map pack and a hotels carousel above the results, then
+  draws back to show 3rd below the first screen; the post's third paragraph says the same. 31.9s.
 - The still (out/seo-gap/) is replaced by the video for GN; the CBH post can stay a still or use the same idea later.
 
 To confirm:

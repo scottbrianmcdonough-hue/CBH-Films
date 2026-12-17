@@ -6,10 +6,11 @@ Understated and unpitched where it moves (Scott, 16 Dec: the knocks, more subtle
 were "annoying"), so every knock is quieter and softer than the first pass, warm underneath; no music, no whooshes, no chimes, nothing that steps up a
 scale (the first version's rising tocks read as a game):
   - a warm pad under it all (a low D with a fifth and a ninth, slow detuned sines through a soft low pass), very quiet,
-    breathing up as the AI Overview opens, swelling as +66.4% lands and resolving under the logo
+    breathing up as page 1 fills, swelling as +66.4% lands and resolving under the logo
   - the climb: a fine detent on each place the listing moves up, like a good dial: a tiny dry click, the same each time
-  - the clicks: a soft trackpad tap for every other dot, far down; the ones the AI Overview catches muffled
-  - the AI Overview opening: a soft air swell (filtered noise) as it slides open, a felt settle as it lands
+  - the clicks: a soft trackpad tap for every other dot, far down; the ones the blocks catch muffled
+  - page 1 filling (Chris Kenny, 17 Dec): a felt knock as each block (sponsored, AI Overview, map, carousel) settles,
+    a soft air under each opening; a longer, quieter air as the page draws back to its full length
   - the clicks counter and the booking page views counter: the same fine detents as they tick over
   - the channels: three low felt taps
   - +66.4% landing: a deep soft bloom (a sub sine under the pad's swell)
@@ -129,7 +130,7 @@ def put(x, at, pan=0.0):
 # under the quote and resolving with the logo, out over the last second
 bed = pad()
 curve = level([
-    (0, 0), (1.2, 0.05), (sec(T["AI_OPEN"]), 0.055), (sec(T["AI_OPEN"] + T["AI_LEN"]), 0.075),
+    (0, 0), (1.2, 0.05), (sec(T["STACK"][0]), 0.055), (sec(T["ZOOM"] + T["ZOOM_LEN"]), 0.075),
     (sec(T["L3"]), 0.06), (sec(T["GROW"]), 0.07), (sec(T["LAND"]), 0.09), (sec(T["LAND"]) + 1.2, 0.08),
     (sec(T["QUOTE"]), 0.07), (sec(T["LOGO"]), 0.1), (DUR - 1.0, 0.08), (DUR, 0),
 ])
@@ -145,12 +146,14 @@ for i in range((T["L3"] - 6 - T["DOT_START"]) // T["DOT_EVERY"]):
     t = T["DOT_START"] + i * T["DOT_EVERY"]
     if i % 2:
         continue
-    caught = t + T["DOT_FALL"] > T["AI_OPEN"] + 10 and i % 5 in (0, 1, 3)
+    caught = t + T["DOT_FALL"] > T["STACK"][0] + T["STACK_LEN"] - 4 and i % 5 in (0, 1, 3)
     put(tap(0.04 if caught else 0.055, caught), sec(t + T["DOT_FALL"]), (rng.random() - 0.5) * 0.5)
 
-# the AI Overview: air as it opens, a felt settle as it lands
-put(air(sec(T["AI_LEN"]) + 0.25, 0.07), sec(T["AI_OPEN"]) - 0.1)
-put(felt(0.16), sec(T["AI_OPEN"] + T["AI_LEN"]))
+# page 1 filling: air as each block opens, a felt knock as it settles; air under the draw back
+for at in T["STACK"]:
+    put(air(sec(T["STACK_LEN"]) + 0.2, 0.05), sec(at) - 0.08)
+    put(felt(0.14), sec(at + T["STACK_LEN"]))
+put(air(sec(T["ZOOM_LEN"]) + 0.3, 0.06), sec(T["ZOOM"]) - 0.1)
 
 # the counters: detents as they tick over
 for at in T["CLICK_TICKS"][1:]:
