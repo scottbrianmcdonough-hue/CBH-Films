@@ -23,8 +23,8 @@ export const CLIMB_END = SWAPS[SWAPS.length - 1] + SWAP_LEN;
 export const L2 = 205; // the line changes
 export const STACK = [222, 248, 274, 300]; // sponsored, AI Overview, map, carousel: each starts to open
 export const STACK_LEN = 22;
-export const ZOOM = 332; // the page draws back to its full length
-export const ZOOM_LEN = 36;
+export const ZOOM = 300; // the page draws back to its full length, as the carousel opens (it opens off screen otherwise)
+export const ZOOM_LEN = 44;
 export const CLICKS_FROM = 376; // the clicks counter runs down to -40%
 export const CLICKS_LEN = 50;
 export const CLICK_TICKS = [0, 10, 20, 30, 40].map((p) => CLICKS_FROM + Math.round((p / 40) * CLICKS_LEN)); // 0, -10 ... -40

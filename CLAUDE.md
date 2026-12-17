@@ -1176,7 +1176,8 @@ with no history and no renders:
   Scott: leading with "clicks fell 40%" looks like the SEO failed, so it runs climb (7th to 3rd, average position 7.3 to
   2.8), "But page 1 has filled up" (Chris, 17 Dec: "make that page position even more pronounced ... AI, paid, potentially
   Google Maps, a carousel": sponsored results, the AI Overview, a map pack and a hotels carousel stack in above the
-  results on four knocks, the page draws back to its full length with "First screen ends" marked over the map, 3rd far
+  results on four knocks (as 3rd is pushed off the bottom a lime "Our client" tab with an arrow pins to the edge,
+  Scott: going off "seemed like a glitch"; the clicks that get through land on it), the page draws back with the carousel to its full length with "First screen ends" marked over the map, 3rd far
   below; the blocks catch three clicks in five, clicks -40%; real photos on the cards and thumbnails, Scott: GN's own
   hotels from `campaigns/gn-key/hotels/`, none with a sign in shot, no names; 31.9s), "So we measure
   every channel" (booking page views +66.4%, "supported by paid activity" on screen), Chris's line. Paced to read

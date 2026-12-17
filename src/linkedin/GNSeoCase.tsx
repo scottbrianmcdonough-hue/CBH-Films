@@ -166,6 +166,12 @@ const rowY = (f: number, slot: number) => resTop(f) + slot * STEP;
 const LONG = RES_TOP + BLOCKS.reduce((s, b) => s + b.h, 0) + 2 * STEP + ROW_H + 40;
 // the page draws back: it grows to its full length and scales to keep its height, so it narrows in the same box
 const pageLen = (f: number) => PAGE.h + (LONG - PAGE.h) * ramp(f, ZOOM, ZOOM_LEN, io);
+// once the client's listing is pushed past the page's bottom edge, a lime tab pins there (Scott, 17 Dec: going off
+// the bottom "seemed like a glitch"), so the push reads as meant; the clicks that get through land on it
+const PIN_FROM_BOTTOM = 76;
+const pinned = (f: number) =>
+  interpolate(rowY(f, oursAt(f)) + ROW_H - pageLen(f), [24, 64], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) *
+  (1 - ramp(f, ZOOM + 12, 10)); // away before the listing comes back up into view
 
 /* Clicks: lime dots falling from the search box. Before the blocks every one lands on the listing; once they open,
    three in five land in one of them, so two in five get through (clicks down 40%). */
@@ -188,7 +194,7 @@ const Dots: React.FC<{ f: number }> = ({ f }) => (
       const ty =
         d.block >= 0
           ? blockTop(land, d.block) + 50 + d.y * (BLOCKS[d.block].h - 110)
-          : rowY(land, oursAt(land)) + ROW_H / 2;
+          : Math.min(rowY(land, oursAt(land)) + ROW_H / 2, pageLen(land) - PIN_FROM_BOTTOM + 24);
       const y = interpolate(p, [0, 1], [118, ty]);
       const ring = ramp(f, land, 12);
       return (
@@ -465,7 +471,7 @@ const Page: React.FC<{ f: number }> = ({ f }) => {
   const top = resTop(f);
   const len = pageLen(f);
   const s = PAGE.h / len; // keeps the page's height in the box as it lengthens
-  const fold = ramp(f, ZOOM + 14, 16);
+  const fold = ramp(f, ZOOM + ZOOM_LEN - 4, 16); // once the page has drawn back
   return (
     <div
       style={{
@@ -592,6 +598,34 @@ const Page: React.FC<{ f: number }> = ({ f }) => {
           Our client
         </div>
       </div>
+      {/* the tab pinned to the bottom edge while the listing is off screen */}
+      {pinned(f) > 0 ? (
+        <div
+          style={{
+            position: "absolute",
+            right: 50,
+            top: len - PIN_FROM_BOTTOM,
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            fontFamily: sans,
+            fontWeight: 700,
+            fontSize: 24,
+            color: ink,
+            background: lime,
+            padding: "10px 22px",
+            borderRadius: 30,
+            boxShadow: "0 8px 22px rgba(25,43,64,0.3)",
+            opacity: pinned(f),
+            transform: `translateY(${(1 - pinned(f)) * 30}px)`,
+          }}
+        >
+          Our client
+          <svg width={20} height={22} viewBox="0 0 20 22">
+            <path d="M10 2 V18 M3 11 L10 18 L17 11" stroke={ink} strokeWidth={3.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+      ) : null}
       {/* where the first screen ends, once the page has drawn back */}
       {fold > 0 ? (
         <div style={{ position: "absolute", left: 0, right: 0, top: PAGE.h - 2, opacity: fold }}>
