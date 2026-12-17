@@ -25,24 +25,24 @@ export const STACK = [222, 248, 274, 300]; // sponsored, AI Overview, map, carou
 export const STACK_LEN = 22;
 export const ZOOM = 300; // the page draws back to its full length, as the carousel opens (it opens off screen otherwise)
 export const ZOOM_LEN = 44;
-export const CLICKS_FROM = 376; // the clicks counter runs down to -40%
+export const CLICKS_FROM = 392; // a beat on the full page first // the clicks counter runs down to -40%
 export const CLICKS_LEN = 50;
 export const CLICK_TICKS = [0, 10, 20, 30, 40].map((p) => CLICKS_FROM + Math.round((p / 40) * CLICKS_LEN)); // 0, -10 ... -40
 
 // beat 3, every channel: the page steps back, the channels come in, booking page views climb to +66.4%
-export const L3 = 486;
-export const CHIPS = [506, 518, 530]; // Search, Paid, Direct
-export const BARS = 550; // last year's bar comes up
-export const GROW = 566; // this year's bar grows and the counter climbs
+export const L3 = 540; // -40% held about 3s (Scott, 17 Dec: "a lot going on on the right, then we have to look at the left")
+export const CHIPS = [560, 572, 584]; // Search, Paid, Direct
+export const BARS = 604; // last year's bar comes up
+export const GROW = 620; // this year's bar grows and the counter climbs
 export const GROW_LEN = 60;
 export const LAND = GROW + GROW_LEN; // +66.4% lands
 
 // beat 4, Chris's line (the booking page views screen holds about 3.5s before it: Scott, "too fast to read this screen")
-export const QUOTE = 746;
-export const QUOTE2 = 781; // "Its role is evolving."
-export const ATTRIB = 816;
-export const LOGO = 836;
-export const GN_SEO_FRAMES = 956; // the end held about 4s
+export const QUOTE = 800;
+export const QUOTE2 = 835; // "Its role is evolving."
+export const ATTRIB = 870;
+export const LOGO = 890;
+export const GN_SEO_FRAMES = 1010; // the end held about 4s
 
 // the counter's ticks on the climb: one a step of 10 points, quickening as the bar grows (ease out)
 export const growTicks = () => {

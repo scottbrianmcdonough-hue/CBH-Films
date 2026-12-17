@@ -5,8 +5,8 @@
 Understated and unpitched where it moves (Scott, 16 Dec: the knocks, more subtle; soft electronic pips were tried and
 were "annoying"), so every knock is quieter and softer than the first pass, warm underneath; no music, no whooshes, no chimes, nothing that steps up a
 scale (the first version's rising tocks read as a game):
-  - a warm pad under it all (a low D with a fifth and a ninth, slow detuned sines through a soft low pass), very quiet,
-    breathing up as page 1 fills, swelling as +66.4% lands and resolving under the logo
+  - no pad (Scott, 17 Dec: "what's that weird hum": the low D pad's detuned sines beat about once a second and read as a
+    hum on a phone); it still sets the level, so the knocks sit exactly where they did with it under them
   - the climb: a fine detent on each place the listing moves up, like a good dial: a tiny dry click, the same each time
   - the clicks: a soft trackpad tap for every other dot, far down; the ones the blocks catch muffled
   - page 1 filling (Chris Kenny, 17 Dec): a felt knock as each block (sponsored, AI Overview, map, carousel) settles,
@@ -134,8 +134,7 @@ curve = level([
     (sec(T["L3"]), 0.06), (sec(T["GROW"]), 0.07), (sec(T["LAND"]), 0.09), (sec(T["LAND"]) + 1.2, 0.08),
     (sec(T["QUOTE"]), 0.07), (sec(T["LOGO"]), 0.1), (DUR - 1.0, 0.08), (DUR, 0),
 ])
-L += bed * curve
-R += bed * curve
+PAD = bed * curve  # used only to set the level below, never heard
 
 # the climb: a detent as each place is passed
 for at in T["SWAPS"]:
@@ -182,10 +181,13 @@ def room(x, decay=0.9, wet=0.22):
     return x + wet * np.convolve(x, ir)[: len(x)]
 
 
-mix = np.stack([room(L), room(R)], axis=1)
+# the level is set on the mix with the pad, as it was approved, then the same gains go on the knocks alone
+mix = np.stack([room(L + PAD), room(R + PAD)], axis=1)
+knocks = np.stack([room(L), room(R)], axis=1)
 # gentle limiting only (the first version's tanh drive was part of what made it sound hard), peaks at -1.5 dBFS
-mix *= 1.3 / np.max(np.abs(mix))
-mix = np.tanh(mix)
+g1 = 1.3 / np.max(np.abs(mix))
+mix = np.tanh(mix * g1)
+knocks = np.tanh(knocks * g1)
 
 os.makedirs("public/campaigns/gn-seo", exist_ok=True)
 out = "public/campaigns/gn-seo/soundtrack.wav"
@@ -206,9 +208,11 @@ def lufs():
 
 
 # about -18 LUFS (quiet under the feed, a brand piece, not a track), peaks no higher than -1.5 dBFS
-mix *= 0.5 / np.max(np.abs(mix))
+g2 = 0.5 / np.max(np.abs(mix))
+mix *= g2
 write(mix)
-mix *= 10 ** ((-18 - lufs()) / 20)
-mix *= min(1.0, 10 ** (-1.5 / 20) / np.max(np.abs(mix)))
-write(mix)
+g3 = 10 ** ((-18 - lufs()) / 20)
+mix *= g3
+g4 = min(1.0, 10 ** (-1.5 / 20) / np.max(np.abs(mix)))
+write(knocks * g2 * g3 * g4)
 print(f"wrote {out}, {T['GN_SEO_FRAMES']} frames")

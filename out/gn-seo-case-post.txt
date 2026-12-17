@@ -26,7 +26,7 @@ Notes:
   every channel, result. The 66.4% says "supported by paid activity" (Chris's own wording) in both.
 - Chris (17 Dec): make the page position more pronounced ("AI, paid, potentially Google Maps, a carousel"): the video's
   second beat now stacks sponsored results, the AI Overview, a map pack and a hotels carousel above the results, then
-  draws back to show 3rd below the first screen; the post's third paragraph says the same. 31.9s.
+  draws back to show 3rd below the first screen; the post's third paragraph says the same. 33.7s, no pad under the knocks.
 - The still (out/seo-gap/) is replaced by the video for GN; the CBH post can stay a still or use the same idea later.
 
 To confirm:

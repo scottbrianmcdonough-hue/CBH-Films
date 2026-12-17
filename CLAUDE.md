@@ -1172,14 +1172,14 @@ with no history and no renders:
   no rule under it (Scott: a Claude tell). 4:5 and 16:9, indie rock or Driving Ambition, ring kept low. Posted 27 Nov
   with Shannon Springs as the cover; post copy without hashtags or triads.
 - `gn-seo-case` (+ `-wide`, `-silent`, `-wide-silent`): Chris Kenny's SEO case study as a GN LinkedIn animation (16 Dec,
-  `src/linkedin/GNSeoCase.tsx`, timings `gn-seo-timing.ts`, sound `scripts/gn-seo-sfx.py`, soft unpitched knocks and detents over a quiet pad, no music; electronic pips were tried and were "annoying", so the knocks, more subtle).
+  `src/linkedin/GNSeoCase.tsx`, timings `gn-seo-timing.ts`, sound `scripts/gn-seo-sfx.py`, soft unpitched knocks and detents, no music; electronic pips were tried and were "annoying", so the knocks, more subtle; the low pad under them is out, Scott 17 Dec: "what's that weird hum", the knocks kept at the same level).
   Scott: leading with "clicks fell 40%" looks like the SEO failed, so it runs climb (7th to 3rd, average position 7.3 to
   2.8), "But page 1 has filled up" (Chris, 17 Dec: "make that page position even more pronounced ... AI, paid, potentially
   Google Maps, a carousel": sponsored results, the AI Overview, a map pack and a hotels carousel stack in above the
   results on four knocks (as 3rd is pushed off the bottom a lime "Our client" tab with an arrow pins to the edge,
   Scott: going off "seemed like a glitch"; the clicks that get through land on it), the page draws back with the carousel to its full length with "First screen ends" marked over the map, 3rd far
   below; the blocks catch three clicks in five, clicks -40%; real photos on the cards and thumbnails, Scott: GN's own
-  hotels from `campaigns/gn-key/hotels/`, none with a sign in shot, no names; 31.9s), "So we measure
+  hotels from `campaigns/gn-key/hotels/`, none with a sign in shot, no names; -40% held ~3.3s beside the full page, Scott: "a lot going on on the right then we have to look at the left"; 33.7s), "So we measure
   every channel" (booking page views +66.4%, "supported by paid activity" on screen), Chris's line. Paced to read
   (Scott: "too fast to read"): each beat holds about 2s once it settles, the booking page views screen about 3.5s; 28.3s. Quote credited "Christopher Kenny / Chief Marketing & Communications
   Officer, Great National Group" on flat navy (the page's light fades with it)., over the current Great National Group Hotels & Resorts logo (`gng-logo-horizontal-white.png`, from Scott, 16 Dec; stacked and centred versions beside it; the old "Great National Hotels & Resorts" lockup is out). LinkedIn gets the landscape, `gn-seo-case-wide`.
