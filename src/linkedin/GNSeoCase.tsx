@@ -1103,8 +1103,9 @@ const Stat: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
     easing: io,
   });
   const clicks = Math.round(40 * ramp(f, CLICKS_FROM, CLICKS_LEN, io));
-  // average position holds through the stacking (still 3rd); clicks take over as the page draws back
-  const swap = ramp(f, ZOOM + ZOOM_LEN - 16, 14, io);
+  // average position holds through the stacking and the beat on the full page (still 3rd); clicks take over just as
+  // the counter starts, so a static "0%" never sits there reading as a value (Scott, 18 Dec: timings easy to read)
+  const swap = ramp(f, CLICKS_FROM - 16, 14, io);
   const gone = ramp(f, L3, 14, io);
   // the wide cut has room for a line of context under each figure
   const item = (
