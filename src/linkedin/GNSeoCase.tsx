@@ -1300,10 +1300,12 @@ const Growth: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
   );
 };
 
-export const GNSeoCase: React.FC<{ wide?: boolean; sound?: boolean }> = ({
-  wide = false,
-  sound = true,
-}) => {
+// `thumb`: the LinkedIn thumbnail still, where the second line stands alone, so it drops its "But" (Scott, 18 Dec)
+export const GNSeoCase: React.FC<{
+  wide?: boolean;
+  sound?: boolean;
+  thumb?: boolean;
+}> = ({ wide = false, sound = true, thumb = false }) => {
   const f = useCurrentFrame();
   const L = LAYOUTS[wide ? "wide" : "tall"];
   // the page steps back and fades for beat 3
@@ -1365,7 +1367,7 @@ export const GNSeoCase: React.FC<{ wide?: boolean; sound?: boolean }> = ({
               transform: `translateY(${(1 - inn) * 16}px)`,
             }}
           >
-            {b.text}
+            {thumb ? b.text.replace(/^But p/, "P") : b.text}
           </div>
         );
       })}

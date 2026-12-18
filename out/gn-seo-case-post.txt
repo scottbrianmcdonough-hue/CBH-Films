@@ -1,7 +1,7 @@
 [LI] GN: Page 1 isn't what it used to be (Chris Kenny's SEO case study, animation)
 
 Video: gn-seo-case-wide.mp4 (16:9, with sound; Scott: landscape for LinkedIn). Thumbnail: out/gn-seo-case-thumbnail.jpg
-(1920x1080, the frame at 12.4s: average position 2.8 beside the full page, "First screen ends", our client third).
+(1920x1080, the frame at 12.4s with its line as "Page 1 has filled up", no "But": average position 2.8 beside the full page, "First screen ends", our client third).
 
 Copy:
 𝗣𝗮𝗴𝗲 𝟭 𝗶𝘀𝗻'𝘁 𝘄𝗵𝗮𝘁 𝗶𝘁 𝘂𝘀𝗲𝗱 𝘁𝗼 𝗯𝗲.
