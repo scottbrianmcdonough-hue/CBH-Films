@@ -14,6 +14,10 @@ export type JourneyShot = {
   crop?: { cx: number; cy?: number; h?: number };
   from?: number; // videos (1080x1920): in-point (s) and speed
   rate?: number;
+  // The landscape cut's framing (16:9): photos a crop in source pixels (defaults: the 9:16
+  // crop's centre, as tall as the photo allows); videos a 16:9 copy of the clip, its band
+  // cut by ffmpeg (`src`, in public/).
+  wide?: { cx?: number; cy?: number; h?: number; src?: string };
 };
 
 export type JourneyStop = {
@@ -64,6 +68,9 @@ export type JourneySpec = {
   endAt: number; // the lights lift off the map and fly into the CB
   beat?: number; // frames per beat (the ending is timed in beats)
   watermark?: { src: string; size: [number, number]; x: number; y: number };
+  // 1920 x 1080 (LinkedIn): the same map and timing, the camera, labels, line and ending
+  // laid out for landscape (JourneyFilm's frameOf).
+  wide?: boolean;
 };
 
 export const validateJourney = (f: JourneySpec) => {

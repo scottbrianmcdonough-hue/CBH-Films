@@ -58,7 +58,12 @@ import {
 import { blackFridayGiftVouchers } from "./black-friday-gift-vouchers";
 import { cbhCraft } from "./cbh-craft";
 import { clocksGoBack, clocksGoBackStory } from "./clocks-go-back";
-import { cbhJourney, cbhJourneyShort, cbhJourneyStory } from "./cbh-journey";
+import {
+  cbhJourney,
+  cbhJourneyShort,
+  cbhJourneyStory,
+  cbhJourneyWide,
+} from "./cbh-journey";
 import { cbhRolodex } from "./cbh-rolodex";
 import { holdsworthSketch, holdsworthSketchStory } from "./holdsworth-sketch";
 import { ruthinSketchStory } from "./ruthin-sketch";
@@ -198,6 +203,7 @@ export const JOURNEY_FILMS: JourneySpec[] = [
   cbhJourney,
   cbhJourneyShort,
   cbhJourneyStory,
+  cbhJourneyWide,
 ];
 JOURNEY_FILMS.forEach(validateJourney);
 

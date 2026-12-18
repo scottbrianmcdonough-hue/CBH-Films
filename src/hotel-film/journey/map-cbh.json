@@ -1256,13 +1256,12 @@
     { "id": "morritt", "x": 586.7, "y": 880.4 },
     { "id": "hintlesham-hall", "x": 893, "y": 1292.5 },
     { "id": "ramside-hall", "x": 619.7, "y": 833.7 },
-    { "id": "imperial-tenby", "x": 287.5, "y": 1359.3 },
-    { "id": "feathers-ludlow", "x": 498.2, "y": 1245.7 },
-    { "id": "tiverton-hotel", "x": 412.4, "y": 1492.8 },
-    { "id": "park-house-shifnal", "x": 534.5, "y": 1195.1 },
-    { "id": "knowsley-inn", "x": 486.5, "y": 1060.2 },
-    { "id": "almondsbury-inn", "x": 514.2, "y": 1384.8 },
-    { "id": "arnos-manor", "x": 512.9, "y": 1403.3 },
-    { "id": "castle-inn-bassenthwaite", "x": 454.2, "y": 851.6 }
+    { "id": "castle-inn-bassenthwaite", "x": 454.2, "y": 851.6 },
+    { "id": "coombe-abbey", "x": 633.4, "y": 1238 },
+    { "id": "dartington-hall", "x": 387.5, "y": 1570.3 },
+    { "id": "donnington-valley", "x": 644.2, "y": 1405.8 },
+    { "id": "jockey-club-rooms", "x": 823.7, "y": 1262.7 },
+    { "id": "cooden-beach", "x": 834.2, "y": 1503.1 },
+    { "id": "the-ridings", "x": 777.7, "y": 1356.2 }
   ]
 }

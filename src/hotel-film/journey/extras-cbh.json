@@ -140,43 +140,38 @@
     "lon": -1.524
   },
   {
-    "id": "imperial-tenby",
-    "lat": 51.672,
-    "lon": -4.701
-  },
-  {
-    "id": "feathers-ludlow",
-    "lat": 52.367,
-    "lon": -2.718
-  },
-  {
-    "id": "tiverton-hotel",
-    "lat": 50.91,
-    "lon": -3.494
-  },
-  {
-    "id": "park-house-shifnal",
-    "lat": 52.666,
-    "lon": -2.372
-  },
-  {
-    "id": "knowsley-inn",
-    "lat": 53.455,
-    "lon": -2.852
-  },
-  {
-    "id": "almondsbury-inn",
-    "lat": 51.552,
-    "lon": -2.554
-  },
-  {
-    "id": "arnos-manor",
-    "lat": 51.443,
-    "lon": -2.565
-  },
-  {
     "id": "castle-inn-bassenthwaite",
     "lat": 54.676,
     "lon": -3.205
+  },
+  {
+    "id": "coombe-abbey",
+    "lat": 52.413,
+    "lon": -1.418
+  },
+  {
+    "id": "dartington-hall",
+    "lat": 50.452,
+    "lon": -3.709
+  },
+  {
+    "id": "donnington-valley",
+    "lat": 51.428,
+    "lon": -1.329
+  },
+  {
+    "id": "jockey-club-rooms",
+    "lat": 52.245,
+    "lon": 0.404
+  },
+  {
+    "id": "cooden-beach",
+    "lat": 50.834,
+    "lon": 0.428
+  },
+  {
+    "id": "the-ridings",
+    "lat": 51.705,
+    "lon": -0.061
   }
 ]

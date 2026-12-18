@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile } from "remotion";
 import { colors, EASE_IN_OUT } from "../theme";
-import targets from "../pins/cb-targets.json";
+import TARGETS_916 from "../pins/cb-targets.json";
 
 // The journey's ending (Scott, 21 Oct: "the CBH lights from the map, not just the logo
 // floating up"): the pins-to-cb finale on the journey's own map. Every lit pin (the 21
@@ -12,8 +12,6 @@ import targets from "../pins/cb-targets.json";
 // it settles into the full logo, centred, with one shimmer across the CB alone. Timed in
 // beats from the lift, tighter than the pins reel (it ends a 48s film).
 
-const W = 1080;
-const H = 1920;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const rand = (seed: number) => {
   const x = Math.sin(seed * 9301 + 49297) * 233280;
@@ -22,23 +20,33 @@ const rand = (seed: number) => {
 
 // The CB, placed by the whole logo's SVG frame (534.25 x 655.69), the CB the box
 // 58.4..476.4 x 0..451.5 inside it, 860 wide, centred at (540, 930), as the targets are.
-const CB_W = 860;
-const SC = CB_W / 418;
-const SVG = { w: 534.25 * SC, h: 655.69 * SC };
-const CB_CX = 540;
-const CB_CY = 930;
-const svgLeft = CB_CX - CB_W / 2 - 58.4 * SC;
-const svgTop = CB_CY - (451.5 * SC) / 2;
+// Landscape (1920 x 1080): 560 wide, centred in the frame, the targets scaled with it.
 const CB_SRC = staticFile("brand/cbh-logo-cb-only.svg");
 const LOGO_SRC = staticFile("brand/cbh-logo-on-dark.svg");
-// settled: the full logo at half size, its centre at y 900 (clear of the bottom safe zone)
 const END_SCALE = 0.5;
-const LOGO_CY = 900;
-const END_Y = LOGO_CY - (svgTop + SVG.h / 2 - CB_CY) * END_SCALE - CB_CY; // the CB's own shift
+const geometry = (W: number, H: number) => {
+  const wide = W > H;
+  const CB_W = wide ? 560 : 860;
+  const SC = CB_W / 418;
+  const SVG = { w: 534.25 * SC, h: 655.69 * SC };
+  const CB_CX = W / 2;
+  const CB_CY = wide ? 520 : 930;
+  const svgLeft = CB_CX - CB_W / 2 - 58.4 * SC;
+  const svgTop = CB_CY - (451.5 * SC) / 2;
+  // settled: the full logo at half size, its centre at y 900 (clear of the bottom safe
+  // zone); wide, in the middle of the frame
+  const LOGO_CY = wide ? H / 2 : 900;
+  const END_Y = LOGO_CY - (svgTop + SVG.h / 2 - CB_CY) * END_SCALE - CB_CY; // the CB's own shift
+  const k = CB_W / 860;
+  const targets = (TARGETS_916 as [number, number][]).map(
+    ([x, y]) =>
+      [CB_CX + (x - 540) * k, CB_CY + (y - 930) * k] as [number, number],
+  );
+  return { SVG, CB_CX, CB_CY, svgLeft, svgTop, END_Y, band: 140 * k, targets };
+};
 
-const byBand = (a: [number, number], b: [number, number]) =>
-  Math.round(a[1] / 140) - Math.round(b[1] / 140) || a[0] - b[0];
-const TARGETS = (targets as [number, number][]).slice().sort(byBand);
+const byBand = (band: number) => (a: [number, number], b: [number, number]) =>
+  Math.round(a[1] / band) - Math.round(b[1] / band) || a[0] - b[0];
 
 export const lightsLength = (beat: number) => Math.round(8.7 * beat);
 
@@ -46,14 +54,21 @@ export const LightsToCB: React.FC<{
   frame: number; // frames since the lift began
   beat: number; // frames per beat
   origins: { x: number; y: number }[]; // the pins on screen now
-}> = ({ frame, beat, origins }) => {
+  W?: number;
+  H?: number;
+}> = ({ frame, beat, origins, W = 1080, H = 1920 }) => {
+  const { SVG, CB_CX, CB_CY, svgLeft, svgTop, END_Y, band, targets } = geometry(
+    W,
+    H,
+  );
+  const TARGETS = targets.slice().sort(byBand(band));
   const b = (n: number) => n * beat;
   const flight = Math.round(b(1.6));
   // pair each pin with a target by band and order across
   const order = origins
     .map((_, i) => i)
     .sort((i, j) =>
-      byBand([origins[i].x, origins[i].y], [origins[j].x, origins[j].y]),
+      byBand(band)([origins[i].x, origins[i].y], [origins[j].x, origins[j].y]),
     );
   const lift = (i: number) => Math.round(rand(i + 41) * b(0.5));
   const place = (i: number, f: number) => {

@@ -14,7 +14,12 @@ import map from "../hotel-film/journey/map-cbh.json";
 // bursts and sparks fly to the rest of the collection (extras-cbh.json: 37 more hotels,
 // each on classicbritishhotels.com/hotels/ or in its Crest Hotels Group news, found by web search on
 // 10 Oct 2026 as the site itself is blocked here; Gonville (Scott: out) and Maids Head
-// (leaving) left off; Castle Inn, Bassenthwaite, added by Scott; town-level pins), lighting
+// (left CBH 16 Dec) left off; Castle Inn, Bassenthwaite, added by Scott; town-level pins;
+// 18 Dec, matched to the CBH team's December list of member hotels (the Drawing Board's
+// hotel-addresses.js): Imperial Tenby, Feathers Ludlow, Tiverton, Park House Shifnal,
+// Knowsley Inn, Almondsbury Inn and Arnos Manor off, not on it; Coombe Abbey, Dartington
+// Hall, Donnington Valley, the Jockey Club Rooms and Cooden Beach on; The Ridings not yet
+// pinned, its town unknown), lighting
 // the map; then the head becomes the logo. Never state a count. The Kingfisher is its sunny aperitivo shot (Scott's pick
 // over the fireside, which ran into Langshott's fireside tea).
 //
@@ -322,4 +327,30 @@ export const cbhJourneyShort: JourneySpec = {
   pullBack: onBeat(52),
   scatter: onBeat(57) - 31,
   endAt: onBeat(57),
+};
+
+// The landscape cut for LinkedIn (Bianca, 18 Dec: B2B gets "the map reel you did way
+// before"; Scott: "the map journey but landscape"): the full reel, every stop and beat as
+// the 9:16, at 1920 x 1080. The map draws back to fit Britain in the height, the opening line
+// in the North Sea to its right, labels bottom left, the CB centred at the end. The portrait
+// clips play as 16:9 copies (below); the photos are recropped to 16:9.
+export const cbhJourneyWide: JourneySpec = {
+  ...cbhJourney,
+  id: "cbh-journey-wide",
+  wide: true,
+  watermark: { ...cbhJourney.watermark!, size: [80, 86], x: 1784, y: 54 },
+  // The portrait clips as 16:9 copies, each band cut to its subject (ffmpeg, 18 Dec: the
+  // baths at the foot of the Rutland frame, Fairlawns' glasses and Wild Boar's pour high, the
+  // Kingfisher's cup low, Ilsington and Holdsworth the middle): <clip>-wide.mp4.
+  stops: cbhJourney.stops.map((s) =>
+    s.shot.kind === "video"
+      ? {
+          ...s,
+          shot: {
+            ...s.shot,
+            wide: { src: s.shot.src.replace(/\.mp4$/, "-wide.mp4") },
+          },
+        }
+      : s,
+  ),
 };

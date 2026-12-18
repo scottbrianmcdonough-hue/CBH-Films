@@ -14,14 +14,44 @@ import { FilmFinish } from "../components/FilmFinish";
 import { colors, EASE_IN_OUT, EASE_OUT, progress, sans, serif } from "../theme";
 import type { JourneyMap, JourneyShot, JourneySpec } from "./types";
 
-const W = 1080;
-const H = 1920;
+const MAP_H = 1920; // the map's own height (it is projected for 1080 x 1920)
 const OPEN = 10; // frames for a shot to open out of its pin
 const CLOSE = 14; // frames for it to fold back in, as the thread moves on
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 type Cam = { fx: number; fy: number; z: number; ax: number; ay: number };
-const FULL: Cam = { fx: W / 2, fy: H / 2, z: 1, ax: W / 2, ay: H / 2 };
+
+// The frame: 9:16, or 16:9 for LinkedIn (Bianca, 18 Dec: the map journey for B2B). Wide, the
+// full map is drawn back to fit Britain in the height, set left of centre so the opening
+// line sits in the North Sea to its right; at a pin the camera holds it a little above the
+// middle, clear of the label bottom left.
+type Frame = {
+  W: number;
+  H: number;
+  full: Cam;
+  end: Cam; // where the camera pulls back to at the end
+  pinY: number;
+  wide: boolean;
+};
+const frameOf = (f: JourneySpec): Frame =>
+  f.wide
+    ? {
+        W: 1920,
+        H: 1080,
+        full: { fx: 660, fy: 1000, z: 0.66, ax: 800, ay: 540 },
+        // no line at the end: Britain centred for the lights' flight into the CB
+        end: { fx: 640, fy: 1000, z: 0.66, ax: 960, ay: 540 },
+        pinY: 470,
+        wide: true,
+      }
+    : {
+        W: 1080,
+        H: 1920,
+        full: { fx: 540, fy: 960, z: 1, ax: 540, ay: 960 },
+        end: { fx: 540, fy: 960, z: 1, ax: 540, ay: 960 },
+        pinY: 880,
+        wide: false,
+      };
 const mix = (a: Cam, b: Cam, t: number): Cam => ({
   fx: a.fx + (b.fx - a.fx) * t,
   fy: a.fy + (b.fy - a.fy) * t,
@@ -73,13 +103,14 @@ const pinOf = (f: JourneySpec, i: number) => f.map.pins[f.stopPins?.[i] ?? i];
 // Where the film is on the journey at `frame`: the camera, and how much thread is drawn.
 const journeyAt = (f: JourneySpec, frame: number) => {
   const { map, lands, travel, zoom } = f;
+  const { W, pinY, full: FULL, end: END } = frameOf(f);
   const n = lands.length;
   const pin = (i: number): Cam => ({
     fx: pinOf(f, i).x,
     fy: pinOf(f, i).y,
     z: zoom,
     ax: W / 2,
-    ay: 880,
+    ay: pinY,
   });
   const ends = pinOf(f, n - 1).at;
   if (frame < f.intro.dive) return { cam: FULL, drawn: 0, moving: false };
@@ -103,7 +134,7 @@ const journeyAt = (f: JourneySpec, frame: number) => {
       easing: EASE_IN_OUT,
     });
     return {
-      cam: mix(pin(n - 1), FULL, t),
+      cam: mix(pin(n - 1), END, t),
       drawn: ends + (total - ends) * on,
       moving: on > 0 && on < 1,
     };
@@ -126,7 +157,7 @@ const journeyAt = (f: JourneySpec, frame: number) => {
     const z =
       zoom / (1 + 0.55 * Math.sin(Math.PI * t) * Math.min(1, (b - a) / 220));
     return {
-      cam: { fx: hx, fy: hy, z, ax: W / 2, ay: 880 },
+      cam: { fx: hx, fy: hy, z, ax: W / 2, ay: pinY },
       drawn,
       moving: true,
     };
@@ -135,13 +166,30 @@ const journeyAt = (f: JourneySpec, frame: number) => {
 };
 
 // A shot, full bleed: a photo with a gentle push over its time on screen, or a clip.
-const Shot: React.FC<{ shot: JourneyShot; frames: number; push: number }> = ({
-  shot,
-  frames,
-  push,
-}) => {
+const Shot: React.FC<{
+  shot: JourneyShot;
+  frames: number;
+  push: number;
+  fr: Frame;
+}> = ({ shot, frames, push, fr }) => {
   const frame = useCurrentFrame();
+  const { W, H } = fr;
   if (shot.kind === "video") {
+    if (fr.wide) {
+      // A 16:9 copy of the portrait clip with its band already cut (`wide.src`), played
+      // full frame: an oversized clip under a transform tiled the picture on some frames
+      // (Scott, 18 Dec: "weird glitching").
+      return (
+        <Video
+          src={staticFile(shot.wide?.src ?? shot.src)}
+          trimBefore={Math.round((shot.from ?? 0) * 30)}
+          playbackRate={shot.rate ?? 1}
+          muted
+          objectFit="cover"
+          style={{ width: "100%", height: "100%" }}
+        />
+      );
+    }
     return (
       <Video
         src={staticFile(shot.src)}
@@ -154,7 +202,21 @@ const Shot: React.FC<{ shot: JourneyShot; frames: number; push: number }> = ({
     );
   }
   const [sw, sh] = shot.size!;
-  const crop = shot.crop!;
+  const portrait = shot.crop!;
+  const lim = (v: number, lo: number, hi: number) =>
+    Math.min(hi, Math.max(lo, v));
+  const crop = fr.wide
+    ? (() => {
+        const w = shot.wide ?? {};
+        const h = w.h ?? Math.min(sh, (sw * H) / W);
+        const half = (h * W) / H / 2;
+        return {
+          cx: lim(w.cx ?? portrait.cx, half, sw - half),
+          cy: lim(w.cy ?? portrait.cy ?? sh / 2, h / 2, sh - h / 2),
+          h,
+        };
+      })()
+    : portrait;
   const ch = crop.h ?? sh;
   const cw = (ch * W) / H;
   const cy = crop.cy ?? sh / 2;
@@ -181,11 +243,12 @@ const Shot: React.FC<{ shot: JourneyShot; frames: number; push: number }> = ({
 // gold Open Sans caps with the still 2px gold underline the width of the words, the
 // hotel's full name under it large in cream Cormorant. A long name wraps evenly onto a
 // second line, inside the right-hand safe zone.
-const Tag: React.FC<{ name: string; place: string; from: number }> = ({
-  name,
-  place,
-  from,
-}) => {
+const Tag: React.FC<{
+  name: string;
+  place: string;
+  from: number;
+  wide: boolean;
+}> = ({ name, place, from, wide }) => {
   const frame = useCurrentFrame();
   const p = progress(frame, from, OPEN, EASE_OUT);
   const lift = "0 3px 28px rgba(9,9,10,0.6), 0 1px 3px rgba(9,9,10,0.5)";
@@ -193,16 +256,17 @@ const Tag: React.FC<{ name: string; place: string; from: number }> = ({
     <>
       <AbsoluteFill
         style={{
-          background:
-            "linear-gradient(to bottom, rgba(9,9,10,0) 46%, rgba(9,9,10,0.5) 60%, rgba(9,9,10,0.62) 78%, rgba(9,9,10,0.3) 100%)",
+          background: wide
+            ? "linear-gradient(to bottom, rgba(9,9,10,0) 50%, rgba(9,9,10,0.45) 72%, rgba(9,9,10,0.62) 100%)"
+            : "linear-gradient(to bottom, rgba(9,9,10,0) 46%, rgba(9,9,10,0.5) 60%, rgba(9,9,10,0.62) 78%, rgba(9,9,10,0.3) 100%)",
         }}
       />
       <div
         style={{
           position: "absolute",
-          left: 72,
-          bottom: 470,
-          maxWidth: 888,
+          left: wide ? 96 : 72,
+          bottom: wide ? 132 : 470,
+          maxWidth: wide ? 1100 : 888,
           opacity: p,
           transform: `translateY(${(1 - p) * 10}px)`,
         }}
@@ -211,9 +275,10 @@ const Tag: React.FC<{ name: string; place: string; from: number }> = ({
           style={{
             fontFamily: sans,
             fontWeight: 600,
-            fontSize: 26,
-            letterSpacing: "0.26em",
-            textTransform: "uppercase",
+            // landscape: plain gold words, no caps tracking or underline (Scott, 18 Dec)
+            fontSize: wide ? 34 : 26,
+            letterSpacing: wide ? 0 : "0.26em",
+            textTransform: wide ? "none" : "uppercase",
             color: colors.gold,
             textShadow:
               "0 1px 3px rgba(9,9,10,0.6), 0 0 18px rgba(9,9,10,0.55)",
@@ -223,20 +288,21 @@ const Tag: React.FC<{ name: string; place: string; from: number }> = ({
             style={{
               display: "inline-block",
               whiteSpace: "nowrap",
-              paddingBottom: 10,
-              borderBottom: `2px solid ${colors.gold}`,
+              // the landscape cut has no underline (Scott, 18 Dec: "no gold underline")
+              paddingBottom: wide ? 0 : 10,
+              borderBottom: wide ? "none" : `2px solid ${colors.gold}`,
             }}
           >
-            <span style={{ marginRight: "-0.26em" }}>{place}</span>
+            <span style={{ marginRight: wide ? 0 : "-0.26em" }}>{place}</span>
           </span>
         </div>
         <div
           style={{
             fontFamily: serif,
             fontWeight: 500,
-            fontSize: 76,
+            fontSize: wide ? 80 : 76,
             lineHeight: 1.02,
-            marginTop: 22,
+            marginTop: wide ? 6 : 22,
             textWrap: "balance", // a long name splits evenly, never one word alone
             color: colors.cream,
             textShadow: lift,
@@ -259,7 +325,8 @@ const MapLayer: React.FC<{
   frame: number;
 }> = ({ film, cam, drawn, frame }) => {
   const { map } = film;
-  const reveal = interpolate(frame, [0, 52], [H + 200, -200], {
+  const { W, H } = frameOf(film);
+  const reveal = interpolate(frame, [0, 52], [MAP_H + 200, -200], {
     ...clamp,
     easing: EASE_OUT,
   });
@@ -416,6 +483,7 @@ const Particles: React.FC<{ film: JourneySpec; frame: number; cam: Cam }> = ({
   frame,
   cam,
 }) => {
+  const { W, H } = frameOf(film);
   const dots: { x: number; y: number; r: number; o: number }[] = [];
   // the dust clears as the lights fly into the CB, so the end card is black with only the
   // logo (Scott: no gold specks left on it)
@@ -577,6 +645,8 @@ const musicParts = (film: JourneySpec) => {
 
 export const JourneyFilm: React.FC<{ film: JourneySpec }> = ({ film }) => {
   const frame = useCurrentFrame();
+  const fr = frameOf(film);
+  const { W, H } = fr;
   const { cam, drawn } = journeyAt(film, frame);
   const { lands, travel, stops, map } = film;
   const n = stops.length;
@@ -682,9 +752,14 @@ export const JourneyFilm: React.FC<{ film: JourneySpec }> = ({ film }) => {
             <AbsoluteFill
               style={{ clipPath: `circle(${r}px at ${px}px ${py}px)` }}
             >
-              <Shot shot={stop.shot} frames={to - from} push={film.push} />
+              <Shot
+                shot={stop.shot}
+                frames={to - from}
+                push={film.push}
+                fr={fr}
+              />
               {/* In sync with the burst and the open (Scott: it came a second late). */}
-              <Tag {...stop.tag} from={0} />
+              <Tag {...stop.tag} from={0} wide={fr.wide} />
             </AbsoluteFill>
             {r > 2 && r < reach - 4 ? (
               <svg
@@ -711,12 +786,12 @@ export const JourneyFilm: React.FC<{ film: JourneySpec }> = ({ film }) => {
         style={{
           // In the North Sea, beside Scotland, clear of the coastline.
           position: "absolute",
-          top: 430,
-          left: 590,
+          top: fr.wide ? 380 : 430,
+          left: fr.wide ? 1180 : 590,
           textAlign: "left",
           fontFamily: serif,
           fontStyle: "italic",
-          fontSize: 78,
+          fontSize: fr.wide ? 88 : 78,
           lineHeight: 1.04,
           color: colors.cream,
           opacity: lineIn * lineOut,
@@ -754,6 +829,8 @@ export const JourneyFilm: React.FC<{ film: JourneySpec }> = ({ film }) => {
         <LightsToCB
           frame={frame - film.endAt}
           beat={beat}
+          W={W}
+          H={H}
           origins={[...map.pins, ...(map.extras ?? [])].map((p) => {
             const [x, y] = toScreen(cam, p.x, p.y);
             return { x, y };

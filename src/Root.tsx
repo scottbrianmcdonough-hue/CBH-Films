@@ -734,8 +734,8 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ film }}
           durationInFrames={film.durationInFrames}
           fps={FPS}
-          width={WIDTH}
-          height={HEIGHT}
+          width={film.wide ? 1920 : WIDTH}
+          height={film.wide ? 1080 : HEIGHT}
         />
       ))}
       {MATCHCUT_FILMS.map((film) => (
