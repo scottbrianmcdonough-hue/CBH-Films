@@ -26,8 +26,8 @@ const COUNTER_SCRIM_WIDE =
 const SCRIM_WIDE =
   "radial-gradient(ellipse 1300px 560px at 0px 1080px, rgba(9,9,10,0.7) 0%, rgba(9,9,10,0.46) 45%, rgba(9,9,10,0) 100%)";
 
-// The opening label (the text rule): the place in gold caps with its still underline, the
-// hotel's name in cream Cormorant beneath, bottom-left over the scrim.
+// The opening label (the text rule): the place in gold caps at regular tracking, no underline (Scott: no gold
+// underlines), the hotel's name in cream Cormorant beneath, bottom-left over the scrim.
 const Label: React.FC<{
   eyebrow: string;
   name: string;
@@ -49,20 +49,19 @@ const Label: React.FC<{
           transform: `translateY(${(1 - a) * 30}px)`,
         }}
       >
-        <div style={{ display: "inline-block", marginBottom: 18 }}>
+        <div style={{ display: "inline-block", marginBottom: 26 }}>
           <div
             style={{
               fontFamily: sans,
               fontWeight: 600,
               fontSize: 30,
-              letterSpacing: "0.28em",
+              letterSpacing: "normal",
               color: colors.gold,
               textTransform: "uppercase",
             }}
           >
             {eyebrow}
           </div>
-          <div style={{ height: 2, background: colors.gold, marginTop: 8 }} />
         </div>
         {name.split("\n").map((l) => (
           <div
@@ -140,7 +139,7 @@ const Line: React.FC<{
   );
 };
 
-// The counter (the label's order: gold caps and underline, then cream Cormorant): the number
+// The counter (the label's order: gold caps, then cream Cormorant): the number
 // goes up by one at each tick, punching in from a touch larger and settling in 8 frames.
 const Counter: React.FC<{
   caption: string;
@@ -165,13 +164,13 @@ const Counter: React.FC<{
           opacity: a,
         }}
       >
-        <div style={{ display: "inline-block", marginBottom: 6 }}>
+        <div style={{ display: "inline-block", marginBottom: 14 }}>
           <div
             style={{
               fontFamily: sans,
               fontWeight: 600,
               fontSize: 30,
-              letterSpacing: "0.28em",
+              letterSpacing: "normal",
               color: colors.gold,
               textTransform: "uppercase",
               textShadow: LIFT,
@@ -179,7 +178,6 @@ const Counter: React.FC<{
           >
             {caption}
           </div>
-          <div style={{ height: 2, background: colors.gold, marginTop: 8 }} />
         </div>
         <div
           style={{
@@ -383,8 +381,12 @@ export const RippleFilm: React.FC<{ film: RippleSpec }> = ({ film }) => {
           style={{ background: GLOW, mixBlendMode: "soft-light" }}
         />
       ) : null}
+      <FilmFinish />
+      {/* solid brand cream, as the end card line (Scott: the 72% see-through white watermark read grey
+          on the black end card; "make sure it's the brand colour cream white"), over the
+          film finish so the vignette doesn't dim it */}
       <Img
-        src={staticFile("brand/cb-watermark.png")}
+        src={staticFile("brand/cb-watermark-cream.png")}
         style={{
           position: "absolute",
           left: film.wide ? 1740 : 920,
@@ -393,7 +395,6 @@ export const RippleFilm: React.FC<{ film: RippleSpec }> = ({ film }) => {
           height: 108,
         }}
       />
-      <FilmFinish />
     </AbsoluteFill>
   );
 };

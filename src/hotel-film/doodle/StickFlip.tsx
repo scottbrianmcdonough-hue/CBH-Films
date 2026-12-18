@@ -458,11 +458,11 @@ export const StickFlip: React.FC<{ look?: "pad" | "gold"; bare?: boolean; xmas?:
           <AbsoluteFill style={{ opacity: progress(frame, T.photo, 14) }}>
             <AbsoluteFill style={{ background: "linear-gradient(to bottom, rgba(9,9,10,0) 52%, rgba(9,9,10,0.55) 74%, rgba(9,9,10,0.3) 100%)" }} />
             <div style={{ position: "absolute", left: 72, bottom: 500 }}>
-              <div style={{ display: "inline-block" }}>
-                <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 28, letterSpacing: "0.24em", color: colors.gold }}>{xmas ? "KIDDERMINSTER" : "CHESTER"}</div>
-                <div style={{ height: 2, marginTop: 12, background: colors.gold }} />
+              {/* the place in Lee's gold caps, bold and solid, no underline (Scott, 11 Dec), the name in cream beneath */}
+              <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 31, letterSpacing: "0.06em", color: "#c7ab77", textShadow: "0 2px 10px rgba(0,0,0,0.55)" }}>
+                {xmas ? "KIDDERMINSTER" : "CHESTER"}
               </div>
-              <div style={{ fontFamily: serif, fontSize: 64, lineHeight: 1.1, marginTop: 14, color: colors.cream }}>{xmas ? "Hogarths Stone Manor" : "Rowton Hall Hotel & Spa"}</div>
+              <div style={{ fontFamily: serif, fontSize: 64, lineHeight: 1.1, marginTop: 8, color: colors.cream }}>{xmas ? "Hogarths Stone Manor" : "Rowton Hall Hotel & Spa"}</div>
             </div>
           </AbsoluteFill>
         </AbsoluteFill>
