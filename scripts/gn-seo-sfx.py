@@ -9,7 +9,7 @@ scale (the first version's rising tocks read as a game):
     hum on a phone); it still sets the level, so the knocks sit exactly where they did with it under them
   - the climb: a fine detent on each place the listing moves up, like a good dial: a tiny dry click, the same each time
   - the clicks: a soft trackpad tap for every other dot, far down; the ones the blocks catch muffled
-  - page 1 filling (Chris Kenny, 17 Dec): a felt knock as each block (sponsored, AI Overview, map, carousel) settles,
+  - page 1 filling (Chris Kenny, 17 Dec): a felt knock as each block (sponsored, Hotels pack, AI Overview, carousel) settles,
     a soft air under each opening; a longer, quieter air as the page draws back to its full length
   - the clicks counter and the booking page views counter: the same fine detents as they tick over
   - the channels: three low felt taps

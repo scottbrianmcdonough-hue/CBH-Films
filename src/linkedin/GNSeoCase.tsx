@@ -84,7 +84,7 @@ const RES_TOP = 146; // first result, under the search box and tabs
 const ROW_H = 86;
 const STEP = 96;
 const OURS = 6; // the client's listing starts 7th (index 6)
-const QUERY = "country hotel spa break";
+const QUERY = "spa breaks ireland";
 
 /* Layouts */
 type Layout = {
@@ -147,12 +147,14 @@ const Caps: React.FC<{ size: number; color?: string; children: React.ReactNode }
 
 // where the client's listing sits (as a row index, 6 to 2) at frame f
 const oursAt = (f: number) => OURS - SWAPS.reduce((s, at) => s + ramp(f, at, SWAP_LEN, io), 0);
-// the blocks that stack in above the results, top to bottom (each height includes the gap under it)
+// the blocks that stack in above the results, top to bottom (each height includes the gap under it), in the order a
+// real Google hotel search shows them (Scott, 18 Dec: "real google search"): ads, the Hotels pack with its map and
+// prices, the AI Overview, a hotels carousel, then the organic results
 const BLOCKS = [
   { key: "ads", h: 236 },
+  { key: "map", h: 372 },
   { key: "ai", h: 314 },
-  { key: "map", h: 318 },
-  { key: "carousel", h: 268 },
+  { key: "carousel", h: 284 },
 ] as const;
 const STACK_TOP = RES_TOP - 10;
 const opened = (f: number, k: number) => ramp(f, STACK[k], STACK_LEN, io);
@@ -245,10 +247,10 @@ const g = {
 };
 // no real site, hotel or URL (Scott, 16 Dec): the site name and URL are grey bars, the titles generic
 const RESULTS = [
-  { siteW: 130, urlW: 170, title: "The best country spa breaks for 2026" },
-  { siteW: 150, urlW: 140, title: "Top 10 country house hotels with spas" },
-  { siteW: 110, urlW: 160, title: "Country spa break deals and offers" },
-  { siteW: 140, urlW: 130, title: "Compare spa hotel prices in the UK" },
+  { siteW: 130, urlW: 170, title: "The best spa breaks in Ireland for 2026" },
+  { siteW: 150, urlW: 140, title: "Top 10 country house spa hotels in Ireland" },
+  { siteW: 110, urlW: 160, title: "Irish spa break deals and offers" },
+  { siteW: 140, urlW: 130, title: "Compare spa hotel prices in Ireland" },
   { siteW: 120, urlW: 175, title: "Romantic countryside spa weekends" },
   { siteW: 100, urlW: 120, title: "Spa hotels near you: book online" },
 ];
@@ -306,7 +308,7 @@ const Stars: React.FC<{ rating: string }> = ({ rating }) => (
 
 // sponsored results: generic titles, no site
 const ADS = [
-  { siteW: 140, title: "Spa breaks from £99: book today" },
+  { siteW: 140, title: "Spa breaks in Ireland from €99: book today" },
   { siteW: 120, title: "Country house spa weekends: save 20%" },
 ];
 const Sponsored: React.FC = () => (
@@ -357,7 +359,7 @@ const AIOverview: React.FC<{ f: number; at: number }> = ({ f, at }) => (
           }}
         >
           <Img
-            src={HOTEL_PHOTO(["riverside-park", "gold-coast", "temple-gate"][i])}
+            src={HOTEL_PHOTO(["riverside-park", "ballyroe-lodge", "temple-gate"][i])}
             style={{ width: 34, height: 34, borderRadius: 8, objectFit: "cover" }}
           />
           <div>
@@ -372,15 +374,28 @@ const AIOverview: React.FC<{ f: number; at: number }> = ({ f, at }) => (
 
 // the map pack: a drawn map with price pins (no real place), then two listings
 const PINS = [
-  { x: 170, y: 70, price: "£189" },
-  { x: 380, y: 118, price: "£145" },
-  { x: 560, y: 52, price: "£212" },
-  { x: 700, y: 128, price: "£169" },
+  { x: 170, y: 70, price: "€189" },
+  { x: 380, y: 118, price: "€145" },
+  { x: 560, y: 52, price: "€212" },
+  { x: 700, y: 128, price: "€169" },
 ];
+const CHIPS_HOTEL = ["Fri 8 Jan", "Sat 9 Jan", "2 guests"];
 const MapPack: React.FC<{ f: number; at: number }> = ({ f, at }) => (
-  <div style={{ position: "absolute", left: 36, right: 36, top: 0, height: 300, fontFamily: g.font }}>
-    <div style={{ position: "relative", height: 176, borderRadius: 16, overflow: "hidden", border: `1px solid ${g.line}` }}>
-      <svg width={828} height={176} viewBox="0 0 828 176" style={{ position: "absolute", left: 0, top: 0 }}>
+  <div style={{ position: "absolute", left: 36, right: 36, top: 0, height: 358, fontFamily: g.font }}>
+    {/* Google's Hotels pack: its heading, the dates and guests */}
+    <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
+      <span style={{ fontSize: 23, color: g.text, marginRight: 6 }}>Hotels</span>
+      {CHIPS_HOTEL.map((c) => (
+        <span
+          key={c}
+          style={{ fontSize: 16, color: g.text, padding: "5px 14px", borderRadius: 16, border: `1px solid ${g.line}` }}
+        >
+          {c}
+        </span>
+      ))}
+    </div>
+    <div style={{ position: "relative", height: 150, borderRadius: 16, overflow: "hidden", border: `1px solid ${g.line}` }}>
+      <svg width={828} height={150} viewBox="0 0 828 176" preserveAspectRatio="none" style={{ position: "absolute", left: 0, top: 0 }}>
         <rect width={828} height={176} fill="#F2EFE9" />
         <path d="M0 130 C120 110 200 150 300 132 C380 118 420 160 520 176 L0 176 Z" fill="#AADAFF" />
         <rect x={600} y={20} width={150} height={80} rx={24} fill="#CDE6C7" />
@@ -396,7 +411,7 @@ const MapPack: React.FC<{ f: number; at: number }> = ({ f, at }) => (
           style={{
             position: "absolute",
             left: p.x - 38,
-            top: p.y - 18,
+            top: p.y * (150 / 176) - 18,
             padding: "6px 12px",
             borderRadius: 18,
             background: white,
@@ -415,7 +430,7 @@ const MapPack: React.FC<{ f: number; at: number }> = ({ f, at }) => (
     {[0, 1].map((i) => (
       <div key={i} style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 14 }}>
         <Img
-          src={HOTEL_PHOTO(i ? "hamlet-court" : "grand-swansea")}
+          src={HOTEL_PHOTO(i ? "hamlet-court" : "lady-gregory-restaurant-fireplace")}
           style={{ width: 44, height: 44, borderRadius: 8, objectFit: "cover" }}
         />
         <div style={{ flex: 1 }}>
@@ -424,18 +439,33 @@ const MapPack: React.FC<{ f: number; at: number }> = ({ f, at }) => (
             <Stars rating={i ? "4.5" : "4.7"} />
           </div>
         </div>
-        <div style={{ fontSize: 20, fontWeight: 700, color: g.text }}>{i ? "£145" : "£189"}</div>
+        <div style={{ fontSize: 20, fontWeight: 700, color: g.text }}>{i ? "€145" : "€189"}</div>
       </div>
     ))}
+    <div
+      style={{
+        marginTop: 14,
+        height: 40,
+        borderRadius: 20,
+        background: "#F1F3F4",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: 17,
+        color: g.text,
+      }}
+    >
+      View more hotels
+    </div>
   </div>
 );
 
 // the hotels carousel: picture cards running off the right edge, real photos (Scott, 17 Dec: "make that real photos"):
-// GN's own hotels, none with a sign or name in shot, and no names under them
-const CARDS = ["dower-house", "elfordleigh", "ballykisteen", "penmere-manor"];
+// GN's own Irish hotels (Scott, 18 Dec: the search more Irish), none with a sign or name in shot, and no names under them
+const CARDS = ["abbey-hotel", "ballykisteen", "killaloe", "gold-coast"];
 const Carousel: React.FC<{ f: number; at: number }> = ({ f, at }) => (
-  <div style={{ position: "absolute", left: 36, top: 0, height: 254, fontFamily: g.font }}>
-    <div style={{ fontSize: 23, color: g.text, marginBottom: 14 }}>Spa hotels</div>
+  <div style={{ position: "absolute", left: 36, top: 0, height: 270, fontFamily: g.font }}>
+    <div style={{ fontSize: 23, color: g.text, marginBottom: 14 }}>Spa hotels in Ireland</div>
     <div style={{ display: "flex", gap: 14 }}>
       {CARDS.map((c, i) => (
         <div
@@ -457,6 +487,7 @@ const Carousel: React.FC<{ f: number; at: number }> = ({ f, at }) => (
             <div style={{ marginTop: 8 }}>
               <Stars rating={["4.6", "4.4", "4.8", "4.5"][i]} />
             </div>
+            <div style={{ marginTop: 6, fontSize: 18, fontWeight: 700, color: g.text }}>{["€175", "€132", "€198", "€154"][i]}</div>
           </div>
         </div>
       ))}
