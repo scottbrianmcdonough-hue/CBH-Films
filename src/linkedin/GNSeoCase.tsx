@@ -84,7 +84,7 @@ const RES_TOP = 146; // first result, under the search box and tabs
 const ROW_H = 86;
 const STEP = 96;
 const OURS = 6; // the client's listing starts 7th (index 6)
-const QUERY = "country house spa breaks ireland";
+const QUERY = "country house hotels ireland";
 
 /* Layouts */
 type Layout = {
@@ -247,14 +247,14 @@ const g = {
 };
 // no real site, hotel or URL (Scott, 16 Dec): the site name and URL are grey bars, the titles generic
 const RESULTS = [
-  { siteW: 130, urlW: 170, title: "The best country house spa breaks in Ireland" },
-  { siteW: 150, urlW: 140, title: "Top 10 country house spa hotels in Ireland" },
-  { siteW: 110, urlW: 160, title: "Country house spa break deals and offers" },
-  { siteW: 140, urlW: 130, title: "Compare spa hotel prices in Ireland" },
-  { siteW: 120, urlW: 175, title: "Romantic country house spa weekends" },
-  { siteW: 100, urlW: 120, title: "Spa breaks in Ireland: book online" },
+  { siteW: 130, urlW: 170, title: "The best country house hotels in Ireland" },
+  { siteW: 150, urlW: 140, title: "Top 10 country house hotels in Ireland for 2026" },
+  { siteW: 110, urlW: 160, title: "Country house hotel deals and offers" },
+  { siteW: 140, urlW: 130, title: "Compare country house hotel prices in Ireland" },
+  { siteW: 120, urlW: 175, title: "Romantic country house breaks in Ireland" },
+  { siteW: 100, urlW: 120, title: "Country house hotels in Ireland: book online" },
 ];
-const CLIENT = { siteW: 170, urlW: 190, title: "Spa breaks at our country house hotel" };
+const CLIENT = { siteW: 170, urlW: 190, title: "Our country house hotel in Ireland" };
 
 const GMagnifier: React.FC<{ color: string; size?: number }> = ({ color, size = 26 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24">
@@ -308,8 +308,8 @@ const Stars: React.FC<{ rating: string }> = ({ rating }) => (
 
 // sponsored results: generic titles, no site
 const ADS = [
-  { siteW: 140, title: "Spa breaks in Ireland from €99: book today" },
-  { siteW: 120, title: "Country house spa weekends: save 20%" },
+  { siteW: 140, title: "Country house breaks from €129: book today" },
+  { siteW: 120, title: "Irish country house weekends: save 20%" },
 ];
 const Sponsored: React.FC = () => (
   <div style={{ position: "absolute", left: 30, right: 30, top: 6 }}>
@@ -465,7 +465,7 @@ const MapPack: React.FC<{ f: number; at: number }> = ({ f, at }) => (
 const CARDS = ["abbey-hotel", "ballykisteen", "killaloe", "gold-coast"];
 const Carousel: React.FC<{ f: number; at: number }> = ({ f, at }) => (
   <div style={{ position: "absolute", left: 36, top: 0, height: 270, fontFamily: g.font }}>
-    <div style={{ fontSize: 23, color: g.text, marginBottom: 14 }}>Country house spa hotels</div>
+    <div style={{ fontSize: 23, color: g.text, marginBottom: 14 }}>Country house hotels</div>
     <div style={{ display: "flex", gap: 14 }}>
       {CARDS.map((c, i) => (
         <div
