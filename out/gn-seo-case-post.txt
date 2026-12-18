@@ -6,7 +6,7 @@ page with "Our client" at 7th).
 Copy:
 𝗣𝗮𝗴𝗲 𝟭 𝗶𝘀𝗻'𝘁 𝘄𝗵𝗮𝘁 𝗶𝘁 𝘂𝘀𝗲𝗱 𝘁𝗼 𝗯𝗲.
 
-We moved one of our hotel clients up Google. Across five generic search terms, its average position rose from 𝟳.𝟯 𝘁𝗼 𝟮.𝟴 year on year.
+We moved one of our UK hotel clients up Google. Across five generic search terms, its average position rose from 𝟳.𝟯 𝘁𝗼 𝟮.𝟴 year on year.
 
 Fewer people clicked through: organic clicks on those terms fell 𝟰𝟬%. Ads, AI Overviews, maps and hotel carousels now sit above the results, so 3rd place can be off the first screen. Pew Research Center found people clicked a traditional result on 𝟴% of searches that showed an AI Overview, against 𝟭𝟱% when none appeared.
 
@@ -27,9 +27,8 @@ Notes:
 - Chris (17 Dec): make the page position more pronounced ("AI, paid, potentially Google Maps, a carousel"): the video's
   second beat now stacks sponsored results, the AI Overview, a map pack and a hotels carousel above the results, then
   draws back to show 3rd below the first screen; the post's third paragraph says the same. 33.7s, no pad under the knocks.
-- Scott (18 Dec): the video's search is Irish ("country house hotels ireland", euro) and in a real hotel search's
-  order. Chris's client is a UK hotel, so the post says "one of our hotel clients" (no UK) to match the video;
-  the figures are unchanged.
+- Scott (18 Dec): the video's search is "country house hotels uk" (pounds, UK GN photos) in a real hotel search's
+  order, since Chris's client is a UK hotel ("one of our UK hotel clients", his intro). The post says UK again.
 - The still (out/seo-gap/) is replaced by the video for GN; the CBH post can stay a still or use the same idea later.
 
 To confirm:
