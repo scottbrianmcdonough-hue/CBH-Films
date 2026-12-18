@@ -84,7 +84,7 @@ const RES_TOP = 146; // first result, under the search box and tabs
 const ROW_H = 86;
 const STEP = 96;
 const OURS = 6; // the client's listing starts 7th (index 6)
-const QUERY = "country house hotels ireland";
+const QUERY = "country house hotels uk";
 
 /* Layouts */
 type Layout = {
@@ -247,14 +247,14 @@ const g = {
 };
 // no real site, hotel or URL (Scott, 16 Dec): the site name and URL are grey bars, the titles generic
 const RESULTS = [
-  { siteW: 130, urlW: 170, title: "The best country house hotels in Ireland" },
-  { siteW: 150, urlW: 140, title: "Top 10 country house hotels in Ireland for 2026" },
+  { siteW: 130, urlW: 170, title: "The best country house hotels in the UK" },
+  { siteW: 150, urlW: 140, title: "Top 10 UK country house hotels for 2026" },
   { siteW: 110, urlW: 160, title: "Country house hotel deals and offers" },
-  { siteW: 140, urlW: 130, title: "Compare country house hotel prices in Ireland" },
-  { siteW: 120, urlW: 175, title: "Romantic country house breaks in Ireland" },
-  { siteW: 100, urlW: 120, title: "Country house hotels in Ireland: book online" },
+  { siteW: 140, urlW: 130, title: "Compare UK country house hotel prices" },
+  { siteW: 120, urlW: 175, title: "Romantic country house breaks in the UK" },
+  { siteW: 100, urlW: 120, title: "UK country house hotels: book online" },
 ];
-const CLIENT = { siteW: 170, urlW: 190, title: "Our country house hotel in Ireland" };
+const CLIENT = { siteW: 170, urlW: 190, title: "Our country house hotel" };
 
 const GMagnifier: React.FC<{ color: string; size?: number }> = ({ color, size = 26 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24">
@@ -308,8 +308,8 @@ const Stars: React.FC<{ rating: string }> = ({ rating }) => (
 
 // sponsored results: generic titles, no site
 const ADS = [
-  { siteW: 140, title: "Country house breaks from €129: book today" },
-  { siteW: 120, title: "Irish country house weekends: save 20%" },
+  { siteW: 140, title: "Country house breaks from £129: book today" },
+  { siteW: 120, title: "Country house weekends: save 20%" },
 ];
 const Sponsored: React.FC = () => (
   <div style={{ position: "absolute", left: 30, right: 30, top: 6 }}>
@@ -359,7 +359,9 @@ const AIOverview: React.FC<{ f: number; at: number }> = ({ f, at }) => (
           }}
         >
           <Img
-            src={HOTEL_PHOTO(["riverside-park", "ballyroe-lodge", "temple-gate"][i])}
+            src={staticFile(
+              ["campaigns/gn-contact/hotels/speech-house-reception.jpg", "campaigns/gn-key/hero-golf.jpg", "campaigns/gn-key/hero-hot-tub.jpg"][i],
+            )}
             style={{ width: 34, height: 34, borderRadius: 8, objectFit: "cover" }}
           />
           <div>
@@ -374,10 +376,10 @@ const AIOverview: React.FC<{ f: number; at: number }> = ({ f, at }) => (
 
 // the map pack: a drawn map with price pins (no real place), then two listings
 const PINS = [
-  { x: 170, y: 70, price: "€189" },
-  { x: 380, y: 118, price: "€145" },
-  { x: 560, y: 52, price: "€212" },
-  { x: 700, y: 128, price: "€169" },
+  { x: 170, y: 70, price: "£189" },
+  { x: 380, y: 118, price: "£145" },
+  { x: 560, y: 52, price: "£212" },
+  { x: 700, y: 128, price: "£169" },
 ];
 const CHIPS_HOTEL = ["Fri 8 Jan", "Sat 9 Jan", "2 guests"];
 const MapPack: React.FC<{ f: number; at: number }> = ({ f, at }) => (
@@ -430,7 +432,7 @@ const MapPack: React.FC<{ f: number; at: number }> = ({ f, at }) => (
     {[0, 1].map((i) => (
       <div key={i} style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 14 }}>
         <Img
-          src={HOTEL_PHOTO(i ? "hamlet-court" : "lady-gregory-restaurant-fireplace")}
+          src={HOTEL_PHOTO(i ? "speech-house" : "grand-swansea")}
           style={{ width: 44, height: 44, borderRadius: 8, objectFit: "cover" }}
         />
         <div style={{ flex: 1 }}>
@@ -439,7 +441,7 @@ const MapPack: React.FC<{ f: number; at: number }> = ({ f, at }) => (
             <Stars rating={i ? "4.5" : "4.7"} />
           </div>
         </div>
-        <div style={{ fontSize: 20, fontWeight: 700, color: g.text }}>{i ? "€145" : "€189"}</div>
+        <div style={{ fontSize: 20, fontWeight: 700, color: g.text }}>{i ? "£145" : "£189"}</div>
       </div>
     ))}
     <div
@@ -461,8 +463,8 @@ const MapPack: React.FC<{ f: number; at: number }> = ({ f, at }) => (
 );
 
 // the hotels carousel: picture cards running off the right edge, real photos (Scott, 17 Dec: "make that real photos"):
-// GN's own Irish hotels (Scott, 18 Dec: the search more Irish), none with a sign or name in shot, and no names under them
-const CARDS = ["abbey-hotel", "ballykisteen", "killaloe", "gold-coast"];
+// GN's own UK hotels (Scott, 18 Dec: Chris's client is a UK hotel, so a UK search), none with a sign or name in shot, and no names under them
+const CARDS = ["dower-house", "elfordleigh", "langstone-cliff", "penmere-manor"];
 const Carousel: React.FC<{ f: number; at: number }> = ({ f, at }) => (
   <div style={{ position: "absolute", left: 36, top: 0, height: 270, fontFamily: g.font }}>
     <div style={{ fontSize: 23, color: g.text, marginBottom: 14 }}>Country house hotels</div>
@@ -487,7 +489,7 @@ const Carousel: React.FC<{ f: number; at: number }> = ({ f, at }) => (
             <div style={{ marginTop: 8 }}>
               <Stars rating={["4.6", "4.4", "4.8", "4.5"][i]} />
             </div>
-            <div style={{ marginTop: 6, fontSize: 18, fontWeight: 700, color: g.text }}>{["€175", "€132", "€198", "€154"][i]}</div>
+            <div style={{ marginTop: 6, fontSize: 18, fontWeight: 700, color: g.text }}>{["£175", "£132", "£198", "£154"][i]}</div>
           </div>
         </div>
       ))}
