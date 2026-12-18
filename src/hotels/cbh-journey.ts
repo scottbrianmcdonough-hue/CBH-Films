@@ -338,7 +338,7 @@ export const cbhJourneyWide: JourneySpec = {
   ...cbhJourney,
   id: "cbh-journey-wide",
   wide: true,
-  watermark: { ...cbhJourney.watermark!, size: [80, 86], x: 1784, y: 54 },
+  watermark: { ...cbhJourney.watermark!, size: [80, 86], x: 1784, y: 940 }, // bottom right (Scott, 18 Dec)
   // The portrait clips as 16:9 copies, each band cut to its subject (ffmpeg, 18 Dec: the
   // baths at the foot of the Rutland frame, Fairlawns' glasses and Wild Boar's pour high, the
   // Kingfisher's cup low, Ilsington and Holdsworth the middle): <clip>-wide.mp4.
