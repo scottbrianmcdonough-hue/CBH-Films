@@ -38,9 +38,9 @@ const frameOf = (f: JourneySpec): Frame =>
     ? {
         W: 1920,
         H: 1080,
-        full: { fx: 660, fy: 1000, z: 0.66, ax: 800, ay: 540 },
+        full: { fx: 660, fy: 875, z: 0.6, ax: 800, ay: 540 },
         // no line at the end: Britain centred for the lights' flight into the CB
-        end: { fx: 640, fy: 1000, z: 0.66, ax: 960, ay: 540 },
+        end: { fx: 640, fy: 875, z: 0.6, ax: 960, ay: 540 },
         pinY: 470,
         wide: true,
       }

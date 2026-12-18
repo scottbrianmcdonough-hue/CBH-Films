@@ -93,7 +93,7 @@ export const cbhJourney: JourneySpec = {
     {
       // Ilsington's own drone shot of the hotel in Dartmoor (Scott, 13 Oct; the plate was in
       // AA Rosettes), 0-2.85s of its "Whole hotel" video, laid at 30fps (0.8x).
-      shot: clip("hotels/ilsington/aerial-dartmoor.mp4", 0),
+      shot: clip("hotels/ilsington/aerial-dartmoor-smooth.mp4", 0),
       tag: {
         name: "Ilsington Country House Hotel",
         place: "Dartmoor National Park, Devon",
@@ -216,7 +216,7 @@ export const cbhJourney: JourneySpec = {
     {
       // Gravy poured into the bone marrow on the pie (its own lager post, 30-33.2s; the
       // wide shot was in AA Rosettes).
-      shot: clip("hotels/wild-boar/gravy-pour.mp4", 0),
+      shot: clip("hotels/wild-boar/gravy-pour-smooth.mp4", 0),
       tag: { name: "Wild Boar Estate", place: "Lake District National Park" },
     },
     {
@@ -339,6 +339,30 @@ export const cbhJourneyWide: JourneySpec = {
   id: "cbh-journey-wide",
   wide: true,
   watermark: { ...cbhJourney.watermark!, size: [80, 86], x: 1784, y: 940 }, // bottom right (Scott, 18 Dec)
+  // Timing pass (Scott, 18 Dec: "polish pass the timings"): the middle run (Whittlebury to
+  // Ruthin) gets a bar a stop like the rest, so every label holds long enough to read on
+  // LinkedIn: eight stops a beat longer, everything after them two bars later. The music
+  // still leaves the groove on bar 16 (frame 1002, before its outro thins), runs two bars
+  // longer in the second part, and reaches the breakdown two bars later (1440).
+  lands: [
+    ...cbhJourney.lands.slice(0, 7),
+    ...Array.from({ length: 8 }, (_, k) =>
+      Math.round(cbhJourney.lands[6] + (k + 1) * 4 * 15.65),
+    ),
+    ...cbhJourney.lands.slice(15).map((f) => f + 125),
+  ],
+  pullBack: cbhJourney.pullBack + 125,
+  scatter: cbhJourney.scatter + 125,
+  endAt: cbhJourney.endAt + 125,
+  durationInFrames: cbhJourney.durationInFrames + 125,
+  music: {
+    ...cbhJourney.music,
+    edits: [
+      { at: 1002, from: 22.733 },
+      { at: 1440, from: 6.04 },
+    ],
+    fadeFrom: cbhJourney.music.fadeFrom + 125,
+  },
   // The portrait clips as 16:9 copies, each band cut to its subject (ffmpeg, 18 Dec: the
   // baths at the foot of the Rutland frame, Fairlawns' glasses and Wild Boar's pour high, the
   // Kingfisher's cup low, Ilsington and Holdsworth the middle): <clip>-wide.mp4.
@@ -348,7 +372,7 @@ export const cbhJourneyWide: JourneySpec = {
           ...s,
           shot: {
             ...s.shot,
-            wide: { src: s.shot.src.replace(/\.mp4$/, "-wide.mp4") },
+            wide: { src: s.shot.src.replace(/(-smooth)?\.mp4$/, "-wide.mp4") },
           },
         }
       : s,
