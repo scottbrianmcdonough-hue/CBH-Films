@@ -367,10 +367,12 @@ const WIDE_SWAPS: Record<number, JourneyShot> = {
   ), // Prince Rupert's Royalist restaurant (CBH site)
   15: still("hotels/holdsworth-house/breakfast-in-bed.jpg", [1920, 1080], 960), // Holdsworth, breakfast in bed
   19: still(
-    "campaigns/cosy-escapes/page4-dalmahoy-log-fire-bar.jpg",
-    [1920, 1080],
+    "campaigns/plate-to-pillow/dalmahoy-pillow.jpg",
+    [1920, 1280],
     960,
-  ), // Dalmahoy's log fire bar
+    1080,
+    680,
+  ), // Dalmahoy's tartan four poster room (Scott: the log fire lounge looked dated and was a third fireplace)
 };
 
 export const cbhJourneyWide: JourneySpec = {
