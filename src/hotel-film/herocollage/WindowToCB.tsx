@@ -6,8 +6,8 @@ import { END_SCALE, geometry } from "../journey/LightsToCB";
 // The collage's own ending (Scott, 21 Dec: the lights becoming the CB was borrowed from the
 // map reel, "try it, make it cool"): the collection becomes the CB. The full wall of photos
 // holds and pushes in; a beat after the lift it cuts on the half bar to the CB as a window,
-// huge, the wall carrying on inside the letters and black outside, the letters closing in
-// round it while the wall draws in, a soft gold glow round their edges; over the next beat
+// the wall carrying on inside the letters and black outside, a soft gold glow round their
+// edges; over the next beat
 // gold rises up through the letters from the bottom behind a bright edge and fills them
 // exactly on the drop (the phrase's downbeat, three beats after the lift), flaring white
 // hot and cooling to the solid gold; then it settles into the full logo and one shimmer,
@@ -30,26 +30,15 @@ export const WindowToCB: React.FC<{
   const D = b(3); // the drop: the letters full of gold
   const FILL = b(2); // the gold starts rising
 
-  // the letters' size about the CB's centre: huge on the cut, closing in, then settling
-  const open = interpolate(frame, [OPEN, OPEN + b(1)], [0, 1], {
-    ...clamp,
-    easing: EASE_OUT,
-  });
-  const close = interpolate(frame, [OPEN + b(1), D], [0, 1], clamp);
+  // the letters' size about the CB's centre: they cut in at their size and hold, and the
+  // one move is the settle into the logo (Scott: "two zooms too many at the end"; the
+  // letters first closed in from huge, the CB kicked on the drop and the wall drew in)
   const settle = interpolate(frame, [D + b(0.6), b(6.2)], [0, 1], {
     ...clamp,
     easing: EASE_IN_OUT,
   });
   const WIN = 1.42; // the window's size once open, against the logo's CB
-  const hit = interpolate(frame, [D - 1, D, D + 10], [0, 1, 0], {
-    ...clamp,
-    easing: EASE_OUT,
-  });
-  const s =
-    (frame < D
-      ? 2.6 - (2.6 - WIN) * open - 0.1 * close
-      : WIN - 0.1 - (WIN - 0.1 - END_SCALE) * settle) *
-    (1 + 0.06 * hit);
+  const s = WIN - (WIN - END_SCALE) * settle;
   const y = END_Y * settle;
   // the CB's box at this size
   const cb = {
@@ -76,11 +65,8 @@ export const WindowToCB: React.FC<{
     height: cb.h,
   };
 
-  // the wall: a slow push while it holds, then drawn in towards the letters
-  const wallScale =
-    1.0 +
-    0.05 * interpolate(frame, [-b(2), OPEN], [0, 1], clamp) -
-    0.2 * interpolate(frame, [OPEN, D], [0, 1], { ...clamp, easing: EASE_OUT });
+  // the wall: the same slow push as every shot, carrying on inside the letters
+  const wallScale = 1 + 0.012 * ((frame + b(4)) / 30);
 
   // the gold rising, quickening into the drop; the CB's letters run from the box's top
   // (its SVG frame holds the wordmark below them: the CB is 451.5 of its 655.69 height)
