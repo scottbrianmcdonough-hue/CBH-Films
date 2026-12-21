@@ -10,7 +10,7 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
-import { colors, EASE_OUT, serif } from "../theme";
+import { colors, EASE_IN_OUT, EASE_OUT, serif } from "../theme";
 import { LightsToCB } from "../journey/LightsToCB";
 import { FilmFinish } from "../components/FilmFinish";
 
@@ -46,6 +46,9 @@ export type HeroCollageSpec = {
   mosaic: { beat: number; cols: number; rows: number; shots: string[]; build: number };
   lift: number; // frame the tiles fold into light (three beats before the drop)
   line: string;
+  // CBH's 25 Years lockup in place of the line (Scott, 21 Dec: "Try 25 Years ending"): shown as
+  // it is, on a card that eases from black to the lockup's own charcoal so the file sits in it
+  lockup?: { src: string; width: number; card: string; top: number; logoLift: number };
   durationInFrames: number;
   music: {
     src: string;
@@ -232,6 +235,16 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
     [0, 1],
     { ...clamp, easing: EASE_OUT },
   );
+  // the 25 Years ending: the card turns charcoal first, then the lockup comes up on it (fading
+  // both together showed the file's own charcoal as a lighter box over the half-turned card)
+  const cardIn = interpolate(frame, [film.lift + at(5.2), film.lift + at(6.6)], [0, 1], {
+    ...clamp,
+    easing: EASE_IN_OUT, // an even change of light, not a jump
+  });
+  const lockupIn = interpolate(frame, [film.lift + at(6.6), film.lift + at(7.6)], [0, 1], {
+    ...clamp,
+    easing: EASE_OUT,
+  });
   const parts = film.music.parts.map((p, i) => ({
     ...p,
     to: film.music.parts[i + 1]?.at ?? film.durationInFrames,
@@ -300,7 +313,7 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
       ) : null}
       {frame >= film.lift ? (
         <AbsoluteFill
-          style={{ zIndex: 200, transform: `translateY(${-34 * lineIn}px)` }}
+          style={{ zIndex: 200, transform: `translateY(${-(film.lockup?.logoLift ?? 34) * lineIn}px)` }}
         >
           <LightsToCB
             frame={frame - film.lift}
@@ -311,7 +324,26 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
           />
         </AbsoluteFill>
       ) : null}
-      {frame >= D ? (
+      {film.lockup && frame >= film.lift + at(5.2) ? (
+        <AbsoluteFill
+          style={{ zIndex: 190, backgroundColor: film.lockup.card, opacity: cardIn }}
+        />
+      ) : null}
+      {film.lockup && frame >= D ? (
+        <Img
+          src={staticFile(film.lockup.src)}
+          style={{
+            position: "absolute",
+            zIndex: 210,
+            width: film.lockup.width,
+            left: (W - film.lockup.width) / 2,
+            top: film.lockup.top,
+            opacity: lockupIn,
+            transform: `translateY(${(1 - lockupIn) * 14}px)`,
+          }}
+        />
+      ) : null}
+      {!film.lockup && frame >= D ? (
         <div
           style={{
             position: "absolute",

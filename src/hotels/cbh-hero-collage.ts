@@ -130,3 +130,18 @@ export const cbhHeroCollage: HeroCollageSpec = {
     fadeFrom: DROP + 70,
   },
 };
+
+// The same reel ending on CBH's 25 Years lockup in place of Bianca's line (Scott, 21 Dec).
+// public/brand/cbh-25-years-lockup-wide.png is Scott's 1920 x 1080 file cropped to its own
+// charcoal margin (1132 x 517, the lockup 1052 x 437 inside), unaltered.
+export const cbhHeroCollage25: HeroCollageSpec = {
+  ...cbhHeroCollage,
+  id: "cbh-hero-collage-wide-25",
+  lockup: {
+    src: "brand/cbh-25-years-lockup-wide.png",
+    width: 560,
+    card: "#282924",
+    top: 700,
+    logoLift: 80,
+  },
+};
