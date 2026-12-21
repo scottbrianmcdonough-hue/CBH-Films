@@ -107,6 +107,7 @@ import { RewindFilm } from "./hotel-film/rewind/RewindFilm";
 import { RolodexFilm } from "./hotel-film/rolodex/RolodexFilm";
 import { JourneyFilm } from "./hotel-film/journey/JourneyFilm";
 import { HeroCollage } from "./hotel-film/herocollage/HeroCollage";
+import { HeroCollageMap } from "./hotel-film/herocollage/HeroCollageMap";
 import {
   cbhHeroCollage,
   cbhHeroCollage25,
@@ -747,6 +748,19 @@ export const RemotionRoot: React.FC = () => {
         component={HeroCollage}
         defaultProps={{ film: cbhHeroCollage25 }}
         durationInFrames={cbhHeroCollage25.durationInFrames}
+        fps={FPS}
+        width={1920}
+        height={1080}
+      />
+      {/* the window ending with the map in front (Bianca, 21 Dec), two bars longer */}
+      <Composition
+        id={`${cbhHeroCollageWindow.id}-map`}
+        component={HeroCollageMap}
+        defaultProps={{ film: cbhHeroCollageWindow }}
+        durationInFrames={
+          cbhHeroCollageWindow.durationInFrames +
+          Math.round(8 * cbhHeroCollageWindow.beat)
+        }
         fps={FPS}
         width={1920}
         height={1080}

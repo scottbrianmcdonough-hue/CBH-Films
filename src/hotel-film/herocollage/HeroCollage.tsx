@@ -65,6 +65,9 @@ export type HeroCollageSpec = {
     top: number;
     logoLift: number;
   };
+  // with the map opening (HeroCollageMap): the first shot is already up this many frames
+  // before frame 0, opening out of the map's light, so it doesn't wipe in
+  openBare?: number;
   durationInFrames: number;
   music: {
     src: string;
@@ -127,7 +130,7 @@ const WIPE = 7; // frames a tile takes to wipe in
 
 // One tile: its photo or clip cover-cropped about its focus, wiping in from one side on
 // its beat, then drifting (a slow push) for as long as it is on screen.
-const Tile: React.FC<{
+export const Tile: React.FC<{
   shot: Shot;
   rect: Rect;
   inAt: number; // frame it lands
@@ -138,12 +141,15 @@ const Tile: React.FC<{
   // shared by every tile of the layout so they land together (Scott, 21 Dec: tiles wiping in
   // one by one "lags and then changes between the seams")
   sheet?: number;
-}> = ({ shot, rect, inAt, seed, frame, fold, sheet }) => {
+  bare?: boolean; // on screen from inAt with no wipe (the opening shot, out of the map)
+}> = ({ shot, rect, inAt, seed, frame, fold, sheet, bare }) => {
   const [x, y, w, h] = rect;
-  const k = interpolate(frame, [inAt, inAt + WIPE], [0, 1], {
-    ...clamp,
-    easing: EASE_OUT,
-  });
+  const k = bare
+    ? 1
+    : interpolate(frame, [inAt, inAt + WIPE], [0, 1], {
+        ...clamp,
+        easing: EASE_OUT,
+      });
   const dir = sheet ?? Math.floor(rand(seed) * 4); // from left, right, top or bottom
   // the share of this tile still to be uncovered: its own wipe, or the frame-wide edge
   const rest = (a: number, b: number) =>
@@ -383,7 +389,12 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
                 key={j}
                 shot={film.shots[t.shot]}
                 rect={t.rect}
-                inAt={at(t.at ?? l.beat)}
+                inAt={
+                  i === 0 && film.openBare
+                    ? at(t.at ?? l.beat) - film.openBare
+                    : at(t.at ?? l.beat)
+                }
+                bare={i === 0 && !!film.openBare}
                 seed={i * 13 + j}
                 sheet={
                   t.at === undefined
