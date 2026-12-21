@@ -103,7 +103,8 @@ export const LightsToCB: React.FC<{
   // they turn to the logo, boom". So the build stays smooth (a soft bloom at the lift, the
   // halos growing steadily) and the hit is a burst: on the drop the solid CB comes through
   // in a few frames with a small punch, a gold bloom flares behind it, a ring of light runs
-  // out, and every light throws a spark outward; all of it decays smoothly over a bar.
+  // out; all of it decays smoothly over a bar. No sparks (Scott: "less sparks off the CB,
+  // just the light burst").
   const D = b(3);
   const bloom = interpolate(frame, [0, 10, 40], [0, 0.3, 0], {
     ...clamp,
@@ -152,7 +153,7 @@ export const LightsToCB: React.FC<{
           background: `radial-gradient(circle at ${CB_CX}px ${CB_CY}px, rgba(195,158,85,${bloom}) 0%, rgba(195,158,85,0) 45%)`,
         }}
       />
-      {/* the burst on the drop: a flare behind the CB, a ring running out, a spark from each light */}
+      {/* the burst on the drop: a flare behind the CB and a ring of light running out */}
       {frame >= D - 1 && frame <= D + b(4) ? (
         <AbsoluteFill>
           <AbsoluteFill
@@ -176,47 +177,6 @@ export const LightsToCB: React.FC<{
               opacity={0.35 * (1 - after) * Math.min(1, flare * 3)}
               style={{ filter: "blur(8px)" }}
             />
-            {TARGETS.map(([tx, ty], i) => {
-              const dx = tx - CB_CX;
-              const dy = ty - CB_CY;
-              const len = Math.hypot(dx, dy) || 1;
-              const a = Math.atan2(dy, dx) + (rand(i + 5) - 0.5) * 0.5;
-              const dist = (160 + 260 * rand(i + 13)) * (W > H ? 0.8 : 1);
-              const kk = interpolate(frame, [D, D + b(2.4)], [0, 1], {
-                ...clamp,
-                easing: EASE_OUT,
-              });
-              const x0 = tx + (dx / len) * 10;
-              const y0 = ty + (dy / len) * 10;
-              const x = x0 + Math.cos(a) * dist * kk;
-              const y = y0 + Math.sin(a) * dist * kk;
-              const op = (1 - kk) * Math.min(1, (frame - D + 1) / 2);
-              return (
-                <g key={i} opacity={op}>
-                  {[1, 2, 3, 4, 5, 6, 7, 8].map((t) => {
-                    const kt = Math.max(0, kk - 0.022 * t);
-                    return (
-                      <circle
-                        key={t}
-                        cx={x0 + Math.cos(a) * dist * kt}
-                        cy={y0 + Math.sin(a) * dist * kt}
-                        r={3.2 * (1 - t / 10)}
-                        fill={colors.lightGold}
-                        opacity={0.55 * (1 - t / 9)}
-                      />
-                    );
-                  })}
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r={8}
-                    fill={colors.lightGold}
-                    opacity={0.18}
-                  />
-                  <circle cx={x} cy={y} r={3} fill="#FFF3D6" />
-                </g>
-              );
-            })}
           </svg>
         </AbsoluteFill>
       ) : null}
