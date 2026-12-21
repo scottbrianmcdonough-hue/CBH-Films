@@ -340,7 +340,13 @@ const WIDE_SWAPS: Record<number, JourneyShot> = {
     [1920, 1280],
     960,
   ), // Oakley Hall lit at dusk
-  4: still("campaigns/journey-new/hythe-seafront-aerial.jpg", [1920, 985], 960), // Hythe's seafront and beach from the air (Scott: "like a coast shot")
+  4: still(
+    "campaigns/journey-new/hythe-front-beach-aerial.jpg",
+    [1440, 1072],
+    720,
+    810,
+    480,
+  ), // Hythe Imperial front on from the air, the beach and sea behind (Scott: "the front on shot ... showing the beach")
   5: still(
     "campaigns/cosy-escapes/page2-langshott-fireside-tea.jpg",
     [1920, 1280],
