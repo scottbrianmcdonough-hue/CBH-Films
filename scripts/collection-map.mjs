@@ -3,7 +3,10 @@
 // in to start the reel with", after page 3 of Lee's sales brochure, the collection as gold
 // dots on Britain and Ireland): both islands (Natural Earth 1:10m, via world-atlas) fitted
 // into the left of the 1920x1080 frame, and the collection's hotels from the map reel
-// (src/hotel-film/journey/stops-cbh.json and extras-cbh.json, placed by town) projected onto it.
+// (src/hotel-film/journey/stops-cbh.json and extras-cbh.json, placed by town) projected onto it,
+// with Great National's hotels in Ireland (src/linkedin/gn-map/hotels.json, from
+// greatnationalhotels.com/our-hotels): the brochure shows them too, both groups being under
+// the CB Chain Code (Scott: "there're no dots over the Irish map like the brochure").
 // Usage: node scripts/collection-map.mjs (writes src/hotel-film/herocollage/collection-map.json)
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -15,7 +18,17 @@ const world = require("world-atlas/countries-10m.json");
 const dir = new URL("../src/hotel-film/journey/", import.meta.url);
 const hotels = ["stops-cbh.json", "extras-cbh.json"]
   .flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")))
-  .filter((h) => !h.ghost);
+  .filter((h) => !h.ghost)
+  .concat(
+    JSON.parse(
+      readFileSync(
+        new URL("../src/linkedin/gn-map/hotels.json", import.meta.url),
+        "utf8",
+      ),
+    )
+      .filter((h) => h.country === "ie")
+      .map((h) => ({ ...h, id: `gn-${h.id}` })),
+  );
 const outFile = new URL(
   "../src/hotel-film/herocollage/collection-map.json",
   import.meta.url,

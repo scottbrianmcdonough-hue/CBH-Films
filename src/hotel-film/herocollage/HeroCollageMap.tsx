@@ -16,7 +16,8 @@ import MAP from "./collection-map.json";
 // "just put the map frame back in to start the reel with, then we're G2G"). Two bars before
 // the collage: Britain and Ireland come up in the map reel's gold coastline, the collection's
 // hotels light up south to north (the map reel's 56, placed by town), the brochure's own
-// heading beside them in gold (its white copy left off, as Bianca asked); then the camera
+// heading beside them in gold, with Great National's hotels lit across Ireland as in the
+// brochure (Scott) (its white copy left off, as Bianca asked); then the camera
 // pushes into the Forest of Arden's light and the collage's first shot, Arden from the air,
 // opens out of it, full frame on the collage's first beat. The track runs on from two bars
 // earlier in the file, so everything after lands where it did.
@@ -137,12 +138,22 @@ export const HeroCollageMap: React.FC<{ film: HeroCollageSpec }> = ({
               opacity={mapIn}
               transform={`translate(${ax} ${ay}) scale(${zz}) translate(${-ARDEN.x} ${-ARDEN.y})`}
             >
+              {/* Ireland lit like Britain now it has hotels on it (Great National's) */}
               <path
                 d={MAP.ireland}
-                fill="#12100d"
+                fill="none"
+                stroke={colors.lightGold}
+                strokeOpacity={0.35}
+                strokeWidth={6}
+                vectorEffect="non-scaling-stroke"
+                filter="url(#mglow)"
+              />
+              <path
+                d={MAP.ireland}
+                fill="#1d1913"
                 stroke={colors.gold}
-                strokeOpacity={0.3}
-                strokeWidth={1}
+                strokeOpacity={0.95}
+                strokeWidth={1.7}
                 vectorEffect="non-scaling-stroke"
               />
               <path
