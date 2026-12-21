@@ -13,15 +13,15 @@ import SHOTS from "../hotel-film/herocollage/shots-cbh.json";
 // stunning exterior shots - finish with our logo with 'Powering quality independent
 // hotels'"). Landscape for LinkedIn, no hotel names, no map. A theme a bar on the journey
 // reel's track: exteriors (two bars, opening on the Forest of Arden drone shot), bedrooms,
-// restaurants, food, spa, golf, meeting rooms; then over the breakdown the collection builds
-// as a mosaic, its tiles fold into lights three beats before the drop and the lights burst
-// into the CB on the drop (the journey reel's agreed ending), Bianca's line beneath.
+// restaurants, food, spa, golf, meeting rooms; then the collection builds as a mosaic, its
+// tiles fold into lights three beats before the phrase downbeat and the lights burst into the
+// CB on it (the journey reel's agreed ending), Bianca's line beneath. No Whittlebury (Scott:
+// its pool and golf shots weren't working): Hatherley's pool and Dalmahoy's course instead.
 // Hotels never named on screen. Photos are the CBH-site and hotel stills already used in
 // earlier reels (file names say which hotel); Maids Head not used.
 //
-// Music: "Luxury" by Sub_Clair (Pixabay Content License), as on the journey reel: from its
-// drop (file 10.2s) eight bars of groove, then the two-bar breakdown before the drop (file
-// 6.04s) running into the same drop under the CB. A bar is 62.69 frames.
+// Music: "Luxury" by Sub_Clair (Pixabay Content License), as on the journey reel, played straight
+// through from file 6.02s (see START). A bar is 62.69 frames.
 
 const BEAT = 62.69 / 4;
 const shots = Object.fromEntries(
@@ -50,12 +50,15 @@ const FOCUS: Record<string, [number, number]> = {
   ramTub: [0.6, 0.65],
   rowSpa: [0.45, 0.6],
   fairSpa: [0.35, 0.55],
-  whitGolf: [0.3, 0.55],
+  dalCourse: [0.5, 0.6],
+  hatherPool: [0.5, 0.55],
   dalGolf: [0.45, 0.85], // below the faded sky
   hogGarden: [0.5, 0.6],
   hogDrawing: [0.45, 0.6],
 };
-Object.entries(FOCUS).forEach(([k, f]) => (shots[k] = { ...shots[k], focus: f }));
+Object.entries(FOCUS).forEach(
+  ([k, f]) => (shots[k] = { ...shots[k], focus: f }),
+);
 
 const lay = (beat: number, rects: Rect[], names: string[]): Layout => ({
   beat,
@@ -85,18 +88,23 @@ const layouts: Layout[] = [
   },
   lay(18, L.halves(), ["hardPlate", "rutPlate"]),
   // spa
-  lay(20, L.full(), ["whitPoolRef"]),
+  lay(20, L.full(), ["hatherPool"]),
   lay(22, L.thirds(), ["ramTub", "rowSpa", "fairSpa"]),
   // golf
   lay(24, L.full(), ["mountGolf"]),
-  lay(26, L.halves(), ["whitGolf", "dalGolf"]),
+  // Dalmahoy's course from the terrace, moving, beside its still
+  lay(26, L.halves(), ["dalCourse", "dalGolf"]),
   // meeting rooms
   lay(28, L.halves(), ["hayManor", "hogGarden"]),
   lay(30, L.bigLeft(), ["hayStone", "hayFitz", "hogDrawing"]),
 ];
 
-const GROOVE_END = Math.round(32 * BEAT); // the eight bars of groove, then the breakdown
-const DROP = GROOVE_END + Math.round((10.2 - 6.04) * 30);
+// One unbroken run of the track (Scott, 21 Dec: "smooth the song ... just do a collage"): from
+// the two quiet bars before its drop, so the exteriors play over them, the band comes in on the
+// bedrooms (beat 8) and the CB lands on beat 40, the downbeat of its next phrase (file 26.92s),
+// still in the full groove, after the hi-hat lift that leads into it.
+const START = 10.2 - (8 * BEAT) / 30; // file seconds at frame 0: the drop falls on beat 8
+const DROP = Math.round(40 * BEAT);
 const LIFT = DROP - Math.round(3 * BEAT);
 
 export const cbhHeroCollage: HeroCollageSpec = {
@@ -104,17 +112,37 @@ export const cbhHeroCollage: HeroCollageSpec = {
   beat: BEAT,
   shots,
   layouts,
-  // the whole collection, built over the breakdown, a tile every 2.5 frames
+  // the whole collection, built over the last bars before the CB, a tile every 2.5 frames
   mosaic: {
     beat: 32,
     cols: 6,
     rows: 4,
     build: 2.5,
     shots: [
-      "hythe", "gisBed", "ilsPlate", "ramTub", "mountGolf", "hayManor",
-      "kingFire", "ruthinCastle", "dalBed", "murPlate", "rowSpa", "hogGarden",
-      "whitGolf", "hintRest", "oakleyDusk", "nailBed", "wbPlate", "whitPoolRef",
-      "hayFitz", "rutPlate", "mountRest", "gisExt", "fairSpa", "holdsAerial",
+      "hythe",
+      "gisBed",
+      "ilsPlate",
+      "ramTub",
+      "mountGolf",
+      "hayManor",
+      "kingFire",
+      "ruthinCastle",
+      "dalBed",
+      "murPlate",
+      "rowSpa",
+      "hogGarden",
+      "dalGolf",
+      "hintRest",
+      "oakleyDusk",
+      "nailBed",
+      "wbPlate",
+      "hatherPool",
+      "hayFitz",
+      "rutPlate",
+      "mountRest",
+      "gisExt",
+      "fairSpa",
+      "holdsAerial",
     ],
   },
   lift: LIFT,
@@ -123,24 +151,23 @@ export const cbhHeroCollage: HeroCollageSpec = {
   music: {
     src: "campaigns/showcase/luxury-outro.mp3",
     gain: 0.47,
-    parts: [
-      { at: 0, from: 10.2 },
-      { at: GROOVE_END, from: 6.04 },
-    ],
+    parts: [{ at: 0, from: START }],
     fadeFrom: DROP + 70,
   },
 };
 
 // The same reel ending on CBH's 25 Years lockup in place of Bianca's line (Scott, 21 Dec).
 // public/brand/cbh-25-years-lockup-wide.png is Scott's 1920 x 1080 file cropped to its own
-// charcoal margin (1132 x 517, the lockup 1052 x 437 inside), unaltered.
+// charcoal margin (1132 x 517, the lockup 1052 x 437 inside), unaltered;
+// cbh-25-years-lockup-on-black.png is the same crop lifted off the charcoal (Scott: "lift the
+// elements and put it on top black"): each pixel un-blended from the flat #282924, so the gold,
+// the white keylines and the words keep their colours and the card is transparent.
 export const cbhHeroCollage25: HeroCollageSpec = {
   ...cbhHeroCollage,
   id: "cbh-hero-collage-wide-25",
   lockup: {
-    src: "brand/cbh-25-years-lockup-wide.png",
+    src: "brand/cbh-25-years-lockup-on-black.png",
     width: 560,
-    card: "#282924",
     top: 700,
     logoLift: 80,
   },

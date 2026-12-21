@@ -259,5 +259,21 @@
    1920,
    1080
   ]
+ },
+ "hatherPool": {
+  "src": "campaigns/november-best-loved/hatherley-manor/indoor-pool.jpg",
+  "size": [
+   1920,
+   1281
+  ]
+ },
+ "dalCourse": {
+  "src": "hotels/dalmahoy/course-view.mp4",
+  "size": [
+   1080,
+   1920
+  ],
+  "video": true,
+  "from": 0.3
  }
 }

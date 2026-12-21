@@ -43,12 +43,25 @@ export type HeroCollageSpec = {
   beat: number; // frames per beat
   shots: Record<string, Shot>;
   layouts: Layout[];
-  mosaic: { beat: number; cols: number; rows: number; shots: string[]; build: number };
+  mosaic: {
+    beat: number;
+    cols: number;
+    rows: number;
+    shots: string[];
+    build: number;
+  };
   lift: number; // frame the tiles fold into light (three beats before the drop)
   line: string;
-  // CBH's 25 Years lockup in place of the line (Scott, 21 Dec: "Try 25 Years ending"): shown as
-  // it is, on a card that eases from black to the lockup's own charcoal so the file sits in it
-  lockup?: { src: string; width: number; card: string; top: number; logoLift: number };
+  // CBH's 25 Years lockup in place of the line (Scott, 21 Dec: "Try 25 Years ending"). A
+  // transparent file goes straight onto the black (Scott: the card easing from black to
+  // charcoal was "noticeable"); `card` is only for a file on its own background colour
+  lockup?: {
+    src: string;
+    width: number;
+    card?: string;
+    top: number;
+    logoLift: number;
+  };
   durationInFrames: number;
   music: {
     src: string;
@@ -237,14 +250,24 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
   );
   // the 25 Years ending: the card turns charcoal first, then the lockup comes up on it (fading
   // both together showed the file's own charcoal as a lighter box over the half-turned card)
-  const cardIn = interpolate(frame, [film.lift + at(5.2), film.lift + at(6.6)], [0, 1], {
-    ...clamp,
-    easing: EASE_IN_OUT, // an even change of light, not a jump
-  });
-  const lockupIn = interpolate(frame, [film.lift + at(6.6), film.lift + at(7.6)], [0, 1], {
-    ...clamp,
-    easing: EASE_OUT,
-  });
+  const cardIn = interpolate(
+    frame,
+    [film.lift + at(5.2), film.lift + at(6.6)],
+    [0, 1],
+    {
+      ...clamp,
+      easing: EASE_IN_OUT, // an even change of light, not a jump
+    },
+  );
+  const lockupIn = interpolate(
+    frame,
+    [film.lift + at(film.lockup?.card ? 6.6 : 6.4), film.lift + at(7.6)],
+    [0, 1],
+    {
+      ...clamp,
+      easing: EASE_OUT,
+    },
+  );
   const parts = film.music.parts.map((p, i) => ({
     ...p,
     to: film.music.parts[i + 1]?.at ?? film.durationInFrames,
@@ -268,10 +291,15 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
                 (i < parts.length - 1
                   ? interpolate(f, [p.to - 1, p.to + 1], [1, 0], clamp)
                   : 1) *
-                interpolate(f, [film.music.fadeFrom, film.durationInFrames], [1, 0], {
-                  ...clamp,
-                  easing: Easing.in(Easing.quad),
-                })
+                interpolate(
+                  f,
+                  [film.music.fadeFrom, film.durationInFrames],
+                  [1, 0],
+                  {
+                    ...clamp,
+                    easing: Easing.in(Easing.quad),
+                  },
+                )
               );
             }}
           />
@@ -313,7 +341,10 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
       ) : null}
       {frame >= film.lift ? (
         <AbsoluteFill
-          style={{ zIndex: 200, transform: `translateY(${-(film.lockup?.logoLift ?? 34) * lineIn}px)` }}
+          style={{
+            zIndex: 200,
+            transform: `translateY(${-(film.lockup?.logoLift ?? 34) * lineIn}px)`,
+          }}
         >
           <LightsToCB
             frame={frame - film.lift}
@@ -324,9 +355,13 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
           />
         </AbsoluteFill>
       ) : null}
-      {film.lockup && frame >= film.lift + at(5.2) ? (
+      {film.lockup?.card && frame >= film.lift + at(5.2) ? (
         <AbsoluteFill
-          style={{ zIndex: 190, backgroundColor: film.lockup.card, opacity: cardIn }}
+          style={{
+            zIndex: 190,
+            backgroundColor: film.lockup.card,
+            opacity: cardIn,
+          }}
         />
       ) : null}
       {film.lockup && frame >= D ? (
