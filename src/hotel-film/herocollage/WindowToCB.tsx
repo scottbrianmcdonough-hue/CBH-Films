@@ -30,7 +30,8 @@ export const WindowToCB: React.FC<{
   const D = b(3); // the drop: the letters gold
   const ramp = (a: number, z: number) =>
     interpolate(frame, [a, z], [0, 1], { ...clamp, easing: EASE_IN_OUT });
-  const out = ramp(openAt, openAt + b(1.2)); // the wall outside the letters to black
+  // the wall outside the letters to black, over a beat and a half so the fade has no fast middle
+  const out = ramp(openAt, openAt + b(1.6));
   // the photos turn to gold in the last half beat, landing on the drop (Scott: "get something
   // to land on beat"), quickening into it so the change is on the note itself
   const gold = interpolate(frame, [D - b(0.5), D], [0, 1], {
@@ -88,10 +89,19 @@ export const WindowToCB: React.FC<{
   // of photos never stand still (the render showed 1.3s without a moving pixel there) without
   // a second zoom
   const drift = -60 * interpolate(frame, [-b(5), D], [0, 1], clamp);
-  const push = (node: React.ReactNode) => (
+  // inside the letters the photos keep travelling, gathering pace into the gold (the last render
+  // still had 1.2s without a moving pixel in the letters): 1.5 to 3px a frame, never shown
+  // outside them, so the frame's edge can't open up
+  const travel =
+    -120 *
+    interpolate(frame, [openAt, D], [0, 1], {
+      ...clamp,
+      easing: Easing.in(Easing.sin),
+    });
+  const push = (node: React.ReactNode, extra = 0) => (
     <AbsoluteFill
       style={{
-        transform: `translateX(${drift}px) scale(${wallScale})`,
+        transform: `translateX(${drift + extra}px) scale(${wallScale})`,
         transformOrigin: `${CB_CX}px ${CB_CY}px`,
       }}
     >
@@ -116,7 +126,7 @@ export const WindowToCB: React.FC<{
       ) : null}
       {/* the collection through the letters */}
       {gold < 1 ? (
-        <AbsoluteFill style={mask}>{push(children)}</AbsoluteFill>
+        <AbsoluteFill style={mask}>{push(children, travel)}</AbsoluteFill>
       ) : null}
       {/* the photos dissolving to gold */}
       <Img
