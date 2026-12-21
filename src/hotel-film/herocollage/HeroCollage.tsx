@@ -11,6 +11,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import { colors, EASE_IN_OUT, EASE_OUT, serif } from "../theme";
+import { WindowToCB } from "./WindowToCB";
 import { LightsToCB } from "../journey/LightsToCB";
 import { FilmFinish } from "../components/FilmFinish";
 
@@ -52,6 +53,8 @@ export type HeroCollageSpec = {
   };
   lift: number; // frame the tiles fold into light (three beats before the drop)
   line: string;
+  // "window": the collection becomes the CB (WindowToCB) in place of the lights
+  ending?: "lights" | "window";
   // CBH's 25 Years lockup in place of the line (Scott, 21 Dec: "Try 25 Years ending"). A
   // transparent file goes straight onto the black (Scott: the card easing from black to
   // charcoal was "noticeable"); `card` is only for a file on its own background colour
@@ -370,7 +373,32 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
           </AbsoluteFill>
         ) : null,
       )}
-      {frame >= mosaicAt && frame < film.lift + foldFrames + 2 ? (
+      {film.ending === "window" && frame >= mosaicAt ? (
+        <AbsoluteFill
+          style={{
+            zIndex: 100,
+            transform: `translateY(${-(film.lockup?.logoLift ?? 34) * lineIn}px)`,
+          }}
+        >
+          <WindowToCB frame={frame - film.lift} beat={film.beat} W={W} H={H}>
+            {frame < D + 2
+              ? mosaic.shots.map((s, i) => (
+                  <Tile
+                    key={i}
+                    shot={film.shots[s]}
+                    rect={mosaicRects[i]}
+                    inAt={mosaicAt + order.indexOf(i) * mosaic.build}
+                    seed={i * 5 + 3}
+                    frame={frame}
+                  />
+                ))
+              : null}
+          </WindowToCB>
+        </AbsoluteFill>
+      ) : null}
+      {film.ending !== "window" &&
+      frame >= mosaicAt &&
+      frame < film.lift + foldFrames + 2 ? (
         <AbsoluteFill style={{ zIndex: 100 }}>
           {mosaic.shots.map((s, i) => (
             <Tile
@@ -388,7 +416,7 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
           ))}
         </AbsoluteFill>
       ) : null}
-      {frame >= film.lift ? (
+      {film.ending !== "window" && frame >= film.lift ? (
         <AbsoluteFill
           style={{
             zIndex: 200,

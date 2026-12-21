@@ -107,7 +107,12 @@ import { RewindFilm } from "./hotel-film/rewind/RewindFilm";
 import { RolodexFilm } from "./hotel-film/rolodex/RolodexFilm";
 import { JourneyFilm } from "./hotel-film/journey/JourneyFilm";
 import { HeroCollage } from "./hotel-film/herocollage/HeroCollage";
-import { cbhHeroCollage, cbhHeroCollage25 } from "./hotels/cbh-hero-collage";
+import {
+  cbhHeroCollage,
+  cbhHeroCollage25,
+  cbhHeroCollageWindow,
+  cbhHeroCollageWindow25,
+} from "./hotels/cbh-hero-collage";
 import { SketchFilm } from "./hotel-film/sketch/SketchFilm";
 import { UnwrapFilm } from "./hotel-film/unwrap/UnwrapFilm";
 import { GN_FPS, GN_HEIGHT, GN_STATS, GN_WIDTH } from "./linkedin/GNStats";
@@ -746,6 +751,18 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      {[cbhHeroCollageWindow, cbhHeroCollageWindow25].map((film) => (
+        <Composition
+          key={film.id}
+          id={film.id}
+          component={HeroCollage}
+          defaultProps={{ film }}
+          durationInFrames={film.durationInFrames}
+          fps={FPS}
+          width={1920}
+          height={1080}
+        />
+      ))}
       {JOURNEY_FILMS.map((film) => (
         <Composition
           key={film.id}

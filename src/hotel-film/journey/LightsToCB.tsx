@@ -23,8 +23,8 @@ const rand = (seed: number) => {
 // Landscape (1920 x 1080): 560 wide, centred in the frame, the targets scaled with it.
 const CB_SRC = staticFile("brand/cbh-logo-cb-only.svg");
 const LOGO_SRC = staticFile("brand/cbh-logo-on-dark.svg");
-const END_SCALE = 0.5;
-const geometry = (W: number, H: number) => {
+export const END_SCALE = 0.5;
+export const geometry = (W: number, H: number) => {
   const wide = W > H;
   const CB_W = wide ? 560 : 860;
   const SC = CB_W / 418;

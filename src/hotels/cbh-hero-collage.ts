@@ -172,3 +172,17 @@ export const cbhHeroCollage25: HeroCollageSpec = {
     logoLift: 80,
   },
 };
+
+// The collage's own ending (Scott, 21 Dec: "try it, make it cool"): the collection becomes the
+// CB, the wall seen through the letters, gold rising through them onto the drop
+// (WindowToCB), with Bianca's line and with the 25 Years lockup.
+export const cbhHeroCollageWindow: HeroCollageSpec = {
+  ...cbhHeroCollage,
+  id: "cbh-hero-collage-wide-window",
+  ending: "window",
+};
+export const cbhHeroCollageWindow25: HeroCollageSpec = {
+  ...cbhHeroCollage25,
+  id: "cbh-hero-collage-wide-25-window",
+  ending: "window",
+};
