@@ -665,6 +665,7 @@ export const JourneyFilm: React.FC<{ film: JourneySpec }> = ({ film }) => {
     },
   );
   const lineIn = progress(frame, 8, 22);
+  const outIn = progress(frame, film.pullBack + 16, 22);
   const lineOut = interpolate(
     frame,
     [film.intro.dive - 14, film.intro.dive],
@@ -803,6 +804,28 @@ export const JourneyFilm: React.FC<{ film: JourneySpec }> = ({ film }) => {
           <div key={l}>{l}</div>
         ))}
       </div>
+      {film.outro ? (
+        <div
+          style={{
+            position: "absolute",
+            top: fr.wide ? 380 : 430,
+            left: fr.wide ? 1180 : 590,
+            textAlign: "left",
+            fontFamily: serif,
+            fontStyle: "italic",
+            fontSize: fr.wide ? 88 : 78,
+            lineHeight: 1.04,
+            color: colors.cream,
+            opacity: outIn * (1 - end),
+            transform: `translateY(${(1 - outIn) * 24}px)`,
+            textShadow: "0 4px 40px rgba(9,9,10,0.8)",
+          }}
+        >
+          {film.outro.lines.map((l) => (
+            <div key={l}>{l}</div>
+          ))}
+        </div>
+      ) : null}
       {film.watermark ? (
         <Img
           src={staticFile(film.watermark.src)}

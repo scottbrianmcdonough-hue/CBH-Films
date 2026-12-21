@@ -53,6 +53,9 @@ export type JourneySpec = {
   durationInFrames: number;
   map: JourneyMap;
   intro: { lines: string[]; dive: number }; // the camera dives to the first pin from `dive`
+  // A closing line, where the opening one sat, over the lit map as the camera pulls back;
+  // it leaves as the lights lift into the CB (Bianca, 18 Dec: "add a line at the end").
+  outro?: { lines: string[] };
   lands: number[]; // one per stop: the downbeat its shot opens out of the pin
   travel: number; // frames the thread takes between pins (ending on the next downbeat)
   zoom: number; // camera zoom on the map at a pin

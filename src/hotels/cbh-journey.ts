@@ -334,6 +334,45 @@ export const cbhJourneyShort: JourneySpec = {
 // the 9:16, at 1920 x 1080. The map draws back to fit Britain in the height, the opening line
 // in the North Sea to its right, labels bottom left, the CB centred at the end. The portrait
 // clips play as 16:9 copies (below); the photos are recropped to 16:9.
+const WIDE_SWAPS: Record<number, JourneyShot> = {
+  2: still(
+    "campaigns/festive/graded/oakley-hall-exterior.jpg",
+    [1920, 1280],
+    960,
+  ), // Oakley Hall lit at dusk
+  4: still("campaigns/journey-new/hythe-ballroom-dusk.jpg", [1920, 1282], 960), // Hythe Imperial at dusk
+  5: still(
+    "campaigns/cosy-escapes/page2-langshott-fireside-tea.jpg",
+    [1920, 1280],
+    960,
+  ), // Langshott, tea by the fire
+  7: {
+    ...still(
+      "campaigns/journey-new/whittlebury-pool-reflection.jpg",
+      [1920, 1258],
+      960,
+    ),
+    wide: { cx: 765, h: 860 }, // clear of the "Emergency Response Button" sign on the right
+  }, // Whittlebury, the spa pool's reflection (the lunch in robes read as stock)
+  9: still("campaigns/foodie-match-cut/rutland-hall.jpg", [1920, 1447], 960), // Rutland Hall's plate
+  11: still(
+    "campaigns/journey-new/fairlawns-spa-treatment.jpg",
+    [1920, 1280],
+    960,
+  ), // Fairlawns spa (CBH site)
+  12: still(
+    "campaigns/journey-new/prince-rupert-royalist-restaurant.jpg",
+    [1920, 1200],
+    960,
+  ), // Prince Rupert's Royalist restaurant (CBH site)
+  15: still("hotels/holdsworth-house/breakfast-in-bed.jpg", [1920, 1080], 960), // Holdsworth, breakfast in bed
+  19: still(
+    "campaigns/cosy-escapes/page4-dalmahoy-log-fire-bar.jpg",
+    [1920, 1080],
+    960,
+  ), // Dalmahoy's log fire bar
+};
+
 export const cbhJourneyWide: JourneySpec = {
   ...cbhJourney,
   id: "cbh-journey-wide",
@@ -366,15 +405,24 @@ export const cbhJourneyWide: JourneySpec = {
   // The portrait clips as 16:9 copies, each band cut to its subject (ffmpeg, 18 Dec: the
   // baths at the foot of the Rutland frame, Fairlawns' glasses and Wild Boar's pour high, the
   // Kingfisher's cup low, Ilsington and Holdsworth the middle): <clip>-wide.mp4.
-  stops: cbhJourney.stops.map((s) =>
-    s.shot.kind === "video"
-      ? {
-          ...s,
-          shot: {
-            ...s.shot,
-            wide: { src: s.shot.src.replace(/(-smooth)?\.mp4$/, "-wide.mp4") },
-          },
-        }
-      : s,
-  ),
+  // Bianca, 18 Dec: "fine tune some of the images, and add a line at the end". Scott (21 Dec):
+  // Rutland, Hythe, Whittlebury and Prince Rupert, then "swap all the ones you think are
+  // weak": the summer shots for a January post go for evening, fireside and spa. The Alfriston
+  // keeps its lawn (the only photo we have of it). Landscape only.
+  outro: { lines: ["Where will 2027", "take you?"] },
+  stops: cbhJourney.stops
+    .map((s, i) => ({ ...s, shot: WIDE_SWAPS[i] ?? s.shot }))
+    .map((s) =>
+      s.shot.kind === "video"
+        ? {
+            ...s,
+            shot: {
+              ...s.shot,
+              wide: {
+                src: s.shot.src.replace(/(-smooth)?\.mp4$/, "-wide.mp4"),
+              },
+            },
+          }
+        : s,
+    ),
 };
