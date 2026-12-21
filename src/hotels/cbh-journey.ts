@@ -340,20 +340,13 @@ const WIDE_SWAPS: Record<number, JourneyShot> = {
     [1920, 1280],
     960,
   ), // Oakley Hall lit at dusk
-  4: still("campaigns/journey-new/hythe-ballroom-dusk.jpg", [1920, 1282], 960), // Hythe Imperial at dusk
+  4: still("campaigns/journey-new/hythe-seafront-aerial.jpg", [1920, 985], 960), // Hythe's seafront and beach from the air (Scott: "like a coast shot")
   5: still(
     "campaigns/cosy-escapes/page2-langshott-fireside-tea.jpg",
     [1920, 1280],
     960,
   ), // Langshott, tea by the fire
-  7: {
-    ...still(
-      "campaigns/journey-new/whittlebury-pool-reflection.jpg",
-      [1920, 1258],
-      960,
-    ),
-    wide: { cx: 765, h: 860 }, // clear of the "Emergency Response Button" sign on the right
-  }, // Whittlebury, the spa pool's reflection (the lunch in robes read as stock)
+  7: still("hotels/whittlebury-park/spa-pool.jpg", [1920, 1277], 960), // Whittlebury's spa pool, no people (Scott: its photos with people look dated; "the spa")
   9: still("campaigns/foodie-match-cut/rutland-hall.jpg", [1920, 1447], 960), // Rutland Hall's plate
   11: still(
     "campaigns/journey-new/fairlawns-spa-treatment.jpg",
