@@ -131,21 +131,38 @@ const Tile: React.FC<{
   seed: number;
   frame: number;
   fold?: { at: number; frames: number }; // fold into a point of light
-}> = ({ shot, rect, inAt, seed, frame, fold }) => {
+  // one edge sweeping across the whole frame from this side (0 left, 1 right, 2 top, 3 bottom),
+  // shared by every tile of the layout so they land together (Scott, 21 Dec: tiles wiping in
+  // one by one "lags and then changes between the seams")
+  sheet?: number;
+}> = ({ shot, rect, inAt, seed, frame, fold, sheet }) => {
   const [x, y, w, h] = rect;
   const k = interpolate(frame, [inAt, inAt + WIPE], [0, 1], {
     ...clamp,
     easing: EASE_OUT,
   });
-  const dir = Math.floor(rand(seed) * 4); // from left, right, top or bottom
+  const dir = sheet ?? Math.floor(rand(seed) * 4); // from left, right, top or bottom
+  // the share of this tile still to be uncovered: its own wipe, or the frame-wide edge
+  const rest = (a: number, b: number) =>
+    Math.min(1, Math.max(0, (b - k * (dir < 2 ? W : H)) / (b - a)));
+  const p =
+    sheet === undefined
+      ? 1 - k
+      : dir === 0
+        ? rest(x, x + w) // edge moving right: x + w ahead of it is still covered
+        : dir === 1
+          ? rest(W - x - w, W - x)
+          : dir === 2
+            ? rest(y, y + h)
+            : rest(H - y - h, H - y);
   const clip =
     dir === 0
-      ? `inset(0 ${(1 - k) * 100}% 0 0)`
+      ? `inset(0 ${p * 100}% 0 0)`
       : dir === 1
-        ? `inset(0 0 0 ${(1 - k) * 100}%)`
+        ? `inset(0 0 0 ${p * 100}%)`
         : dir === 2
-          ? `inset(0 0 ${(1 - k) * 100}% 0)`
-          : `inset(${(1 - k) * 100}% 0 0 0)`;
+          ? `inset(0 0 ${p * 100}% 0)`
+          : `inset(${p * 100}% 0 0 0)`;
   const life = (frame - inAt) / 30;
   const push = 1.08 - 0.03 * k + 0.012 * Math.max(0, life);
   const f = fold
@@ -217,11 +234,7 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
   // under the mosaic while it builds
   // when each layout's last tile has landed
   const landed = layouts.map((l) =>
-    Math.max(
-      ...l.tiles.map((t, j) =>
-        t.at === undefined ? at(l.beat) + j * 2 : at(t.at),
-      ),
-    ),
+    Math.max(...l.tiles.map((t) => at(t.at ?? l.beat))),
   );
   const built = mosaicAt + mosaic.shots.length * mosaic.build + WIPE;
   const show = (i: number) =>
@@ -313,8 +326,13 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
                 key={j}
                 shot={film.shots[t.shot]}
                 rect={t.rect}
-                inAt={at(t.at ?? l.beat) + (t.at === undefined ? j * 2 : 0)}
+                inAt={at(t.at ?? l.beat)}
                 seed={i * 13 + j}
+                sheet={
+                  t.at === undefined
+                    ? Math.floor(rand(i * 7 + 1) * 4)
+                    : undefined
+                }
                 frame={frame}
               />
             ))}
