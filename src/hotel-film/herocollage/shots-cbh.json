@@ -1,0 +1,263 @@
+{
+ "arden": {
+  "src": "campaigns/amc-2026/forest-of-arden-aerial.mp4",
+  "size": [
+   1920,
+   1080
+  ],
+  "video": true
+ },
+ "hythe": {
+  "src": "campaigns/journey-new/hythe-front-beach-aerial.jpg",
+  "size": [
+   1440,
+   1072
+  ]
+ },
+ "gisExt": {
+  "src": "campaigns/showcase/gisborough-exterior.jpg",
+  "size": [
+   1500,
+   1120
+  ]
+ },
+ "oakleyDusk": {
+  "src": "campaigns/festive/oakley-hall-exterior.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "ruthinCastle": {
+  "src": "campaigns/showcase/ruthin-castle.jpg",
+  "size": [
+   1920,
+   1080
+  ]
+ },
+ "holdsAerial": {
+  "src": "hotels/holdsworth-house/aerial.jpg",
+  "size": [
+   1500,
+   844
+  ]
+ },
+ "hintFacade": {
+  "src": "hotels/hintlesham-hall/facade.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "frenshamDusk": {
+  "src": "campaigns/november-best-loved/frensham-pond/exterior-dusk.jpg",
+  "size": [
+   1920,
+   1278
+  ]
+ },
+ "hatherley": {
+  "src": "campaigns/november-best-loved/hatherley-manor/exterior.jpg",
+  "size": [
+   1920,
+   968
+  ]
+ },
+ "gisBed": {
+  "src": "campaigns/black-friday/gisborough-four-poster.jpg",
+  "size": [
+   1920,
+   1260
+  ]
+ },
+ "dalBed": {
+  "src": "campaigns/plate-to-pillow/dalmahoy-pillow.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "nailBed": {
+  "src": "campaigns/plate-to-pillow/nailcote-pillow.jpg",
+  "size": [
+   1920,
+   1281
+  ]
+ },
+ "ruthinBed": {
+  "src": "campaigns/plate-to-pillow/ruthin-pillow.jpg",
+  "size": [
+   1920,
+   1274
+  ]
+ },
+ "rowtonBed": {
+  "src": "campaigns/november-best-loved/rowton-hall/junior-suite.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "hintRest": {
+  "src": "hotels/hintlesham-hall/carriers-restaurant.jpg",
+  "size": [
+   1920,
+   1281
+  ]
+ },
+ "mountRest": {
+  "src": "hotels/the-mount/conservatory-restaurant.jpg",
+  "size": [
+   1536,
+   1129
+  ]
+ },
+ "kingFire": {
+  "src": "hotels/the-kingfisher/fireside.jpg",
+  "size": [
+   1920,
+   1440
+  ]
+ },
+ "birdcage": {
+  "src": "hotels/haycock-manor/birdcage-restaurant.jpg",
+  "size": [
+   1920,
+   1282
+  ]
+ },
+ "ilsPlate": {
+  "src": "campaigns/aa-rosettes/ilsington-plate.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "shPlate": {
+  "src": "campaigns/aa-rosettes/speech-house-plate.jpg",
+  "size": [
+   1920,
+   1281
+  ]
+ },
+ "murPlate": {
+  "src": "campaigns/aa-rosettes/murrays-plate.jpg",
+  "size": [
+   1904,
+   1428
+  ]
+ },
+ "wbPlate": {
+  "src": "campaigns/aa-rosettes/wild-boar-plate.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "hardPlate": {
+  "src": "campaigns/plate-to-pillow/hardwick-plate.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "rutPlate": {
+  "src": "campaigns/foodie-match-cut/rutland-hall.jpg",
+  "size": [
+   1920,
+   1447
+  ]
+ },
+ "whitPoolRef": {
+  "src": "campaigns/journey-new/whittlebury-pool-reflection.jpg",
+  "size": [
+   1920,
+   1258
+  ]
+ },
+ "ramTub": {
+  "src": "campaigns/november-best-loved/ramside-hall/hot-tub-dusk.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "rowSpa": {
+  "src": "campaigns/november-best-loved/rowton-hall/spa-pool.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "fairSpa": {
+  "src": "campaigns/journey-new/fairlawns-spa-treatment.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "mountGolf": {
+  "src": "hotels/the-mount/golf-course.jpg",
+  "size": [
+   1920,
+   1440
+  ]
+ },
+ "whitGolf": {
+  "src": "hotels/whittlebury-park/golf.jpg",
+  "size": [
+   1920,
+   1281
+  ]
+ },
+ "dalGolf": {
+  "src": "campaigns/black-friday/dalmahoy-golf.jpg",
+  "size": [
+   1920,
+   1439
+  ]
+ },
+ "hayManor": {
+  "src": "hotels/haycock-manor/meeting-manor-suite.jpg",
+  "size": [
+   1920,
+   1080
+  ]
+ },
+ "hogGarden": {
+  "src": "hotels/hogarths-stone-manor/garden-suite-event.jpg",
+  "size": [
+   1500,
+   1079
+  ]
+ },
+ "hayStone": {
+  "src": "hotels/haycock-manor/clips-wide/boardroom-stone.mp4",
+  "size": [
+   1920,
+   1080
+  ],
+  "video": true
+ },
+ "hayFitz": {
+  "src": "hotels/haycock-manor/meeting-fitzwilliam.jpg",
+  "size": [
+   1920,
+   1280
+  ]
+ },
+ "hogDrawing": {
+  "src": "hotels/hogarths-stone-manor/drawing-room-event.jpg",
+  "size": [
+   1920,
+   1278
+  ]
+ },
+ "hayOval": {
+  "src": "hotels/haycock-manor/meeting-boardroom-oval.jpg",
+  "size": [
+   1920,
+   1080
+  ]
+ }
+}
