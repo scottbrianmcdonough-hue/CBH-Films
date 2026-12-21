@@ -221,6 +221,30 @@ const Tile: React.FC<{
   );
 };
 
+// A layout's black ground, wiping in across the frame on the same edge as its tiles.
+const Backing: React.FC<{ inAt: number; dir: number; frame: number }> = ({
+  inAt,
+  dir,
+  frame,
+}) => {
+  const p =
+    100 *
+    (1 -
+      interpolate(frame, [inAt, inAt + WIPE], [0, 1], {
+        ...clamp,
+        easing: EASE_OUT,
+      }));
+  const clip = [
+    `inset(0 ${p}% 0 0)`,
+    `inset(0 0 0 ${p}%)`,
+    `inset(0 0 ${p}% 0)`,
+    `inset(${p}% 0 0 0)`,
+  ][dir];
+  return (
+    <AbsoluteFill style={{ backgroundColor: colors.black, clipPath: clip }} />
+  );
+};
+
 export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
   const frame = useCurrentFrame();
   const at = (b: number) => Math.round(b * film.beat);
@@ -321,6 +345,13 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
       {layouts.map((l, i) =>
         show(i) ? (
           <AbsoluteFill key={i} style={{ zIndex: i }}>
+            {/* black behind the tiles, swept in with them, so the gutters never show the
+                layout before (Scott: "the gaps you can see the previous photo") */}
+            <Backing
+              inAt={at(l.beat)}
+              dir={Math.floor(rand(i * 7 + 1) * 4)}
+              frame={frame}
+            />
             {l.tiles.map((t, j) => (
               <Tile
                 key={j}
