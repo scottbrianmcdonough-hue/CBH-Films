@@ -101,10 +101,11 @@ export const LightsToCB: React.FC<{
   // Dec: first "make sure it's smooth" (the bloom at the lift came on in 2 frames and the
   // halos snapped together), then "the CB needs more of that burst, right on the beat when
   // they turn to the logo, boom". So the build stays smooth (a soft bloom at the lift, the
-  // halos growing steadily) and the hit is a burst: on the drop the solid CB comes through
-  // in a few frames with a small punch, a gold bloom flares behind it, a ring of light runs
-  // out; all of it decays smoothly over a bar. No sparks (Scott: "less sparks off the CB,
-  // just the light burst").
+  // halos growing steadily) and the hit is a burst on the CB itself (Scott: "not a huge
+  // pulse, just on the CB itself, like the dots burst light and become the CB"): on the
+  // drop every dot inside the letters flares, their light runs together and fills the CB
+  // white hot, and it cools to the solid gold over a beat and a half. Nothing reaches past
+  // the letters but a tight glow (the bloom, ring and sparks tried first are gone).
   const D = b(3);
   const bloom = interpolate(frame, [0, 10, 40], [0, 0.3, 0], {
     ...clamp,
@@ -113,27 +114,16 @@ export const LightsToCB: React.FC<{
   const lightIn = interpolate(frame, [b(1.6), D], [0, 1], clamp);
   const solid = interpolate(frame, [D - 2, D + 3], [0, 1], clamp);
   const flare =
-    interpolate(frame, [D - 1, D + 2], [0, 1], clamp) *
-    interpolate(frame, [D + 2, D + b(3)], [1, 0], {
+    interpolate(frame, [D - 2, D + 1], [0, 1], clamp) *
+    interpolate(frame, [D + 1, D + b(1.5)], [1, 0], {
       ...clamp,
       easing: EASE_OUT,
     });
-  const after = interpolate(frame, [D, D + b(2)], [0, 1], {
-    ...clamp,
-    easing: EASE_OUT,
-  });
-  const punch =
-    1 +
-    0.07 *
-      interpolate(frame, [D - 2, D + 1, D + 16], [0, 1, 0], {
-        ...clamp,
-        easing: EASE_OUT,
-      });
   const pinsOut = 1 - interpolate(frame, [D - 1, D + 5], [0, 1], clamp);
   const settle = ease(4.8, 6.2);
   const full = ease(5.8, 6.8);
   const shimmer = interpolate(frame, [b(7), b(8.6)], [-0.6, 1.6], clamp);
-  const cbScale = (1 - (1 - END_SCALE) * settle) * punch;
+  const cbScale = 1 - (1 - END_SCALE) * settle;
   const cbY = END_Y * settle;
   const pinR = 7;
   const mask = {
@@ -153,33 +143,6 @@ export const LightsToCB: React.FC<{
           background: `radial-gradient(circle at ${CB_CX}px ${CB_CY}px, rgba(195,158,85,${bloom}) 0%, rgba(195,158,85,0) 45%)`,
         }}
       />
-      {/* the burst on the drop: a flare behind the CB and a ring of light running out */}
-      {frame >= D - 1 && frame <= D + b(4) ? (
-        <AbsoluteFill>
-          <AbsoluteFill
-            style={{
-              background: `radial-gradient(circle at ${CB_CX}px ${CB_CY}px, rgba(255,236,196,${0.55 * flare}) 0%, rgba(195,158,85,${0.4 * flare}) 22%, rgba(195,158,85,0) 60%)`,
-            }}
-          />
-          <svg
-            width={W}
-            height={H}
-            viewBox={`0 0 ${W} ${H}`}
-            style={{ position: "absolute" }}
-          >
-            <circle
-              cx={CB_CX}
-              cy={CB_CY}
-              r={SVG.w * (0.55 + 1.1 * after)}
-              fill="none"
-              stroke={colors.lightGold}
-              strokeWidth={14 * (1 - after) + 2}
-              opacity={0.35 * (1 - after) * Math.min(1, flare * 3)}
-              style={{ filter: "blur(8px)" }}
-            />
-          </svg>
-        </AbsoluteFill>
-      ) : null}
       {/* the lights in flight with trails, landed and growing into one glow; the second
           copy is clipped to the CB, so the grown light keeps its shape */}
       {[0, 1].map((clipped) => (
@@ -218,7 +181,7 @@ export const LightsToCB: React.FC<{
               );
               const glow = Math.max(0.35 * (1 - pos.k), landFlash, lightIn);
               const r = pinR;
-              const halo = r * (3 + 3 * glow + 10 * lightIn);
+              const halo = r * (3 + 3 * glow + 10 * lightIn + 12 * flare);
               const trail: React.ReactNode[] = [];
               if (pos.k > 0 && pos.k < 1) {
                 for (let k = 1; k <= 12; k++) {
@@ -280,7 +243,14 @@ export const LightsToCB: React.FC<{
             width: SVG.w,
             height: SVG.h,
             opacity: solid,
-            filter: `blur(${(1 - solid) * 6}px) drop-shadow(0 0 ${30 * solid + 40 * flare}px rgba(195,158,85,${0.35 + 0.45 * flare}))`,
+            filter: `blur(${(1 - solid) * 6}px) drop-shadow(0 0 ${30 * solid + 14 * flare}px rgba(195,158,85,${0.35 + 0.3 * flare}))`,
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            ...mask,
+            opacity: flare,
+            background: `radial-gradient(circle at ${CB_CX}px ${CB_CY}px, #FFF8E6 0%, #F4DFAE 55%, ${colors.lightGold} 100%)`,
           }}
         />
         <Img
