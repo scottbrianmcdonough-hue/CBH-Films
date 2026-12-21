@@ -346,6 +346,7 @@ const WIDE_SWAPS: Record<number, JourneyShot> = {
     [1920, 1280],
     960,
   ), // Langshott, tea by the fire
+  6: still("hotels/the-kingfisher/fireside.jpg", [1920, 1440], 960, 1080, 760), // The Kingfisher's lantern lit table set for dinner (Scott: "something better than the teapot"; after Langshott's tea it reads as dinner)
   7: still("hotels/whittlebury-park/spa-pool.jpg", [1920, 1277], 960), // Whittlebury's spa pool, no people (Scott: its photos with people look dated; "the spa")
   9: still("campaigns/foodie-match-cut/rutland-hall.jpg", [1920, 1447], 960), // Rutland Hall's plate
   11: still(
