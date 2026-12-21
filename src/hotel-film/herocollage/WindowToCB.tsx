@@ -1,17 +1,16 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile } from "remotion";
-import { colors, EASE_IN_OUT, EASE_OUT } from "../theme";
+import { EASE_IN_OUT, EASE_OUT } from "../theme";
 import { END_SCALE, geometry } from "../journey/LightsToCB";
 
 // The collage's own ending (Scott, 21 Dec: the lights becoming the CB was borrowed from the
-// map reel, "try it, make it cool"): the collection becomes the CB. The full wall of photos
-// holds and pushes in; a beat after the lift it cuts on the half bar to the CB as a window,
-// the wall carrying on inside the letters and black outside, a soft gold glow round their
-// edges; over the next beat
-// gold rises up through the letters from the bottom behind a bright edge and fills them
-// exactly on the drop (the phrase's downbeat, three beats after the lift), flaring white
-// hot and cooling to the solid gold; then it settles into the full logo and one shimmer,
-// where LightsToCB's ending settles, so the line or the lockup comes up in the same place.
+// map reel, "try it, make it cool"): the full wall of the collection becomes the CB. From the
+// lift the wall outside the letters fades to black over a beat, leaving the letters full of
+// the collection; then the photos dissolve to gold, whole on the drop (the phrase's downbeat,
+// three beats after the lift); it settles into the full logo and one shimmer where
+// LightsToCB's ending settles, so the line or the lockup comes up in the same place. One
+// zoom, the settle, and no burst (Scott: "keep the stage where the letters are full but
+// don't do a double zoom or burst"): the wall's push eases to a stop as the letters form.
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const CB_SRC = staticFile("brand/cbh-logo-cb-only.svg");
@@ -22,23 +21,35 @@ export const WindowToCB: React.FC<{
   beat: number;
   W: number;
   H: number;
-  children: React.ReactNode; // the wall of photos, full frame
-}> = ({ frame, beat, W, H, children }) => {
+  openAt: number; // frames since the lift when the wall starts becoming the CB
+  outside: React.ReactNode; // the wall, full frame
+  children: React.ReactNode; // the wall again, seen inside the letters
+}> = ({ frame, beat, W, H, openAt, outside, children }) => {
   const { SVG, CB_CX, CB_CY, svgLeft, svgTop, END_Y } = geometry(W, H);
   const b = (n: number) => Math.round(n * beat);
-  const OPEN = b(1); // the window cuts in (the half bar)
-  const D = b(3); // the drop: the letters full of gold
-  const FILL = b(2); // the gold starts rising
-
-  // the letters' size about the CB's centre: they cut in at their size and hold, and the
-  // one move is the settle into the logo (Scott: "two zooms too many at the end"; the
-  // letters first closed in from huge, the CB kicked on the drop and the wall drew in)
-  const settle = interpolate(frame, [D + b(0.6), b(6.2)], [0, 1], {
+  const D = b(3); // the drop: the letters gold
+  const ramp = (a: number, z: number) =>
+    interpolate(frame, [a, z], [0, 1], { ...clamp, easing: EASE_IN_OUT });
+  const out = ramp(openAt, openAt + b(1.2)); // the wall outside the letters to black
+  // the photos turn to gold in the last half beat, landing on the drop (Scott: "get something
+  // to land on beat"), quickening into it so the change is on the note itself
+  const gold = interpolate(frame, [D - b(0.5), D], [0, 1], {
     ...clamp,
-    easing: EASE_IN_OUT,
+    easing: Easing.in(Easing.cubic),
   });
-  const WIN = 1.42; // the window's size once open, against the logo's CB
-  const s = WIN - (WIN - END_SCALE) * settle;
+  const settle = ramp(D, b(5)); // ends on beat 42, as the line comes up
+  const full = ramp(b(4.2), b(5.2));
+  const shimmer = interpolate(frame, [b(5.6), b(7.2)], [-0.6, 1.6], clamp);
+  const glow = 0.5 * out * (1 - ramp(D, D + b(1)));
+  const WIN = 1.42; // the letters' size while the collage shows through, against the logo's CB
+  // the pop as the letters land gold (Scott: "need that pop when it becomes the logo
+  // gold"): a quick 5% kick and a flash of brighter gold inside the letters, over in a
+  // quarter of a second; no light round them and no second zoom
+  const pop = interpolate(frame, [D - 1, D + 1, D + 8], [0, 1, 0], {
+    ...clamp,
+    easing: EASE_OUT,
+  });
+  const s = (WIN - (WIN - END_SCALE) * settle) * (1 + 0.05 * pop);
   const y = END_Y * settle;
   // the CB's box at this size
   const cb = {
@@ -65,47 +76,34 @@ export const WindowToCB: React.FC<{
     height: cb.h,
   };
 
-  // the wall: the same slow push as every shot, carrying on inside the letters
-  const wallScale = 1 + 0.012 * ((frame + b(4)) / 30);
+  // one steady push from before the CB comes out to the drop
+  const wallScale =
+    1 +
+    0.06 *
+      interpolate(frame, [-b(5), openAt + b(1.2)], [0, 1], {
+        ...clamp,
+        easing: EASE_OUT,
+      });
+  const push = (node: React.ReactNode) => (
+    <AbsoluteFill
+      style={{
+        transform: `scale(${wallScale})`,
+        transformOrigin: `${CB_CX}px ${CB_CY}px`,
+      }}
+    >
+      {node}
+    </AbsoluteFill>
+  );
 
-  // the gold rising, quickening into the drop; the CB's letters run from the box's top
-  // (its SVG frame holds the wordmark below them: the CB is 451.5 of its 655.69 height)
-  const rise = interpolate(frame, [FILL, D], [0, 1], {
-    ...clamp,
-    easing: Easing.in(Easing.quad),
-  });
-  const letters = 451.5 / 655.69;
-  const edge = cb.top + cb.h * letters * (1 - rise); // the fill line, in frame pixels
-  const flare =
-    interpolate(frame, [D, D + 2], [0, 1], clamp) *
-    interpolate(frame, [D + 2, D + b(1.5)], [1, 0], {
-      ...clamp,
-      easing: EASE_OUT,
-    });
-  const glow =
-    interpolate(frame, [OPEN, OPEN + 4, OPEN + b(1.5)], [0, 0.9, 0.45], clamp) *
-    (1 - interpolate(frame, [D, D + b(1)], [0, 1], clamp));
-  const full = interpolate(frame, [b(5.8), b(6.8)], [0, 1], {
-    ...clamp,
-    easing: EASE_IN_OUT,
-  });
-  const shimmer = interpolate(frame, [b(7), b(8.6)], [-0.6, 1.6], clamp);
-
-  if (frame < OPEN) {
-    return (
-      <AbsoluteFill
-        style={{
-          transform: `scale(${wallScale})`,
-          transformOrigin: `${CB_CX}px ${CB_CY}px`,
-        }}
-      >
-        {children}
-      </AbsoluteFill>
-    );
-  }
   return (
     <AbsoluteFill>
-      {/* a soft gold glow round the letters, outside them (the photos cover the inside) */}
+      {/* the collage outside the letters, fading to black */}
+      {out < 1 ? (
+        <AbsoluteFill style={{ opacity: 1 - out }}>
+          {push(outside)}
+        </AbsoluteFill>
+      ) : null}
+      {/* a soft gold glow round the letters as the outside goes dark */}
       {glow > 0 ? (
         <Img
           src={CB_SRC}
@@ -113,41 +111,16 @@ export const WindowToCB: React.FC<{
         />
       ) : null}
       {/* the collection through the letters */}
-      {frame < D + 2 ? (
-        <AbsoluteFill style={mask}>
-          <AbsoluteFill
-            style={{
-              transform: `scale(${wallScale})`,
-              transformOrigin: `${CB_CX}px ${CB_CY}px`,
-            }}
-          >
-            {children}
-          </AbsoluteFill>
-        </AbsoluteFill>
+      {gold < 1 ? (
+        <AbsoluteFill style={mask}>{push(children)}</AbsoluteFill>
       ) : null}
-      {/* the gold rising through them, a bright edge on its line */}
+      {/* the photos dissolving to gold */}
       <Img
         src={CB_SRC}
         style={{
           ...cbImg,
-          clipPath: `inset(${Math.max(0, edge - cb.top)}px 0 0 0)`,
-          filter: `drop-shadow(0 0 ${24 + 16 * flare}px rgba(255,232,186,${0.3 + 0.4 * flare}))`,
-        }}
-      />
-      {rise > 0 && rise < 1 ? (
-        <AbsoluteFill
-          style={{
-            ...mask,
-            background: `linear-gradient(to bottom, rgba(255,246,224,0) ${edge - 26}px, rgba(255,246,224,0.95) ${edge}px, rgba(255,232,186,0) ${edge + 34}px)`,
-          }}
-        />
-      ) : null}
-      {/* on the drop the full letters flare white hot and cool to gold */}
-      <AbsoluteFill
-        style={{
-          ...mask,
-          opacity: flare,
-          background: `radial-gradient(circle at ${CB_CX}px ${CB_CY + y}px, #FFF8E6 0%, #F4DFAE 55%, ${colors.lightGold} 100%)`,
+          opacity: gold,
+          filter: `brightness(${1 + 0.28 * pop}) drop-shadow(0 0 ${20 + 10 * pop}px rgba(255,232,186,${0.3 * gold + 0.25 * pop}))`,
         }}
       />
       {/* the full logo and one shimmer across the CB */}

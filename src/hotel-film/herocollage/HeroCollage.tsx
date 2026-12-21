@@ -272,6 +272,17 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
   const order = mosaic.shots
     .map((_, i) => i)
     .sort((a, b) => rand(a + 7) - rand(b + 7));
+  // the whole collection as a wall, for the window ending
+  const wall = mosaic.shots.map((s, i) => (
+    <Tile
+      key={i}
+      shot={film.shots[s]}
+      rect={mosaicRects[i]}
+      inAt={mosaicAt + order.indexOf(i) * mosaic.build}
+      seed={i * 5 + 3}
+      frame={frame}
+    />
+  ));
   // the lights: each tile folds into one at its middle and gives off a few more round it,
   // enough to trace the whole CB (the journey's map had 57)
   const lights = mosaicRects.flatMap(([x, y, w, h], i) =>
@@ -282,11 +293,13 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
   );
   const foldFrames = Math.round(film.beat * 0.75);
   const D = film.lift + at(3); // the drop
+  // the window ending's logo settles sooner, so the line comes up over the settle's end
+  const win = film.ending === "window";
   const lineIn = interpolate(
     frame,
-    [film.lift + at(6.4), film.lift + at(7.6)],
+    [film.lift + at(win ? 5 : 6.4), film.lift + at(win ? 6.2 : 7.6)],
     [0, 1],
-    { ...clamp, easing: EASE_OUT },
+    { ...clamp, easing: win ? EASE_IN_OUT : EASE_OUT },
   );
   // the 25 Years ending: the card turns charcoal first, then the lockup comes up on it (fading
   // both together showed the file's own charcoal as a lighter box over the half-turned card)
@@ -301,11 +314,13 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
   );
   const lockupIn = interpolate(
     frame,
-    [film.lift + at(film.lockup?.card ? 6.6 : 6.4), film.lift + at(7.6)],
+    win
+      ? [film.lift + at(5), film.lift + at(6.2)]
+      : [film.lift + at(film.lockup?.card ? 6.6 : 6.4), film.lift + at(7.6)],
     [0, 1],
     {
       ...clamp,
-      easing: EASE_OUT,
+      easing: win ? EASE_IN_OUT : EASE_OUT,
     },
   );
   const parts = film.music.parts.map((p, i) => ({
@@ -347,7 +362,15 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
       ))}
       {layouts.map((l, i) =>
         show(i) ? (
-          <AbsoluteFill key={i} style={{ zIndex: i }}>
+          <AbsoluteFill
+            key={i}
+            style={{
+              zIndex: i,
+              // under the building wall the last layout fades out, so its photos don't
+              // vanish from the wall's gutters in one frame when the wall is built
+              opacity: interpolate(frame, [mosaicAt, built], [1, 0], clamp),
+            }}
+          >
             {/* black behind the tiles, swept in with them, so the gutters never show the
                 layout before (Scott: "the gaps you can see the previous photo") */}
             <Backing
@@ -380,19 +403,15 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
             transform: `translateY(${-(film.lockup?.logoLift ?? 34) * lineIn}px)`,
           }}
         >
-          <WindowToCB frame={frame - film.lift} beat={film.beat} W={W} H={H}>
-            {frame < D + 2
-              ? mosaic.shots.map((s, i) => (
-                  <Tile
-                    key={i}
-                    shot={film.shots[s]}
-                    rect={mosaicRects[i]}
-                    inAt={mosaicAt + order.indexOf(i) * mosaic.build}
-                    seed={i * 5 + 3}
-                    frame={frame}
-                  />
-                ))
-              : null}
+          <WindowToCB
+            frame={frame - film.lift}
+            beat={film.beat}
+            W={W}
+            H={H}
+            openAt={-Math.round(film.beat)} // the downbeat before the lift (beat 36)
+            outside={wall}
+          >
+            {frame < D + 2 ? wall : null}
           </WindowToCB>
         </AbsoluteFill>
       ) : null}
