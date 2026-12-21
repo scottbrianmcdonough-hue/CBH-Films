@@ -104,26 +104,44 @@ export const LightsToCB: React.FC<{
   // halos growing steadily) and the hit is a burst on the CB itself (Scott: "not a huge
   // pulse, just on the CB itself, like the dots burst light and become the CB"): on the
   // drop every dot inside the letters flares, their light runs together and fills the CB
-  // white hot, and it cools to the solid gold over a beat and a half. Nothing reaches past
-  // the letters but a tight glow (the bloom, ring and sparks tried first are gone).
+  // white hot, and it cools to the solid gold over a beat and a half. Then "it's weak now,
+  // it needs to hit that note" and "the bursts become the CB, not out of it": up to the note
+  // the dots stay pools of light; on the note each one bursts, its light spreading only
+  // inside the letters, the bursts run together into the white hot CB, which kicks 8% and
+  // cools to gold. No bloom across the frame, ring or sparks (tried first).
   const D = b(3);
   const bloom = interpolate(frame, [0, 10, 40], [0, 0.3, 0], {
     ...clamp,
     easing: EASE_IN_OUT,
   });
-  const lightIn = interpolate(frame, [b(1.6), D], [0, 1], clamp);
-  const solid = interpolate(frame, [D - 2, D + 3], [0, 1], clamp);
+  // no hint of the CB's outline before the note (Scott: "you don't see the CB until the
+  // burst"): the dots stay loose lights in the dark, and the copy clipped to the letters
+  // only takes over on the note itself
+  const lightIn = interpolate(frame, [D - 1, D], [0, 1], clamp);
+  // on the note every dot bursts, its light spreading only inside the letters, and the
+  // bursts run together into the CB (Scott: "the bursts become the CB, not out of it")
+  const burstK = interpolate(frame, [D - 1, D + 3], [0, 1], {
+    ...clamp,
+    easing: EASE_OUT,
+  });
+  const solid = interpolate(frame, [D + 1, D + 5], [0, 1], clamp);
   const flare =
-    interpolate(frame, [D - 2, D + 1], [0, 1], clamp) *
-    interpolate(frame, [D + 1, D + b(1.5)], [1, 0], {
+    interpolate(frame, [D, D + 2], [0, 1], clamp) *
+    interpolate(frame, [D + 2, D + b(1.5)], [1, 0], {
       ...clamp,
       easing: EASE_OUT,
     });
-  const pinsOut = 1 - interpolate(frame, [D - 1, D + 5], [0, 1], clamp);
+  // the hit itself: every dot throws its light out on the note and the CB kicks, both over
+  // in about half a beat
+  const hit = interpolate(frame, [D - 1, D, D + 10], [0, 1, 0], {
+    ...clamp,
+    easing: EASE_OUT,
+  });
+  const pinsOut = 1 - interpolate(frame, [D + 3, D + 9], [0, 1], clamp);
   const settle = ease(4.8, 6.2);
   const full = ease(5.8, 6.8);
   const shimmer = interpolate(frame, [b(7), b(8.6)], [-0.6, 1.6], clamp);
-  const cbScale = 1 - (1 - END_SCALE) * settle;
+  const cbScale = (1 - (1 - END_SCALE) * settle) * (1 + 0.08 * hit);
   const cbY = END_Y * settle;
   const pinR = 7;
   const mask = {
@@ -181,7 +199,7 @@ export const LightsToCB: React.FC<{
               );
               const glow = Math.max(0.35 * (1 - pos.k), landFlash, lightIn);
               const r = pinR;
-              const halo = r * (3 + 3 * glow + 10 * lightIn + 12 * flare);
+              const halo = r * (3 + 3 * glow + 4 * lightIn + 18 * burstK);
               const trail: React.ReactNode[] = [];
               if (pos.k > 0 && pos.k < 1) {
                 for (let k = 1; k <= 12; k++) {
@@ -227,6 +245,39 @@ export const LightsToCB: React.FC<{
           </svg>
         </AbsoluteFill>
       ))}
+      {/* on the note each dot bursts, inside the letters only, and the bursts fill the CB */}
+      {frame >= D - 1 && frame <= D + 12 ? (
+        <AbsoluteFill
+          style={{
+            transform: `translateY(${cbY}px) scale(${cbScale})`,
+            transformOrigin: `${CB_CX}px ${CB_CY}px`,
+            opacity: 1 - interpolate(frame, [D + 4, D + 12], [0, 1], clamp),
+            ...mask,
+          }}
+        >
+          <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+            <defs>
+              <radialGradient id="dotburst">
+                <stop offset="0" stopColor="#FFFFFF" stopOpacity={0.85} />
+                <stop offset="0.2" stopColor="#FFF3D6" stopOpacity={0.45} />
+                <stop offset="1" stopColor={colors.lightGold} stopOpacity={0} />
+              </radialGradient>
+            </defs>
+            {origins.map((_, i) => {
+              const [tx, ty] = TARGETS[order.indexOf(i) % TARGETS.length];
+              return (
+                <circle
+                  key={i}
+                  cx={tx}
+                  cy={ty}
+                  r={pinR * (2 + 20 * burstK)}
+                  fill="url(#dotburst)"
+                />
+              );
+            })}
+          </svg>
+        </AbsoluteFill>
+      ) : null}
       {/* the solid CB through the light, then the full logo and one shimmer */}
       <AbsoluteFill
         style={{
@@ -243,7 +294,7 @@ export const LightsToCB: React.FC<{
             width: SVG.w,
             height: SVG.h,
             opacity: solid,
-            filter: `blur(${(1 - solid) * 6}px) drop-shadow(0 0 ${30 * solid + 14 * flare}px rgba(195,158,85,${0.35 + 0.3 * flare}))`,
+            filter: `blur(${(1 - solid) * 6}px) drop-shadow(0 0 ${30 * solid + 12 * flare}px rgba(255,232,186,${0.35 + 0.35 * flare}))`,
           }}
         />
         <AbsoluteFill
