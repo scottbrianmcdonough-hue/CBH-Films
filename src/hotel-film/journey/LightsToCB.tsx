@@ -97,9 +97,19 @@ export const LightsToCB: React.FC<{
   };
   const ease = (a: number, z: number) =>
     interpolate(frame, [b(a), b(z)], [0, 1], { ...clamp, easing: EASE_IN_OUT });
-  const bloom = interpolate(frame, [0, 2, 18], [0, 0.45, 0], clamp);
-  const lightIn = ease(2.4, 3.5);
-  const solid = ease(3.0, 4.5);
+  // Polish (Scott, 21 Dec: "when the lights pop in the logo at the end make sure it's
+  // smooth"): the bloom behind the map came on in 2 frames, so it now rises over a third of
+  // a beat and falls away over two; the halos grew to full in about a beat, fastest in the
+  // middle, and all 57 at once read as a flash as the solid CB came through, so they grow
+  // over twice as long, a little smaller, and the solid CB fades up across them.
+  const bloom = interpolate(frame, [0, 10, 40], [0, 0.3, 0], {
+    ...clamp,
+    easing: EASE_IN_OUT,
+  });
+  // steady, not eased: an ease's steep middle had every halo touching its neighbours on the
+  // same frame, the dots snapping into a filled CB
+  const lightIn = interpolate(frame, [b(2.0), b(4.4)], [0, 1], clamp);
+  const solid = ease(2.6, 4.8);
   const pinsOut = 1 - ease(3.8, 4.8);
   const settle = ease(4.8, 6.2);
   const full = ease(5.8, 6.8);
@@ -162,7 +172,7 @@ export const LightsToCB: React.FC<{
               );
               const glow = Math.max(0.35 * (1 - pos.k), landFlash, lightIn);
               const r = pinR;
-              const halo = r * (3 + 3 * glow + 22 * lightIn);
+              const halo = r * (3 + 3 * glow + 10 * lightIn);
               const trail: React.ReactNode[] = [];
               if (pos.k > 0 && pos.k < 1) {
                 for (let k = 1; k <= 12; k++) {
