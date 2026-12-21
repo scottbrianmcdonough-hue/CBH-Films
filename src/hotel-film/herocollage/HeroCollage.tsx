@@ -322,7 +322,7 @@ export const HeroCollage: React.FC<{ film: HeroCollageSpec }> = ({ film }) => {
             textAlign: "center",
             fontFamily: serif,
             fontWeight: 500,
-            fontSize: 46,
+            fontSize: 61, // a third bigger so it reads on a phone in the feed (was 46)
             color: colors.cream,
             opacity: lineIn,
             transform: `translateY(${(1 - lineIn) * 14}px)`,
