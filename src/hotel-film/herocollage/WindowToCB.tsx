@@ -84,10 +84,14 @@ export const WindowToCB: React.FC<{
         ...clamp,
         easing: EASE_OUT,
       });
+  // and a steady drift sideways from the wall's first tile to the gold, so the letters full
+  // of photos never stand still (the render showed 1.3s without a moving pixel there) without
+  // a second zoom
+  const drift = -60 * interpolate(frame, [-b(5), D], [0, 1], clamp);
   const push = (node: React.ReactNode) => (
     <AbsoluteFill
       style={{
-        transform: `scale(${wallScale})`,
+        transform: `translateX(${drift}px) scale(${wallScale})`,
         transformOrigin: `${CB_CX}px ${CB_CY}px`,
       }}
     >
