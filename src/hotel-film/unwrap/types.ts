@@ -49,15 +49,24 @@ export type UnwrapSpec = {
   // first section, each section into the next, the last into the gift or the end card).
   lands: number[];
   // Without an opening the film starts straight on the first section.
-  opening?: { eyebrow?: string; lines: string[]; still?: UnwrapShot };
+  // `foot`: the words low on the left over the clip, there from frame one (a Story's hook).
+  opening?: {
+    eyebrow?: string;
+    lines: string[];
+    still?: UnwrapShot;
+    foot?: boolean;
+  };
   sections: UnwrapSection[];
   gift?: {
     // The voucher: the real CBH artwork when supplied, else the black and gold card.
     art?: { src: string; size: [number, number] };
     card: { eyebrow: string; title: string[] };
-    headline: string; // large, beneath the voucher
+    headline: string | string[]; // large, beneath the voucher
     small: string; // gold caps under it
   };
+  // A Story: hold on the gift to the end, no end card, the CB mark staying on; the voucher
+  // sits high with the words under it and room for a link sticker beneath.
+  holdGift?: boolean;
   endAt: number; // frame the end card arrives (the gift clears just before)
   // The usual end card; with no lines, the brand card: the shimmering logo and the address.
   endCard: { lines: string[]; location: string };
@@ -83,8 +92,10 @@ export const validateUnwrap = (f: UnwrapSpec) => {
   f.sections.forEach((sec, i) => {
     const k = first + i;
     const name = sec.label?.name.join(" ") ?? `section ${i + 1}`;
-    if (!sec.label && sec.shots.some((s) => !s.tag))
-      fail(`${name}: name the hotel, on the section or on every shot`);
+    if (!sec.label && !sec.line && sec.shots.some((s) => !s.tag))
+      fail(
+        `${name}: name the hotel, on the section or on every shot, or give it a line`,
+      );
     if (sec.cuts.length !== sec.shots.length - 1)
       fail(`${name}: give one cut between each pair of shots`);
     // Every shot holds at least 0.8s between cuts and peels.
@@ -106,8 +117,12 @@ export const validateUnwrap = (f: UnwrapSpec) => {
   const last = f.lands[f.lands.length - 1];
   if (f.gift && f.endAt - last < 90) fail("give the gift at least 3s");
   if (f.endAt < last) fail("the end card can't arrive before the last unwrap");
-  if (f.durationInFrames - f.endAt < 90) fail("give the end card at least 3s");
-  if (f.music.fadeFrom < f.endAt) fail("start the music fade on the end card");
+  if (!f.holdGift) {
+    if (f.durationInFrames - f.endAt < 90)
+      fail("give the end card at least 3s");
+    if (f.music.fadeFrom < f.endAt)
+      fail("start the music fade on the end card");
+  }
   if (f.music.startAt + f.durationInFrames > f.music.trimmedSeconds * 30)
     fail("the film is longer than the trimmed music");
 };

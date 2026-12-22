@@ -1187,4 +1187,10 @@ with no history and no renders:
   cards; no real site, hotel or URL (names and URLs are grey bars, titles generic), no Google logo; no background light or bar glow (Scott: "get rid of the gradient halo"). Post
   `out/gn-seo-case-post.txt`, Thu 17 Dec. The ripple engine's corner CB is now solid brand cream over the film finish
   (`cb-watermark-cream.png`; the 72% white read grey), and its caps have no underline and regular tracking (Scott, 16 Dec).
+- `last-minute-gift-story` (22 Dec, unwrap engine, 16.3s, -15.4 LUFS): the last minute gift voucher Story for Tue 22 Dec,
+  "Three sleeps left, / one present short?" over Hatherley's red bow, the frame unwrapping into a stay (Kingfisher
+  fireplace, Haycock cocktail, treehouse bath, Hatherley bedroom, "Give them / a night away"), then into CBH's voucher
+  artwork ("Gift vouchers", INSTANT EMAIL DELIVERY; no price, Scott), held to the end with room for the "Send a stay"
+  sticker to /gift-vouchers/. New in the engine: `holdGift` and the opening's `foot`. Happy Christmas Jazz (Jingle Bells),
+  its last 16 seconds. Ticket `out/last-minute-gift-story-ticket.txt`.
 - `the-kingfisher`, `whittlebury-park-stay-dine` (+ `-story` cuts): done.
