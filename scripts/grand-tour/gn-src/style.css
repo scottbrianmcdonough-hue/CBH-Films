@@ -1,0 +1,744 @@
+/* The Grand Tour, Great National edition: styles
+   VOICE    an arcade game for sales events, premium not toy-like
+   IDEA     an 8-bit arcade cabinet in Great National navy and lime: a road trip up the Wild Atlantic Way
+   PICTURE  the game screen itself, a side-scrolling vintage car through four regions
+   COLOUR   GN navy cabinet, lime, white; the scenery's own colours (drawn by game.js)
+   TYPE     Press Start 2P for the game, Source Serif 4 for the brand lines (GN's serif)
+   LAYOUT   one column: the HUD bar, the 16:9 screen, the controls, a line under the cabinet */
+
+/* ========== Fonts ==========
+   Carried with the game (fonts/, SIL Open Font License, see fonts/OFL.txt), so the text never falls back to a
+   serif when Google Fonts is blocked or offline. The single files carry them inline. */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url(fonts/press-start-2p.woff2) format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url(fonts/source-serif-4.woff2) format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url(fonts/source-serif-4-italic.woff2) format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+
+/* ========== Colours ========== */
+:root {
+  color-scheme: dark;
+  --how-font: 'Source Serif 4', Georgia, serif;
+  --bg: #0f1e2b; /* the page: GN navy, deeper */
+  --gold: #afbd37; /* GN lime (the name kept from the CBH edition: the accent) */
+  --pale: #ffffff; /* white */
+  --red: #d2464b; /* hearts */
+  --dim: #8a9aa6; /* hints and the footnote */
+  --cabinet: #152c3d; /* the cabinet's face: GN navy */
+  --cabinet-rim: #22405a; /* the inner rim round the cabinet */
+  --title-shadow: #0b1822; /* the drop shadow on the big titles */
+  --veil: rgba(15, 30, 43, 0.6); /* behind the title and game over screens */
+  --band: rgba(15, 30, 43, 0.85); /* the stop card's bands over the photo */
+  --panel-solid: rgba(15, 30, 43, 0.95); /* the pause panel */
+  --dim-pale: #b7c3cc; /* the treat on the stop card */
+}
+
+/* ========== Page ========== */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--pale);
+  font:
+    16px/1.5 'Press Start 2P',
+    monospace;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center; /* safe: a page taller than the window scrolls from its top, never cut off above it */
+  padding-block: 16px;
+  padding-left: max(4vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(4vw, 16px, env(safe-area-inset-right, 0px));
+}
+
+/* ========== Cabinet ========== */
+.cab {
+  width: min(100%, 960px);
+  flex: none;
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--cabinet);
+  box-shadow:
+    inset 0 0 0 6px var(--bg),
+    inset 0 0 0 8px var(--cabinet-rim);
+}
+
+/* on a wide screen the cabinet also fits the window's height, so the HUD, the controls and the logo are all in view
+   (a laptop window is often under 800px tall): the screen gets what's left after about 370px of cabinet, logo and
+   footnote, and the cabinet is that 16:9 plus its 30px of padding and border; never narrower than 480px */
+@media (min-width: 621px) {
+  .cab {
+    width: min(100%, 960px, max(480px, calc((100dvh - 370px) * 16 / 9 + 30px)));
+  }
+}
+
+/* ========== HUD: score, keys, lives, region and miles ========== */
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 6px 4px 12px;
+  font-size: clamp(9px, 1.4vw, 13px);
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+.hud b {
+  color: var(--pale);
+  font-weight: 400;
+}
+/* the pixel hearts */
+/* the pixel hearts, in the HUD and on the result */
+.hud svg,
+.big svg {
+  height: 1.1em;
+  width: auto;
+  vertical-align: -0.15em;
+  margin-left: 0.35em;
+  shape-rendering: crispEdges;
+}
+
+/* ========== Screen: the game canvas ========== */
+.screen {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: var(--bg);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* ========== Overlays: the title and game over screens ========== */
+.ov {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+  text-align: center;
+  padding: 12px;
+  background: var(--veil);
+}
+.ov[hidden] {
+  display: none;
+}
+.mark {
+  width: clamp(34px, 7vw, 64px);
+  height: auto;
+}
+/* the title's roundel sits in a wider tap zone, so taps between or beside its letters still count (and don't start the game) */
+.tour-tap {
+  position: relative;
+  z-index: 1; /* over the title's words, which reach into its zone */
+  padding: 16px 28px;
+  margin: -16px -28px;
+  touch-action: manipulation;
+  -webkit-touch-callout: none; /* no "save image" menu when it's held on an iPhone */
+  -webkit-user-select: none;
+  user-select: none;
+}
+.tour-tap .mark {
+  display: block;
+}
+.ttl {
+  font-size: clamp(18px, 4.6vw, 42px);
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--title-shadow);
+  line-height: 1.2;
+}
+.sub[hidden] {
+  display: none;
+}
+.sub {
+  font:
+    italic 400 clamp(13px, 2vw, 20px)/1.3 'Source Serif 4',
+    Georgia,
+    serif;
+  color: var(--pale);
+}
+.blink {
+  font-size: clamp(9px, 1.5vw, 13px);
+  color: var(--pale);
+  animation: blink 1s steps(2) infinite;
+}
+.best {
+  font-size: clamp(9px, 1.5vw, 13px);
+  color: var(--pale);
+}
+.best span {
+  color: var(--gold);
+}
+.best span.keys {
+  color: var(--pale); /* the N hint in tour mode, keyboards only */
+}
+.big {
+  font-size: clamp(12px, 2.2vw, 20px);
+  color: var(--pale);
+  line-height: 1.8;
+}
+.big span {
+  color: var(--gold);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ========== Buttons and the link ========== */
+button,
+.cta {
+  font: inherit;
+  font-size: clamp(9px, 1.4vw, 12px);
+  padding: 12px 14px;
+  min-height: 44px;
+  border: 2px solid var(--gold);
+  background: var(--bg);
+  color: var(--gold);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+button[hidden] {
+  display: none; /* the SKIP button, until tour mode is on */
+}
+button:hover,
+.cta:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+button:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid var(--pale);
+  outline-offset: 2px;
+}
+
+/* ========== The pause screen: a black panel framed in gold, over the game ========== */
+.pause-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.4vw, 12px);
+  padding: clamp(12px, 2.6vw, 24px) clamp(18px, 4vw, 40px);
+  background: var(--panel-solid);
+  border: 1px solid var(--gold);
+}
+
+/* ========== The code screen (hosted previews only) ========== */
+.gate {
+  background: var(--bg); /* hides the title behind it */
+}
+.gate input {
+  font: inherit;
+  font-size: clamp(10px, 1.6vw, 14px);
+  width: 13em;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--pale);
+  text-transform: uppercase;
+  text-align: center;
+}
+.gate input:focus-visible {
+  outline: 2px solid var(--pale);
+  outline-offset: 2px;
+}
+.gate .wrong {
+  color: var(--red);
+}
+/* 16px on phones, or iOS Safari zooms in on the box */
+@media (pointer: coarse) {
+  .gate input {
+    font-size: 16px;
+  }
+}
+
+/* ========== The overnight stop: the hotel's photo, its name and the next level ========== */
+.stop {
+  position: absolute;
+  inset: 0;
+  font-size: clamp(8px, 1.5vw, 14px);
+  line-height: 1.5;
+}
+.stop[hidden] {
+  display: none;
+}
+.stop .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* the gold frame round the card */
+.stop::after {
+  content: '';
+  position: absolute;
+  inset: clamp(3px, 0.9%, 8px);
+  border: 1px solid var(--gold);
+  pointer-events: none;
+}
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--band);
+  padding: clamp(6px, 1.6vw, 16px) clamp(10px, 3vw, 28px);
+  visibility: hidden;
+}
+.band.top {
+  top: 0;
+  text-align: center;
+}
+.band div {
+  text-wrap: balance; /* no word left on a line of its own */
+}
+.band.bottom {
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* the end screen's hotels, each a link to its page */
+.route {
+  font-size: clamp(8px, 1.3vw, 11px);
+  line-height: 2;
+  color: var(--dim-pale);
+}
+.route[hidden],
+.cta[hidden] {
+  display: none;
+}
+.route a {
+  color: var(--gold);
+}
+.route a:hover,
+.route a:focus-visible {
+  color: var(--pale);
+}
+
+.stop .place {
+  color: var(--gold);
+}
+.stop .name {
+  color: var(--pale);
+}
+.stop .treat {
+  color: var(--dim-pale);
+}
+.stop .miles {
+  color: var(--gold);
+}
+/* the hearts coming back: their own line, bigger, so the pop and the beat read */
+.stop .back {
+  color: var(--pale);
+}
+.stop .hearts svg {
+  width: 1.6em;
+  height: auto;
+  margin-left: 0.2em;
+  vertical-align: -0.1em;
+}
+.stop .go {
+  flex: none;
+  display: flex;
+  gap: 8px;
+}
+.stop .view[hidden] {
+  display: none;
+}
+/* a narrow screen (a phone held upright): the treat line on top, the two buttons in a row beneath it */
+@media (max-width: 620px) {
+  .band.bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .stop .go > * {
+    flex: 1;
+    justify-content: center;
+  }
+}
+/* each part shows in its turn (classes set by game.js); the finish shows the photo alone */
+.stop.in .band {
+  visibility: visible;
+}
+.stop .name,
+.stop .treat,
+.stop .miles,
+.stop .back,
+.stop #sGo,
+.stop .view {
+  visibility: hidden;
+}
+.stop.in.in-name .name,
+.stop.in.in-treat .treat,
+.stop.in.in-miles .miles,
+.stop.in.in-miles .back,
+.stop.in.in-go #sGo,
+.stop.in.in-go .view {
+  visibility: visible;
+}
+.stop.bare .band {
+  display: none;
+}
+
+/* ========== Steering pad: phones held upright ==========
+   On a phone the thumb steering on the screen covered the hazards coming in from the right, so a pad under the screen
+   takes the thumb instead; its height maps to the road's three lanes. Hidden everywhere else. */
+.pad {
+  display: none;
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  .pad {
+    display: block;
+    position: relative;
+    height: clamp(110px, 22vh, 220px);
+    margin-top: 10px;
+    border: 2px solid var(--cabinet-rim);
+    border-radius: 10px;
+    background: var(--bg);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+/* the two lane lines, where the road's dashes run between the lanes */
+.pad .lane {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  border-top: 2px dashed var(--cabinet-rim);
+}
+.pad .lane:first-child {
+  top: 33.3%;
+}
+.pad .lane:nth-child(2) {
+  top: 66.6%;
+}
+/* the car's place on the road, following it (game.js sets --f, 0 at the top to 1 at the bottom), kept inside the pad */
+.pad .dot {
+  --f: 0.5;
+  position: absolute;
+  left: 50%;
+  top: calc(9px + (100% - 18px) * var(--f));
+  width: 64px;
+  height: 14px;
+  margin: -7px 0 0 -32px;
+  border-radius: 7px;
+  background: var(--gold);
+}
+.pad .label {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 8px;
+  line-height: 1.9;
+  text-align: center;
+  color: var(--dim);
+  pointer-events: none;
+}
+
+/* ========== Controls: the steering hint, pause and sound ========== */
+.ctl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  font-size: clamp(8px, 1.2vw, 11px);
+  color: var(--dim);
+}
+.btns {
+  display: flex;
+  gap: 8px;
+}
+/* the touch hint on phones and tablets, the cursor and keys hint everywhere else */
+.touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .touch {
+    display: inline;
+  }
+  .keys {
+    display: none;
+  }
+}
+
+/* ========== Footnote under the cabinet ========== */
+.foot {
+  margin-top: 14px;
+  font:
+    500 14px/1.5 'Source Serif 4',
+    Georgia,
+    serif;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* ========== Motion ========== */
+/* a heart coming back at an overnight stop pops in with a glow; with all three back the row beats twice */
+.h {
+  display: inline-block;
+  font-style: normal;
+}
+.h.back {
+  animation: heart-back 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.beat .h {
+  animation: heart-beat 1s ease-in-out 0.3s 2;
+}
+.beat .h.back {
+  animation:
+    heart-back 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
+    heart-beat 1s ease-in-out 0.45s 2;
+}
+@keyframes heart-back {
+  0% {
+    transform: scale(0.3);
+  }
+  45% {
+    transform: scale(1.8);
+    filter: drop-shadow(0 0 5px var(--red));
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* lub dub, then rest */
+@keyframes heart-beat {
+  0%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.35);
+    filter: drop-shadow(0 0 6px var(--red));
+  }
+  24% {
+    transform: scale(1.05);
+  }
+  36% {
+    transform: scale(1.25);
+    filter: drop-shadow(0 0 4px var(--red));
+  }
+}
+/* the result's lines wait their turn in the tally, then pop in */
+.later {
+  visibility: hidden;
+}
+.big span.r {
+  color: var(--pale); /* a tallied line: only its numbers in gold */
+}
+.big .hero {
+  font-size: 1.6em; /* the score, the number that counts */
+}
+.big .small {
+  font-size: 0.75em;
+}
+.pop,
+.big .n {
+  display: inline-block;
+}
+.pop {
+  animation: pop 0.3s steps(3);
+}
+@keyframes pop {
+  0% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* ========== How to play ========== */
+.how {
+  z-index: 4;
+  padding: clamp(8px, 2vw, 20px);
+}
+.how-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 16px);
+  max-width: 640px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(12px, 2.4vw, 24px);
+  background: var(--panel-solid);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+}
+.how-ttl {
+  font-size: clamp(13px, 2.6vw, 24px);
+}
+.how-list {
+  display: grid;
+  gap: clamp(6px, 1.2vw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.how-list li {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 14px);
+}
+/* the game's own sprites, drawn by game.js, kept pixel sharp */
+.how-list .ic {
+  position: static;
+  flex: none;
+  width: clamp(26px, 4.4vw, 40px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.how-list li > span {
+  font:
+    500 clamp(14px, 2.2vw, 20px)/1.25 var(--how-font);
+  color: var(--pale);
+}
+/* the new high score on the result: bigger and flashing */
+.newbest {
+  font-size: 1.35em;
+  animation: blink 0.6s steps(2) 4;
+}
+
+/* ========== The opening ident: GN presents ==========
+   Solid over everything, so the title only shows once it fades (game.js, The opening ident) */
+.intro {
+  z-index: 5;
+  background: var(--cabinet);
+  gap: clamp(10px, 2.4vw, 22px);
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+}
+.intro.out {
+  opacity: 0;
+}
+/* the first step where the sound is still asleep: only the prompt shows */
+.intro-enter {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 14px);
+}
+.intro.enter .intro-enter {
+  display: flex;
+}
+.intro-enter .blink {
+  font-size: clamp(10px, 1.9vw, 16px);
+  color: var(--gold);
+}
+.intro.enter > :not(.intro-enter) {
+  display: none;
+}
+/* the mark: drawn in big pixels first, then sharp, with a glow as it lands */
+.intro-mark {
+  position: static; /* not the game canvas's full cover */
+  flex: none;
+  width: clamp(64px, 16vw, 140px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.intro.glow .intro-mark {
+  animation: intro-glow 0.9s ease-out;
+}
+@keyframes intro-glow {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(1);
+  }
+  25% {
+    filter: drop-shadow(0 0 14px var(--gold));
+    transform: scale(1.06);
+  }
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(1);
+  }
+}
+/* the name, typed in: the first line, then the second smaller */
+.intro-name {
+  min-height: 3.2em;
+  font-size: clamp(11px, 2.6vw, 24px);
+  line-height: 1.6;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--title-shadow);
+}
+.intro-name span {
+  display: block;
+}
+.intro-name .small {
+  font-size: 0.62em;
+}
+.intro-presents {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.intro-presents.show {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro.glow .intro-mark {
+    animation: none;
+  }
+  .blink,
+  .pop,
+  .h.back,
+  .beat .h {
+    animation: none;
+  }
+}

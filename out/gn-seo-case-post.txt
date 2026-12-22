@@ -1,0 +1,36 @@
+[LI] GN: Page 1 isn't what it used to be (Chris Kenny's SEO case study, animation)
+
+Video: gn-seo-case-wide.mp4 (16:9, with sound; Scott: landscape for LinkedIn). Thumbnail: out/gn-seo-case-thumbnail.jpg
+(1920x1080, the frame at 12.4s with its line as "Page 1 has filled up", no "But": average position 2.8 beside the full page, "First screen ends", our client third).
+
+Copy:
+𝗣𝗮𝗴𝗲 𝟭 𝗶𝘀𝗻'𝘁 𝘄𝗵𝗮𝘁 𝗶𝘁 𝘂𝘀𝗲𝗱 𝘁𝗼 𝗯𝗲.
+
+We moved one of our UK hotel clients up Google. Across five generic search terms, its average position rose from 𝟳.𝟯 𝘁𝗼 𝟮.𝟴 year on year.
+
+Fewer people clicked through: organic clicks on those terms fell 𝟰𝟬%. Ads, AI Overviews, maps and hotel carousels now sit above the results, so third place can be off the first screen. Pew Research Center found people clicked a traditional result on 𝟴% of searches that showed an AI Overview, against 𝟭𝟱% when none appeared.
+
+So we don't judge search on its own. Across every channel, supported by paid activity, the hotel's 𝗯𝗼𝗼𝗸𝗶𝗻𝗴 𝗽𝗮𝗴𝗲 𝘃𝗶𝗲𝘄𝘀 𝗿𝗼𝘀𝗲 𝟲𝟲.𝟰% year on year 📈
+
+"SEO is not becoming less important. Its role is evolving."
+Christopher Kenny, Chief Marketing & Communications Officer
+
+🔗 Talk to our Digital Growth team: https://www.corporate.greatnationalhotels.com/contact-us/
+
+Time slot: Fri 18 Dec, today (before the run up to Christmas)
+
+Notes:
+- Figures from Chris's case study only ("Google Page 1: Better SEO Doesn't Mean More Traffic"); the hotel stays anonymous.
+- Chris asked to be quoted and tagged (16 Dec): tag him on "Christopher Kenny" when posting (the copy sent to him
+  for reference shows his name plain).
+- Scott: leading with "clicks fell 40%" made the SEO look like it failed, so the post and the video run climb, AI,
+  every channel, result. The 66.4% says "supported by paid activity" (Chris's own wording) in both.
+- Chris (17 Dec): make the page position more pronounced ("AI, paid, potentially Google Maps, a carousel"): the video's
+  second beat now stacks sponsored results, the AI Overview, a map pack and a hotels carousel above the results, then
+  draws back to show 3rd below the first screen; the post's third paragraph says the same. 33.7s, no pad under the knocks.
+- Scott (18 Dec): the video's search is "country house hotels uk" (pounds, UK GN photos) in a real hotel search's
+  order, since Chris's client is a UK hotel ("one of our UK hotel clients", his intro). The post says UK again.
+- The still (out/seo-gap/) is replaced by the video for GN; the CBH post can stay a still or use the same idea later.
+
+To confirm:
+- The link: GN's corporate contact page (Scott, 16 Dec).

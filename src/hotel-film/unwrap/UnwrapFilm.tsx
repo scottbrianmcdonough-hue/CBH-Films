@@ -25,6 +25,7 @@ const C: Pt = [W / 2, H / 2];
 const TILT = (-6 * Math.PI) / 180;
 const U: Pt = [Math.cos(TILT), Math.sin(TILT)];
 const N_UP: Pt = [Math.sin(TILT), -Math.cos(TILT)];
+const SINE = Easing.inOut(Easing.sin);
 const CURL = 70; // radius the paper rolls round as it lifts
 const LAG = 2; // the lower half follows the upper by a couple of frames
 const FRAME: Pt[] = [
@@ -184,8 +185,10 @@ const Flight: React.FC<{ h: Half; id: string }> = ({ h, id }) => {
 };
 
 // The gold ribbon drawing across the frame, left to right, a light travelling at its tip.
-const Ribbon: React.FC<{ p: number }> = ({ p }) => {
-  const L = 560;
+const Ribbon: React.FC<{ p: number; reach?: number }> = ({
+  p,
+  reach: L = 560,
+}) => {
   const a: Pt = [C[0] - U[0] * L, C[1] - U[1] * L];
   const b: Pt = [a[0] + U[0] * 2 * L * p, a[1] + U[1] * 2 * L * p];
   return (
@@ -413,31 +416,40 @@ const Tag: React.FC<{ name: string; place: string; from: number }> = ({
   );
 };
 
+// The words at the foot of a sheet: cream Cormorant italic, low on the left.
+const footLine: React.CSSProperties = {
+  position: "absolute",
+  left: 72,
+  bottom: 560,
+  fontFamily: serif,
+  fontStyle: "italic",
+  fontWeight: 400,
+  fontSize: 92,
+  lineHeight: 1.02,
+  color: colors.cream,
+  textShadow: "0 4px 40px rgba(9,9,10,0.7)",
+};
+// On a Story: bigger and heavier, read at a glance over a busy picture.
+const storyLine: React.CSSProperties = {
+  ...footLine,
+  bottom: 540,
+  fontWeight: 500,
+  fontSize: 108,
+  textShadow: "0 2px 10px rgba(9,9,10,0.55), 0 4px 44px rgba(9,9,10,0.85)",
+};
+
 // A short line that plays off the pictures, in Cormorant italic above the tags: it rises
 // as its chapter is uncovered and fades before the chapter moves on.
 const ChapterLine: React.FC<{
   text: string[];
   from: number;
   until: number;
-}> = ({ text, from, until }) => {
+  story?: boolean;
+}> = ({ text, from, until, story }) => {
   const frame = useCurrentFrame();
   const out = interpolate(frame, [until - 10, until], [1, 0], clamp);
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: 72,
-        bottom: 560,
-        opacity: out,
-        fontFamily: serif,
-        fontStyle: "italic",
-        fontWeight: 400,
-        fontSize: 92,
-        lineHeight: 1.02,
-        color: colors.cream,
-        textShadow: "0 4px 40px rgba(9,9,10,0.7)",
-      }}
-    >
+    <div style={{ ...(story ? storyLine : footLine), opacity: out }}>
       {text.map((line, i) => (
         <Rise key={line} from={from + i * 5}>
           {line}
@@ -458,7 +470,17 @@ const Hotel: React.FC<{
   labelFrom: number;
   ruleTo: number;
   lineUntil: number;
-}> = ({ section, starts, frames, push, labelFrom, ruleTo, lineUntil }) => (
+  story?: boolean;
+}> = ({
+  section,
+  starts,
+  frames,
+  push,
+  labelFrom,
+  ruleTo,
+  lineUntil,
+  story,
+}) => (
   <AbsoluteFill style={{ backgroundColor: colors.black }}>
     {section.shots.map((shot, i) => {
       const from = starts[i];
@@ -481,6 +503,7 @@ const Hotel: React.FC<{
         text={section.line.text}
         from={labelFrom}
         until={lineUntil}
+        story={story}
       />
     ) : null}
   </AbsoluteFill>
@@ -546,63 +569,75 @@ const Opening: React.FC<{
   eyebrow?: string;
   lines: string[];
   still?: UnwrapShot;
+  foot?: boolean;
   frames: number;
   push: number;
-}> = ({ eyebrow, lines, still, frames, push }) => (
-  <AbsoluteFill style={{ backgroundColor: colors.black }}>
-    {still ? (
-      <>
-        <Shot shot={still} frames={frames} push={push} />
-        <AbsoluteFill
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(9,9,10,0.82) 0%, rgba(9,9,10,0.7) 30%, rgba(9,9,10,0.15) 52%, rgba(9,9,10,0.1) 100%)",
-          }}
-        />
-      </>
-    ) : null}
-    <div
-      style={{
-        position: "absolute",
-        top: still ? 290 : 600,
-        width: W,
-        textAlign: "center",
-        fontFamily: serif,
-        fontStyle: "italic",
-        fontWeight: 400,
-        fontSize: 104,
-        lineHeight: 1.04,
-        color: colors.cream,
-        textShadow: still ? "0 2px 24px rgba(9,9,10,0.6)" : undefined,
-      }}
-    >
-      {eyebrow ? (
-        <Rise from={6}>
-          <div
+}> = ({ eyebrow, lines, still, foot, frames, push }) =>
+  foot && still ? (
+    <AbsoluteFill style={{ backgroundColor: colors.black }}>
+      <Shot shot={still} frames={frames} push={push} />
+      <Scrim />
+      <div style={storyLine}>
+        {lines.map((line) => (
+          <div key={line}>{line}</div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  ) : (
+    <AbsoluteFill style={{ backgroundColor: colors.black }}>
+      {still ? (
+        <>
+          <Shot shot={still} frames={frames} push={push} />
+          <AbsoluteFill
             style={{
-              fontFamily: sans,
-              fontStyle: "normal",
-              fontWeight: 600,
-              fontSize: 30,
-              letterSpacing: "0.32em",
-              paddingLeft: "0.32em",
-              textTransform: "uppercase",
-              color: colors.gold,
-              marginBottom: 18,
+              background:
+                "linear-gradient(to bottom, rgba(9,9,10,0.82) 0%, rgba(9,9,10,0.7) 30%, rgba(9,9,10,0.15) 52%, rgba(9,9,10,0.1) 100%)",
             }}
-          >
-            {eyebrow}
-          </div>
-        </Rise>
+          />
+        </>
       ) : null}
-      {lines.map((line, i) => (
-        <Rise key={line} from={12 + i * 6}>
-          {line}
-        </Rise>
-      ))}
-    </div>
-  </AbsoluteFill>
-);
+      <div
+        style={{
+          position: "absolute",
+          top: still ? 290 : 600,
+          width: W,
+          textAlign: "center",
+          fontFamily: serif,
+          fontStyle: "italic",
+          fontWeight: 400,
+          fontSize: 104,
+          lineHeight: 1.04,
+          color: colors.cream,
+          textShadow: still ? "0 2px 24px rgba(9,9,10,0.6)" : undefined,
+        }}
+      >
+        {eyebrow ? (
+          <Rise from={6}>
+            <div
+              style={{
+                fontFamily: sans,
+                fontStyle: "normal",
+                fontWeight: 600,
+                fontSize: 30,
+                letterSpacing: "0.32em",
+                paddingLeft: "0.32em",
+                textTransform: "uppercase",
+                color: colors.gold,
+                marginBottom: 18,
+              }}
+            >
+              {eyebrow}
+            </div>
+          </Rise>
+        ) : null}
+        {lines.map((line, i) => (
+          <Rise key={line} from={12 + i * 6}>
+            {line}
+          </Rise>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
 
 // The voucher: the black and gold card (or the real CBH artwork) slides up into the open
 // gift and settles, a light crosses it, and the terms rise beneath it.
@@ -610,27 +645,38 @@ const Gift: React.FC<{
   gift: NonNullable<UnwrapSpec["gift"]>;
   from: number;
   out: number;
-}> = ({ gift, from, out }) => {
+  hold?: boolean;
+  smooth?: boolean;
+}> = ({ gift, from, out, hold, smooth }) => {
   const frame = useCurrentFrame();
   const slide = progress(frame, from, 34);
-  const fade = interpolate(frame, [out - 12, out], [1, 0], clamp);
+  const fade = hold ? 1 : interpolate(frame, [out - 12, out], [1, 0], clamp);
+  const headline = [gift.headline].flat();
+  const rise = interpolate(frame, [0, 60], [1, 0], {
+    ...clamp,
+    easing: Easing.out(Easing.sin),
+  });
+  // Held to the end: the voucher keeps easing closer, so the last seconds never freeze.
+  const near = hold ? interpolate(frame, [from, out], [1, 1.07], clamp) : 1;
   const sweep = interpolate(frame, [from + 38, from + 72], [-40, 140], clamp);
   const cardW = gift.art ? W : 820;
   const cardH = gift.art ? (W * gift.art.size[1]) / gift.art.size[0] : 500;
   return (
     <AbsoluteFill style={{ backgroundColor: colors.black, opacity: fade }}>
-      <AbsoluteFill
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 40% at 50% 44%, rgba(195,158,85,0.2), transparent 70%)",
-          opacity: slide,
-        }}
-      />
+      {hold ? null : (
+        <AbsoluteFill
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 40% at 50% 44%, rgba(195,158,85,0.2), transparent 70%)",
+            opacity: slide,
+          }}
+        />
+      )}
       <div
         style={{
           position: "absolute",
           left: (W - cardW) / 2,
-          top: gift.art ? 400 : 560,
+          top: hold ? 235 : gift.art ? 400 : 560,
           width: cardW,
           height: cardH,
           perspective: 1800,
@@ -640,16 +686,23 @@ const Gift: React.FC<{
           style={{
             width: "100%",
             height: "100%",
-            transform: gift.art
-              ? `translateY(${(1 - slide) * 1100}px) rotateX(${(1 - slide) * 28}deg) rotate(${(1 - slide) * -5}deg)`
-              : `translateY(${(1 - slide) * 1100}px) rotateX(${(1 - slide) * 28}deg) rotate(${-4 + slide * 2.5}deg)`,
-            transformOrigin: "50% 100%",
+            transform: smooth
+              ? `translateY(${rise * 70}px) scale(${near * (1 - rise * 0.05)})`
+              : gift.art
+                ? `translateY(${(1 - slide) * 1100}px) rotateX(${(1 - slide) * 28}deg) rotate(${(1 - slide) * -5}deg) scale(${near})`
+                : `translateY(${(1 - slide) * 1100}px) rotateX(${(1 - slide) * 28}deg) rotate(${-4 + slide * 2.5}deg)`,
+            transformOrigin: hold ? "50% 50%" : "50% 100%",
           }}
         >
           {gift.art ? (
             <Img
               src={staticFile(gift.art.src)}
-              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                filter: hold ? "brightness(1.35)" : undefined,
+              }}
             />
           ) : (
             <div
@@ -731,7 +784,7 @@ const Gift: React.FC<{
       <div
         style={{
           position: "absolute",
-          top: gift.art ? 1270 : 1150,
+          top: hold ? 1060 : gift.art ? 1270 : 1150,
           width: W,
           textAlign: "center",
           fontFamily: serif,
@@ -742,18 +795,22 @@ const Gift: React.FC<{
           textShadow: "0 4px 40px rgba(9,9,10,0.7)",
         }}
       >
-        <Rise from={from + 28}>{gift.headline}</Rise>
-        <Rise from={from + 34}>
+        {headline.map((line, i) => (
+          <Rise key={line} from={from + (hold ? 16 : 28) + i * 5}>
+            {line}
+          </Rise>
+        ))}
+        <Rise from={from + (hold ? 28 : 34)}>
           <div
             style={{
               fontFamily: sans,
-              fontWeight: 600,
-              fontSize: 28,
-              letterSpacing: "0.26em",
-              paddingLeft: "0.26em",
+              fontWeight: hold ? 700 : 600,
+              fontSize: hold ? 34 : 28,
+              letterSpacing: hold ? "0.06em" : "0.26em",
+              paddingLeft: hold ? 0 : "0.26em",
               textTransform: "uppercase",
-              color: colors.gold,
-              marginTop: 16,
+              color: hold ? "#c7ab77" : colors.gold,
+              marginTop: hold ? 34 : 16,
             }}
           >
             {gift.small}
@@ -764,8 +821,16 @@ const Gift: React.FC<{
   );
 };
 
-export const UnwrapFilm: React.FC<{ film: UnwrapSpec }> = ({ film }) => {
+// `shift` (0 to 1 frame) moves only the ribbon and the paper on: the smooth render averages a
+// dozen shifts into motion blur.
+export const UnwrapFilm: React.FC<{ film: UnwrapSpec; shift?: number }> = ({
+  film,
+  shift = 0,
+}) => {
   const frame = useCurrentFrame();
+  const wf = frame + shift;
+  const { smooth } = film;
+  const gap = smooth ? 0 : 2; // a breath between the ribbon and the peel
   const { lands, peel, ribbon } = film;
   const hp = peel / 2;
   // Scenes in order: the opening (if any), each section, then the last scene (the gift, or
@@ -777,13 +842,13 @@ export const UnwrapFilm: React.FC<{ film: UnwrapSpec }> = ({ film }) => {
   const gone = (k: number) =>
     k < last ? lands[k] + hp + LAG : film.durationInFrames;
   const peelOf = (k: number, lag: number) =>
-    interpolate(frame, [lands[k] - hp + lag, lands[k] + hp + lag], [0, 1], {
+    interpolate(wf, [lands[k] - hp + lag, lands[k] + hp + lag], [0, 1], {
       ...clamp,
-      easing: EASE_IN_OUT,
+      easing: smooth ? SINE : EASE_IN_OUT,
     });
   // The unwrap in progress (the ribbon drawing, or the peel), if any.
   const active = lands.findIndex(
-    (l) => frame >= l - hp - ribbon - 2 && frame < l + hp + LAG,
+    (l) => frame >= l - hp - ribbon - gap && frame < l + hp + LAG,
   );
   const peeling = active !== -1 && frame >= lands[active] - hp;
   const halves = peeling
@@ -811,7 +876,13 @@ export const UnwrapFilm: React.FC<{ film: UnwrapSpec }> = ({ film }) => {
       return <Opening {...film.opening} frames={frames} push={film.push} />;
     if (k === last)
       return film.gift ? (
-        <Gift gift={film.gift} from={hp + 4} out={film.endAt - show(k)} />
+        <Gift
+          gift={film.gift}
+          from={smooth ? 14 : film.holdGift ? 6 : hp + 4}
+          out={film.endAt - show(k)}
+          hold={film.holdGift}
+          smooth={smooth}
+        />
       ) : (
         <AbsoluteFill style={{ backgroundColor: colors.black }} />
       );
@@ -824,6 +895,7 @@ export const UnwrapFilm: React.FC<{ film: UnwrapSpec }> = ({ film }) => {
         starts={[0, ...section.cuts.map((c) => c - show(k))]}
         frames={frames}
         push={film.push}
+        story={film.holdGift}
         labelFrom={labelFrom}
         ruleTo={lands[k] - hp - ribbon - 2 - show(k)}
         lineUntil={(section.line?.until ?? 0) - show(k)}
@@ -862,11 +934,12 @@ export const UnwrapFilm: React.FC<{ film: UnwrapSpec }> = ({ film }) => {
         : null}
       {active !== -1 && !peeling ? (
         <Ribbon
+          reach={smooth ? 700 : undefined}
           p={interpolate(
-            frame,
-            [lands[active] - hp - ribbon - 2, lands[active] - hp - 2],
+            wf,
+            [lands[active] - hp - ribbon - gap, lands[active] - hp - gap],
             [0, 1],
-            { ...clamp, easing: EASE_OUT },
+            { ...clamp, easing: smooth ? SINE : EASE_OUT },
           )}
         />
       ) : null}
@@ -880,16 +953,13 @@ export const UnwrapFilm: React.FC<{ film: UnwrapSpec }> = ({ film }) => {
             width: film.watermark.size[0],
             height: film.watermark.size[1],
             // Over every shot; it leaves with the last unwrap (the brand comes next).
-            opacity: interpolate(
-              frame,
-              [lastLand - hp, lastLand],
-              [1, 0],
-              clamp,
-            ),
+            opacity: film.holdGift
+              ? 1
+              : interpolate(frame, [lastLand - hp, lastLand], [1, 0], clamp),
           }}
         />
       ) : null}
-      {frame >= film.endAt ? (
+      {frame >= film.endAt && !film.holdGift ? (
         <Sequence from={film.endAt}>
           {film.endCard.lines.length ? (
             <EndCard

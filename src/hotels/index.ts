@@ -55,6 +55,7 @@ import {
   hytheImperialScroll,
   hytheImperialStory,
 } from "./hythe-imperial";
+import { lastMinuteGiftStory } from "./last-minute-gift-story";
 import { blackFridayGiftVouchers } from "./black-friday-gift-vouchers";
 import { cbhCraft } from "./cbh-craft";
 import { clocksGoBack, clocksGoBackStory } from "./clocks-go-back";
@@ -182,6 +183,7 @@ FLIPBOOK_FILMS.forEach(validateFlipbook);
 export const UNWRAP_FILMS: UnwrapSpec[] = [
   blackFridayGiftVouchers,
   cbhShowcase,
+  lastMinuteGiftStory,
 ];
 UNWRAP_FILMS.forEach(validateUnwrap);
 

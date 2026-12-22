@@ -33,6 +33,29 @@ with no history and no renders:
   An end card that names a hotel and its place takes the same order (Scott, 20 Oct, Low
   Wood Bay): gold caps place, underline, then the name in cream Cormorant.
 
+- Hotel names and places (Bianca, 26 Nov: "make sure hotel name and location always match our own website"): take every
+  hotel's name and location line exactly as its classicbritishhotels.com hotel page shows them (e.g. Burleigh Court is
+  "Cotswolds (Stroud)", not Minchinhampton); never a place from a search or a map. If the page can't be checked, flag it.
+
+- B2B copy (LinkedIn, corporate, meetings and events; Bianca, 1 Dec: "tighten the tone, move away from the casual,
+  conversational style and make the copy sharper and more direct"): lead with the benefit, short firm sentences, no
+  chatty openers ("For the person who gets asked to sort it"), one message per post (split rather than combine), a
+  direct CTA to the right page (meetings go to the enquiry form, "Make an enquiry", plus meetings@ email), no 👉.
+  Gift vouchers are for overnight packages only (a spa voucher is a spa break with a stay): never "dinner, a spa
+  treatment or a round of golf" on their own.
+
+- Post links (Bianca, 2 Dec): from autumn to Christmas the posts are about purchase, so link straight to the booking or
+  offer page (gift vouchers to /gift-vouchers/, not the blog). Blogs are for the inspiration stage, around July.
+
+- LinkedIn images are landscape, 1200 x 627 (Scott, 4 Dec: 4:5 posts showed cropped in Bianca's feed). Not 4:5 or 1:1
+  for LinkedIn from now on; Instagram and Facebook keep 4:5.
+
+- Gold caps on graphics and posts (Scott, 1 Dec: "make the yellow caps wider or thicker like Lee's official artwork",
+  "remember that"): bold and solid like Lee's "LAST CHANCE TO BOOK!", not thin and widely spaced. Open Sans 700 (Lee's
+  own font if he sends it), about 31px on a 1080px wide graphic, tracking .06em, gold `#c7ab77`, a soft shadow over
+  photos; the cream Cormorant line sits under it. Always Lee's style (Scott, 2 Dec), on every graphic, carousel and post, old
+  components included (the thin 0.32em caps with a gold underline are out; the Christmas markets carousel is fixed).
+
 - CBH charcoal `#282825` (Scott, 22 Oct: "remember that charcoal colour"): the ink of CBH's 25 Years
   lockup, a house colour beside the gold `#C39E55` and black; the AMC reel's end card turns to it
   so the lockup sits in the card.
@@ -964,6 +987,38 @@ with no history and no renders:
   Gisborough Lie-in (bedroom). Re-sent 29 Oct. Region names are only in the hotel labels (Scott asked
   about adding the region; suggested leaving it to the post copy). Next: a December festive Screen time
   from the Christmas footage; a Christmas party edit (Phill, 29 Oct) once there is party footage.
+- Always tidy code (Scott, 26 Nov): any HTML, CSS or script handed over (web mock-ups for Lee, pages) is indented,
+  commented by section, CSS in its own file grouped under headings, colours named, images as named files, no inline
+  styles but content images; check the tidy version renders identical (full-page screenshots, desktop and phone).
+  Itinerary pages: `scripts/itineraries/make_lake_page.sh` (photos in `public/itineraries/lake-district/`) builds the
+  single-file mock-up, the tidy site folder and zip, and the PDF; `compare.js` checks them; `package_docx.py` turns a
+  Docs export into Lee's Word working doc. Each itinerary keeps a photo list (Scott, 26 Nov: "keep a list of all
+  the photo urls"), `public/itineraries/<region>/PHOTOS.md`: every photo, where it sits, its source URL or media
+  library name, credit and licence; add a row whenever a photo is added or swapped.
+- Lake District itinerary, round 2 (Lee's notes, 27 Nov; Scott: "draft up the mock up and assets for next round", for
+  w/c 30 Nov; Lee told it'll come next week). Changes to make in `scripts/itineraries/build_lake_page_site.py` (and
+  `lake_map.py`), then rebuild with `make_lake_page.sh`, `compare.js`, the Docs working doc, `package_docx.py`,
+  `make_email_copies.py`, PHOTOS.md:
+  - Intro (Lee found the headings competing): H1 "Your stay in the Lake District", the line "Itineraries for a one or
+    two night break, based at one of our hotels.", lose the next line, then the jump buttons, then "About the Lake
+    District" as the section heading with the intro copy full width. Hotel thumbnails in this section, each linking to
+    its CBH page.
+  - Itineraries: make "Day 1" / "Day 2" bigger, anchor like; fewer images (it felt broken up); Day 1 list on the left
+    and images on the right, reversed for Day 2, so each day's list stays together; times out, "Allow 2 hours" style
+    durations in their place. Rainy day stays (Lee liked it).
+  - Map: the key for attractions only, town names on the map itself (same site mapping is Lee's call later).
+  - Top tips: an icon on each tip (a reference point across regions).
+  - More inspiration: split into "More itineraries" and "More inspiration" (spa hotels, golf hotels etc.).
+  - Attractions: a top attractions list on the page (pages of their own later). Regional food and yearly events later.
+  - For Lee to build, note only: a CMS field for each hotel's region focused snippet; site wide mapping.
+- Yorkshire itinerary (15 Dec, Scott: "build the Yorkshire itinerary next since the Lake District is done"): first draft,
+  `scripts/itineraries/make_yorkshire_page.sh` (`build_yorkshire_page_site.py` from the Lake District build, `yorkshire_map.py`,
+  photos and PHOTOS.md in `public/itineraries/yorkshire/`; tidy_site, scan_bold, pdfit and compare now take the region).
+  One night: Halifax (The Piece Hall, Hebden Bridge, Hardcastle Crags), Holdsworth House Hotel, Haworth. Two nights: Yorkshire
+  Sculpture Park and The Hepworth Wakefield, Waterton Park Hotel & Spa (or Holdsworth), Whitby, Gisborough Hall, Roseberry
+  Topping. To check: hotel place lines and CBH page links (site pages unreadable from the session), the facts in the tips and
+  FAQs, overlap with the Yorkshire destination page's FAQs; six attraction photos are "Photo to come" (Commons was rate
+  limited); the Google My Map is to make from `yorkshire-map-pins.csv`.
 - Tickets and post copy: no hyphens in the wording (Scott, 30 Oct: "avoid too many hyphens ... in general"):
   "screen time report", "sleeping in", "canopied bed", not "screen-time", "lie-in", "four-poster".
 - Screen time Stories `cbh-screen-time-<region>-story` (30 Oct): the top three apps (Yorkshire drops the second
@@ -1085,4 +1140,61 @@ with no history and no renders:
   every Story cut, so `out/autumn-leaves-story.mp4`, the gold one, is from before it), `autumn-leaves-story-plain` (the five hotels only, 14.0s) and `autumn-leaves-story-bare` (the reveal, the
   gold CB with no wordmark or shimmer; LeafPile `bare`). Advice given: too many logo endings this week (leaves Sun, map
   reveal Mon, firework Thu): move the map reveal later in November, a hotel post Monday.
+- `hatherley-christmas` (`festive-stay/HatherleyChristmas.tsx`, 24 Nov): Hatherley Manor's Christmas In The Country
+  stay day by day, 30s, -15.4 LUFS, now on Christmas Piano Jingle Bells Swing by pianocafe_Kumi (Pixabay 631612, same
+  109.96 BPM as the cut, from its 19.91s downbeat, faded over the last bar; it replaced AtlasAudio's Christmas Swing). Hook: the tree's red bow with "Christmas, / minus the washing up" alone for the first two seconds; the
+  house label (COTSWOLDS in gold caps, no underline, over Hatherley Manor / Hotel & Spa) top left over the lounge tree,
+  the bottom line two beats after it (staggered, Scott); end card "Spend Christmas / in the
+  Cotswolds" with the white CB, no gold logo (Scott, after Rutland's "Take root"). Copy in the Rutland Hall
+  reel's voice (two cream lines, the second italic, no eyebrow; Scott). Reel Bank clips in
+  `public/hotels/hatherley-manor/reel-bank/`, cut and graded by `scripts/hatherley-festive-clips.py`. Final sent.
+  The last shot is the green panelled bedroom (`stills/green-panelled-bedroom.jpg`, framed on the red bench and gold
+  cushions): Bianca, 24 Nov, the Superior Spa Double bed was untucked and creased; never use that photo.
+- 2026 brand palette (Scott, 25 Nov): core black #000000 and gold #c7ab77 lead with a neutral (pale #f2f0f0, light
+  beige #ebe8e4); secondaries red #a05272, green #869674, blue #779096, heather #755c78 only as a lift, one or two, never
+  leading or all together. Use it for new work (theme.ts still holds the older gold for the finished films).
+- Christmas ornaments, "AI assisted 3D render" (built in code, not AI generated; Scott, 25 Nov, after Bianca liked The
+  Relais Cooden Beach's AI baubles): `stings/GlassBauble.tsx` (black glass with the real CB, pale glass manor, green
+  glass key, red glass tea stand; `cbh-glass-bauble[-manor|-key|-tea]`) and `stings/FeltOrnament.tsx` (felt star with
+  the CB embroidered, beige manor, sage stocking, gold teapot; `cbh-felt-*`), all on one dark backdrop (`DarkBack`: no
+  branches, a few far baubles and lights; the light backdrop is kept behind `light`). `cbh-baubles-reel`: seven
+  ornaments a bar each, the CB out of the dark in the band's break, on The Last Table by the Window (OpenMindAudio,
+  Pixabay 628307, 197.85-229.89s), 32s, -15.4 LUFS. JPGs, contact sheets and MP4s in `out/`. Scott: better in motion.
+  Unused festive tracks from Scott (all Pixabay, no Content ID) in `public/music/festive/`: Vintage Christmas Swing Big
+  Band, Happy Christmas Jazz (Jingle Bells), Christmas Event Upbeat.
+- `cbh-year-2027`: Bianca's "Plan your year of micro breaks" reel for 1 Jan (a hotel a month), wall calendar mock-up;
+  waiting on hotels' content (Coombe Abbey, Jockey Club, Atholl Palace) and Scott's go.
+- `gn-contact-centre-{indie,ambition}[-wide]` / `-silent`: GN Customer Contact Centre LinkedIn video (27 Nov,
+  `src/linkedin/GNContactCentre.tsx`, timings in `gn-contact-timing.ts`, sound `scripts/gn-contact-sfx.py`): "The
+  lobby's full. / The phone's ringing." over GN receptions in a navy tint (Shannon Springs, Hotel Ballina, Speech House;
+  only hotels on GN's Our Hotels page, no stock), three incoming call cards on the rings, "Who picks up?", the handset
+  lifting on the track's hit, "We do. / In your hotel's name." (GN's dedicated dial in number), end card with the hours,
+  no rule under it (Scott: a Claude tell). 4:5 and 16:9, indie rock or Driving Ambition, ring kept low. Posted 27 Nov
+  with Shannon Springs as the cover; post copy without hashtags or triads.
+- `gn-seo-case` (+ `-wide`, `-silent`, `-wide-silent`): Chris Kenny's SEO case study as a GN LinkedIn animation (16 Dec,
+  `src/linkedin/GNSeoCase.tsx`, timings `gn-seo-timing.ts`, sound `scripts/gn-seo-sfx.py`, soft unpitched knocks and detents, no music; electronic pips were tried and were "annoying", so the knocks, more subtle; the low pad under them is out, Scott 17 Dec: "what's that weird hum", the knocks kept at the same level).
+  Scott: leading with "clicks fell 40%" looks like the SEO failed, so it runs climb (7th to 3rd, average position 7.3 to
+  2.8), "But page 1 has filled up" (Chris, 17 Dec: "make that page position even more pronounced ... AI, paid, potentially
+  Google Maps, a carousel": sponsored results, the AI Overview, a map pack and a hotels carousel stack in above the
+  results on four knocks (as 3rd is pushed off the bottom a lime "Our client" tab with an arrow pins to the edge,
+  Scott: going off "seemed like a glitch"; the clicks that get through land on it), the page draws back with the carousel to its full length with "First screen ends" marked over the map, 3rd far
+  below; the blocks catch three clicks in five, clicks -40%; real photos on the cards and thumbnails, Scott: GN's own
+  hotels from `campaigns/gn-key/hotels/`, none with a sign in shot, no names; -40% held ~3.3s beside the full page, Scott: "a lot going on on the right then we have to look at the left"; 33.7s), "So we measure
+  every channel" (booking page views +66.4%, "supported by paid activity" on screen), Chris's line. Paced to read
+  (Scott: "too fast to read"): each beat holds about 2s once it settles, the booking page views screen about 3.5s; 28.3s. Quote credited "Christopher Kenny / Chief Marketing & Communications
+  Officer, Great National Group" on flat navy (the page's light fades with it)., over the current Great National Group Hotels & Resorts logo (`gng-logo-horizontal-white.png`, from Scott, 16 Dec; stacked and centred versions beside it; the old "Great National Hotels & Resorts" lockup is out). LinkedIn gets the landscape, `gn-seo-case-wide`.
+  The search is a UK one (Scott, 18 Dec: Chris's client is a UK hotel; an Irish version was tried first): "country house hotels uk" (a real, natural search), the titles and ads matching it, prices in pounds, UK GN photos only (AI Overview sources: Speech House reception and two homepage heroes); the blocks in a real hotel search's order: ads, the Hotels pack (dates, map, prices, View more hotels), AI Overview, carousel. Polish (18 Dec, Scott: "make the page on the right wider"): the wide cut's page grows 21% as it draws back, so the full page fills the frame's height (~546px wide, was ~450), and "First screen ends" sits outside the page to its left, the dashed line running out to it (inside, it covered the AI Overview's source cards). Average position 2.8 holds over the full page and swaps to organic clicks just as the count starts (a static "0%" read as a value). The results page drawn like Google's (Scott: "more like google look"): Arial, blue titles, tabs, AI Overview with source
+  cards; no real site, hotel or URL (names and URLs are grey bars, titles generic), no Google logo; no background light or bar glow (Scott: "get rid of the gradient halo"). Post
+  `out/gn-seo-case-post.txt`, Thu 17 Dec. The ripple engine's corner CB is now solid brand cream over the film finish
+  (`cb-watermark-cream.png`; the 72% white read grey), and its caps have no underline and regular tracking (Scott, 16 Dec).
+- `last-minute-gift-story` (22 Dec, unwrap engine, 16.3s, -15.4 LUFS): the last minute gift voucher Story for Tue 22 Dec,
+  "Three sleeps left, / one present short?" over Hatherley's red bow, the frame unwrapping into a stay (Kingfisher
+  fireplace, Haycock cocktail, treehouse bath, Hatherley bedroom, "Give them / a night away"), then into CBH's voucher
+  artwork ("Gift vouchers", INSTANT EMAIL DELIVERY; no price, Scott), held to the end with room for the "Send a stay"
+  sticker to /gift-vouchers/. New in the engine: `holdGift` and the opening's `foot`. Happy Christmas Jazz (Jingle Bells),
+  its last 16 seconds. Smoothed (Scott: "kinda juddery the gold line and the open of the gift"): `smooth` on the
+  spec (the ribbon runs straight into a slower, even peel, the voucher waiting under the paper), rendered with
+  `scripts/render-unwrap-smooth.sh` (each unwrap frame drawn 12 times and averaged: real motion blur), and the clips
+  steadied by `scripts/steady-clip.py` (keeps an HDR iPhone clip's colour tags, or its reds go yellow). Use both for any
+  later unwrap reel or slowed clip. Ticket `out/last-minute-gift-story-ticket.txt`.
 - `the-kingfisher`, `whittlebury-park-stay-dine` (+ `-story` cuts): done.
