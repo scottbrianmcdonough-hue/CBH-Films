@@ -25,6 +25,7 @@ const C: Pt = [W / 2, H / 2];
 const TILT = (-6 * Math.PI) / 180;
 const U: Pt = [Math.cos(TILT), Math.sin(TILT)];
 const N_UP: Pt = [Math.sin(TILT), -Math.cos(TILT)];
+const SINE = Easing.inOut(Easing.sin);
 const CURL = 70; // radius the paper rolls round as it lifts
 const LAG = 2; // the lower half follows the upper by a couple of frames
 const FRAME: Pt[] = [
@@ -184,8 +185,10 @@ const Flight: React.FC<{ h: Half; id: string }> = ({ h, id }) => {
 };
 
 // The gold ribbon drawing across the frame, left to right, a light travelling at its tip.
-const Ribbon: React.FC<{ p: number }> = ({ p }) => {
-  const L = 560;
+const Ribbon: React.FC<{ p: number; reach?: number }> = ({
+  p,
+  reach: L = 560,
+}) => {
   const a: Pt = [C[0] - U[0] * L, C[1] - U[1] * L];
   const b: Pt = [a[0] + U[0] * 2 * L * p, a[1] + U[1] * 2 * L * p];
   return (
@@ -643,11 +646,16 @@ const Gift: React.FC<{
   from: number;
   out: number;
   hold?: boolean;
-}> = ({ gift, from, out, hold }) => {
+  smooth?: boolean;
+}> = ({ gift, from, out, hold, smooth }) => {
   const frame = useCurrentFrame();
   const slide = progress(frame, from, 34);
   const fade = hold ? 1 : interpolate(frame, [out - 12, out], [1, 0], clamp);
   const headline = [gift.headline].flat();
+  const rise = interpolate(frame, [0, 60], [1, 0], {
+    ...clamp,
+    easing: Easing.out(Easing.sin),
+  });
   // Held to the end: the voucher keeps easing closer, so the last seconds never freeze.
   const near = hold ? interpolate(frame, [from, out], [1, 1.07], clamp) : 1;
   const sweep = interpolate(frame, [from + 38, from + 72], [-40, 140], clamp);
@@ -678,9 +686,11 @@ const Gift: React.FC<{
           style={{
             width: "100%",
             height: "100%",
-            transform: gift.art
-              ? `translateY(${(1 - slide) * 1100}px) rotateX(${(1 - slide) * 28}deg) rotate(${(1 - slide) * -5}deg) scale(${near})`
-              : `translateY(${(1 - slide) * 1100}px) rotateX(${(1 - slide) * 28}deg) rotate(${-4 + slide * 2.5}deg)`,
+            transform: smooth
+              ? `translateY(${rise * 70}px) scale(${near * (1 - rise * 0.05)})`
+              : gift.art
+                ? `translateY(${(1 - slide) * 1100}px) rotateX(${(1 - slide) * 28}deg) rotate(${(1 - slide) * -5}deg) scale(${near})`
+                : `translateY(${(1 - slide) * 1100}px) rotateX(${(1 - slide) * 28}deg) rotate(${-4 + slide * 2.5}deg)`,
             transformOrigin: hold ? "50% 50%" : "50% 100%",
           }}
         >
@@ -811,8 +821,16 @@ const Gift: React.FC<{
   );
 };
 
-export const UnwrapFilm: React.FC<{ film: UnwrapSpec }> = ({ film }) => {
+// `shift` (0 to 1 frame) moves only the ribbon and the paper on: the smooth render averages a
+// dozen shifts into motion blur.
+export const UnwrapFilm: React.FC<{ film: UnwrapSpec; shift?: number }> = ({
+  film,
+  shift = 0,
+}) => {
   const frame = useCurrentFrame();
+  const wf = frame + shift;
+  const { smooth } = film;
+  const gap = smooth ? 0 : 2; // a breath between the ribbon and the peel
   const { lands, peel, ribbon } = film;
   const hp = peel / 2;
   // Scenes in order: the opening (if any), each section, then the last scene (the gift, or
@@ -824,13 +842,13 @@ export const UnwrapFilm: React.FC<{ film: UnwrapSpec }> = ({ film }) => {
   const gone = (k: number) =>
     k < last ? lands[k] + hp + LAG : film.durationInFrames;
   const peelOf = (k: number, lag: number) =>
-    interpolate(frame, [lands[k] - hp + lag, lands[k] + hp + lag], [0, 1], {
+    interpolate(wf, [lands[k] - hp + lag, lands[k] + hp + lag], [0, 1], {
       ...clamp,
-      easing: EASE_IN_OUT,
+      easing: smooth ? SINE : EASE_IN_OUT,
     });
   // The unwrap in progress (the ribbon drawing, or the peel), if any.
   const active = lands.findIndex(
-    (l) => frame >= l - hp - ribbon - 2 && frame < l + hp + LAG,
+    (l) => frame >= l - hp - ribbon - gap && frame < l + hp + LAG,
   );
   const peeling = active !== -1 && frame >= lands[active] - hp;
   const halves = peeling
@@ -860,9 +878,10 @@ export const UnwrapFilm: React.FC<{ film: UnwrapSpec }> = ({ film }) => {
       return film.gift ? (
         <Gift
           gift={film.gift}
-          from={film.holdGift ? 6 : hp + 4}
+          from={smooth ? 14 : film.holdGift ? 6 : hp + 4}
           out={film.endAt - show(k)}
           hold={film.holdGift}
+          smooth={smooth}
         />
       ) : (
         <AbsoluteFill style={{ backgroundColor: colors.black }} />
@@ -915,11 +934,12 @@ export const UnwrapFilm: React.FC<{ film: UnwrapSpec }> = ({ film }) => {
         : null}
       {active !== -1 && !peeling ? (
         <Ribbon
+          reach={smooth ? 700 : undefined}
           p={interpolate(
-            frame,
-            [lands[active] - hp - ribbon - 2, lands[active] - hp - 2],
+            wf,
+            [lands[active] - hp - ribbon - gap, lands[active] - hp - gap],
             [0, 1],
-            { ...clamp, easing: EASE_OUT },
+            { ...clamp, easing: smooth ? SINE : EASE_OUT },
           )}
         />
       ) : null}

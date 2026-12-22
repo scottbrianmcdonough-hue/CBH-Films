@@ -23,7 +23,7 @@ PAD = 12  # frames beyond the slot: half a crossfade before and after, all insid
 # name: (clip, start seconds, frames on screen, speed). Speed < 1 slows with motion interpolation.
 CLIPS = {
     "tree-bow": ("festive-tree-lounge.mp4", 10.45, 66, 1.0),  # the hook: up the tree to its big red bow
-    "tree-bow-long": ("festive-tree-lounge.mp4", 10.45, 124, 0.58),  # the same shot held for the last minute gift Story
+    "tree-bow-long": ("festive-tree-lounge.mp4", 10.45, 124, 0.58),  # the same shot held for the last minute gift Story, then steady-clip.py -> campaigns/last-minute-gift/bow.mp4
     "tree": ("festive-tree-lounge.mp4", 0.10, 99, 1.0),  # the tree, panning to the Christmas sofa
     "spa": ("spa-day.mp4", 11.20, 98, 1.0),  # the hydro pool under its cascade (from behind)
     "breakfast": ("stay-day-reel.mp4", 31.08, 49, 0.73),  # breakfast overhead

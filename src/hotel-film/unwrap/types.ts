@@ -67,6 +67,10 @@ export type UnwrapSpec = {
   // A Story: hold on the gift to the end, no end card, the CB mark staying on; the voucher
   // sits high with the words under it and room for a link sticker beneath.
   holdGift?: boolean;
+  // Smooth wraps (Scott: the gold line and the opening were "kinda juddery"): the ribbon runs
+  // clean off the frame and straight into the peel, an even sine pace, the gift waiting under
+  // the paper. Render with scripts/render-unwrap-smooth.sh, which adds real motion blur.
+  smooth?: boolean;
   endAt: number; // frame the end card arrives (the gift clears just before)
   // The usual end card; with no lines, the brand card: the shimmering logo and the address.
   endCard: { lines: string[]; location: string };

@@ -1192,5 +1192,9 @@ with no history and no renders:
   fireplace, Haycock cocktail, treehouse bath, Hatherley bedroom, "Give them / a night away"), then into CBH's voucher
   artwork ("Gift vouchers", INSTANT EMAIL DELIVERY; no price, Scott), held to the end with room for the "Send a stay"
   sticker to /gift-vouchers/. New in the engine: `holdGift` and the opening's `foot`. Happy Christmas Jazz (Jingle Bells),
-  its last 16 seconds. Ticket `out/last-minute-gift-story-ticket.txt`.
+  its last 16 seconds. Smoothed (Scott: "kinda juddery the gold line and the open of the gift"): `smooth` on the
+  spec (the ribbon runs straight into a slower, even peel, the voucher waiting under the paper), rendered with
+  `scripts/render-unwrap-smooth.sh` (each unwrap frame drawn 12 times and averaged: real motion blur), and the clips
+  steadied by `scripts/steady-clip.py` (keeps an HDR iPhone clip's colour tags, or its reds go yellow). Use both for any
+  later unwrap reel or slowed clip. Ticket `out/last-minute-gift-story-ticket.txt`.
 - `the-kingfisher`, `whittlebury-park-stay-dine` (+ `-story` cuts): done.
