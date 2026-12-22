@@ -23,7 +23,7 @@ fs.writeFileSync('film1.html',`<!doctype html><meta charset=utf-8><link rel=styl
 <script type=module>
 import {cl,ss,eo,at,fade,mix,key,$,show,text} from '/lib.js';
 const dir=new URLSearchParams(location.search).get('d')||'f1',ext='png';const P=Object.fromEntries((await (await fetch('/f1proj.json')).json()).map(r=>[r[0],r.slice(1)]));
-const Q='dog friendly hotel near the sea with a good restaurant',T0=-17,PER=1.36,SEND=66,PULL=225,SPILL_OUT=560,LIME=[343,357,371],LAB=574,FACT=[612,654,696,738,780],H3=822,END=914;window.FRAMES=END+100;window.T={Q:Q.length,T0,PER,SEND,PULL,LIME,LAB,FACT,H3,END,CARDS:[112,130,148]};
+const Q='dog friendly hotel near the sea with a good restaurant',T0=-17,PER=1.36,SEND=66,PULL=225,SPILL_OUT=560,LIME=[343,357,371],LAB=574,FACT=[612,654,696,738,780],H3=822,END=914;window.FRAMES=END+100;window.T={Q:Q.length,T0,PER,SEND,PULL,LIME,LAB,FACT,H3,END,CARDS:[112,134]};
 const F=['Dogs welcome','Parking','Kitchen open until 9','Two minutes to the beach','Fresh reviews'];$('#pills').innerHTML=F.map(t=>'<div class=pill>'+t+'</div>').join('');const PL=[...document.querySelectorAll('.pill')];
 const c=$('.chat'),q=$('.q'),a=$('.a'),bars=[...a.querySelectorAll('i')],cards=[...document.querySelectorAll('.card')],inp=$('.in');
 const dots=document.createElement('div');dots.className='dots';dots.innerHTML='<i></i><i></i><i></i>';c.append(dots);const hello=document.createElement('div');hello.className='hello';c.append(hello);
