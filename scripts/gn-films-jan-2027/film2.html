@@ -1,0 +1,74 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=film.css><style>
+.bub{position:absolute;background:#fff;color:#152C3D;font:600 35px/1.34 OS;padding:24px 34px;border-radius:32px;box-shadow:0 24px 60px rgba(2,9,15,.6),0 2px 0 rgba(255,255,255,.6) inset}
+.bub s{display:inline-block;width:3px;height:36px;background:#AFBD37;vertical-align:-7px;margin-left:3px}
+.bub u{text-decoration:none;color:transparent}
+#ph{position:absolute;inset:0;overflow:hidden}#ph img{position:absolute;width:100%;height:100%;object-fit:cover}
+</style><body><canvas id=c class=full></canvas><div id=left class=full style="background:linear-gradient(90deg,rgba(21,44,61,.96) 0,rgba(21,44,61,.72) 26%,rgba(21,44,61,0) 47%)"></div><canvas id=o class=full width=1920 height=1080></canvas><div id=lab></div>
+<div class=bub id=b1 style="width:556px;border-top-left-radius:8px"></div><div class=bub id=b2 style="width:470px;border-bottom-left-radius:8px"></div>
+<div id=ph class=full><img src="pub/campaigns/gn-key/hotels/claregalway.jpg"></div>
+<div id=h1 class=h style="top:292px;font-size:80px">Overseas visitors<br>are asking AI<br>about Ireland</div>
+<div id=st class=full><div id=num class=num style="top:236px;font-size:340px;white-space:nowrap">0%</div><div id=nt class=note style="top:552px">of potential visitors<br>now use AI as a main way<br>to research and plan trips</div><div id=al class=h style="top:728px;font-size:72px;color:#AFBD37">Almost double<br>a year ago</div><div class=src id=src>Source: Tourism Ireland with RED C, July 2026</div></div>
+<div id=end class="full navy"><div class="h big" id=e1 style="top:356px">Would they find yours?</div><img id=e2 class=logo src="pub/brand/gn-logo-horizontal-white.png"></div>
+<div id=scr class=full style="background:radial-gradient(ellipse 760px 300px at 250px 60px,rgba(15,33,47,.88) 0,rgba(15,33,47,.62) 45%,rgba(15,33,47,0) 100%)"></div><div class=lock id=lock><img src="pub/brand/gn-badge.png"><span>Great National Group</span></div>
+<script type=module>
+import {make,vec} from '/map/scene.js';import {cl,ss,eo,at,fade,mix,key,$,show,text} from '/lib.js';
+const E=await make($('#c')),V=E.THREE.Vector3,o=$('#o').getContext('2d'),RAD=Math.PI/180;
+const hotels=(await (await fetch('/hotels.json')).json()).filter(h=>h.country=='ie').sort((a,b)=>a.lon-b.lon||a.lat-b.lat);
+const IE=[-9.02,53.27];
+// name, lon, lat, arc height, first light, arc start, label offset
+const C=[['United States',-71.1,42.35,.13,0,66,[26,20,'l']],['Canada',-79.4,43.7,.155,0,96,[-10,-42,'c']],['Germany',10.5,51.6,.075,0,150,[96,-46,'l']],['France',2.3,47.2,.05,0,168,[-118,64,'r']],['Great Britain',-1.6,52.6,.035,0,180,[-34,-92,'c']],['Italy',12.5,42.3,.085,0,190,[62,46,'l']],['Spain',-3.7,40.3,.065,0,200,[4,46,'c']],['Switzerland',8.2,46.8,.07,0,208,[104,-2,'l']]];
+const A=C.map(c=>{const a=E.addArc([c[1],c[2]],IE,c[3]);a.u.px.value=2.6;a.u.world.value=.0010;return a});
+$('#lab').innerHTML=C.map(c=>`<div class=lb>${c[0]}</div>`).join('');const LB=[...document.querySelectorAll('.lb')];
+const RIDE=432,LAND=628,HOT=690,HSTEP=7,OPEN=HOT+17*HSTEP+20,END=OPEN+104;const SRC=END+156,HOLD=90,H0=350,H1=416;window.FRAMES=SRC+HOLD;window.T={RIDE:RIDE+HOLD,LAND:LAND+HOLD,HOT:HOT+HOLD,HSTEP,OPEN:OPEN+HOLD,END:END+HOLD};
+// the 16% scene holds: time eases to a slow drift from H0 to H1 so there is room to read, then picks up again
+const WARP=[];{const n=H1-H0+HOLD,e=30,d=HOLD/(n-e);let t=H0;for(let i=0;i<=n;i++){WARP.push(t);const u=i+.5,k=Math.min(1,u/e,(n-u)/e);t+=1-d*(k*k*(3-2*k))}}const src=F=>F<=H0?F:F>=H1+HOLD?F-HOLD:WARP[F-H0];
+const PH=hotels.find(h=>h.id=='claregalway');const order=[...hotels.filter(h=>h!=PH),PH];
+const ll=p=>{const r=p.length();return [Math.atan2(-p.z,p.x)/RAD,Math.asin(p.y/r)/RAD,r]};
+const chase=(t,up,back,side)=>{const p=A[0].at(t),u=p.clone().normalize(),f=A[0].at(t+.01).sub(p).normalize(),s=f.clone().cross(u);return ll(p.clone().addScaledVector(u,up).addScaledVector(f,-back).addScaledVector(s,side))};
+const K=[[0,[-20,37.5,2.98]],[RIDE-14,[-15.9,38.4,2.89]],[534,chase(.53,.115,.075,.02)],[576,chase(.735,.055,.04,.012)],[612,chase(.885,.036,.022,.004)],[LAND+52,[-9.5,51.25,1.128]],[LAND+128,[-8.3,51.8,1.132]],[END+20,[-8.05,51.95,1.122]]];
+const kk=(i,g=x=>x)=>K.map(k=>[k[0],g(k[1][i])]);const KL=kk(0),KA=kk(1),KR=kk(2,r=>Math.log(r-1));
+const pin=(x,y,r,a,ring=0,gl=6)=>{const G=o.createRadialGradient(x,y,0,x,y,r*gl);G.addColorStop(0,`rgba(196,210,70,${.62*a})`);G.addColorStop(.25,`rgba(175,189,55,${.26*a})`);G.addColorStop(1,'rgba(175,189,55,0)');o.fillStyle=G;o.beginPath();o.arc(x,y,r*gl,0,7);o.fill();o.fillStyle=`rgba(186,201,58,${a})`;o.beginPath();o.arc(x,y,r,0,7);o.fill();o.fillStyle=`rgba(250,253,228,${a})`;o.beginPath();o.arc(x,y,r*.45,0,7);o.fill();if(ring){o.strokeStyle=`rgba(190,206,62,${.6*a*(1-cl(ring-1))})`;o.lineWidth=2;o.beginPath();o.arc(x,y,r*(1+ring*1.6),0,7);o.stroke()}};
+const Q=[['#b1','Where should we stay on the west coast of Ireland?',-16,34],['#b2','Quiet hotel near Galway with parking?',84,122]];window.T.KEYS=Q.flatMap(q=>[...q[1]].map((c,i)=>q[2]+(q[3]===undefined?0:0)+i*(q[1].length>45?1.62:1.55)));
+function type(el,s,f,a,b,out){const per=(s.length>45?1.62:1.55),n=cl(Math.floor((f-a)/per),0,s.length);el.innerHTML=s.slice(0,n)+(f<out&&(n<s.length||Math.floor(f/14)%2==0)?'<s></s>':'<s style="opacity:0"></s>')+'<u>'+s.slice(n)+'</u>'}
+const RAW=[];for(let f=0;f<SRC;f++){const pos=vec(key(f,KL),key(f,KA),1),h=key(f,KR),tk=ss(at(f,RIDE-10,122)),tl=mix(-7.4,-7.9,ss(at(f,600,90))),ta=key(f,[[RIDE,53.2],[600,53.2],[LAND+128,53.36],[END,53.38]]);
+  RAW.push([pos.x,pos.y,pos.z,h,tk,tl,ta,mix(32,38,ss(at(f,RIDE,110))*(1-ss(at(f,600,90)))),mix(318,mix(0,20,ss(at(f,LAND,60))),ss(at(f,RIDE-14,122))),mix(84,0,ss(at(f,RIDE-14,122)))])}
+const blur=(A,sig)=>A.map((_,f)=>{const o=new Array(A[0].length).fill(0);let w=0;for(let d=-sig*3;d<=sig*3;d++){const g=Math.exp(-d*d/2/sig/sig),q=A[Math.max(0,Math.min(A.length-1,f+d))];w+=g;for(let k=0;k<o.length;k++)o[k]+=q[k]*g}return o.map(v=>v/w)});
+const SM=blur(RAW,17);const pre=SM.map(a=>{const pos=new V(a[0],a[1],a[2]).normalize().multiplyScalar(1+Math.exp(a[3])),tk=a[4],tgt=vec(a[5],a[6],1).multiplyScalar(Math.max(1e-4,tk));const n=pos.clone().normalize(),north=new V(0,1,0).addScaledVector(n,-n.y).normalize(),east=north.clone().cross(n).normalize();const d=tgt.clone().sub(pos);d.addScaledVector(n,-d.dot(n));return {pos,tgt,tk,n,north,east,d,fov:a[7],ox:a[8],oy:a[9]}});
+// the heading: which way the camera faces over the ground, eased from the ride's own direction round to north
+let hd=pre.map(m=>Math.atan2(m.d.dot(m.east),m.d.dot(m.north)));for(let i=1;i<hd.length;i++){while(hd[i]-hd[i-1]>Math.PI)hd[i]-=2*Math.PI;while(hd[i]-hd[i-1]<-Math.PI)hd[i]+=2*Math.PI}
+const HB=blur(hd.map((h,f)=>[f>LAND+60?h*(1-ss(at(f,LAND+60,60))):h]),20).map(a=>a[0]);
+const MOVE=pre.map((m,f)=>{const c=Math.cos(HB[f]),s=Math.sin(HB[f]),fw=m.north.clone().multiplyScalar(c).addScaledVector(m.east,s);return {...m,hd:HB[f],up:new V(0,1,0).multiplyScalar(1-m.tk).addScaledVector(m.n.clone().multiplyScalar(.35).add(fw).normalize(),m.tk)}});
+window.MOTION=()=>MOVE.map((M,f)=>{E.render(M.pos,M.tgt,M.up,M.fov,0,M.ox,M.oy);const a=E.proj(vec(-7.9,53.3)),b=E.proj(vec(-7.9,54.0));return [f,a.x,a.y,Math.hypot(b.x-a.x,b.y-a.y),Math.atan2(b.x-a.x,a.y-b.y)*57.3]});
+const moveAt=f=>{const a=MOVE[Math.floor(f)],k=f-Math.floor(f);if(k<1e-6)return a;const b=MOVE[Math.ceil(f)],o={};for(const q in a)o[q]=typeof a[q]=='number'?a[q]+(b[q]-a[q])*k:a[q].clone().lerp(b[q],k);return o};
+window.seek=async F=>{
+  const f=src(F),M=moveAt(f),{pos,tgt,up,tk}=M;
+  E.U.near.value=ss(at(f,520,70));E.U.edge.value=1-.8*ss(at(f,590,80));E.U.gain.value=mix(1.75,1.0,ss(at(f,500,90)));E.U.focus.value=ss(at(f,LAND-30,90));E.U.mist.value=mix(1,.75,ss(at(f,600,80)));
+  // arcs: each leaves its country, lands in Ireland, then a spark keeps travelling
+  C.forEach((c,i)=>{const a=A[i],s=c[5],n=i<2?74:46,h=ss(at(f,s,n));a.u.head.value=h;const loop=((f>RIDE+80?f:F)-s-n)%(i<2?96:70);let sp=h<1?h:(loop>=0?loop/(i<2?60:44):0);if(sp>1)sp=0;let amp=1;
+    if(f>RIDE-10){if(i>0){amp=1-ss(at(f,RIDE+20,60))}else{amp=1-ss(at(f,LAND+8,46));sp=f<RIDE+30?sp*(1-at(f,RIDE,30)):mix(.52,1,Math.pow(at(f,RIDE+46,LAND-RIDE-46),1.12));}}
+    a.u.spark.value=sp;a.u.amp.value=amp;a.mesh.material.depthTest=!(f>590&&i==0);a.mesh.visible=h>0&&amp>.004;a.u.px.value=mix(2.6,3.4,tk);a.u.world.value=mix(.0010,.00125,tk)});
+  E.render(pos,tgt,up,M.fov,f/30,M.ox,M.oy);
+  o.clearRect(0,0,1920,1080);
+  // the eight countries
+  const lo=fade(f,null,RIDE-12,1,20);C.forEach((c,i)=>{const p=E.proj(vec(c[1],c[2],1.001)),L=c[6],hit=at(f,c[5]-4,30),pl=Math.sin(hit*Math.PI);const a=lo*(f<c[5]?.8:1);if(a>.004&&!p.hidden){pin(p.x,p.y,6.5+3*pl,a,hit>0&&hit<1?.2+hit*1.6:0,4+2*pl);const x=p.x+L[0],y=p.y+L[1];const D=Math.hypot(L[0],L[1]);if(D>58){o.strokeStyle=`rgba(255,255,255,${.55*lo})`;o.lineWidth=2;o.beginPath();o.moveTo(p.x+L[0]/D*15,p.y+L[1]/D*15);const ex=L[2]=='l'?-12:L[2]=='r'?12:0,ey=L[2]=='c'?(L[1]>0?-24:24):0;o.lineTo(x+ex,y+ey);o.stroke()}LB[i].style.left=x+'px';LB[i].style.top=y+'px';LB[i].style.transform=`translate(${L[2]=='l'?'0':L[2]=='r'?'-100%':'-50%'},-50%)`}LB[i].style.opacity=p.hidden?0:lo});
+  // Ireland's own light, brighter as each arc lands
+  {const p=E.proj(vec(...IE,1.001));let e=0;C.forEach((c,i)=>{const n=i<2?74:46,q=at(f,c[5]+n-4,34);e=Math.max(e,q>0&&q<1?Math.sin(q*Math.PI):0)});const a=fade(f,null,LAND+22,1,36);const hit=at(f,LAND-2,34);if(a>0&&!p.hidden)pin(p.x,p.y,mix(10,8,tk)+3*e+(hit>0&&hit<1?16*Math.sin(hit*Math.PI):0),a,hit>0&&hit<1?hit*1.9:0,6+3*e)}
+  // the seventeen hotels, one after another
+  let PX=null;order.forEach((h,i)=>{const s=HOT+i*HSTEP,q=at(f,s,16);const p=E.proj(vec(h.lon,h.lat,1.0004));if(h==PH)PX=p;if(q<=0)return;const e=eo(q),bl=at(f,s,30),last=h==PH?ss(at(f,OPEN-16,26)):0;pin(p.x,p.y,(12*e+5*Math.sin(cl(q)*Math.PI))*(1+last*.9),Math.min(1,q*2),bl<1?bl*1.7:0,5.5+3*Math.sin(q*Math.PI)+.6*last)});
+  // questions
+  const us=E.proj(vec(-71.1,42.35)),de=E.proj(vec(10.5,51.6));const bo=fade(f,null,226,1,18);
+  o.save();o.setLineDash([3,9]);o.lineCap='round';o.lineWidth=3.5;for(const [p,x,y,a] of [[us,us.x-2,us.y+148,1],[de,Math.min(de.x-60,1390)+150,Math.max(40,de.y-290)+140,at(f,78,14)]]){o.strokeStyle=`rgba(255,255,255,${.8*bo*a})`;o.beginPath();const D=Math.hypot(x-p.x,y-p.y);o.moveTo(p.x+(x-p.x)/D*22,p.y+(y-p.y)/D*22);o.lineTo(x,y);o.stroke()}o.restore();
+  type($('#b1'),Q[0][1],f,Q[0][2],0,150);type($('#b2'),Q[1][1],f,Q[1][2],0,215);
+  $('#b1').style.left=us.x-34+'px';$('#b1').style.top=us.y+148+'px';show('#b1',bo,0);
+  const bi=eo(at(f,70,20));$('#b2').style.left=Math.min(de.x-60,1920-60-470)+'px';$('#b2').style.top=Math.max(40,de.y-290)+'px';show('#b2',Math.min(bo,at(f,70,12)),(1-bi)*22);
+  show('#left',Math.max(.0,fade(f,null,RIDE-6,1,40)));
+  text('#h1',f,null,232);
+  const stO=f>=246?1:0;show('#st',stO*fade(f,246,RIDE-16,1,16));const cnt=Math.round(16*(1-Math.pow(1-at(f,250,62),2.2)));$('#num').innerHTML='<span style="display:inline-block;width:'+NW+'px;text-align:right">'+cnt+'</span>%';show('#num',at(f,246,14),(1-eo(at(f,246,24)))*26);text('#nt',f,262,null);text('#al',f,336,null);text('#src',f,262,null,10);
+  // one light opens into a hotel
+  const op=ss(at(f,OPEN,48));const ph=$('#ph');if(op>0&&PX){const R=6+op*2150;ph.style.visibility='visible';const sf=Math.min(26,R*.35);ph.style.maskImage=ph.style.webkitMaskImage=op<1?`radial-gradient(circle at ${PX.x}px ${PX.y}px,#000 ${R-sf}px,transparent ${R}px)`:'none';ph.firstElementChild.style.transform=`scale(${mix(1.16,1.0,eo(at(f,OPEN,150)))})`;ph.style.opacity=at(f,OPEN,5);{const g=(1-ss(at(op,.05,.5)))*at(f,OPEN,6);if(g>0){const G=o.createRadialGradient(PX.x,PX.y,Math.max(0,R-16),PX.x,PX.y,R+44);G.addColorStop(0,'rgba(196,210,70,0)');G.addColorStop(.28,`rgba(206,218,90,${.42*g})`);G.addColorStop(1,'rgba(175,189,55,0)');o.fillStyle=G;o.beginPath();o.arc(PX.x,PX.y,R+44,0,7);o.fill()}}}else ph.style.visibility='hidden';
+  show('#scr',fade(f,RIDE,END,40,20)*(f>OPEN+20?mix(1,.55,at(f,OPEN+20,20)):1));
+  const en=ss(at(f,END,26));show('#end',en);text('#e1',f,END+14,null);show('#e2',at(f,END+34,18),(1-eo(at(f,END+34,26)))*16);show('#lock',1-ss(at(f,END,16)));
+  $('#lock').style.textShadow=f>OPEN?'0 2px 18px rgba(0,0,0,.55)':'none';
+};
+let NW=290;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));await document.fonts.load('600 40px CG');await document.fonts.load('600 40px OS');await document.fonts.load('400 40px OS');{const n=$('#num');n.innerHTML='<span>16</span>';n.style.visibility='visible';NW=Math.ceil(n.firstChild.getBoundingClientRect().width)}await seek(0);window.ready=1;
+</script>

@@ -1,0 +1,9 @@
+// node shoot.js film.html WxH stills 0,30,60 outdir | film from:to out.mp4
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');const [,,page,size,mode,spec,out]=process.argv;const [W,H]=size.split('x').map(Number);
+const srv=http.createServer((q,r)=>{const p='/dev/shm/gn3d'+decodeURIComponent(q.url.split('?')[0]);fs.readFile(p,(e,b)=>{r.writeHead(e?404:200,{'cache-control':/f[13]\//.test(p)?'no-store':'max-age=999','content-type':{'.js':'text/javascript','.html':'text/html','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2'}[path.extname(p)]||'application/octet-stream'});r.end(b)})}).listen(0,async()=>{
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:W,height:H}});p.on('console',m=>{const t=m.text();if(!/GPU stall|GL Driver|willReadFreq/.test(t))console.log(t.slice(0,300))});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto(`http://localhost:${srv.address().port}/${page}`);await p.waitForFunction('window.ready',null,{timeout:120000});
+if(mode=='info')console.log(JSON.stringify(await p.evaluate(()=>({FRAMES,T:window.T}))));
+else if(mode=='stills'){fs.mkdirSync(out,{recursive:true});for(const f of spec.split(',').map(Number)){await p.evaluate(f=>seek(f),f);await p.screenshot({path:`${out}/${String(f).padStart(4,'0')}.jpg`,quality:92,type:'jpeg'})}}
+else{const [a,z]=spec.split(':').map(Number);fs.mkdirSync(out,{recursive:true});let t=Date.now();for(let f=a;f<z;f++){const fn=`${out}/${String(f).padStart(4,'0')}.jpg`;if(fs.existsSync(fn))continue;await p.evaluate(f=>seek(f),f);await p.screenshot({path:fn+'.tmp',quality:97,type:'jpeg'});fs.renameSync(fn+'.tmp',fn);if(f%60==0)console.log(f,((Date.now()-t)/60000).toFixed(1)+'m')}}
+await b.close();srv.close()});

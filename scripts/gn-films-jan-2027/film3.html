@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=film.css><style>
+.lock{left:72px}.h{left:72px}#bg{background:radial-gradient(ellipse 1000px 900px at 38% 42%,#1c3a50 0,#152C3D 70%)}
+#pl,#pl img{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#ph{position:absolute;inset:0;overflow:hidden}#ph img{position:absolute;left:-845px;top:84px;width:2720px;height:1530px;transform-origin:1385px 770px}
+#sh{background:linear-gradient(180deg,#152C3D 0,#152C3D 40.6%,rgba(21,44,61,.80) 42.4%,rgba(21,44,61,.32) 45.5%,rgba(21,44,61,0) 50%)}
+#top{background:linear-gradient(180deg,#17303f 0,rgba(22,45,62,.96) 118px,rgba(22,45,62,0) 205px)}
+#top{background:linear-gradient(180deg,rgba(23,48,66,1) 0,rgba(23,48,66,.95) 128px,rgba(23,48,66,0) 186px)}
+</style><body><div id=bg class=full></div><div id=ph class=full><img src="ss.jpg"><div id=sh class=full></div></div><div id=pl><img id=p></div><div id=top class=full></div>
+<div id=h1 class=h style="top:196px;font-size:91px;white-space:nowrap">Two ways to book a hotel</div>
+<div id=av class=h style="top:962px;font-size:78px">Average<br>booking value</div>
+<div id=src style="position:absolute;left:72px;top:1142px;width:470px;font:400 24px/1.42 OS;color:rgba(255,255,255,.78)">SiteMinder, Hotel Booking Trends 2026, 20 markets. Converted from US$ at the ECB average rate for 2025.</div>
+<div id=nv class="full navy"></div>
+<div id=e1 class=h style="top:204px;font-size:98px;white-space:nowrap">AI can suggest a hotel.</div><div id=e2 class=h style="top:318px;font-size:98px;color:#AFBD37">It can’t welcome<br>the guest.</div>
+<img id=lg class=logo style="left:72px;top:1040px;width:470px" src="pub/brand/gn-logo-horizontal-white.png">
+<div class=lock id=lock><img src="pub/brand/gn-badge.png"><span>Great National Group</span></div>
+<script type=module>
+import {cl,ss,eo,at,fade,mix,key,$,show,text} from '/lib.js';
+const LAST=440,AWAY=580,PHO=592,L1=626,L2=672,END=778;window.FRAMES=864;window.T={F26:168,F43:300,TL:176,TR:308,LAST,AWAY,PHO,L1,L2,END};
+const p=$('#p');let cur='';
+window.seek=async f=>{
+  const n=String(Math.min(LAST,f)).padStart(4,'0');if(f<AWAY+50&&n!=cur){p.src='f3/'+n+'.png';cur=n;await p.decode().catch(e=>console.log('missing',n))}
+  const q=at(f,AWAY,44),aw=q*q*q*(1.6-.6*q);$('#pl').style.transform=`translateY(${-1500*aw}px) scale(${1+.010*ss(at(f,LAST,150))})`;$('#pl').style.visibility=q>=1?'hidden':'visible';
+  show('#top',fade(f,null,AWAY+36,1,14));
+  text('#h1',f,null,96);text('#av',f,446,AWAY-6);text('#src',f,460,AWAY-8,12);
+  const ph=ss(at(f,PHO,40));$('#ph').style.opacity=ph;$('#ph').style.visibility=ph>0&&f<END+50?'visible':'hidden';$('#ph img').style.transform=`scale(${mix(1.0,1.12,at(f,PHO-10,END-PHO+60))})`;
+  text('#e1',f,L1,null,30);text('#e2',f,L2,null,30);
+  const nv=ss(at(f,END,34));show('#nv',nv);show('#lg',at(f,END+26,18),(1-eo(at(f,END+26,26)))*16);show('#lock',1-ss(at(f,END,20)));
+};
+await Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode().catch(()=>{})));for(const x of ['600 40px CG','600 40px OS','400 40px OS'])await document.fonts.load(x);await seek(0);window.ready=1;
+</script>
