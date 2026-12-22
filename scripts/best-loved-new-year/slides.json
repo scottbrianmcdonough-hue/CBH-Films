@@ -1,8 +1,8 @@
 [
  {"file": "1-happy-new-year", "photo": "dalmahoy-champagne.jpg", "scale": 0.95, "x": 340, "y": 200, "name": ["Happy New Year"], "cover": true, "place": "", "offer": "Six Best Loved breaks for 2027", "tone": 0.94},
  {"file": "2-coombe-abbey", "photo": "coombe-abbey-tea.jpg", "scale": 1.127, "x": 330, "y": 0, "fade": 1.15, "name": ["Coombe Abbey Hotel"], "place": "COVENTRY, WARWICKSHIRE", "offer": "Sunday stays with afternoon tea"},
- {"file": "3-jockey-club-rooms", "photo": "jockey-club-rooms-morning-room.jpg", "scale": 1.25, "x": 562, "y": 0, "name": ["Jockey Club Rooms"], "place": "NEWMARKET, SUFFOLK", "offer": "12% off winter stays"},
- {"file": "4-dalmahoy", "photo": "dalmahoy-dusk.jpg", "scale": 1.1, "x": 510, "y": 58, "name": ["Dalmahoy Hotel", "& Country Club"], "place": "EDINBURGH", "offer": "20% off winter stays"},
+ {"file": "3-jockey-club-rooms", "photo": "jockey-club-rooms-morning-room.jpg", "scale": 1.25, "x": 562, "y": 0, "name": ["Jockey Club Rooms"], "place": "NEWMARKET, SUFFOLK", "offer": "12% off winter stays", "fade": 1.22},
+ {"file": "4-dalmahoy", "photo": "dalmahoy-dusk.jpg", "scale": 0.96, "x": 440, "y": 40, "name": ["Dalmahoy Hotel", "& Country Club"], "place": "EDINBURGH", "offer": "20% off winter stays"},
  {"file": "5-forest-of-arden", "photo": "forest-of-arden.jpg", "scale": 1.0, "x": 530, "y": 80, "name": ["Forest of Arden"], "place": "BIRMINGHAM, WARWICKSHIRE", "offer": "25% off winter stays", "tone": 0.94},
  {"file": "6-oaklands-hall", "photo": "oaklands-hall-supper.jpg", "scale": 0.8, "x": 300, "y": 0, "name": ["Oaklands Hall Hotel"], "place": "GRIMSBY, LINCOLNSHIRE", "offer": "20% off winter stays"},
  {"file": "7-oakley-hall", "photo": "oakley-hall-frost.jpg", "scale": 1.05, "x": 668, "y": 300, "fade": 1.15, "name": ["Oakley Hall Hotel"], "place": "BASINGSTOKE, HAMPSHIRE", "offer": "30% off until 2 January", "tone": 0.86, "sky": 640}
