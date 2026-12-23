@@ -1,0 +1,40 @@
+<!doctype html><style>@font-face{font-family:CG;src:url(CormorantGaramond.woff2);font-weight:300 700}@font-face{font-family:OS;src:url(OpenSans.woff2);font-weight:300 800}body{margin:0;background:#000}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas><script>
+const S0=200,A=289,W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');let D,LG;const OUT=374,LAND=382,SC=1.5416,LX=540-267.4*SC,LY=960-300.8*SC;   // the real logo sits exactly on the 3D letters
+const hold=()=>{const k=document.createElement('canvas');k.width=W;k.height=H;return k};
+const cl=t=>Math.max(0,Math.min(1,t)),ss=t=>{t=cl(t);return t*t*(3-2*t)},rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
+function disc(r,g,b){const k=document.createElement('canvas');k.width=k.height=128;const q=k.getContext('2d'),G=q.createRadialGradient(64,64,0,64,64,62);G.addColorStop(0,`rgba(${r},${g},${b},.62)`);G.addColorStop(.80,`rgba(${r},${g},${b},.72)`);G.addColorStop(.91,`rgba(${r},${g},${b},.95)`);G.addColorStop(1,`rgba(${r},${g},${b},0)`);q.fillStyle=G;q.fillRect(0,0,128,128);return k}
+function glow(r,g,b){const k=document.createElement('canvas');k.width=k.height=128;const q=k.getContext('2d'),G=q.createRadialGradient(64,64,0,64,64,64);G.addColorStop(0,`rgba(${r},${g},${b},1)`);G.addColorStop(.25,`rgba(${r},${g},${b},.35)`);G.addColorStop(1,`rgba(${r},${g},${b},0)`);q.fillStyle=G;q.fillRect(0,0,128,128);return k}
+const DS=[disc(255,196,120),disc(255,214,150),disc(255,178,96)],GL=glow(255,196,118),SN=glow(255,250,240);
+const flakes=[...Array(30)].map(()=>({x:rnd()*W,y:rnd()*H,r:2+rnd()*rnd()*9,v:.5+rnd()*1.1,p:rnd()*6.3}));
+window.ready=(async()=>{await Promise.all(['500 100px CG','500 40px CG','400 30px OS'].map(f=>document.fonts.load(f,'Merry')));D=await (await fetch('lights3.json')).json();LG=new Image();LG.src='official.svg';await LG.decode()})();
+const im=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+window.draw=async(f,urls,mix,clean)=>{const land=ss((f-LAND)/36);const L=D.f[Math.min(f,D.f.length-1)],on=ss((f-A+2)/26);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070b0a');g.addColorStop(.5,'#0b100e');g.addColorStop(1,'#050706');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='lighter';g=x.createRadialGradient(540,900,0,540,900,980);g.addColorStop(0,`rgba(120,74,30,${.10+.34*on})`);g.addColorStop(1,'rgba(60,34,12,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ L.t.forEach((p,i)=>{if(p[2]<0)return;const [h,q]=D.tr[i],tree=h>=0,early=h===-2,d=p[2],s=L.focus,coc=.0025/L.fstop*Math.abs(d-s)/(d*(s-.05))/.036*1080,r=(tree?7.5:15)+q*4+2.4*coc;
+  const lit=ss((f-(A-4)-(tree?h*20:6)-q*8)/9),tw=.86+.14*Math.sin(f*.05+q*40);const gone=early?1-ss((f-186)/16):1;let a=early?(.16+.42*q)*gone*tw*(.6+.4*q):(tree?.05+.62*lit:.05+.15*lit)*tw*(.55+.45*q)/(1+r/60);
+  const dx=(p[0]-540)/440,dy=(p[1]-1400)/(150+40*land);a*=1-.80*land*(tree?1:.4);a*=1-(.78+.1*land)*ss((f-A)/20)*Math.exp(-(dx*dx*dx*dx+dy*dy*dy*dy));   // calmer behind the words
+  if(early){const ex=(p[0]-540)/560,ey=(p[1]-1385)/190,tx=Math.max(ss((f-2)/26)*(1-ss((f-84)/20)),ss((f-104)/22)*(1-ss((f-162)/18)));a*=1-.74*tx*Math.exp(-(ex**4+ey**4))}
+  x.globalAlpha=a;x.drawImage(DS[i%3],p[0]-r,p[1]-r,2*r,2*r);if(lit>0&&tree){x.globalAlpha=a*.30;const R=r*4.2;x.drawImage(GL,p[0]-R,p[1]-R,2*R,2*R)}});
+ const I=await Promise.all(urls.map(im));if(I.some(i=>!i))console.log('missing '+f);
+ x.globalAlpha=1;x.globalCompositeOperation='source-over';x.imageSmoothingQuality='high';
+ if(I.length>1&&mix>0){const k=document.createElement('canvas');k.width=W;k.height=H;const q=k.getContext('2d');q.globalAlpha=1-mix;q.drawImage(I[0],0,0,W,H);q.globalCompositeOperation='lighter';q.globalAlpha=mix;q.drawImage(I[1],0,0,W,H);I[0]=k}
+ // gleam: a soft diagonal edge crosses the letters; ahead of it the 3D gold, behind it the real logo
+ const w=cl((f-LAND)/38),e=w*w*(3-2*w),pos=150+e*1690,edge=q=>{const G=q.createLinearGradient(pos-520-60,470,pos-520+140,470+70);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,0)');return G};let flat=null;
+ if(w>0){const C=await im(clean);if(!C)console.log('no clean '+f);const a=hold(),q=a.getContext('2d');q.drawImage(I[0],0,0,W,H);q.globalCompositeOperation='destination-out';q.fillStyle=edge(q);q.fillRect(0,0,W,H);
+  const b=hold(),v=b.getContext('2d');v.drawImage(C,0,0,W,H);v.globalCompositeOperation='destination-in';v.fillStyle=edge(v);v.fillRect(0,0,W,H);q.globalCompositeOperation='lighter';q.drawImage(b,0,0);I[0]=a;
+  flat=hold();const z=flat.getContext('2d');z.beginPath();z.rect(0,0,W,LY+478*SC);z.clip();z.drawImage(LG,LX,LY,534.25*SC,655.69*SC);z.globalCompositeOperation='destination-in';z.fillStyle=edge(z);z.fillRect(0,0,W,H)}
+ x.drawImage(I[0],0,0,W,H);
+ const k=document.createElement('canvas');k.width=W/4;k.height=H/4;const q=k.getContext('2d');q.filter='brightness(.62) contrast(3.2)';q.fillStyle='#000';q.fillRect(0,0,W,H);q.drawImage(I[0],0,0,W/4,H/4);x.globalCompositeOperation='lighter';x.filter='blur(16px)';x.globalAlpha=.13+.03*on;x.drawImage(k,0,0,W,H);x.filter='none';
+ if(flat){x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(flat,0,0);
+  if(w<1){const g=hold(),q=g.getContext('2d');q.beginPath();q.rect(0,0,W,LY+478*SC);q.clip();q.drawImage(LG,LX,LY,534.25*SC,655.69*SC);q.globalCompositeOperation='source-in';const X=pos-520+30,G=q.createLinearGradient(X-120,470,X+120,554);G.addColorStop(0,'rgba(255,240,205,0)');G.addColorStop(.5,'rgba(255,244,216,.92)');G.addColorStop(1,'rgba(255,240,205,0)');q.fillStyle=G;q.fillRect(0,0,W,H);x.drawImage(g,0,0);x.globalCompositeOperation='lighter';x.filter='blur(14px)';x.globalAlpha=.5;x.drawImage(g,0,0);x.filter='none'}
+  const n=cl((f-LAND-14)/30);if(n>0){const g=hold(),q=g.getContext('2d');q.shadowColor='rgba(0,0,0,.5)';q.shadowBlur=22;q.beginPath();q.rect(0,LY+478*SC,W,400);q.clip();q.drawImage(LG,LX,LY,534.25*SC,655.69*SC);q.shadowColor='transparent';if(n<1){const p=-100+(1-(1-n)**2)*1200;q.globalCompositeOperation='destination-in';const G=q.createLinearGradient(p,0,p+190,0);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=G;q.fillRect(0,0,W,H)}x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(g,0,0)}x.globalAlpha=1;x.globalCompositeOperation='lighter'}
+ if(on>0)L.b.forEach((p,i)=>{if(p[2]<0)return;const a=on*(.75+.25*Math.sin(f*.06+D.bl[i]*30))*ss((f-A-D.bl[i]*22)/8),R=46;x.globalAlpha=.6*a;x.drawImage(GL,p[0]-R,p[1]-R,2*R,2*R)});
+ for(const s of flakes){const y=((s.y+f*s.v*1.5)%(H+40))-20,X=s.x+Math.sin(f*.018+s.p)*22;x.globalAlpha=(.10+.30*on)*(s.r>7?.5:1)*(1-land*(X>190&&X<890&&y>450&&y<1560?1:.4));x.drawImage(SN,X-s.r*1.7,y-s.r*1.7,s.r*3.4,s.r*3.4)}
+ x.globalAlpha=1;x.globalCompositeOperation='source-over';
+ const word=(t,font,y,col,a,b,o,oo)=>{const u=cl((f-a)/(b-a)),z=cl((f-o)/(oo-o));if(u<=0||z>=1)return;const k=hold(),q=k.getContext('2d');k.height=300;q.font=font;q.textAlign='center';q.fillStyle=col;q.shadowColor='rgba(0,0,0,.6)';q.shadowBlur=26;q.fillText(t,540,190);
+  const cut=(v,op)=>{const p=-230+v*(W+230),G=q.createLinearGradient(p,0,p+230,0);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,0)');q.shadowColor='transparent';q.globalCompositeOperation=op;q.fillStyle=G;q.fillRect(0,0,W,300)};if(u<1)cut(u*(2-u),'destination-in');if(z>0)cut(z*z*(3-2*z),'destination-out');x.drawImage(k,0,y-190)};
+ word('To everyone','500 104px CG',1340,'#F5EFE3',10,34,82,100);word('checking in this week','500 104px CG',1448,'#F5EFE3',18,44,85,103);
+ word('and the people','500 104px CG',1340,'#F5EFE3',110,132,160,176);word('looking after them','500 104px CG',1448,'#F5EFE3',117,140,163,179);
+ word('Have a lovely','500 112px CG',1346,'#F5EFE3',A+12,A+38,OUT,OUT+18);word('Christmas','500 112px CG',1460,'#F5EFE3',A+22,A+48,OUT+3,OUT+21);
+};</script>
