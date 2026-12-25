@@ -1,0 +1,7 @@
+// node film.js from:to   draws the walk frame by frame, wide, without the buttons
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const[a,z]=process.argv[2].split(':').map(Number),N=750;fs.mkdirSync('film3',{recursive:true});
+let h=fs.readFileSync('site2/index.html','utf8').replace(/requestAnimationFrame\(frame\)\n}<\/script>/,`window.show=(p,s)=>draw(p*4,.010*Math.sin(s*.5),.004*Math.sin(s*.7))\n}</script>`).replace('if(gl)start','ready=0;if(gl)start').replace("getContext('webgl2',{","getContext('webgl2',{preserveDrawingBuffer:true,").replace('</style>','.bar{display:none!important}.line{bottom:11cqh!important}</style>');
+if(!h.includes('window.show'))throw 'no hook';const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),g=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1.5});await g.route('**/film.html',r=>r.fulfill({contentType:'text/html',body:h}));await g.goto('http://localhost:8791/film.html');await g.waitForSelector('#stage[data-all]',{timeout:60000});await g.waitForTimeout(900);
+// sets off gently, keeps one steady pace, settles at the end
+const E=.07,P=u=>{const v=1/(1-E);return u<E?v*u*u/2/E:u>1-E?1-v*(1-u)*(1-u)/2/E:v*(u-E/2)};
+for(let f=a;f<z&&f<N;f++){const o=`film3/${String(f).padStart(4,'0')}.jpg`;if(fs.existsSync(o))continue;await g.evaluate(([p,s])=>new Promise(r=>{show(p,s);requestAnimationFrame(()=>requestAnimationFrame(r))}),[P(Math.min(1,f/(N-12))),f/30]);await g.screenshot({path:o,type:'jpeg',quality:95})}await b.close()})()

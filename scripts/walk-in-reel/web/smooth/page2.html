@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>A walk to the house</title>
+<meta name="claude:search" content="A full-screen parallax walk made from four ordinary photos: a misty tree tunnel, a stone manor, a rose-covered door and a library. Scroll to move through each one, or press a button to be walked through. A second button turns the photo side on to show its shape. Also known as a 2.5D parallax or 3D photo effect. Dark, cinematic, cream serif headings.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--cream:#f5efe3;--gold:#c7ab77}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:var(--cream);font:16px/1.6 'Open Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+
+/* the walk */
+.track{height:720vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;container-type:size;background:#000}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block}
+.line{position:absolute;left:max(6cqw,20px);right:max(6cqw,20px);bottom:max(15cqh,112px);font-size:clamp(44px,7.4cqw,116px);text-shadow:0 2px 30px rgb(0 0 0/.6),0 1px 4px rgb(0 0 0/.45);opacity:0;pointer-events:none;will-change:opacity,transform}
+.bar{position:absolute;inset:auto max(6cqw,20px) max(4cqh,22px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}
+button{font:600 15px/1 'Open Sans',system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--gold);color:var(--cream);background:rgb(0 0 0/.5);cursor:pointer}
+button:hover{background:rgb(0 0 0/.75)}button:first-child{background:var(--gold);color:#000}button:first-child:hover{background:#d8bf8f}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#load{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#000;transition:opacity .7s;font-size:16px}#load.off{opacity:0;pointer-events:none}
+
+/* how it is made */
+.how{padding:clamp(56px,8vw,120px) max(6vw,20px)}
+.how>*{max-width:1240px;margin-inline:auto}
+.how h2{font-size:clamp(34px,4.6vw,60px);max-width:1240px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);margin-block:clamp(26px,3.6vw,48px)}
+.steps img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}
+.steps figure{margin:0}.steps h3{font-size:26px;margin:16px 0 4px}.steps p{margin:0}
+.code{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:start}
+.code p{margin:14px 0 0;max-width:46ch}
+pre{margin:0;padding:22px;background:#17130c;overflow-x:auto;font:14px/1.65 ui-monospace,Menlo,Consolas,monospace;color:#efe6d3}
+footer{padding:28px max(6vw,20px) 44px;font-size:14px}footer p{max-width:1240px;margin:0 auto}
+a{color:var(--gold);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:760px){.steps,.code{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main>
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <canvas id="view" role="img" aria-label="A walk down a tree tunnel, past a stone manor and a rose covered door, into a library"></canvas>
+    <h1 class="line">Follow the path</h1><h2 class="line">The house comes into view</h2><h2 class="line">Roses round the door</h2><h2 class="line">Pull up a chair</h2>
+    <div class="bar"><button id="go">Walk me there</button><button id="see" aria-pressed="false">Show the shape</button></div>
+    <div id="load" role="status">Loading the walk</div>
+  </div>
+</div>
+<section class="how">
+  <h2>One photo, shaped by distance</h2>
+  <div class="steps">
+    <figure><img src="img/library.webp" alt="A library with armchairs, bookshelves and a fireplace" loading="lazy"><h3>Start with a photo</h3><p>Pick one with something close, something far and a way through the middle.</p></figure>
+    <figure><img src="img/library-depth.webp" alt="The same room in greys, with the nearest things palest" loading="lazy"><h3>Measure the distance</h3><p>A depth tool reads the photo. The palest parts are nearest to you.</p></figure>
+    <figure><img src="img/shape.webp" alt="The tree tunnel photo seen from the side, curved into a relief" loading="lazy"><h3>Give it a shape</h3><p>The photo is laid over a smooth surface that follows those distances.</p></figure>
+  </div>
+  <div class="code">
+    <div><h2>The sum that moves you</h2><p>Every point of the photo sits at its own distance, so it looks unchanged from where you start. As you step forward, near points move quickly and far ones barely move.</p></div>
+<pre><code>// where each point of the photo sits
+float distance = 1.0 / (far + depth * near);
+vec3  point    = vec3(photo * distance, distance);
+
+// step forward and draw it again
+vec3 seen = point - you;
+gl_Position = vec4(seen.xy * zoom, 0.0, seen.z);</code></pre>
+  </div>
+</section>
+</main>
+<footer><p>Photos from Pexels: <a href="https://www.pexels.com/photo/tree-tunnel-at-daytime-1165982/">tree tunnel</a>, <a href="https://www.pexels.com/photo/historic-manor-house-in-england-under-a-clear-sky-37240743/">manor house</a>, <a href="https://www.pexels.com/photo/rustic-doorway-with-vibrant-pink-climbing-roses-38304523/">rose doorway</a> and <a href="https://www.pexels.com/photo/cozy-interior-with-bookshelves-and-fireplace-4353719/">library</a>.</p></footer>
+<script>{
+const $=i=>document.getElementById(i),stage=$('stage'),track=$('track'),go=$('go'),see=$('see'),lines=[...document.querySelectorAll('.line')],cv=$('view'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S=/*SHAPES*/,ASP=16/9,NX=193,NY=109,gl=cv.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>(x=clamp(x),x*x*x*(x*(6*x-15)+10));
+let pr,U={},ready=0,open=0,e=0;
+function setup(){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+  layout(location=0) in vec2 uv;layout(location=1) in float d;out vec2 t;out float h;
+  uniform float g0,k,A,e,D;uniform vec3 cam;uniform vec2 slide;
+  void main(){t=uv;h=d;
+    float Z=1./(g0+(1.-g0)*d);vec2 q=(uv-.5)*vec2(1.7777778,1.);
+    vec3 s=vec3(q*Z,Z)-cam;s.xy-=slide*s.z;                                  // the photo, seen from where you now stand
+    vec4 walk=vec4(s.x*2.*k/A,-s.y*2.*k,s.z*1.0002-.02,s.z);
+    vec3 b=vec3(q,(.5-d)*.8);float c=cos(.72),n=sin(.72);b=vec3(b.x*c-b.z*n,b.y,b.x*n+b.z*c);c=cos(.24);n=sin(.24);b=vec3(b.x,b.y*c-b.z*n,b.y*n+b.z*c+D);
+    gl_Position=mix(walk,vec4(b.x*2./A,-b.y*2.,b.z*1.0002-.02,b.z),e);}`));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`#version 300 es
+  precision highp float;in vec2 t;in float h;out vec4 o;uniform sampler2D img;uniform vec4 hole;uniform float H,e,dim;
+  void main(){vec3 c=texture(img,t).rgb;float w=h*14.,f=abs(fract(w-.5)-.5)/max(fwidth(w),1e-4);c=mix(c,vec3(.78,.67,.467),(1.-smoothstep(.4,1.5,f))*.7*e);
+    float r=distance(gl_FragCoord.xy,hole.xy)/H,m=clamp((hole.z*hole.w-r)/.5,0.,1.);m=m*m*(3.-2.*m);o=vec4(c*dim,mix(m,1.,e));}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+  for(const n of['g0','k','A','e','D','cam','slide','hole','H','dim'])U[n]=gl.getUniformLocation(pr,n);
+  const uv=new Float32Array(NX*NY*2),ix=new Uint16Array((NX-1)*(NY-1)*6);let q=0;
+  for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const i=y*NX+x;uv[2*i]=x/(NX-1);uv[2*i+1]=y/(NY-1);if(x<NX-1&&y<NY-1){ix.set([i,i+1,i+NX,i+1,i+NX+1,i+NX],q);q+=6}}
+  const ub=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ub);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
+  for(const s of S){const b=Uint8Array.from(atob(s.d),c=>c.charCodeAt(0)),d=Float32Array.from(new Uint16Array(b.buffer),v=>v/65535);
+    s.a=gl.createVertexArray();gl.bindVertexArray(s.a);gl.bindBuffer(gl.ARRAY_BUFFER,ub);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,1,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);if(s===S[0])gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW)}
+  gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)}
+const fetchImg=s=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{i.decode().catch(()=>{}).then(()=>{s.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,s.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);   // smaller copies stop fine leaves twinkling
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);
+  const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,4);sent='';ok()})};i.onerror=no;i.src=`img/${s.n}.webp`});
+let p=0,mx=0,my=0,tx=0,ty=0,walk=0,at=0,pace=0,goal=0,last=0,sent='';
+const room=()=>track.offsetHeight-stage.offsetHeight,want=()=>clamp((scrollY-track.offsetTop)/room());
+function draw(q,sx,sy){
+  const r=Math.min(devicePixelRatio||1,2),W=Math.round(cv.clientWidth*r),H=Math.round(cv.clientHeight*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const A=W/H,k=Math.max(1,A/ASP)*1.05;gl.viewport(0,0,W,H);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(U.A,A);gl.uniform1f(U.k,k);gl.uniform1f(U.H,H);gl.uniform1f(U.e,e);gl.uniform1f(U.D,Math.max(2.05,ASP/A/.86));
+  const main=Math.min(3,Math.floor(q+.001));
+  S.forEach((s,i)=>{if(!s.t||q<i-.1||q>i+1.1||(open&&i!==main))return;
+    const a=i?i-.1:0,b=i<3?i+1.1:4,t=(q-a)/(b-a),z=s.far*t,X=(s.u-.5)*ASP,Y=s.v-.5,m=ASP/2-A/2/k,n=.5-.5/k,ox=clamp(X,-m,m),oy=clamp(0,-n,n),g=i?ease((q-(i-.1))/.2):1;   // the next place opens out of the point you are walking towards
+    if(g<=0)return;if(i)gl.clear(gl.DEPTH_BUFFER_BIT);
+    const f=S[Math.max(0,i-1)],F=clamp((f.u-.5)*ASP,-m,m);
+    gl.uniform1f(U.g0,s.g0);gl.uniform3f(U.cam,z*X+sx,z*Y+sy,z);gl.uniform2f(U.slide,ox,oy);gl.uniform1f(U.dim,1);
+    gl.uniform4f(U.hole,W/2+((f.u-.5)*ASP-F)*k*H,H/2-(f.v-.5)*k*H,g,.5+Math.hypot(Math.max(A,1)*.75,.62)+(i?0:9));
+    gl.bindVertexArray(s.a);gl.bindTexture(gl.TEXTURE_2D,s.t);gl.drawElements(gl.TRIANGLES,(NX-1)*(NY-1)*6,gl.UNSIGNED_SHORT,0)});
+  lines.forEach((l,i)=>{const t=q-i,a=i?ease((t-.1)/.16):1,b=i<3?1-ease((t-.70)/.14):1;l.style.opacity=(a*b*clamp(1-e*1.6)).toFixed(3);l.style.transform=`translateY(${(14*(1-a)).toFixed(2)}px)`})}
+function frame(now){
+  const dt=Math.min(50,now-last)/1000;last=now;
+  if(walk){const left=(track.offsetTop+room()-at)/room();pace+=(Math.min(1,left/.05+.05)-pace)*(1-Math.exp(-dt*2.5));at+=room()*dt/26*pace;p=clamp((at-track.offsetTop)/room());scrollTo(0,at);if(left<.0004)stop()}   // sets off and pulls up gently
+  else{goal+=(want()-goal)*(1-Math.exp(-dt*11));p+=((still?want():goal)-p)*(still?1:1-Math.exp(-dt*11))}   // eased twice, so scrolling glides
+  if(!still){mx+=(tx-mx)*(1-Math.exp(-dt*3));my+=(ty-my)*(1-Math.exp(-dt*3))}
+  e+=(open-e)*(still?1:1-Math.exp(-dt*4.5));if(Math.abs(open-e)<.0005)e=open;
+  const s=now/1000,sx=still?0:mx+.007*Math.sin(s*.5),sy=still?0:my+.003*Math.sin(s*.7),v=[p.toFixed(6),sx.toFixed(5),sy.toFixed(5),e.toFixed(4),innerWidth,innerHeight].join();
+  if(ready&&v!==sent&&scrollY<track.offsetTop+track.offsetHeight){sent=v;draw(p*4,sx,sy)}
+  requestAnimationFrame(frame)}
+const stop=()=>{walk=0;goal=p;go.textContent=want()>.98?'Walk again':'Walk me there'};
+go.onclick=()=>{if(walk)return stop();if(want()>.98){scrollTo({top:track.offsetTop,behavior:'instant'});p=goal=0}turn(0);at=Math.max(track.offsetTop,scrollY);pace=0;walk=1;go.textContent='Pause'};
+const turn=o=>{open=o;see.setAttribute('aria-pressed',!!o);see.textContent=o?'Back to the walk':'Show the shape'};
+see.onclick=()=>{stop();turn(open?0:1)};
+for(const n of['wheel','touchstart','keydown'])addEventListener(n,x=>{if(walk&&!x.target.closest?.('button'))stop()},{passive:true});
+stage.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){tx=(e.clientX/innerWidth-.5)*.036;ty=(e.clientY/innerHeight-.5)*.016}});
+const start=async()=>{setup();await fetchImg(S[0]);$('load').textContent='Nearly there';await fetchImg(S[1]);ready=1;sent='';$('load').classList.add('off');await Promise.all([fetchImg(S[2]),fetchImg(S[3])]);stage.dataset.all=1};
+cv.addEventListener('webglcontextlost',x=>{x.preventDefault();ready=0});cv.addEventListener('webglcontextrestored',()=>{for(const s of S)s.t=0;start()});
+if(gl)start().catch(()=>{$('load').textContent='The photos did not load. Refresh the page to try again.'});else $('load').textContent='This walk needs 3D graphics, which this browser has switched off.';
+requestAnimationFrame(frame)
+}</script>
+</body></html>
