@@ -1,10 +1,17 @@
 # The 3D walk
 
-Use this version. Four photos become one place you can walk through.
+Use this version. Four photos become three shots that crossfade: the wood, the house, then the roses and the door, which opens into the library.
 
-- `cut.py` cuts the house, wall, door and furniture out of the photos and fills in behind them. Then run `textures.py` and `drive.py`, in that order.
-- `walk.js` stands everything up in one scene and moves the camera. `KEYS` is the route.
-- `build.py` makes the page. `film.js 0:840` draws it frame by frame for an MP4, and `film_grid.js` draws the parts with the gold grid (`0:140` and `330:580`). It reads the page from `site2/`.
+Run these in order:
+
+1. `cut.py` cuts the house, door and furniture out of the photos and fills in behind them. Copy its `site/img/wall.webp` to `wall_photo.webp`.
+2. `textures.py` makes the bark, leaves, gravel and the taller library photo.
+3. `drive.py` clears the kerb on the right of the drive.
+4. `roses.py` builds the stone wall and cuts out each rose cluster and border plant.
+5. `build.py` makes the page.
+
+`walk.js` stands everything up and moves the camera. `PATHS` holds the route for each shot and `FADES` the crossfades.
+`film.js 0:840` draws it frame by frame for an MP4. `film_grid.js` draws the parts with the gold grid (`0:126` and `430:584`) from a copy of the page in `site2/`.
 
 Photos are from Pexels and textures from Poly Haven. Neither is kept here.
 The film uses Autumn Piano by leberch (Pixabay), from 5.66 seconds in.

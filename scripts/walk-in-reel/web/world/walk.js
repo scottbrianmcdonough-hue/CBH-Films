@@ -6,19 +6,20 @@ const line=(P,x)=>{if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<
 const M=3.2,XW=2.75,ZW=6.24,DU=.721,DZ=ZW-(DU-.5)*ASP,HZ=ZW-(.604-.5)*ASP,DW=.234*ASP,DT=.10-.5,DB=.90-.5,RS=1.1,RC=.53;
 const wallZ=u=>ZW-(u-.5)*ASP,roomP=(u,v,Z)=>[XW+Z*RS,(v-.46)*Z*RS,DZ-(u-RC)*ASP*Z*RS];
 // where you are at each moment: time, x, z, turn in degrees
-const KEYS=[[0,0,0,0],[.12,0,.75,0],[.24,.01,1.9,0],[.35,.06,3.15,1],[.45,.30,4.28,8],[.545,.74,5.12,31],[.63,1.14,5.60,64],[.71,1.46,5.80,86],[.77,1.70,DZ,90],[.83,2.06,DZ,90],[.90,2.66,DZ,90],[.955,3.08,DZ+.02,90],[1,3.27,DZ+.03,90]];
-const curve=c=>{const x=KEYS.map(k=>k[0]),y=KEYS.map(k=>k[c]),n=x.length,d=[],m=[];for(let i=0;i<n-1;i++)d[i]=(y[i+1]-y[i])/(x[i+1]-x[i]);m[0]=c===2?d[0]*.6:d[0];m[n-1]=0;for(let i=1;i<n-1;i++){const a=d[i-1],b=d[i];if(a*b<=0)m[i]=0;else{const h0=x[i]-x[i-1],h1=x[i+1]-x[i],w1=2*h1+h0,w2=h1+2*h0;m[i]=(w1+w2)/(w1/a+w2/b)}}
+// three shots, each with its own path [moment, x, z, turn]; one fades into the next
+const PATHS=[[[-.06,0,-.25,0],[0,0,0,0],[.14,0,.66,0],[.30,0,1.45,0]],[[.17,.0,1.95,0],[.265,.03,2.62,0],[.39,.12,3.62,2],[.56,.26,4.55,5]],[[.42,1.16,DZ+.26,85],[.53,1.28,DZ+.18,86.5],[.66,1.47,DZ+.05,89],[.76,1.72,DZ,90],[.83,2.10,DZ,90],[.90,2.68,DZ,90],[.955,3.08,DZ+.02,90],[1,3.27,DZ+.03,90]]],FADES=[[.205,.265],[.465,.525]];
+const curve=(K,c)=>{const x=K.map(k=>k[0]),y=K.map(k=>k[c]),n=x.length,d=[],m=[];for(let i=0;i<n-1;i++)d[i]=(y[i+1]-y[i])/(x[i+1]-x[i]);m[0]=d[0];m[n-1]=0;for(let i=1;i<n-1;i++){const a=d[i-1],b=d[i];if(a*b<=0)m[i]=0;else{const h0=x[i]-x[i-1],h1=x[i+1]-x[i],w1=2*h1+h0,w2=h1+2*h0;m[i]=(w1+w2)/(w1/a+w2/b)}}
   return t=>{let i=0;while(i<n-2&&t>x[i+1])i++;const h=x[i+1]-x[i],s=clamp((t-x[i])/h),s2=s*s,s3=s2*s;return y[i]*(2*s3-3*s2+1)+h*m[i]*(s3-2*s2+s)+y[i+1]*(3*s2-2*s3)+h*m[i+1]*(s3-s2)}};
-const soft=(f,w)=>t=>{let a=0,b=0;const k=Math.min(w,t,1-t);for(let i=-4;i<=4;i++){const g=Math.exp(-i*i/7);a+=g*f(clamp(t+i/4*k));b+=g}return a/b},CX=soft(curve(1),.035),CZ=soft(curve(2),.035),CY=soft(curve(3),.05);
+const soft=(f,w)=>t=>{let a=0,b=0;const k=Math.min(w,t,1-t);for(let i=-4;i<=4;i++){const g=Math.exp(-i*i/7);a+=g*f(clamp(t+i/4*k));b+=g}return a/b},CAM=PATHS.map(K=>[soft(curve(K,1),.035),soft(curve(K,2),.035),soft(curve(K,3),.05)]);
 const VS=`#version 300 es
 layout(location=0) in vec3 p;layout(location=1) in vec2 uv;layout(location=2) in vec3 n;out vec2 t;out vec3 N,W;out float D;
 uniform vec3 cam;uniform vec4 lens;uniform vec2 yaw;uniform vec4 hinge;
-void main(){t=uv;vec3 q=p,m=n;if(hinge.w!=0.){float c=cos(hinge.w),s=sin(hinge.w);q.xz-=hinge.xy;q.xz=vec2(q.x*c-q.z*s,q.x*s+q.z*c)+hinge.xy;m.xz=vec2(m.x*c-m.z*s,m.x*s+m.z*c);}
+uniform mediump int mode;void main(){t=uv;vec3 q=p,m=n;if(hinge.w!=0.){float c=cos(hinge.w),s=sin(hinge.w);q.xz-=hinge.xy;q.xz=vec2(q.x*c-q.z*s,q.x*s+q.z*c)+hinge.xy;m.xz=vec2(m.x*c-m.z*s,m.x*s+m.z*c);}
   N=m;W=q;vec3 r=q-cam;float f=r.z*yaw.x+r.x*yaw.y,x=r.x*yaw.x-r.z*yaw.y;D=f;
-  gl_Position=vec4((x-lens.z*f)*2.*lens.x/lens.y,-(r.y-lens.w*f)*2.*lens.x,f*1.0001-.04,f);}`;
+  gl_Position=vec4((x-lens.z*f)*2.*lens.x/lens.y,-(r.y-lens.w*f)*2.*lens.x,f*1.0001-.04,f);if(mode==9)gl_Position=vec4(p.xy*2.,0.,1.);}`;
 const FS=`#version 300 es
 precision highp float;in vec2 t;in vec3 N,W;in float D;out vec4 o;uniform sampler2D img;uniform int mode;uniform vec4 a;uniform vec3 cam;uniform float grid,veil;
-void main(){vec4 c=texture(img,t);
+void main(){if(mode==9){o=vec4(texture(img,gl_FragCoord.xy*a.yz).rgb,a.x);return;}vec4 c=texture(img,t);
   if(mode==1){ // the wood, opening towards the light
     vec2 d=(t-vec2(.482,.60))*vec2(1.78,1.);float r=length(d)+max(d.y,0.)*1.5;float k=(a.x*3.-r)/.40;c.a=1.-smoothstep(0.,1.,k);c.a*=1.-a.y;}
   if(mode==2){ // tree trunks: bark, a little light from ahead, then mist
@@ -29,17 +30,32 @@ void main(){vec4 c=texture(img,t);
   if((mode==0||mode==5||mode==6)&&a.z>0.&&W.x>2.755&&W.z<7.93&&W.z>a.z)discard;   // the garden stops at the wall
   if(mode==3)c.rgb*=a.x;
   if(mode==5){ // gravel, fading into the drive in the photo
-    float q=dot(c.rgb,vec3(.33));c.a=smoothstep(.0,.55,W.x-.95-.35*smoothstep(0.,2.,W.z-3.2)+(q-.5)*.5)*smoothstep(7.6,6.,W.z+(q-.5))*smoothstep(3.0,3.5,W.z+(q-.5)*.6);c.rgb*=mix(.62,1.,smoothstep(2.72,2.45,W.x));}
+    float q=dot(c.rgb,vec3(.33));c.a=smoothstep(.0,.55,W.x-.95-.35*smoothstep(0.,2.,W.z-3.2)+(q-.5)*.5)*smoothstep(7.6,6.,W.z+(q-.5))*smoothstep(3.0,3.5,W.z+(q-.5)*.6);float gate=smoothstep(.62,.40,abs(W.z-5.80)),e=2.53+.03*sin(W.z*5.)+.02*sin(W.z*13.)+(q-.5)*.12+.16*gate,bed=smoothstep(e-.02,e+.02,W.x);c.rgb*=mix(1.,.62,smoothstep(2.18,2.46,W.x));c.rgb=mix(c.rgb,vec3(.30,.235,.165)*pow(clamp(q*1.9,0.,1.6),2.2),bed*(1.-smoothstep(7.9,8.0,W.z)));}
   if(mode==6){ // fallen leaves under the trees, thinning out towards the lawn
-    float q=dot(c.rgb,vec3(.33)),e=4.66+4.*smoothstep(1.2,1.4,-W.x/max(W.z-3.2,.05))+4.*smoothstep(2.6,2.9,W.x)+.10*sin(W.x*2.1)+.06*sin(W.x*5.3+1.);c.a=smoothstep(.0,.32,e-W.z+(q-.22)*.7);float sun=smoothstep(2.4,4.2,W.z+.35*sin(W.x*4.)*sin(W.z*5.));c.rgb*=mix(vec3(.45,.62,.36),vec3(1.35,1.42,1.1),sun*.85);c.rgb=mix(c.rgb,vec3(.33,.45,.24),(1.-exp(-max(D-.5,0.)*.30))*(1.-a.x)*.9);}
+    float q=dot(c.rgb,vec3(.33)),e=4.66+4.*smoothstep(1.2,1.4,-W.x/max(W.z-3.2,.05))+.10*sin(W.x*2.1)+.06*sin(W.x*5.3+1.);c.a=smoothstep(.0,.32,e-W.z+(q-.22)*.7);float sun=smoothstep(2.4,4.2,W.z+.35*sin(W.x*4.)*sin(W.z*5.));c.rgb*=mix(vec3(.45,.62,.36),vec3(1.35,1.42,1.1),sun*.85);c.rgb=mix(c.rgb,vec3(.33,.45,.24),(1.-exp(-max(D-.5,0.)*.30))*(1.-a.x)*.9);}
+  if(mode==7){c.rgb*=N.x;c.a=smoothstep(.22,.62,c.a);if(W.y>.503)discard;}   // roses, leaves and the border
+  if(mode==8){float s=texture(img,t,2.6).a;if(W.y<-.70||W.y>.5||W.z>7.90)discard;c=vec4(.05,.035,.02,s*.58);}   // and the shadow each one throws on the stone
   if(mode==4){c.rgb*=1.-.85*smoothstep(.97,1.35,t.y);c.rgb*=mix(a.x,1.,smoothstep(0.,1.,a.y));}
   if(mode!=1&&mode!=2&&mode!=4&&veil>0.){float far=smoothstep(1.,7.,D);c.rgb=mix(c.rgb,vec3(.80,.87,.69),clamp(veil*1.7-.7*(1.-far),0.,1.));}
-  if(grid>0.){vec2 q=t*(mode==2?vec2(8.,5.):vec2(32.,18.))*(a.w>0.&&mode!=2?a.w:1.),w=fwidth(q),g=abs(fract(q-.5)-.5)/w,k=(1.-smoothstep(.4,1.4,g))*(1.-smoothstep(.10,.34,w));float l=max(k.x,k.y);c.rgb=mix(c.rgb*(1.-.45*grid),vec3(.78,.67,.467),l*.75*grid);}
+  if(grid>0.){vec2 q=t*(mode==2?vec2(8.,5.):vec2(32.,18.))*(a.w>0.&&mode!=2?a.w:1.),w=fwidth(q),g=abs(fract(q-.5)-.5)/w,k=(1.-smoothstep(.4,1.4,g))*(1.-smoothstep(.10,.34,w));float l=mode==8?0.:max(k.x,k.y);if(mode==7){float s=texture(img,t,1.).a;l=(1.-smoothstep(.05,.42,abs(s-.5)))*.8;}c.rgb=mix(c.rgb*(1.-.45*grid),vec3(.78,.67,.467),l*.75*grid);}
   if(c.a<.01)discard;o=c;}`;
 let pr,U={},ready=0,T={},P={};
 const mesh=(verts,ix)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);[[0,3,0],[1,2,12],[2,3,20]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,32,o)});gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ix),gl.STATIC_DRAW);return{a,n:ix.length}};
 const sheet=(nx,ny,f)=>{const v=[],ix=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const[p,s,t,n]=f(i/nx,j/ny);v.push(...p,s,t,...(n||[0,0,-1]));if(i<nx&&j<ny){const k=j*(nx+1)+i;ix.push(k,k+1,k+nx+1,k+1,k+nx+2,k+nx+1)}}return mesh(v,ix)};
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function roses(){ // every cluster is its own cut-out, hung off the wall at its own depth
+  let s=29;const R=()=>(s=(s*16807)%2147483647)/2147483647,Q=[],A=DATA.S,cl=A.map((a,i)=>i).filter(i=>!A[i][7]),bs=A.map((a,i)=>i).filter(i=>A[i][7]);
+  const add=(i,u,v,off,k,yaw=0,roll=0,flip=0,lean=0,sh=1)=>{const a=A[i],h=a[6]*k,w=h*(a[2]-a[0])/(a[3]-a[1])*DATA.SA,c=Math.cos(roll),q=Math.sin(roll),X=XW-off-Math.abs(Math.sin(yaw))*w*.36,Y=v-.5,Z=wallZ(u),pt=(x,y)=>{const m=x*c-y*q,n=x*q+y*c;return[X+m*Math.sin(yaw)+lean*n,Y+n,Z-m*Math.cos(yaw)]};Q.push({c:[X,Y,Z],o:off,sh,uv:flip?[a[2],a[1],a[0],a[3]]:[a[0],a[1],a[2],a[3]],p:[pt(-w/2,-h/2),pt(w/2,-h/2),pt(-w/2,h/2),pt(w/2,h/2)]})};
+  for(const i of cl){const a=A[i];add(i,a[4],a[5],.055+.05*R(),1,0,0,0,0,1)} // the photo's own roses, lifted off it
+  for(const i of bs){const a=A[i],h=a[6];add(i,a[4],1.02-h/2,.045+.03*R(),1,0,0,0,0,.95)}
+  const seen=[],far=(u,v,g)=>seen.every(q=>Math.hypot((q[0]-u)*ASP,q[1]-v)>g);
+  for(let n=0;n<2600;n++){const u=lerp(-.455,1.47,R()),v=lerp(-.31,.74,R()),out=u<.0||u>1.0,end=u<-.36,top=v<-.05,door=Math.abs(u-DU)<.17&&v>-.02;
+    if(door||(!out&&!top))continue;const w=Math.sin(u*8.3+1.3)+Math.sin(u*4.1+v*6)+.9*Math.sin(v*9-u*5),d=end?1:top?(v<-.15?.95:.6):w>-.1?.8:.10;if(R()>d||!far(u,v,end?.065:top?.075:.088))continue;seen.push([u,v]);
+    const deep=R(),i=cl[R()*cl.length|0],over=v<-.20;add(i,u,v,.015+.15*deep+(end?.06*R():0)-(over?.10*R():0),.72+.5*R(),(R()-.5)*(end?2.2:1.3),(R()-.5)*.8,R()<.5,(R()-.5)*.3,.70+.34*deep)}
+  for(let u=-.47;u<1.5;u+=.055+.035*R()){const near=Math.abs(u-DU)<.20,inside=u>.0&&u<1.0;for(let g=0;g<2;g++){if(near||(inside&&g==0))continue;const i=bs[R()*bs.length|0],k=.62+.5*R(),h=A[i][6]*k,off=g?.11+.10*R():.02+.05*R();add(i,u+.03*R(),1.035-h/2,off,k,(R()-.5)*(g?.5:.9),0,R()<.5,0,g?1.02:.72)}}
+  const mk=f=>{const v=[];for(const q of Q){const p=f(q);p.forEach((c,j)=>v.push(...c,q.uv[j&1?2:0],q.uv[j>1?3:1],q.sh,q.o,0))}return mesh(v,Q.flatMap((q,j)=>[0,1,2,1,3,2].map(k=>j*4+k)))};
+  P.shade=mk(q=>q.p.map(c=>[XW-.05,c[1]+q.o*.95+.012,c[2]-q.o*.45]));const m=mk(q=>q.p);m.q=Q;return m}
+function arrange(cx,cz,c,s){const m=P.roses,Q=m.q,d=Q.map(q=>(q.c[2]-cz)*c+(q.c[0]-cx)*s),o=Q.map((q,i)=>i).sort((a,b)=>d[b]-d[a]),ix=new Uint32Array(o.length*6);o.forEach((j,i)=>{const b=j*4;ix.set([b,b+1,b+2,b+1,b+3,b+2],i*6)});gl.bindVertexArray(m.a);gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER,0,ix)}
 function wood(){ // real trunks and branches either side of the path
   let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647,v=[],ix=[];
   const tube=(pts,rad,seg,tw)=>{const b=v.length/8,m=pts.length;let len=0;for(let i=0;i<m;i++){const p=pts[i],q=pts[Math.min(m-1,i+1)],o=pts[Math.max(0,i-1)];let d=[q[0]-o[0],q[1]-o[1],q[2]-o[2]],l=Math.hypot(...d);d=d.map(x=>x/l);let e=Math.abs(d[1])>.9?[1,0,0]:[0,1,0],x=[d[1]*e[2]-d[2]*e[1],d[2]*e[0]-d[0]*e[2],d[0]*e[1]-d[1]*e[0]];l=Math.hypot(...x);x=x.map(a=>a/l);const y=[d[1]*x[2]-d[2]*x[1],d[2]*x[0]-d[0]*x[2],d[0]*x[1]-d[1]*x[0]];if(i)len+=Math.hypot(p[0]-o[0],p[1]-o[1],p[2]-o[2]);
@@ -61,7 +77,9 @@ function setup(){
   P.house=sheet(200,60,(s,t)=>{const u=-.3+s*1.6,Z0=line(zb,u),vb=.49+.51/Z0;let v,Z;if(t<.5){v=lerp(-.02,vb,t*2);Z=Z0}else{const q=(t-.5)*2;v=lerp(vb,1.35,q*q);Z=.51/(v-.49)}return[[(u-.5)*ASP*Z,(v-.49)*Z,M+Z],u,v]});
   P.sky=sheet(24,6,(s,t)=>{const u=-1.2+s*5,v=-4+t*4.62,Z=38;return[[(u-.5)*ASP*Z,(v-.49)*Z,M+Z],u,Math.max(v,-.35)/.62]});
   // the rose wall, with the depth of its leaves
-  P.wall=sheet(150,80,(s,t)=>{const u=-.45+s*1.9,v=-.5+t*1.5,near=clamp(Math.max(Math.abs(u-DU)-.12,0)/.10)*clamp((u+.45)/.12),h=.10*bi(rd,97,55,u,v,255)*near+.02*Math.sin(u*9)*Math.sin(v*8)*near;return[[XW-h,(v-.5),wallZ(u)],(u+.45)/1.9,(v+.5)/1.5]});
+  P.wall=sheet(150,80,(s,t)=>{const u=-.45+s*1.9,v=-.5+t*1.5,near=clamp(Math.max(Math.abs(u-DU)-.12,0)/.10)*clamp((u+.45)/.12),h=(.045*bi(rd,97,55,u,v,255)*clamp(u/.08)*clamp((1-u)/.08)*clamp(v/.08)+.012*Math.sin(u*7+1)*Math.sin(v*5))*near;return[[XW-h,(v-.5),wallZ(u)],(u+.45)/1.9,(v+.5)/1.5]});
+  P.roses=roses();
+  P.leafcard=sheet(1,1,(s,t)=>[[s-.5,t-.5,0],s,t]);
   P.leaf=sheet(1,1,(s,t)=>[[XW+.02,lerp(DT,DB,t),HZ-DW*s],s,t]);
   P.edge=sheet(1,1,(s,t)=>[[XW+.02+.03*s,lerp(DT,DB,t),HZ-DW],.97+.02*s,t]);
   const J=.17,q=[];P.jamb=[[(s,t)=>[[XW+J*s,lerp(DT,DB,t),HZ],.02+.1*s,t]],[(s,t)=>[[XW+J*s,lerp(DT,DB,t),HZ-DW],.85+.1*s,t]],[(s,t)=>[[XW+J*t,DT,HZ-DW*s],s,.02+.04*t]],[(s,t)=>[[XW+J*t,DB,HZ-DW*s],s,.93+.05*t]]].map(([f])=>sheet(1,1,f));
@@ -78,18 +96,26 @@ const fetchImg=(n,w=gl.CLAMP_TO_EDGE)=>new Promise((ok,no)=>{const i=new Image;i
 let p=0,mx=0,my=0,tx=0,ty=0,walk=0,at=0,pace=0,goal=0,last=0,sent='',open=0,e=0;
 const room=()=>track.offsetHeight-stage.offsetHeight,want=()=>clamp((scrollY-track.offsetTop)/room());
 function put(n,tex,mode=0,a=[1,1,0,0],h=[0,0,0,0],solid=1){if(!T[tex])return;gl.uniform1i(U.mode,mode);gl.uniform4fv(U.a,a);gl.uniform4fv(U.hinge,h);gl.depthMask(!!solid);gl.bindTexture(gl.TEXTURE_2D,T[tex]);for(const m of[P[n]].flat()){gl.bindVertexArray(m.a);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)}}
+let held,hw=0,hh=0;
 function draw(t,sx,sy,W,H){
   if(!W){const r=Math.min(devicePixelRatio||1,2);W=Math.round(cv.clientWidth*r);H=Math.round(cv.clientHeight*r)}if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  const A=W/H,k=Math.max(1,A/ASP)*1.06,x=CX(t),z=CZ(t),y=CY(t)*Math.PI/180;gl.viewport(0,0,W,H);gl.clearColor(...(t>.16&&t<.72?[.47,.47,.46]:[.02,.025,.02]),1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  const c=Math.cos(y),s=Math.sin(y),near=t<.8?1:.5;gl.uniform3f(U.cam,x+sx*c*near,sy*near,z-sx*s*near);gl.uniform2f(U.yaw,c,s);gl.uniform1f(U.grid,e);gl.uniform1f(U.veil,1-ease(-.01,.245,t));
-  const up=.10*ease(.36,.14,t)-.01*ease(.8,.9,t);gl.uniform4f(U.lens,k,A,0,-up);
+  const i=FADES.findIndex(f=>t<f[1]),n=i<0?2:i,k=i<0?0:ease(...FADES[i],t);shot(n,t,sx,sy,W,H);
+  if(k>0){ // keep this picture, draw the next one, then lay the first back over it as it fades
+    gl.bindTexture(gl.TEXTURE_2D,held||=gl.createTexture());if(hw!==W||hh!==H){hw=W;hh=H;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,W,H,0,gl.RGB,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+    gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,W,H);shot(n+1,t,sx,sy,W,H);
+    T.held=held;gl.disable(gl.DEPTH_TEST);put('leafcard','held',9,[1-k,1/W,1/H,0],[0,0,0,0],0);gl.enable(gl.DEPTH_TEST)}
+  const L=[[-1,-.5,.165,.205],[.265,.305,.425,.465],[.525,.565,.69,.735],[.93,.97,2,3]];lines.forEach((l,i)=>{const[a,b,c,d]=L[i],q=ease(a,b,t);l.style.opacity=(q*(1-ease(c,d,t))*clamp(1-e*1.6)).toFixed(3);l.style.transform=`translateY(${(14*(1-q)).toFixed(2)}px)`})}
+function shot(n,t,sx,sy,W,H){
+  const A=W/H,k=Math.max(1,A/ASP)*1.06,x=CAM[n][0](t),z=CAM[n][1](t),y=CAM[n][2](t)*Math.PI/180;gl.viewport(0,0,W,H);gl.clearColor(...(n==1||n==2&&t<.72?[.47,.47,.46]:[.02,.025,.02]),1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const c=Math.cos(y),s=Math.sin(y),near=t<.8?1:.5;gl.uniform3f(U.cam,x+sx*c*near,sy*near,z-sx*s*near);gl.uniform2f(U.yaw,c,s);gl.uniform1f(U.grid,e);gl.uniform1f(U.veil,0);
+  const up=[.10,.10*ease(.40,.20,t),-.01*ease(.8,.9,t)][n];gl.uniform4f(U.lens,k,A,0,-up);
   const door=ease(.745,.875,t)*1.66,inside=ease(.80,.93,t);
-  if(t<.93){put('sky','sky');const back=t<.6?5.3:4.56;put('house','house',0,[1,1,back,0]);if(t<.52)put('leaves','leaves',6,[ease(.16,.30,t),0,back,.14]);put('gravel','gravel',5,[1,1,back,.14])}
-  if(door>0){gl.uniform4f(U.lens,k,A,0,-up);put('room','room',4,[.55,inside,0,0]);for(const n of['chairl','chairr','red','sofa'])put(n,n,4,[.55,inside,0,.4])}
-  if(t<.97){const h=[XW+.02,HZ,0,door||1e-6],d=1-door*.34;put('edge','leaf',3,[d*.6,0,0,0],h);put('leaf','leaf',3,[d,0,0,.3],h);put('jamb','leaf',3,[.42,0,0,0]);put('wall','wall')}
-  if(t<.37){gl.disable(gl.DEPTH_TEST);put('trees','trees',1,[clamp((t-.03)/.32)**2.15,ease(.27,.33,t),0,0],[0,0,0,0],0);gl.enable(gl.DEPTH_TEST)}
-  if(t<.5)put('wood','bark',2,[ease(.16,.34,t),0,0,0]);
-  const L=[[-1,-.5,.135,.175],[.245,.29,.47,.515],[.665,.71,.765,.80],[.93,.97,2,3]];lines.forEach((l,i)=>{const[a,b,c,d]=L[i],q=ease(a,b,t);l.style.opacity=(q*(1-ease(c,d,t))*clamp(1-e*1.6)).toFixed(3);l.style.transform=`translateY(${(14*(1-q)).toFixed(2)}px)`})}
+  if(n&&t<.93){put('sky','sky');put('house','house',0,[1,1,n>1?4.56:0,0]);if(n<2)put('leaves','leaves',6,[1,0,0,.14]);else put('gravel','gravel',5,[1,1,4.56,.14])}
+  if(n>1&&door>0){gl.uniform4f(U.lens,k,A,0,-up);put('room','room',4,[.55,inside,0,0]);for(const n of['chairl','chairr','red','sofa'])put(n,n,4,[.55,inside,0,.4])}
+  if(n>1&&t<.97){const h=[XW+.02,HZ,0,door||1e-6],d=1-door*.34;put('edge','leaf',3,[d*.6,0,0,0],h);put('leaf','leaf',3,[d,0,0,.3],h);put('jamb','leaf',3,[.42,0,0,0]);put('wall','wall');if(T.roses){arrange(x+sx*c*near,z-sx*s*near,c,s);put('shade','roses',8,[1,1,0,0],[0,0,0,0],0);put('roses','roses',7,[1,1,0,0],[0,0,0,0],0)}}
+  if(!n){gl.disable(gl.DEPTH_TEST);put('trees','trees',1,[0,0,0,0],[0,0,0,0],0);gl.enable(gl.DEPTH_TEST)}
+  if(n<2)put('wood','bark',2,[n,0,0,0]);
+}
 function frame(now){
   const dt=Math.min(50,now-last)/1000;last=now;
   if(walk){const left=(track.offsetTop+room()-at)/room();pace+=(Math.min(1,left/.05+.05)-pace)*(1-Math.exp(-dt*2.5));at+=room()*dt/28*pace;p=clamp((at-track.offsetTop)/room());scrollTo(0,at);if(left<.0004)stop()}
@@ -106,7 +132,7 @@ go.onclick=()=>{if(walk)return stop();if(want()>.98){scrollTo({top:track.offsetT
 see.onclick=()=>turn(open?0:1);
 for(const n of['wheel','touchstart','keydown'])addEventListener(n,x=>{if(walk&&!x.target.closest?.('button'))stop()},{passive:true});
 stage.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){tx=(e.clientX/innerWidth-.5)*.12;ty=(e.clientY/innerHeight-.5)*.03}});
-const start=async()=>{setup();const m=gl.MIRRORED_REPEAT;await Promise.all([fetchImg('trees',m),fetchImg('bark',gl.REPEAT),fetchImg('leaves',gl.REPEAT)]);$('load').textContent='Nearly there';await Promise.all([fetchImg('sky',m),fetchImg('house',m)]);ready=1;sent='';$('load').classList.add('off');await Promise.all([fetchImg('wall'),fetchImg('gravel',gl.REPEAT),fetchImg('leaf'),fetchImg('room',m),...['chairl','chairr','sofa','red'].map(n=>fetchImg(n))]);stage.dataset.all=1};
+const start=async()=>{setup();const m=gl.MIRRORED_REPEAT;await Promise.all([fetchImg('trees',m),fetchImg('bark',gl.REPEAT),fetchImg('leaves',gl.REPEAT)]);$('load').textContent='Nearly there';await Promise.all([fetchImg('sky',m),fetchImg('house',m)]);ready=1;sent='';$('load').classList.add('off');await Promise.all([fetchImg('wall'),fetchImg('roses'),fetchImg('gravel',gl.REPEAT),fetchImg('leaf'),fetchImg('room',m),...['chairl','chairr','sofa','red'].map(n=>fetchImg(n))]);stage.dataset.all=1};
 cv.addEventListener('webglcontextlost',x=>{x.preventDefault();ready=0});cv.addEventListener('webglcontextrestored',()=>{T={};start()});
 if(gl)start().catch(x=>{console.error(x);$('load').textContent='The photos did not load. Refresh the page to try again.'});else $('load').textContent='This walk needs 3D graphics, which this browser has switched off.';
 requestAnimationFrame(frame)
