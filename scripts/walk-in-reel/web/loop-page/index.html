@@ -1,44 +1,53 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>Walk loop preview</title>
-<meta name="claude:search" content="A looping preview of a 28 second film that walks through four photos: a rose doorway, a wood, a manor house and a library. The film repeats without a break and buttons switch between four music tracks or silence.">
+<meta name="claude:search" content="A looping preview of a 28 second film that walks through four photos: a rose doorway, a wood, a manor house and a library. It repeats without a break, has a sound button for its cinematic music, and shows the LinkedIn post that goes with it, ready to copy.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ice:#4de3ff}*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#000;color:#fff;font:17px/1.5 'Instrument Sans',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow-x:clip}
-main{width:min(100%,calc((100vh - 190px)*16/9));min-width:min(100%,620px);max-width:1600px;margin:auto}
+body{margin:0;background:#000;color:#fff;font:17px/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1720px;margin:auto}
 #film{display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}video{display:block;width:100%;aspect-ratio:16/9}
 #line{height:3px;background:#2b2b2b}#line i{display:block;height:100%;width:0;background:var(--ice)}
-footer{padding:18px 20px 24px;display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;justify-content:space-between}
-#music{display:flex;flex-wrap:wrap;gap:10px 26px}
-#music button{position:relative;font:400 clamp(20px,2.4vw,27px)/1 Gloock,Georgia,serif;color:#fff;background:none;border:2px solid transparent;padding:9px 10px 11px;min-height:46px;cursor:pointer}
-#music button:hover{color:var(--ice)}
-#music button[aria-pressed=true]{border-color:var(--ice);color:#fff}
-#music button[aria-pressed=true]::before,#music button[aria-pressed=true]::after{content:'';position:absolute;left:-6px;right:-6px;height:9px;background:linear-gradient(#fff,#fff) left/9px 9px no-repeat,linear-gradient(#fff,#fff) right/9px 9px no-repeat}
-#music button::before{top:-6px}#music button::after{bottom:-6px}
-:focus-visible{outline:2px solid #fff;outline-offset:5px}
-#note{margin:0;color:#c9c9c4;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
+#bar{padding:20px 20px 8px}
+.b{position:relative;font:400 21px/1 Gloock,Georgia,serif;color:#fff;background:none;border:2px solid var(--ice);margin:6px;padding:10px 16px 12px;min-height:46px;cursor:pointer}
+.b::before,.b::after{content:'';position:absolute;left:-6px;right:-6px;height:9px;background:linear-gradient(#fff,#fff) left/9px 9px no-repeat,linear-gradient(#fff,#fff) right/9px 9px no-repeat}
+.b::before{top:-6px}.b::after{bottom:-6px}.b:hover{color:var(--ice)}
+:focus-visible{outline:2px solid #fff;outline-offset:7px}
+#note,#when{margin:0;color:#c9c9c4;font-size:16px}
+section{padding:26px 26px 44px;max-width:640px}
+h1{font:400 clamp(30px,3vw,40px)/1.1 Gloock,Georgia,serif;margin:0 0 4px}
+#post{margin:24px 0 26px;font-size:18px}#post p{margin:0 0 1em}#post p:last-child{color:var(--ice);margin:0}
+@media(min-width:1080px){main{display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:center;min-height:100vh}section{padding:30px 34px}}
 </style></head><body><main>
-<button id="film" aria-label="Play or pause the film"><video id="v" src="walk.mp4" poster="poster.jpg" muted autoplay loop playsinline preload="auto"></video></button>
+<div><button id="film" aria-label="Play or pause the film"><video id="v" src="walk.mp4" poster="poster.jpg" muted autoplay loop playsinline preload="auto"></video></button>
 <div id="line"><i></i></div>
-<footer><div id="music" role="group" aria-label="Music">
-<button data-t="piano" aria-pressed="false">Piano</button><button data-t="cinematic" aria-pressed="false">Cinematic</button><button data-t="house" aria-pressed="false">Deep house</button><button data-t="soul" aria-pressed="false">Retro soul</button><button data-t="" aria-pressed="true">No music</button></div>
-<p id="note" aria-live="polite">Tap a track to hear it</p></footer></main>
+<div id="bar" class="row"><button class="b" id="snd" aria-pressed="false">Turn sound on</button><p id="note" aria-live="polite">Time round: 1</p></div></div>
+<section><h1>The post</h1><p id="when">LinkedIn, Wednesday 6 January, 9:00 AM</p>
+<div id="post"><p>This door doesn't open. It's a flat photo.</p>
+<p>So I cut it out and put it on hinges. Then I put a library behind it.</p>
+<p>The wood, the house and the library are photos too. They had nothing to do with each other until I stood them up in 3D and ran a path through the middle.</p>
+<p>The roses took the longest. There are a lot of roses.</p>
+<p>If you could walk into any photo, which one would it be?</p>
+<p>#WebDesign #Parallax #CreativeCoding</p></div>
+<button class="b" id="copy">Copy the post</button></section></main>
 <script>{
-const T=27.7,PRE=.5,v=document.getElementById('v'),bar=document.querySelector('#line i'),note=document.getElementById('note'),B=[...document.querySelectorAll('#music button')],buf={};
-let ac,src,gain,t0=0,now='',loops=1,last=0,ask=0;
+const T=27.7,PRE=.5,$=i=>document.getElementById(i),v=$('v'),bar=document.querySelector('#line i'),note=$('note'),snd=$('snd');
+let ac,src,gain,buf,t0=0,on=false,loops=1,last=0;
 const say=()=>note.textContent=v.paused?'Paused. Tap the film to play':'Time round: '+loops;
-const stop=()=>{if(!src)return;const s=src,g=gain;g.gain.setTargetAtTime(0,ac.currentTime,.04);s.stop(ac.currentTime+.3);src=null};
-const start=b=>{stop();const s=ac.createBufferSource(),g=ac.createGain(),at=v.currentTime%T;s.buffer=b;s.loop=true;s.loopStart=PRE;s.loopEnd=PRE+T;g.gain.value=0;g.gain.setTargetAtTime(1,ac.currentTime,.03);s.connect(g).connect(ac.destination);s.start(0,PRE+at);t0=ac.currentTime-at;src=s;gain=g};
-const load=async n=>{if(!buf[n]){const r=await fetch(n+'.mp3');if(!r.ok)throw 0;buf[n]=await ac.decodeAudioData(await r.arrayBuffer())}return buf[n]};
-const choose=async n=>{const me=++ask;now=n;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===n));if(!n){stop();return say()}
- ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(!buf[n])note.textContent='Loading the music';
- try{const b=await load(n);if(me!==ask)return;if(!v.paused)start(b);else stop();say()}catch(e){if(me===ask)note.textContent='That track did not load. Tap it again'}};
-B.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.t)));
-document.getElementById('film').addEventListener('click',()=>v.paused?v.play().catch(()=>{}):v.pause());
+const stop=()=>{if(!src)return;gain.gain.setTargetAtTime(0,ac.currentTime,.04);src.stop(ac.currentTime+.3);src=null};
+const start=()=>{stop();const s=ac.createBufferSource(),g=ac.createGain(),at=v.currentTime%T;s.buffer=buf;s.loop=true;s.loopStart=PRE;s.loopEnd=PRE+T;g.gain.value=0;g.gain.setTargetAtTime(1,ac.currentTime,.03);s.connect(g).connect(ac.destination);s.start(0,PRE+at);t0=ac.currentTime-at;src=s;gain=g};
+const label=()=>{snd.textContent=on?'Turn sound off':'Turn sound on';snd.setAttribute('aria-pressed',on)};
+snd.addEventListener('click',async()=>{on=!on;label();if(!on){stop();return say()}
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+ try{if(!buf){note.textContent='Loading the music';const r=await fetch('cinematic.mp3');if(!r.ok)throw 0;buf=await ac.decodeAudioData(await r.arrayBuffer())}if(on&&!v.paused)start();say()}catch(e){on=false;label();note.textContent='The music did not load. Tap it again'}});
+$('film').addEventListener('click',()=>v.paused?v.play().catch(()=>{}):v.pause());
 v.addEventListener('pause',()=>{stop();say()});
-v.addEventListener('playing',()=>{if(now&&buf[now]&&!src)start(buf[now]);say()});
+v.addEventListener('playing',()=>{if(on&&buf&&!src)start();say()});
+$('copy').addEventListener('click',async()=>{const c=$('copy'),text=[...document.querySelectorAll('#post p')].map(p=>p.textContent).join('\n\n');
+ try{await navigator.clipboard.writeText(text);c.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('post'));const s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Selected, now copy it'}setTimeout(()=>c.textContent='Copy the post',2500)});
 const tick=()=>{const c=v.currentTime;if(last>T-3&&c<3){loops++;say()}last=c;bar.style.width=Math.min(100,c/T*100)+'%';
- if(src&&!v.paused){let d=((ac.currentTime-t0-c)%T+T)%T;if(d>T/2)d-=T;if(Math.abs(d)>.7)start(buf[now]);else v.playbackRate=1+Math.max(-.06,Math.min(.06,Math.abs(d)<.02?0:d*.6))}else if(v.playbackRate!==1)v.playbackRate=1;requestAnimationFrame(tick)};
-tick();v.play().catch(()=>say());
+ if(src&&!v.paused){let d=((ac.currentTime-t0-c)%T+T)%T;if(d>T/2)d-=T;if(Math.abs(d)>.7)start();else v.playbackRate=1+Math.max(-.06,Math.min(.06,Math.abs(d)<.02?0:d*.6))}else if(v.playbackRate!==1)v.playbackRate=1;requestAnimationFrame(tick)};
+tick();v.play().catch(say);
 }</script></body></html>
