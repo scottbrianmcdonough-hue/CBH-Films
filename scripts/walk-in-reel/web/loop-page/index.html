@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>Walk loop preview</title>
-<meta name="claude:search" content="A looping preview of a 28 second film that walks through four photos: a rose doorway, a wood, a manor house and a library. It repeats without a break, has a sound button for its cinematic music, and shows the LinkedIn post that goes with it, ready to copy.">
+<meta name="claude:search" content="A looping preview of a 28 second film that walks through four photos: a rose doorway, a wood, a manor house and a library. It repeats without a break, has buttons to try four calm music tracks, and shows the LinkedIn post that goes with it, ready to copy.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -14,6 +14,7 @@ main{max-width:1720px;margin:auto}
 .b{position:relative;font:400 21px/1 Gloock,Georgia,serif;color:#fff;background:none;border:2px solid var(--ice);margin:6px;padding:10px 16px 12px;min-height:46px;cursor:pointer}
 .b::before,.b::after{content:'';position:absolute;left:-6px;right:-6px;height:9px;background:linear-gradient(#fff,#fff) left/9px 9px no-repeat,linear-gradient(#fff,#fff) right/9px 9px no-repeat}
 .b::before{top:-6px}.b::after{bottom:-6px}.b:hover{color:var(--ice)}
+#music{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 -6px}#music button:not(.b){font:400 21px/1 Gloock,Georgia,serif;color:#fff;background:none;border:2px solid transparent;margin:6px;padding:10px 16px 12px;min-height:46px;cursor:pointer}#music button:hover{color:var(--ice)}
 :focus-visible{outline:2px solid #fff;outline-offset:7px}
 #note,#when{margin:0;color:#c9c9c4;font-size:16px}
 section{padding:26px 26px 44px;max-width:640px}
@@ -23,25 +24,25 @@ h1{font:400 clamp(30px,3vw,40px)/1.1 Gloock,Georgia,serif;margin:0 0 4px}
 </style></head><body><main>
 <div><button id="film" aria-label="Play or pause the film"><video id="v" src="walk.mp4" poster="poster.jpg" muted autoplay loop playsinline preload="auto"></video></button>
 <div id="line"><i></i></div>
-<div id="bar" class="row"><button class="b" id="snd" aria-pressed="false">Turn sound on</button><p id="note" aria-live="polite">Time round: 1</p></div></div>
+<div id="bar" class="row"><div id="music" role="group" aria-label="Music"><button data-t="cafe">Jazz café</button><button data-t="cosy">Cosy soul</button><button data-t="guitar">Warm guitar</button><button data-t="piano">Piano</button><button data-t="" class="b">No music</button></div><p id="note" aria-live="polite">Time round: 1</p></div></div>
 <section><h1>The post</h1><p id="when">LinkedIn, Wednesday 6 January, 9:00 AM</p>
-<div id="post"><p>This door doesn't open. It's a flat photo.</p>
-<p>So it got hinges, and a library to open onto.</p>
-<p>The walk started as four photos. The trees are grown in code, branch by branch. The rose wall is 234 pieces, each hung at its own depth.</p>
-<p>The script behind it is 23 KB. Your profile photo is probably bigger.</p>
+<div id="post"><p>Watch the door.</p>
+<p>It's a photo. So is the library behind it.</p>
+<p>The trees aren't even that. They were grown in code, branch by branch.</p>
+<p>The whole walk runs on a 23 KB script. Your profile photo is probably bigger.</p>
 <p>Which photo would you walk into?</p>
 <p>#WebGL #CreativeCoding #WebDesign</p></div>
 <button class="b" id="copy">Copy the post</button></section></main>
 <script>{
-const T=27.7,PRE=.5,$=i=>document.getElementById(i),v=$('v'),bar=document.querySelector('#line i'),note=$('note'),snd=$('snd');
-let ac,src,gain,buf,t0=0,on=false,loops=1,last=0;
+const T=27.7,PRE=.5,$=i=>document.getElementById(i),v=$('v'),bar=document.querySelector('#line i'),note=$('note'),B=[...document.querySelectorAll('#music button')],bufs={};
+let ac,src,gain,buf,ask=0,t0=0,on=false,loops=1,last=0;
 const say=()=>note.textContent=v.paused?'Paused. Tap the film to play':'Time round: '+loops;
 const stop=()=>{if(!src)return;gain.gain.setTargetAtTime(0,ac.currentTime,.04);src.stop(ac.currentTime+.3);src=null};
 const start=()=>{stop();const s=ac.createBufferSource(),g=ac.createGain(),at=v.currentTime%T;s.buffer=buf;s.loop=true;s.loopStart=PRE;s.loopEnd=PRE+T;g.gain.value=0;g.gain.setTargetAtTime(1,ac.currentTime,.03);s.connect(g).connect(ac.destination);s.start(0,PRE+at);t0=ac.currentTime-at;src=s;gain=g};
-const label=()=>{snd.textContent=on?'Turn sound off':'Turn sound on';snd.setAttribute('aria-pressed',on)};
-snd.addEventListener('click',async()=>{on=!on;label();if(!on){stop();return say()}
+const choose=async n=>{const me=++ask;on=!!n;buf=null;B.forEach(b=>{b.classList.toggle('b',b.dataset.t===n);b.setAttribute('aria-pressed',b.dataset.t===n)});if(!n){stop();return say()}
  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
- try{if(!buf){note.textContent='Loading the music';const r=await fetch('cinematic.mp3');if(!r.ok)throw 0;buf=await ac.decodeAudioData(await r.arrayBuffer())}if(on&&!v.paused)start();say()}catch(e){on=false;label();note.textContent='The music did not load. Tap it again'}});
+ try{if(!bufs[n]){note.textContent='Loading the music';const r=await fetch(n+'.mp3');if(!r.ok)throw 0;bufs[n]=await ac.decodeAudioData(await r.arrayBuffer())}if(me!==ask)return;buf=bufs[n];if(v.paused)stop();else start();say()}catch(e){if(me===ask){stop();note.textContent='That track did not load. Tap it again'}}};
+B.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.t)));
 $('film').addEventListener('click',()=>v.paused?v.play().catch(()=>{}):v.pause());
 v.addEventListener('pause',()=>{stop();say()});
 v.addEventListener('playing',()=>{if(on&&buf&&!src)start();say()});

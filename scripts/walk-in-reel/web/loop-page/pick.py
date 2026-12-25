@@ -10,7 +10,7 @@ for L in range(2690,2851,1):
     N=len(O)-L-10
     a=np.convolve((C[:N]*C[L:L+N]).sum(1),np.ones(300)/300,'same');b=np.convolve(np.clip(O[:N],-2,4)*np.clip(O[L:L+N],-2,4),np.ones(300)/300,'same')
     q=a*2+b+.25*np.minimum(hit[:N],4)+.25*np.minimum(hit[L:L+N],4)-.5*np.abs(E[:N]-E[L:L+N])
-    q[:200]=-9;q[-60:]=-9;i=int(q.argmax());best.append((q[i],i,L,a[i],b[i]))
+    q[:200]=-9;q[-160:]=-9;i=int(q.argmax());best.append((q[i],i,L,a[i],b[i]))
 best.sort(reverse=True);q,i,L,a,b=best[0];i=max(range(i-5,i+6),key=lambda j:O[j]);s=i/100+n/2/sr-.02;L/=100;r=L/T
 print(name,'start',round(s,2),'length',L,'speed',round(r,4),'match',round(float(a),2),round(float(b),2))
 sp=48000;y=np.frombuffer(p.run(['ffmpeg','-v','error','-i',M,'-ss',str(s-1),'-t',str(L+3),'-af',f'atempo={r}','-ar','48000','-ac','2','-f','f32le','-'],capture_output=True).stdout,'f4').reshape(-1,2)
