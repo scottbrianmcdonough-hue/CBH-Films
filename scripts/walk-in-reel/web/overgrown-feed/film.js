@@ -1,0 +1,23 @@
+// node feed/film.js a:b [folder]   the finished frames: feed, burst, in through the door, then the walk with its 3D words
+const fs=require('fs'),L=require('./lib.js'),B=[...Array(831).keys()];(async()=>{const arg=process.argv[2],list=arg.includes(':')?B.slice(...arg.split(':').map(Number)):arg.split(',').map(Number).filter(x=>x==x),out=process.argv[3]||'feed_film',test=out!='feed_film';fs.mkdirSync(out,{recursive:true});
+const[b,g,shot]=await L.open(1080,1350);const k=await g.evaluate(()=>K),PG=k.PG,hole=[k.ZW-.7251,k.ZW+.7251,-.47,.47],F=1350/(1008/1.4502)/2*2.12,UP=(675-596.5)/675/2.12;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),es=(a,b,x)=>(x=cl((x-a)/(b-a)),x*x*x*(x*(6*x-15)+10)),spring=u=>u<=0?0:u>=1?1:1+1.9*Math.pow(u-1,3)+.9*Math.pow(u-1,2);
+const curve=K=>{const x=K.map(k=>k[0]),y=K.map(k=>k[1]),n=x.length,d=[],m=[];for(let i=0;i<n-1;i++)d[i]=(y[i+1]-y[i])/(x[i+1]-x[i]);m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++){const a=d[i-1],b=d[i];if(a*b<=0)m[i]=0;else{const h0=x[i]-x[i-1],h1=x[i+1]-x[i],w1=2*h1+h0,w2=h1+2*h0;m[i]=(w1+w2)/(w1/a+w2/b)}}return t=>{t=cl(t,x[0],x[n-1]);let i=0;while(i<n-2&&t>x[i+1])i++;const h=x[i+1]-x[i],s=(t-x[i])/h,s2=s*s,s3=s2*s;return y[i]*(2*s3-3*s2+1)+h*m[i]*(s3-2*s2+s)+y[i+1]*(3*s2-2*s3)+h*m[i+1]*(s3-s2)}};
+const LIFT=f=>.15*spring((f-14)/20),GO=curve([[0,0],[52,0],[66,.10],[80,.75],[91,1.55],[99,2.0],[112,2.28],[138,2.42]]),Z=curve([[0,k.ZW],[54,k.ZW],[76,k.DZ-.06],[85,k.DZ],[138,k.DZ+.001]]);
+const WHITE=[1,1,1],BLUE=[.10,.62,.78],HL=[['This is',.235,k.ZW-.665,.13,'l'],['a [photo]',.235,k.ZW-.665,.375,'l']],LL=k.ZW-.44;
+const S=[[['You just','walked [into] it'],90,131],[['It started as','four [flat] photos'],148,206],[['Cut into','[pieces]'],246,312],[['Stood back','up in [3D]'],346,412],[['Sit','[anywhere]'],506,549],[['Get the [light]','on your way out'],566,626],[['Back to','[four photos]'],762,797]].map(([t,a,c])=>({t,a,c}));
+for(const s of S){const w=await g.evaluate(t=>Math.max(...t.map(x=>wide(x,.1,0,0,'l'))),s.t),z=Math.min(.175,.088/w);s.lay=s.t.map((x,i)=>[x,z,LL,.47-(1-i)*z*1.0,'l']);if(s.a>725){const q=Math.min(.235,.112/w);s.feed=1;s.lay=s.t.map((x,i)=>[x,q,k.ZW-.625,i?.36:.36-q*1.04,'l'])}}
+const keys=t=>{const K=[];let q=0;for(const c of t.replace(/ /g,''))if(c=='[')q=1;else if(c==']')q=0;else K.push(q);return K};
+const say=(s,f)=>{if(f<s.a-1||f>s.c+18)return[];let base=0;return s.lay.map(lay=>{const key=keys(lay[0]),k0=key.indexOf(1),st=base;base+=key.length;const A=key.map((key,i)=>{const d=key?5+(i-k0)*.9+st*.3:(i+st)*.45,u=(f-s.a-d)/(key?15:11),on=cl((f-s.a-d)/3.5),fl=.006*Math.sin(f*.09+i*.8);let o=(key?.17:.045)*spring(u)+(key?fl:fl*.4)*cl(u),a=on;
+  if(f>s.c){const v=(f-s.c-(key?(i-k0)*.5:0))/(key?13:9);if(v>0){if(key){o+=1.15*v*v;a*=1-es(.55,1,v)}else a*=1-es(0,1,v)}}return{out:Math.max(.002,o),thick:Math.min(key?.05:.022,o*.35),a,dz:s.feed&&key?o*.30:0,spin:key?.05*Math.sin(i*2.7)*spring(u):0}});
+  const box=cl((f-s.a-1)/9);return{lay,hud:!s.feed,A,shadow:.6,boxa:cl(box*1.6)*(1-es(s.c+2,s.c+10,f)),boxp:es(0,1,box),front:WHITE,side:BLUE}})};
+const hook=(f,a=1)=>{let n=0;return HL.map(lay=>({lay,A:keys(lay[0]).map(key=>{const i=n++,u=(f-15-i*1.1)/18,go=cl((f-60-i*.35)/24),o=(key?.60:.36)*spring(u)+1.7*go*go;return{out:Math.max(0,o),thick:Math.min(.09,o*.24),dz:o*(key?.36:.47),a:a*(1-es(.60,.92,go)),spin:.08*Math.sin(i*2.7+1)*spring(u)*(1+go*2)}}),shadow:.5,boxa:a*(1-es(62,72,f)),boxp:1,front:WHITE,side:BLUE}))};
+const open=f=>{const l=LIFT(f),q=GO(f),d=F-l-q;return{d,z:Z(f),up:UP*(1-es(56,84,f)),door:2.05*es(34,74,f),grow:(f-20)/44,f,pop:1+5.6*spring((f-14)/28)*(f>14?1:0),free:cl((f-14)/12),b:hole,inside:es(40,88,f),page:d>.25?1:0,px:-l,lift:l,shade:.26*es(14,24,f),fall:(f-15)/30,text:[...hook(f),...say(S[0],f)]}};
+if(process.argv[2]=='first'){const q=open(0);q.text=[];await shot([q],'feed/first.jpg',97);await b.close();return}
+for(const f of list){const n=String(f).padStart(4,'0'),path=`${out}/${n}.jpg`;if(!test&&fs.existsSync(path))continue;
+  if(f<138){const N=f<14?1:f<54?5:f<100?9:4,SH=f<54?.16:.16+.20*es(54,66,f);await shot([...Array(N)].map((_,i)=>open(Math.max(0,f+((i+.5)/N-.5)*SH))),path);continue}
+  const src=`feed_plain/${n}.jpg`,W=s=>[...S.flatMap(q=>say(q,s)),...(f>820?hook(0,es(821,829,f)):[])];
+  if(!W(f).length){fs.copyFileSync(src,path);continue}
+  await g.evaluate(u=>bg(u),'http://localhost:8792/bg/'+src);const N=S.some(s=>f>s.c-1&&f<s.c+18||f>=s.a&&f<s.a+22)?5:1;
+  await shot([...Array(N)].map((_,i)=>{const h=f>725?{d:F,z:k.ZW,up:UP}:{d:1.44,z:k.ZW,up:0};return{...h,back:'bg',text:W(f+((i+.5)/N-.5)*.55)}}),path)}
+await b.close()})()

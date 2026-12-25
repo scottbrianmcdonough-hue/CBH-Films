@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>Walk loop preview</title>
-<meta name="claude:search" content="A looping preview of a 28 second film that walks through four photos: a rose doorway, a wood, a manor house and a library. It repeats without a break, has buttons to try four calm music tracks, and shows the LinkedIn post that goes with it, ready to copy.">
+<meta name="claude:search" content="A looping preview of a 28 second film. A photo of a rose doorway sits in a social feed, the roses grow out over the whole feed, the door swings open and you walk through four photos. It repeats without a break, has buttons to try five music tracks, and shows the LinkedIn post that goes with it, ready to copy.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ice:#4de3ff}*{box-sizing:border-box;min-width:0}
 body{margin:0;background:#000;color:#fff;font:17px/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
 main{max-width:1720px;margin:auto}
-#film{display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}video{display:block;width:100%;aspect-ratio:16/9}
+#film{display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}video{display:block;width:100%;aspect-ratio:4/5}
 #line{height:3px;background:#2b2b2b}#line i{display:block;height:100%;width:0;background:var(--ice)}
 .row{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
 #bar{padding:20px 20px 8px}
@@ -20,18 +20,17 @@ main{max-width:1720px;margin:auto}
 section{padding:26px 26px 44px;max-width:640px}
 h1{font:400 clamp(30px,3vw,40px)/1.1 Gloock,Georgia,serif;margin:0 0 4px}
 #post{margin:24px 0 26px;font-size:18px}#post p{margin:0 0 1em}#post p:last-child{color:var(--ice);margin:0}
-@media(min-width:1080px){main{display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:center;min-height:100vh}section{padding:30px 34px}}
+@media(min-width:1080px){main{display:grid;grid-template-columns:auto 400px;gap:0 40px;justify-content:center;align-items:center;min-height:100vh}main>div{width:min(56vw,calc((100vh - 150px)*.8))}section{padding:30px 0}}
 </style></head><body><main>
 <div><button id="film" aria-label="Play or pause the film"><video id="v" src="walk.mp4" poster="poster.jpg" muted autoplay loop playsinline preload="auto"></video></button>
 <div id="line"><i></i></div>
-<div id="bar" class="row"><div id="music" role="group" aria-label="Music"><button data-t="cafe">Jazz café</button><button data-t="cosy">Cosy soul</button><button data-t="guitar">Warm guitar</button><button data-t="piano">Piano</button><button data-t="" class="b">No music</button></div><p id="note" aria-live="polite">Time round: 1</p></div></div>
-<section><h1>The post</h1><p id="when">LinkedIn, Wednesday 6 January, 9:00 AM</p>
-<div id="post"><p>Watch the door.</p>
-<p>It's a photo. So is the library behind it.</p>
-<p>The trees aren't even that. They were grown in code, branch by branch.</p>
-<p>The whole walk runs on a 23 KB script. Your profile photo is probably bigger.</p>
-<p>Which photo would you walk into?</p>
-<p>#WebGL #CreativeCoding #WebDesign</p></div>
+<div id="bar" class="row"><div id="music" role="group" aria-label="Music"><button data-t="soul">Soul band</button><button data-t="cafe">Jazz café</button><button data-t="cosy">Cosy soul</button><button data-t="guitar">Warm guitar</button><button data-t="piano">Piano</button><button data-t="" class="b">No music</button></div><p id="note" aria-live="polite">Time round: 1</p></div></div>
+<section><h1>The post</h1><p id="when">LinkedIn, any weekday morning</p>
+<div id="post"><p>The feed was looking a bit bare.</p>
+<p>So I let something grow through it.</p>
+<p>Give it two seconds, then follow the door.</p>
+<p>Where would yours lead?</p>
+<p>#CreativeCoding #WebGL #WebDesign</p></div>
 <button class="b" id="copy">Copy the post</button></section></main>
 <script>{
 const T=27.7,PRE=.5,$=i=>document.getElementById(i),v=$('v'),bar=document.querySelector('#line i'),note=$('note'),B=[...document.querySelectorAll('#music button')],bufs={};

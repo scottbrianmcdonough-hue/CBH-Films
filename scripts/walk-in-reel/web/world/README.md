@@ -39,5 +39,7 @@ LinkedIn loops videos under 30 seconds, so this cut walks at a brisker pace and 
 `short.json` says which moment of the walk each frame shows and `film_short.js` draws them. The pull back comes from the longer film's frames.
 `loop_music.py` cuts 20 bars of the piano so the music repeats without a gap. `short.py` adds the words and the ending, and `short.sh` runs the lot.
 
-Final music is Driving Ambition (Mixkit 32), 12 bars from just before the big hit at 38.60 seconds, 4.6% faster so it fits. The hit lands as you arrive in the library.
+The film to post is now `../overgrown-feed/`. This wide cut stays as a spare.
+
+Its last music was Driving Ambition (Mixkit 32), 12 bars from just before the big hit at 38.60 seconds, 4.6% faster so it fits. The hit lands as you arrive in the library.
 `../loop-page/join.py` cuts it, `pick.py` finds loops in other tracks and `index.html` is the page that compares them.
