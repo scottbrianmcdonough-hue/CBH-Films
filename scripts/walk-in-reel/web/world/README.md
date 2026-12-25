@@ -32,3 +32,9 @@ The wood shrinks to a flat photo beside the other three, then the camera dives i
 - `film_clean.js` draws the plain frames, `film_ice.js` the ones with lines, `film_open.js` the opening and `film_plain.js` the flat photo of the wood.
 - `words.json` holds the wording. `words.js` turns it into see-through pictures and `words.py ice "file name"` lays them on, adds the four photos ending and the music. New wording only needs those two.
 - `loop.sh` draws the lined frames and the opening, then finishes the film.
+
+## The 27.7 second loop (use this one on LinkedIn)
+
+LinkedIn loops videos under 30 seconds, so this cut walks at a brisker pace and ends on its first frame.
+`short.json` says which moment of the walk each frame shows and `film_short.js` draws them. The pull back comes from the longer film's frames.
+`loop_music.py` cuts 20 bars of the piano so the music repeats without a gap. `short.py` adds the words and the ending, and `short.sh` runs the lot.
