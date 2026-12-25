@@ -18,8 +18,8 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-hei
 .stage.open{--e:1}
 .scene{position:absolute;inset:0;--P:100cqmax;perspective:var(--P);overflow:hidden;background:#000;
   --t:calc(var(--p)*var(--n) - var(--i));                                  /* 0 to 1 while you are in this scene */
-  --c:calc(var(--go)*max(0,var(--t) + .14*min(1,var(--i))));               /* how far you have walked */
-  opacity:calc(1 - min(1,var(--i))*(1 - clamp(0,(var(--t) + .14)/.14,1)))}
+  --c:calc(var(--go)*max(0,var(--t) + .05*min(1,var(--i))));               /* how far you have walked */
+  opacity:min(max(1 - min(1,var(--i)),clamp(0,var(--t)/.055,1)),max(1 - min(1,3 - var(--i)),clamp(0,(1 - var(--t))/.055,1)))}   /* one scene goes dark before the next lights up, so two never mix */
 .scene[hidden]{display:none}
 .world{position:absolute;inset:0;transform-style:preserve-3d;
   transform:translateZ(calc(var(--P)*-.95*var(--e))) rotateX(calc(-14deg*var(--e))) rotateY(calc(-48deg*var(--e)))
@@ -29,7 +29,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-hei
   transform:translateZ(calc(var(--P)*-1*(var(--d)*(1 - var(--e)) + (7 - var(--j))*.2*var(--e))))
     scale(calc(1 + var(--d)*(1 - var(--e)) - .3*var(--e)))
     translate(clamp((100cqw - var(--W))/2,(.5 - var(--fx))*var(--W),(var(--W) - 100cqw)/2),clamp((100cqh - var(--H))/2,(.5 - var(--fy))*var(--H),(var(--H) - 100cqh)/2));
-  opacity:max(var(--e),clamp(0,(var(--z) - var(--c) - .1)/.28,1));
+  opacity:max(var(--e),clamp(0,(var(--z) - var(--c) - .2)/.14,1));
   outline:2px solid rgb(199 171 119 / var(--e))}
 .scene h1,.scene h2{position:absolute;left:max(6cqw,20px);right:max(6cqw,20px);bottom:max(15cqh,112px);font-size:clamp(44px,7.4cqw,116px);text-shadow:0 2px 30px rgb(0 0 0/.6),0 1px 4px rgb(0 0 0/.45);
   opacity:calc((1 - var(--e))*min(max(1 - min(1,var(--i)),clamp(0,(var(--t) - .06)/.12,1)),max(1 - min(1,3 - var(--i)),clamp(0,(.84 - var(--t))/.12,1))));transform:translateY(calc(14px*(1 - clamp(0,(var(--t) + 1 - min(1,var(--i)) - .06)/.16,1))))}
@@ -91,19 +91,19 @@ a{color:var(--gold);font-weight:600;text-decoration-thickness:1px;text-underline
 <script>{
 const $=i=>document.getElementById(i),stage=$('stage'),track=$('track'),go=$('go'),see=$('see'),scenes=[...document.querySelectorAll('.scene')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('ex').innerHTML=[0,2,4,6,7].map((n,k)=>`<img src="img/library-${n}.webp" alt="" loading="lazy" style="transform:translateZ(${k*70-140}px)">`).join('');
-let p=0,mx=0,my=0,tx=0,ty=0,walk=0,at=0,last=0,sent='';
+let p=0,mx=0,my=0,tx=0,ty=0,walk=0,at=0,pace=0,goal=0,last=0,sent='';
 const room=()=>track.offsetHeight-stage.offsetHeight,want=()=>Math.min(1,Math.max(0,(scrollY-track.offsetTop)/room()));
 function frame(now){
   const dt=Math.min(50,now-last)/1000;last=now;
-  if(walk){const y=at+=room()*dt/24;scrollTo(0,y);if(y>=track.offsetTop+room()-1)stop()}
-  p+=(want()-p)*(still?1:1-Math.exp(-dt*7));
+  if(walk){pace+=(1-pace)*(1-Math.exp(-dt*2));at+=room()*dt/26*pace;p+=((at-track.offsetTop)/room()-p)*(1-Math.exp(-dt*9));scrollTo(0,at);if(at>=track.offsetTop+room()-1)stop()}
+  else{goal+=(want()-goal)*(1-Math.exp(-dt*11));p+=((still?want():goal)-p)*(still?1:1-Math.exp(-dt*11))}   // eased twice, so it glides off and settles gently
   if(!still){mx+=(tx-mx)*(1-Math.exp(-dt*3));my+=(ty-my)*(1-Math.exp(-dt*3))}
-  const s=now/1000,sx=still?0:mx+.006*Math.sin(s*.5),sy=still?0:my+.004*Math.sin(s*.7)+.0045*Math.sin(p*150)*(walk?1:.6),v=[p.toFixed(5),sx.toFixed(4),sy.toFixed(4)];
-  if(v+''!==sent&&scrollY<track.offsetTop+track.offsetHeight){sent=v+'';stage.style.setProperty('--p',v[0]);stage.style.setProperty('--mx',v[1]);stage.style.setProperty('--my',v[2]);
-    scenes.forEach((e,i)=>{const t=p*4-i;e.hidden=t<-.3||(t>1.02&&i<3)})}
+  const s=now/1000,sx=still?0:mx+.006*Math.sin(s*.5),sy=still?0:my+.004*Math.sin(s*.7),v=[p.toFixed(5),sx.toFixed(4),sy.toFixed(4)];
+  if(v+''!==sent&&scrollY<track.offsetTop+track.offsetHeight){sent=v+'';
+    scenes.forEach((e,i)=>{const t=p*4-i,on=t>-.4&&(t<1.02||i>2);if(e.hidden===on)e.hidden=!on;if(on)for(const[k,n]of[['--p',0],['--mx',1],['--my',2]])e.style.setProperty(k,v[n])})}
   requestAnimationFrame(frame)}
-const stop=()=>{walk=0;go.textContent=want()>.98?'Walk again':'Walk me there'};
-go.onclick=()=>{if(walk)return stop();if(want()>.98){scrollTo({top:track.offsetTop,behavior:'instant'});p=0}open_(0);at=Math.max(track.offsetTop,scrollY);walk=1;go.textContent='Pause'};
+const stop=()=>{walk=0;goal=p;go.textContent=want()>.98?'Walk again':'Walk me there'};
+go.onclick=()=>{if(walk)return stop();if(want()>.98){scrollTo({top:track.offsetTop,behavior:'instant'});p=goal=0}open_(0);at=Math.max(track.offsetTop,scrollY);pace=0;walk=1;go.textContent='Pause'};
 const open_=o=>{stage.classList.toggle('open',!!o);see.setAttribute('aria-pressed',!!o);see.textContent=o?'Back to the walk':'Show the layers'};
 see.onclick=()=>{stop();open_(!stage.classList.contains('open'))};
 for(const e of['wheel','touchstart','keydown'])addEventListener(e,x=>{if(walk&&!x.target.closest?.('button'))stop()},{passive:true});
