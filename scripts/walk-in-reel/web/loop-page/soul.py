@@ -1,6 +1,6 @@
-# soul.py   Soul Funky Vibes fitted to the 27.7 second loop: the drop lands as the roses burst, the stop lands on the four photos
+# soul.py   Soul Funky Vibes fitted to the 29 second loop: the drop lands as the roses burst, the stop lands on the four photos
 import subprocess as p,numpy as np,sys
-M='/home/user/scottbrianmcdonough-hue/cbh-films/public/music/soundoffreedom-soul-funky-vibes-578186.mp3';sp=48000;T=27.7;N=int(T*sp);DROP=112.025;r=28/T;S=DROP-.52*r
+M='/home/user/scottbrianmcdonough-hue/cbh-films/public/music/soundoffreedom-soul-funky-vibes-578186.mp3';sp=48000;T=871/30;N=int(T*sp);DROP=112.025;r=28/T;S=DROP-1.853*r
 rd=lambda a:np.frombuffer(p.run(['ffmpeg','-v','error']+a+['-ar','48000','-ac','2','-f','f32le','-'],capture_output=True).stdout,'f4').reshape(-1,2)
 x=rd(['-i',M]);m=x.mean(1)
 def chroma(t,d=2.):
@@ -19,4 +19,4 @@ I,P=lv(w);w=w*10**(min(-15.5-I,-1.5-P)/20);print('bars before the step',b,'speed
 p.run(['ffmpeg','-v','error','-y','-f','f32le','-ar','48000','-ac','2','-i','-','soul.wav'],input=w.astype('f4').tobytes())
 H=sp//2;q=np.concatenate([w[-H:],w,w[:H]]);p.run(['ffmpeg','-v','error','-y','-f','f32le','-ar','48000','-ac','2','-i','-','-b:a','192k','site/soul.mp3'],input=q.astype('f4').tobytes())
 d=lambda t,e=.1:20*np.log10(np.sqrt((w[int(t*sp):int((t+e)*sp)]**2).mean())+1e-9)
-print('start',[round(d(i/10)) for i in range(12)],'end',[round(d(24.7+i/10*2,.2)) for i in range(15)]);print('join',np.abs(w[0]-w[-1]).max().round(3),'usual',np.percentile(np.abs(np.diff(w[:,0])),99.9).round(3))
+print('start',[round(d(i/10)) for i in range(24)],'end',[round(d(26+i/10*2,.2)) for i in range(15)]);print('join',np.abs(w[0]-w[-1]).max().round(3),'usual',np.percentile(np.abs(np.diff(w[:,0])),99.9).round(3))

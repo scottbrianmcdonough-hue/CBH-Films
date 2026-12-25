@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>Walk loop preview</title>
-<meta name="claude:search" content="A looping preview of a 28 second film. A photo of a rose doorway sits in a social feed, the roses grow out over the whole feed, the door swings open and you walk through four photos. It repeats without a break, has buttons to try five music tracks, and shows the LinkedIn post that goes with it, ready to copy.">
+<meta name="claude:search" content="A looping preview of a 29 second film. A photo of a rose doorway sits in a social feed, the feed bends, the roses grow out over all of it, the door swings open and you walk through four photos. It repeats without a break, plays with a soul band or without sound, and shows the LinkedIn post that goes with it, ready to copy.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +24,7 @@ h1{font:400 clamp(30px,3vw,40px)/1.1 Gloock,Georgia,serif;margin:0 0 4px}
 </style></head><body><main>
 <div><button id="film" aria-label="Play or pause the film"><video id="v" src="walk.mp4" poster="poster.jpg" muted autoplay loop playsinline preload="auto"></video></button>
 <div id="line"><i></i></div>
-<div id="bar" class="row"><div id="music" role="group" aria-label="Music"><button data-t="soul">Soul band</button><button data-t="cafe">Jazz café</button><button data-t="cosy">Cosy soul</button><button data-t="guitar">Warm guitar</button><button data-t="piano">Piano</button><button data-t="" class="b">No music</button></div><p id="note" aria-live="polite">Time round: 1</p></div></div>
+<div id="bar" class="row"><div id="music" role="group" aria-label="Music"><button data-t="soul">Soul band</button><button data-t="" class="b">No music</button></div><p id="note" aria-live="polite">Time round: 1</p></div></div>
 <section><h1>The post</h1><p id="when">LinkedIn, any weekday morning</p>
 <div id="post"><p>The feed was looking a bit bare.</p>
 <p>So I let something grow through it.</p>
@@ -33,7 +33,7 @@ h1{font:400 clamp(30px,3vw,40px)/1.1 Gloock,Georgia,serif;margin:0 0 4px}
 <p>#CreativeCoding #Marketing #WebDesign</p></div>
 <button class="b" id="copy">Copy the post</button></section></main>
 <script>{
-const T=27.7,PRE=.5,$=i=>document.getElementById(i),v=$('v'),bar=document.querySelector('#line i'),note=$('note'),B=[...document.querySelectorAll('#music button')],bufs={};
+const T=871/30,PRE=.5,$=i=>document.getElementById(i),v=$('v'),bar=document.querySelector('#line i'),note=$('note'),B=[...document.querySelectorAll('#music button')],bufs={};
 let ac,src,gain,buf,ask=0,t0=0,on=false,loops=1,last=0;
 const say=()=>note.textContent=v.paused?'Paused. Tap the film to play':'Time round: '+loops;
 const stop=()=>{if(!src)return;gain.gain.setTargetAtTime(0,ac.currentTime,.04);src.stop(ac.currentTime+.3);src=null};
