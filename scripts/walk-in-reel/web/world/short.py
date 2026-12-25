@@ -60,7 +60,7 @@ def one(f):
     for n,(a,b,c,d) in enumerate(L):
         q=ease(a,b,t);on=1 if a<0 else ease(b-.008,b+.008,t);im=say(im,f'ice-{n}',q*(1-ease(c,d,t)),on,14*(1-q))
     return np.clip(im+.5,0,255).astype('u1').tobytes()
-c=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','30','-i','-','-i','loop.wav','-map','0:v','-map','1:a','-ar','48000','-c:a','aac','-b:a','256k','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','17','-preset','medium','-maxrate','24M','-bufsize','48M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-movflags','+faststart','-t','27.7',f'out/{name}.mp4']
+c=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','30','-i','-','-i','../loop/cinematic.wav','-map','0:v','-map','1:a','-ar','48000','-c:a','aac','-b:a','256k','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','17','-preset','medium','-maxrate','24M','-bufsize','48M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-movflags','+faststart','-t','27.7',f'out/{name}.mp4']
 if __name__=='__main__':
     if len(sys.argv)>3:
         for f in map(int,sys.argv[3].split(',')):cv2.imwrite(f'words/try-{f:04d}.jpg',np.frombuffer(one(f),'u1').reshape(1080,1920,3))
