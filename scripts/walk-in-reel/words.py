@@ -2,7 +2,7 @@
 import os,sys,cv2,shutil;import walk as w;from walk import *
 os.makedirs('film',exist_ok=True);miss=[]
 for f in range(615):
-    p=next((q for q in(f'out2/{f:04d}.jpg',f'out1/{f:04d}.jpg') if os.path.exists(q)),None)
+    p=next((q for q in(f'out3/{f:04d}.jpg',f'out2/{f:04d}.jpg',f'out1/{f:04d}.jpg') if os.path.exists(q)),None)
     if not p:miss.append(f);continue
     if f<46 or 84<=f<178:
         o=cv2.imread(p).astype('f4')

@@ -23,6 +23,15 @@ def ez(f,*p):   # eased between points
     return p[-1][1]
 K0=.2755;PY=-.045
 zE=PC([0,52,75,100,140,178,200,220,238,262],[0,0,.10,.55,1.85,3.1,4.05,5.3,6.5,6.9]);bob=lambda f,a=1:a*.012*np.sin(f*2*np.pi/30.)
+BED=np.zeros((1080,1920),'u1');cv2.fillPoly(BED,[np.array([(268,250),(258,300),(236,330),(185,365),(125,425),(82,490),(100,575),(165,600),(50,630),(30,700),(1100,700),(1100,60),(560,20),(360,100),(330,190),(290,215)])+(820,380)],255);BED=cv2.dilate(BED,np.ones((15,15),'u1'));BED=np.dstack([BED]*3)
+def soft(o,V,f):   # the flower bed you brush past falls out of focus, as it would for a real lens
+    g=float(sm(66,120,f))
+    if g<=0 or f>172:return o
+    m,_=S['exterior'].shot(V,W=270,H=480,ss=2,T=BED,G=BED,steps=60);m=cv2.dilate(np.clip(m[...,0]/255,0,1),np.ones((9,9),'u1'));m=cv2.GaussianBlur(m,(0,0),5);m=np.clip(cv2.resize(m,(W,H),interpolation=1)*1.15,0,1)[...,None]
+    if m.max()<.02:return o
+    p=cv2.resize(o,(W//4,H//4),interpolation=3);M=cv2.resize(m,(W//4,H//4),interpolation=3)[...,None]
+    s1=max(.5,(2+17*g)/4);b=cv2.GaussianBlur(p*M,(0,0),s1)/np.maximum(cv2.GaussianBlur(M,(0,0),s1),1e-3)[...,None];b=cv2.resize(b,(W,H),interpolation=3)   # only the bed's own colours, no halo
+    t=m*min(1,g*4);return o*(1-t)+b*t
 def ext(f):
     z=float(zE(min(f,262)));k=K0*(1/K0)**float(sm(26,96,f));q=(k-K0)/(1-K0);return S['exterior'].view(u=.5+(.465-.5)*float(sm(40,130,f)),v=.5+.0*q,k=k,z=z,x=.13*float(sm(90,190,f))*(1-.75*float(sm(205,250,f))),y=bob(f,float(sm(80,120,f))*(1-float(sm(200,240,f)))),Zt=6.96,py=PY*(1-float(sm(26,96,f))))
 def fire(f):
@@ -75,7 +84,7 @@ def end(o,f):
 def one(f):
     n='exterior' if f<DOOR+12 else 'x'
     def E(f):
-        V=ext(f);o,q=S['exterior'].shot(V)
+        V=ext(f);o,q=S['exterior'].shot(V);o=soft(o,V,f)
         a=float(sm(14,26,f))*0
         o=word(o,q,V,LINE if TEXT else '',90,6.1,.125,float(sm(84,102,f))*(1-float(sm(158,176,f))),u0=(.465-.5)*S['exterior'].asp)
         g=float(sm(120,205,f))
