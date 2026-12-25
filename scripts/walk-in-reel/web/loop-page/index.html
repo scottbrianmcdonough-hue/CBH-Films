@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Walk loop preview</title>
+<meta name="claude:search" content="A looping preview of a 28 second film that walks through four photos: a rose doorway, a wood, a manor house and a library. The film repeats without a break and buttons switch between four music tracks or silence.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ice:#4de3ff}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#fff;font:17px/1.5 'Instrument Sans',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow-x:clip}
+main{width:min(100%,calc((100vh - 190px)*16/9));min-width:min(100%,620px);max-width:1600px;margin:auto}
+#film{display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}video{display:block;width:100%;aspect-ratio:16/9}
+#line{height:3px;background:#2b2b2b}#line i{display:block;height:100%;width:0;background:var(--ice)}
+footer{padding:18px 20px 24px;display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;justify-content:space-between}
+#music{display:flex;flex-wrap:wrap;gap:10px 26px}
+#music button{position:relative;font:400 clamp(20px,2.4vw,27px)/1 Gloock,Georgia,serif;color:#fff;background:none;border:2px solid transparent;padding:9px 10px 11px;min-height:46px;cursor:pointer}
+#music button:hover{color:var(--ice)}
+#music button[aria-pressed=true]{border-color:var(--ice);color:#fff}
+#music button[aria-pressed=true]::before,#music button[aria-pressed=true]::after{content:'';position:absolute;left:-6px;right:-6px;height:9px;background:linear-gradient(#fff,#fff) left/9px 9px no-repeat,linear-gradient(#fff,#fff) right/9px 9px no-repeat}
+#music button::before{top:-6px}#music button::after{bottom:-6px}
+:focus-visible{outline:2px solid #fff;outline-offset:5px}
+#note{margin:0;color:#c9c9c4;font-size:16px}
+</style></head><body><main>
+<button id="film" aria-label="Play or pause the film"><video id="v" src="walk.mp4" poster="poster.jpg" muted autoplay loop playsinline preload="auto"></video></button>
+<div id="line"><i></i></div>
+<footer><div id="music" role="group" aria-label="Music">
+<button data-t="piano" aria-pressed="false">Piano</button><button data-t="cinematic" aria-pressed="false">Cinematic</button><button data-t="house" aria-pressed="false">Deep house</button><button data-t="soul" aria-pressed="false">Retro soul</button><button data-t="" aria-pressed="true">No music</button></div>
+<p id="note" aria-live="polite">Tap a track to hear it</p></footer></main>
+<script>{
+const T=27.7,PRE=.5,v=document.getElementById('v'),bar=document.querySelector('#line i'),note=document.getElementById('note'),B=[...document.querySelectorAll('#music button')],buf={};
+let ac,src,gain,t0=0,now='',loops=1,last=0,ask=0;
+const say=()=>note.textContent=v.paused?'Paused. Tap the film to play':'Time round: '+loops;
+const stop=()=>{if(!src)return;const s=src,g=gain;g.gain.setTargetAtTime(0,ac.currentTime,.04);s.stop(ac.currentTime+.3);src=null};
+const start=b=>{stop();const s=ac.createBufferSource(),g=ac.createGain(),at=v.currentTime%T;s.buffer=b;s.loop=true;s.loopStart=PRE;s.loopEnd=PRE+T;g.gain.value=0;g.gain.setTargetAtTime(1,ac.currentTime,.03);s.connect(g).connect(ac.destination);s.start(0,PRE+at);t0=ac.currentTime-at;src=s;gain=g};
+const load=async n=>{if(!buf[n]){const r=await fetch(n+'.mp3');if(!r.ok)throw 0;buf[n]=await ac.decodeAudioData(await r.arrayBuffer())}return buf[n]};
+const choose=async n=>{const me=++ask;now=n;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===n));if(!n){stop();return say()}
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(!buf[n])note.textContent='Loading the music';
+ try{const b=await load(n);if(me!==ask)return;if(!v.paused)start(b);else stop();say()}catch(e){if(me===ask)note.textContent='That track did not load. Tap it again'}};
+B.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.t)));
+document.getElementById('film').addEventListener('click',()=>v.paused?v.play().catch(()=>{}):v.pause());
+v.addEventListener('pause',()=>{stop();say()});
+v.addEventListener('playing',()=>{if(now&&buf[now]&&!src)start(buf[now]);say()});
+const tick=()=>{const c=v.currentTime;if(last>T-3&&c<3){loops++;say()}last=c;bar.style.width=Math.min(100,c/T*100)+'%';
+ if(src&&!v.paused){let d=((ac.currentTime-t0-c)%T+T)%T;if(d>T/2)d-=T;if(Math.abs(d)>.7)start(buf[now]);else v.playbackRate=1+Math.max(-.06,Math.min(.06,Math.abs(d)<.02?0:d*.6))}else if(v.playbackRate!==1)v.playbackRate=1;requestAnimationFrame(tick)};
+tick();v.play().catch(()=>say());
+}</script></body></html>

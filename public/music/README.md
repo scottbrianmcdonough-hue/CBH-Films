@@ -28,7 +28,7 @@ picks). Source pages: mixkit.co, track numbers as below.
 | File | Track | Mixkit no. | BPM | Shape | Used on |
 | --- | --- | --- | --- | --- | --- |
 | `mixkit-dirty-thinkin-989.mp3` | Dirty Thinkin' (jazz funk, brass) | 989 | 120 | the band thins to a breakdown at 62-69.5s and comes back full on the downbeat at 70.02s; a clean ending, the last hit at 85.52s | AMC sample (top 2); AMC reel option `amc-2026-reel-dirty` |
-| `mixkit-driving-ambition-32.mp3` | Driving Ambition (cinematic build) | 32 | 99.4 | builds steadily; a big impact on the downbeat at 38.60s, a second at 48.17s; a quiet outro from 87s, a last hit at 96.2s | auditioned for the AMC reel (Scott: "best so far", then dropped); free |
+| `mixkit-driving-ambition-32.mp3` | Driving Ambition (cinematic build) | 32 | 99.4 | builds steadily; a big impact on the downbeat at 38.60s, a second at 48.17s; a quiet outro from 87s, a last hit at 96.2s | auditioned for the AMC reel (Scott: "best so far", then dropped); LinkedIn walk loop, January 2027 |
 | `mixkit-funkee-monkeee-1140.mp3` | Funkee Monkeee (disco funk, brass) | 1140 | 120 | sparse intro, the groove fades up from 8s rather than landing; even after that | |
 | `mixkit-light-it-up-boy-849.mp3` | Light it Up Boy (jazz funk, brass, showbiz) | 849 | 120 | one level throughout; the horns lift in at 58.75s; last hit 91.24s | `amc-2026-reel`, `amc-2026-story` (first take) |
 | `mixkit-tech-house-vibes-130.mp3` | Tech House vibes | 130 | 123 | steady four to the floor, small fills every bar; club, not celebration | |
