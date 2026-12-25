@@ -42,7 +42,9 @@ def tea(f):
     t=f-T2;p=1-float(sm(-9,12,t));o=float(sm(OUT-T2-4,OUT-T2+52,t));k=(1+.20*float(sm(-14,64,t)))**(1-o)*K0**o;z=.115*float(sm(-20,62,t))*(1-float(sm(OUT-T2-10,OUT-T2+44,t)));return S['afternoon-tea'].view(u=.625+(.5-.625)*o,v=.52+(.5-.52)*o,k=k,z=z,Zt=1.6,px=.62*p,py=PY*o,x=.02*np.sin(max(t,0)/38.)*(1-o))
 # living flames: the fire's own pixels ripple upwards and its light breathes
 FT=S['tea-by-the-fire'].T;fh,fw=FT.shape[:2];fx0,fx1,fy0,fy1=[int(a) for a in(.455*fw,.53*fw,.42*fh,.60*fh)];FS=FT[fy0:fy1,fx0:fx1].copy();yy,xx=np.mgrid[0:fy1-fy0,0:fx1-fx0].astype('f4');fm=np.exp(-(((xx-.5*(fx1-fx0))/(.33*(fx1-fx0)))**2+((yy-.52*(fy1-fy0))/(.36*(fy1-fy0)))**2)**2)
+FIRE=0   # Scott: no fire effect, the photo's own fire is enough
 def flames(f):
+    if not FIRE:return 1.
     a=fm*np.clip(1.15-yy/(fy1-fy0),.1,1);d=a*(11*np.sin(yy/46.+f*.42)+7*np.sin(yy/21.+f*.71+xx/60.));e=a*(14*np.sin(xx/38.+f*.33)+9*np.sin(yy/70.+f*.53));g=1+.10*np.sin(f*.47)+.07*np.sin(f*1.13+1)
     r=cv2.remap(FS,xx+d.astype('f4'),yy+e.astype('f4'),1,borderMode=2).astype('f4');FT[fy0:fy1,fx0:fx1]=np.clip(r*(1+(g-1)*fm[...,None]),0,255).astype('u1');return g
 # the open doorway, as a shape on the photo, so it tracks with the walk
@@ -94,7 +96,7 @@ def one(f):
             if len(xs):
                 # the room sits inside the doorway and grows with it
                 w=max(xs.max()-xs.min(),1);cx,cy=(xs.max()+xs.min())/2,(ys.max()+ys.min())/2;b=float(sm(208,238,f));full=float(np.clip((w-300)/760,0,1));s=max(w*1.55/W,(ys.max()-ys.min())*1.05/H);s=min(1.,s);s=s+(1-s)*b;cx=cx*(1-b)+W/2*b;cy=cy*(1-b)+H/2*b;i=cv2.warpAffine(i,np.array([[s,0,cx-s*W/2],[0,s,cy-s*H/2]],'f4'),(W,H),flags=3 if s>.6 else 1,borderMode=1)
-                m=np.maximum(m,float(sm(216,240,f)));gl=cv2.GaussianBlur(m,(0,0),30)*(1-m)*.35*g;o=o*(1+gl[...,None]*np.array([.2,.6,1.1]));m=(m*g)[...,None];o=o*(1-m)+i*m
+                m=np.maximum(m,float(sm(216,240,f)));gl=cv2.GaussianBlur(m,(0,0),30)*(1-m)*.35*g*FIRE;o=o*(1+gl[...,None]*np.array([.2,.6,1.1]));m=(m*g)[...,None];o=o*(1-m)+i*m
         b=.15*float(sm(184,208,f))*(1-float(sm(226,DOOR+2,f)))
         if b>.004:   # rush of the last few steps, sharp in the middle where the fire is
             a=o.astype('f4');c=a.copy();n=9

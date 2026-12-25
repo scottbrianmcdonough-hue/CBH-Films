@@ -1,2 +1,2 @@
-D="/home/user/cbh-games-sandbox/dist/Weekly reels 2027"; O="$D/Holdsworth House, Saturday afternoon.mp4"
+D="/home/user/cbh-games-sandbox/dist/Weekly reels 2027"; O="$D/Holdsworth House, Saturday afternoon, no fire effect.mp4"
 ffmpeg -v error -y -framerate 30 -i film/%04d.jpg -i snd.wav -vf "scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -crf 18 -preset fast -maxrate 18M -bufsize 36M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -movflags +faststart -t 20.5 "$O"
