@@ -20,3 +20,7 @@ Music is Soul Funky Vibes, fitted by `../loop-page/soul.py`. The band drops in a
 The feed bulges before the roses come out. `film.js` numbers those 54 extra frames separately (`node feed/film.js 0:54 feed_pre2`), and the main film then carries on from frame 14. The bulge is the `bend` uniform added in `make.py`, and `peek` lets the roses at the top of the photo out first.
 
 The post underneath is an invented news page, The Weekday Courier. Keep it invented: no real news brand and no real person.
+
+## Door, dissolve and sounds
+
+The plants at the foot of the door are drawn again over it and lean aside as it swings (`brush` in `make.py`), so the door never cuts them. `dissolve.py` melts the library into the woods. `loop-page/fx.py` lays quiet real sounds under the music, from Mixkit's free sound effects (ids 163, 167, 193, 337, 1489, 1925, 2380, 2428, 2430 and 2585). The sound files are not kept here.
