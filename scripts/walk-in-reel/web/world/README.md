@@ -15,3 +15,9 @@ Run these in order:
 
 Photos are from Pexels and textures from Poly Haven. Neither is kept here.
 The film uses Autumn Piano by leberch (Pixabay), from 5.66 seconds in.
+
+## The ending
+
+After "Pull up a chair" the evening draws in, the gold lines come back and the lamp goes out.
+`film_end.js` draws the 33 second film and `end.sh` finishes it with the music.
+Run `film_grid.js` first, as the opening frames come from there.

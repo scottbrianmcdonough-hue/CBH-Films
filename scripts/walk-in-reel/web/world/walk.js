@@ -7,10 +7,11 @@ const M=3.2,XW=2.75,ZW=6.24,DU=.721,DZ=ZW-(DU-.5)*ASP,HZ=ZW-(.604-.5)*ASP,DW=.23
 const wallZ=u=>ZW-(u-.5)*ASP,roomP=(u,v,Z)=>[XW+Z*RS,(v-.46)*Z*RS,DZ-(u-RC)*ASP*Z*RS];
 // where you are at each moment: time, x, z, turn in degrees
 // three shots, each with its own path [moment, x, z, turn]; one fades into the next
-const PATHS=[[[-.06,0,-.25,0],[0,0,0,0],[.14,0,.66,0],[.30,0,1.45,0]],[[.17,.0,1.95,0],[.265,.03,2.62,0],[.39,.12,3.62,2],[.56,.26,4.55,5]],[[.42,1.16,DZ+.26,85],[.53,1.28,DZ+.18,86.5],[.66,1.47,DZ+.05,89],[.76,1.72,DZ,90],[.83,2.10,DZ,90],[.90,2.68,DZ,90],[.955,3.08,DZ+.02,90],[1,3.27,DZ+.03,90]]],FADES=[[.205,.265],[.465,.525]];
+const PATHS=[[[-.06,0,-.25,0],[0,0,0,0],[.14,0,.66,0],[.30,0,1.45,0]],[[.17,.0,1.95,0],[.265,.03,2.62,0],[.39,.12,3.62,2],[.56,.26,4.55,5]],[[.42,1.16,DZ+.26,85],[.53,1.28,DZ+.18,86.5],[.66,1.47,DZ+.05,89],[.76,1.72,DZ,90],[.83,2.10,DZ,90],[.90,2.68,DZ,90],[.955,3.06,DZ+.02,90],[1.02,3.23,DZ+.03,90],[1.12,3.32,DZ+.03,90],[1.25,3.39,DZ+.03,90]]],FADES=[[.205,.265],[.465,.525]],END=1.25;
+const BULB=roomP(.338,.20,1.62);
 const curve=(K,c)=>{const x=K.map(k=>k[0]),y=K.map(k=>k[c]),n=x.length,d=[],m=[];for(let i=0;i<n-1;i++)d[i]=(y[i+1]-y[i])/(x[i+1]-x[i]);m[0]=d[0];m[n-1]=0;for(let i=1;i<n-1;i++){const a=d[i-1],b=d[i];if(a*b<=0)m[i]=0;else{const h0=x[i]-x[i-1],h1=x[i+1]-x[i],w1=2*h1+h0,w2=h1+2*h0;m[i]=(w1+w2)/(w1/a+w2/b)}}
   return t=>{let i=0;while(i<n-2&&t>x[i+1])i++;const h=x[i+1]-x[i],s=clamp((t-x[i])/h),s2=s*s,s3=s2*s;return y[i]*(2*s3-3*s2+1)+h*m[i]*(s3-2*s2+s)+y[i+1]*(3*s2-2*s3)+h*m[i+1]*(s3-s2)}};
-const soft=(f,w)=>t=>{let a=0,b=0;const k=Math.min(w,t,1-t);for(let i=-4;i<=4;i++){const g=Math.exp(-i*i/7);a+=g*f(clamp(t+i/4*k));b+=g}return a/b},CAM=PATHS.map(K=>[soft(curve(K,1),.035),soft(curve(K,2),.035),soft(curve(K,3),.05)]);
+const soft=(f,w)=>t=>{let a=0,b=0;const k=Math.max(0,Math.min(w,t,END-t));for(let i=-4;i<=4;i++){const g=Math.exp(-i*i/7);a+=g*f(clamp(t+i/4*k,0,END));b+=g}return a/b},CAM=PATHS.map(K=>[soft(curve(K,1),.035),soft(curve(K,2),.035),soft(curve(K,3),.05)]);
 const VS=`#version 300 es
 layout(location=0) in vec3 p;layout(location=1) in vec2 uv;layout(location=2) in vec3 n;out vec2 t;out vec3 N,W;out float D;
 uniform vec3 cam;uniform vec4 lens;uniform vec2 yaw;uniform vec4 hinge;
@@ -18,7 +19,7 @@ uniform mediump int mode;void main(){t=uv;vec3 q=p,m=n;if(hinge.w!=0.){float c=c
   N=m;W=q;vec3 r=q-cam;float f=r.z*yaw.x+r.x*yaw.y,x=r.x*yaw.x-r.z*yaw.y;D=f;
   gl_Position=vec4((x-lens.z*f)*2.*lens.x/lens.y,-(r.y-lens.w*f)*2.*lens.x,f*1.0001-.04,f);if(mode==9)gl_Position=vec4(p.xy*2.,0.,1.);}`;
 const FS=`#version 300 es
-precision highp float;in vec2 t;in vec3 N,W;in float D;out vec4 o;uniform sampler2D img;uniform int mode;uniform vec4 a;uniform vec3 cam;uniform float grid,veil;
+precision highp float;in vec2 t;in vec3 N,W;in float D;out vec4 o;uniform sampler2D img;uniform int mode;uniform vec4 a;uniform vec3 cam;uniform float grid,veil;uniform vec3 night,bulb;
 void main(){if(mode==9){o=vec4(texture(img,gl_FragCoord.xy*a.yz).rgb,a.x);return;}vec4 c=texture(img,t);
   if(mode==1){ // the wood, opening towards the light
     vec2 d=(t-vec2(.482,.60))*vec2(1.78,1.);float r=length(d)+max(d.y,0.)*1.5;float k=(a.x*3.-r)/.40;c.a=1.-smoothstep(0.,1.,k);c.a*=1.-a.y;}
@@ -36,9 +37,11 @@ void main(){if(mode==9){o=vec4(texture(img,gl_FragCoord.xy*a.yz).rgb,a.x);return
   if(mode==7){c.rgb*=N.x;c.a=smoothstep(.22,.62,c.a);if(W.y>.503)discard;}   // roses, leaves and the border
   if(mode==8){float s=texture(img,t,2.6).a;if(W.y<-.70||W.y>.5||W.z>7.90)discard;c=vec4(.05,.035,.02,s*.58);}   // and the shadow each one throws on the stone
   if(mode==4){c.rgb*=1.-.85*smoothstep(.97,1.35,t.y);c.rgb*=mix(a.x,1.,smoothstep(0.,1.,a.y));}
+  if(mode==4&&night.x>0.){vec3 v=W-bulb;float d=dot(v,v),lit=1.25/(1.+d*5.5),pane=a.w>0.?0.:max(smoothstep(.266,.258,t.x),smoothstep(1.02,.94,length((t-vec2(.861,.386))/vec2(.105,.150))));
+    vec3 day=c.rgb,dim=day*(vec3(.030,.034,.044)+night.y*vec3(1.,.90,.74)*lit);dim=mix(dim,day*vec3(.05,.085,.17)+night.y*day*.05,pane);c.rgb=mix(day,dim,night.x);}
   if(mode!=1&&mode!=2&&mode!=4&&veil>0.){float far=smoothstep(1.,7.,D);c.rgb=mix(c.rgb,vec3(.80,.87,.69),clamp(veil*1.7-.7*(1.-far),0.,1.));}
   if(grid>0.){vec2 q=t*(mode==2?vec2(8.,5.):vec2(32.,18.))*(a.w>0.&&mode!=2?a.w:1.),w=fwidth(q),g=abs(fract(q-.5)-.5)/w,k=(1.-smoothstep(.4,1.4,g))*(1.-smoothstep(.10,.34,w));float l=mode==8?0.:max(k.x,k.y);if(mode==7){float s=texture(img,t,1.6).a;l=1.-smoothstep(.16,.46,abs(s-.5));}c.rgb=mix(c.rgb*(1.-(mode==1||mode==2?.45:.27)*grid),vec3(.86,.735,.51),l*.88*grid);}
-  if(c.a<.01)discard;o=c;}`;
+  if(c.a<.01)discard;c.rgb*=night.z;o=c;}`;
 let pr,U={},ready=0,T={},P={};
 const mesh=(verts,ix)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);[[0,3,0],[1,2,12],[2,3,20]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,32,o)});gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ix),gl.STATIC_DRAW);return{a,n:ix.length}};
 const sheet=(nx,ny,f)=>{const v=[],ix=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const[p,s,t,n]=f(i/nx,j/ny);v.push(...p,s,t,...(n||[0,0,-1]));if(i<nx&&j<ny){const k=j*(nx+1)+i;ix.push(k,k+1,k+nx+1,k+1,k+nx+2,k+nx+1)}}return mesh(v,ix)};
@@ -68,7 +71,7 @@ function wood(){ // real trunks and branches either side of the path
 function setup(){
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(o));return o};
   pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
-  for(const n of['cam','lens','yaw','hinge','mode','a','grid','veil'])U[n]=gl.getUniformLocation(pr,n);
+  for(const n of['cam','lens','yaw','hinge','mode','a','grid','veil','night','bulb'])U[n]=gl.getUniformLocation(pr,n);
   const td=new Uint16Array(bytes(DATA.trees).buffer),rd=bytes(DATA.relief),bi=(a,w,h,u,v,m)=>{u=clamp(u)*(w-1);v=clamp(v)*(h-1);const i=Math.min(w-2,u|0),j=Math.min(h-2,v|0);u-=i;v-=j;return((a[j*w+i]*(1-u)+a[j*w+i+1]*u)*(1-v)+(a[j*w+w+i]*(1-u)+a[j*w+w+i+1]*u)*v)/m};
   // the wood itself, wrapped round you
   P.trees=sheet(192,108,(s,t)=>{const u=-.12+s*1.24,v=-.12+t*1.27,Z=1/(1/9+8/9*bi(td,193,109,u,v,65535));return[[(u-.482)*ASP*Z,(v-.6)*Z,Z],u,v]});
@@ -104,10 +107,10 @@ function draw(t,sx,sy,W,H){
     gl.bindTexture(gl.TEXTURE_2D,held||=gl.createTexture());if(hw!==W||hh!==H){hw=W;hh=H;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,W,H,0,gl.RGB,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
     gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,W,H);shot(n+1,t,sx,sy,W,H);
     T.held=held;gl.disable(gl.DEPTH_TEST);put('leafcard','held',9,[1-k,1/W,1/H,0],[0,0,0,0],0);gl.enable(gl.DEPTH_TEST)}
-  const L=[[-1,-.5,.165,.205],[.265,.305,.425,.465],[.525,.565,.69,.735],[.93,.97,2,3]];lines.forEach((l,i)=>{const[a,b,c,d]=L[i],q=ease(a,b,t);l.style.opacity=(q*(1-ease(c,d,t))*clamp(1-e*1.6)).toFixed(3);l.style.transform=`translateY(${(14*(1-q)).toFixed(2)}px)`})}
+  const L=[[-1,-.5,.165,.205],[.265,.305,.425,.465],[.525,.565,.69,.735],[.93,.97,1.032,1.058],[1.072,1.10,1.192,1.226]];lines.forEach((l,i)=>{const[a,b,c,d]=L[i],q=ease(a,b,t);l.style.opacity=(q*(1-ease(c,d,t))*clamp(1-e*1.6)).toFixed(3);l.style.transform=`translateY(${(14*(1-q)).toFixed(2)}px)`})}
 function shot(n,t,sx,sy,W,H){
   const A=W/H,k=Math.max(1,A/ASP)*1.06,x=CAM[n][0](t),z=CAM[n][1](t),y=CAM[n][2](t)*Math.PI/180;gl.viewport(0,0,W,H);gl.clearColor(...(n==1||n==2&&t<.72?[.47,.47,.46]:[.02,.025,.02]),1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  const c=Math.cos(y),s=Math.sin(y),near=t<.8?1:.5;gl.uniform3f(U.cam,x+sx*c*near,sy*near,z-sx*s*near);gl.uniform2f(U.yaw,c,s);gl.uniform1f(U.grid,e);gl.uniform1f(U.veil,0);
+  const c=Math.cos(y),s=Math.sin(y),near=t<.8?1:.5;gl.uniform3f(U.cam,x+sx*c*near,sy*near,z-sx*s*near);gl.uniform2f(U.yaw,c,s);gl.uniform1f(U.grid,Math.max(e,.95*ease(1.045,1.10,t)));gl.uniform3f(U.night,ease(.995,1.09,t),1-ease(1.164,1.172,t),1-ease(1.178,1.226,t));gl.uniform3fv(U.bulb,BULB);gl.uniform1f(U.veil,0);
   const up=[.10,.10*ease(.40,.20,t),-.01*ease(.8,.9,t)][n];gl.uniform4f(U.lens,k,A,0,-up);
   const door=ease(.745,.875,t)*1.66,inside=ease(.80,.93,t);
   if(n&&t<.93){put('sky','sky');put('house','house',0,[1,1,n>1?4.56:0,0]);if(n<2)put('leaves','leaves',6,[1,0,0,.14]);else put('gravel','gravel',5,[1,1,4.56,.14])}
@@ -118,12 +121,12 @@ function shot(n,t,sx,sy,W,H){
 }
 function frame(now){
   const dt=Math.min(50,now-last)/1000;last=now;
-  if(walk){const left=(track.offsetTop+room()-at)/room();pace+=(Math.min(1,left/.05+.05)-pace)*(1-Math.exp(-dt*2.5));at+=room()*dt/28*pace;p=clamp((at-track.offsetTop)/room());scrollTo(0,at);if(left<.0004)stop()}
+  if(walk){const left=(track.offsetTop+room()-at)/room();pace+=(Math.min(1,left/.05+.05)-pace)*(1-Math.exp(-dt*2.5));at+=room()*dt/34*pace;p=clamp((at-track.offsetTop)/room());scrollTo(0,at);if(left<.0004)stop()}
   else{goal+=(want()-goal)*(1-Math.exp(-dt*11));p+=((still?want():goal)-p)*(still?1:1-Math.exp(-dt*11))}
   if(!still){mx+=(tx-mx)*(1-Math.exp(-dt*3));my+=(ty-my)*(1-Math.exp(-dt*3))}
   e+=(open-e)*(still?1:1-Math.exp(-dt*4.5));if(Math.abs(open-e)<.0005)e=open;
   const s=now/1000,sx=still?0:mx+.010*Math.sin(s*.5),sy=still?0:my+.004*Math.sin(s*.7),v=[p.toFixed(6),sx.toFixed(5),sy.toFixed(5),e.toFixed(4),innerWidth,innerHeight].join();
-  if(ready&&v!==sent&&scrollY<track.offsetTop+track.offsetHeight){sent=v;draw(p,sx,sy)}
+  if(ready&&v!==sent&&scrollY<track.offsetTop+track.offsetHeight){sent=v;draw(p*END,sx,sy)}
   if(!walk){const s=want()>.98?'Go round again':'Come on in';if(go.textContent!==s)go.textContent=s}
   requestAnimationFrame(frame)}
 const stop=()=>{walk=0;goal=p;go.textContent=want()>.98?'Go round again':'Come on in'};
