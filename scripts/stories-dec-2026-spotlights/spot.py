@@ -1,6 +1,6 @@
 # spot.py hotel a:b|list outdir : the weekly spotlight. The door opens on one hotel, then its own footage, cut to the beat.
 from three import *
-C=json.load(open('spots.json'))[sys.argv[1]] if __name__=='__main__' else None;UU={};FL={}
+C=json.load(open('spots.json'))[sys.argv[1]] if __name__=='__main__' else None;UU={};TH={'pool-4s':2.2}   # some clips also have half repeats
 def uniq(c):   # the clip without its repeated frames
     if c not in UU:
         j=f'rw/{c}.uniq.json'
@@ -8,7 +8,7 @@ def uniq(c):   # the clip without its repeated frames
             L=sorted(glob.glob(f'rw/{c}-*.jpg'));p=None;u=[]
             for q in L:
                 g=cv2.resize(cv2.imread(q),(270,480),interpolation=3).astype('f4')
-                if p is None or abs(g-p).mean()>.45:u.append(q)
+                if p is None or abs(g-p).mean()>TH.get(c,.45):u.append(q)
                 p=g
             json.dump(u,open(j+str(os.getpid()),'w'));os.replace(j+str(os.getpid()),j)
         UU[c]=json.load(open(j))
