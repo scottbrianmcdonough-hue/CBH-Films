@@ -37,7 +37,7 @@ void main(){if(mode==9){o=vec4(texture(img,gl_FragCoord.xy*a.yz).rgb,a.x);return
   if(mode==8){float s=texture(img,t,2.6).a;if(W.y<-.70||W.y>.5||W.z>7.90)discard;c=vec4(.05,.035,.02,s*.58);}   // and the shadow each one throws on the stone
   if(mode==4){c.rgb*=1.-.85*smoothstep(.97,1.35,t.y);c.rgb*=mix(a.x,1.,smoothstep(0.,1.,a.y));}
   if(mode!=1&&mode!=2&&mode!=4&&veil>0.){float far=smoothstep(1.,7.,D);c.rgb=mix(c.rgb,vec3(.80,.87,.69),clamp(veil*1.7-.7*(1.-far),0.,1.));}
-  if(grid>0.){vec2 q=t*(mode==2?vec2(8.,5.):vec2(32.,18.))*(a.w>0.&&mode!=2?a.w:1.),w=fwidth(q),g=abs(fract(q-.5)-.5)/w,k=(1.-smoothstep(.4,1.4,g))*(1.-smoothstep(.10,.34,w));float l=mode==8?0.:max(k.x,k.y);if(mode==7){float s=texture(img,t,1.).a;l=(1.-smoothstep(.05,.42,abs(s-.5)))*.8;}c.rgb=mix(c.rgb*(1.-.45*grid),vec3(.78,.67,.467),l*.75*grid);}
+  if(grid>0.){vec2 q=t*(mode==2?vec2(8.,5.):vec2(32.,18.))*(a.w>0.&&mode!=2?a.w:1.),w=fwidth(q),g=abs(fract(q-.5)-.5)/w,k=(1.-smoothstep(.4,1.4,g))*(1.-smoothstep(.10,.34,w));float l=mode==8?0.:max(k.x,k.y);if(mode==7){float s=texture(img,t,1.6).a;l=1.-smoothstep(.16,.46,abs(s-.5));}c.rgb=mix(c.rgb*(1.-(mode==1||mode==2?.45:.27)*grid),vec3(.86,.735,.51),l*.88*grid);}
   if(c.a<.01)discard;o=c;}`;
 let pr,U={},ready=0,T={},P={};
 const mesh=(verts,ix)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);[[0,3,0],[1,2,12],[2,3,20]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,32,o)});gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ix),gl.STATIC_DRAW);return{a,n:ix.length}};
