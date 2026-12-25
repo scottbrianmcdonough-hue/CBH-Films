@@ -1,24 +1,27 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>A walk to the house</title>
-<meta name="claude:search" content="A full-screen walk through one 3D scene built from four ordinary photos: past the trees of a misty wood, round a stone manor, through a rose-covered door that opens, and into a library. Scroll to move through each one, or tap Come on in to be walked through. Peek behind the wallpaper lays a gold grid over everything to show its shape. Also known as a 2.5D parallax or 3D photo effect. Dark, cinematic, cream serif headings.">
+<meta name="claude:search" content="A full-screen walk through one 3D scene built from four ordinary photos: past the trees of a misty wood, round a stone manor, through a rose-covered door that opens, and into a library. Scroll to move through each one, or tap Come on in to be walked through. Peek behind the wallpaper lays an ice blue grid over everything to show its shape. Also known as a 2.5D parallax or 3D photo effect. Dark, cinematic, bold white serif headings.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--cream:#f5efe3;--gold:#c7ab77}
+:root{color-scheme:dark;--cream:#fff;--gold:#4de3ff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#000;color:var(--cream);font:16px/1.6 'Open Sans',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:#000;color:var(--cream);font:16px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Gloock',Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
 
 /* the walk */
-.track{height:890vh}
+.track{height:920vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;container-type:size;background:#000}
 #view{position:absolute;inset:0;width:100%;height:100%;display:block}
-.line{position:absolute;left:max(6cqw,20px);right:max(6cqw,20px);bottom:max(15cqh,112px);font-size:clamp(44px,7.4cqw,116px);text-shadow:0 2px 30px rgb(0 0 0/.6),0 1px 4px rgb(0 0 0/.45);opacity:0;pointer-events:none;will-change:opacity,transform}
+.line b{font-weight:400;position:relative;white-space:nowrap;margin:0 .06em}.line b i{position:absolute;inset:.03em -.1em -.06em;border:max(2px,.026em) solid #4de3ff}
+.line b i::before,.line b i::after{content:'';position:absolute;left:-.075em;right:-.075em;height:.12em;background:linear-gradient(#fff,#fff) left/.12em .12em no-repeat,linear-gradient(#fff,#fff) right/.12em .12em no-repeat}.line b i::before{top:-.075em}.line b i::after{bottom:-.075em}
+.line{font-variant-numeric:lining-nums;position:absolute;left:max(6cqw,20px);right:max(6cqw,20px);bottom:max(15cqh,112px);font-weight:400;letter-spacing:-.012em;font-size:clamp(38px,6cqw,106px);text-shadow:0 2px 34px rgb(0 0 0/.75),0 0 12px rgb(0 0 0/.4),0 1px 4px rgb(0 0 0/.5);opacity:0;pointer-events:none;will-change:opacity,transform}
+@container (min-aspect-ratio:4/3){h2.line:first-of-type{text-align:right;top:5.5cqh;bottom:auto!important;text-shadow:0 1px 18px rgb(0 20 60/.45)}}
 .bar{position:absolute;inset:auto max(6cqw,20px) max(4cqh,22px);display:flex;gap:4px clamp(26px,3.4cqw,52px);align-items:center;flex-wrap:wrap;z-index:5}
-button{font:italic 600 clamp(23px,2.1cqw,32px)/1.1 'Cormorant Garamond',Georgia,serif;min-height:46px;padding:0;border:0;background:none;color:var(--cream);cursor:pointer;text-shadow:0 1px 3px rgb(0 0 0/.75),0 0 18px rgb(0 0 0/.65);transition:color .25s}
-button:hover{color:#e8d3a6}
+button{font:400 clamp(20px,1.7cqw,27px)/1.1 'Gloock',Georgia,serif;min-height:46px;padding:0;border:0;background:none;color:var(--cream);cursor:pointer;text-shadow:0 1px 3px rgb(0 0 0/.75),0 0 18px rgb(0 0 0/.65);transition:color .25s}
+button:hover{color:#4de3ff}
 button:focus-visible,a:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 #load{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#000;transition:opacity .7s;font-size:16px}#load.off{opacity:0;pointer-events:none}
 
@@ -29,7 +32,7 @@ a{color:var(--gold);font-weight:600;text-decoration-thickness:1px;text-underline
 <div class="track" id="track">
   <div class="stage" id="stage">
     <canvas id="view" role="img" aria-label="A walk down a tree tunnel, past a stone manor and a rose covered door, into a library"></canvas>
-    <h1 class="line">Follow the path</h1><h2 class="line">The house comes into view</h2><h2 class="line">Roses round the door</h2><h2 class="line">Pull up a chair</h2><h2 class="line">Last one out turns off the light</h2>
+    <h1 class="line">It started as four <b>flat<i></i></b> photos</h1><h2 class="line">Cut into <b>pieces<i></i></b></h2><h2 class="line">Stood back up in <b>3D<i></i></b></h2><h2 class="line">Sit <b>anywhere<i></i></b></h2><h2 class="line">Get the <b>light<i></i></b> on your way out</h2>
     <div class="bar"><button id="go">Come on in</button><button id="see" aria-pressed="false">Peek behind the wallpaper</button></div>
     <div id="load" role="status">Loading the walk</div>
   </div>

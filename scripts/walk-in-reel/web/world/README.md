@@ -21,3 +21,14 @@ The film uses Autumn Piano by leberch (Pixabay), from 5.66 seconds in.
 After "Pull up a chair" the evening draws in, the gold lines come back and the lamp goes out.
 `film_end.js` draws the 33 second film and `end.sh` finishes it with the music.
 Run `film_grid.js` first, as the opening frames come from there.
+
+## The loop
+
+The latest film runs 42 seconds and ends on its own first frame.
+It opens on the roses, walks the route, then the lamp goes out and the camera is pulled back down the path. `REW` in `walk.js` holds that return trip.
+The wood shrinks to a flat photo beside the other three, then the camera dives into the roses.
+
+- Lines are ice blue `#4DE3FF` and words are Gloock, with a selection box on the key word.
+- `film_clean.js` draws the plain frames, `film_ice.js` the ones with lines, `film_open.js` the opening and `film_plain.js` the flat photo of the wood.
+- `words.json` holds the wording. `words.js` turns it into see-through pictures and `words.py ice "file name"` lays them on, adds the four photos ending and the music. New wording only needs those two.
+- `loop.sh` draws the lined frames and the opening, then finishes the film.

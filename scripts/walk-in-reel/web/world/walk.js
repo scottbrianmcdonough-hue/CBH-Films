@@ -7,11 +7,11 @@ const M=3.2,XW=2.75,ZW=6.24,DU=.721,DZ=ZW-(DU-.5)*ASP,HZ=ZW-(.604-.5)*ASP,DW=.23
 const wallZ=u=>ZW-(u-.5)*ASP,roomP=(u,v,Z)=>[XW+Z*RS,(v-.46)*Z*RS,DZ-(u-RC)*ASP*Z*RS];
 // where you are at each moment: time, x, z, turn in degrees
 // three shots, each with its own path [moment, x, z, turn]; one fades into the next
-const PATHS=[[[-.06,0,-.25,0],[0,0,0,0],[.14,0,.66,0],[.30,0,1.45,0]],[[.17,.0,1.95,0],[.265,.03,2.62,0],[.39,.12,3.62,2],[.56,.26,4.55,5]],[[.42,1.16,DZ+.26,85],[.53,1.28,DZ+.18,86.5],[.66,1.47,DZ+.05,89],[.76,1.72,DZ,90],[.83,2.10,DZ,90],[.90,2.68,DZ,90],[.955,3.06,DZ+.02,90],[1.02,3.23,DZ+.03,90],[1.12,3.32,DZ+.03,90],[1.25,3.39,DZ+.03,90]]],FADES=[[.205,.265],[.465,.525]],END=1.25;
+const PATHS=[[[-.06,0,-.25,0],[0,0,0,0],[.14,0,.66,0],[.30,0,1.45,0]],[[.17,.0,1.95,0],[.265,.03,2.62,0],[.39,.12,3.62,2],[.56,.26,4.55,5]],[[.42,1.16,DZ+.26,85],[.53,1.28,DZ+.18,86.5],[.66,1.47,DZ+.05,89],[.76,1.72,DZ,90],[.83,2.10,DZ,90],[.90,2.68,DZ,90],[.955,3.06,DZ+.02,90],[1.02,3.23,DZ+.03,90],[1.12,3.32,DZ+.03,90],[1.25,3.39,DZ+.03,90]]],FADES=[[.205,.265],[.465,.525]],PEND=1.25,T0=1.039,DG=.0012837,END=T0+198*DG;
 const BULB=roomP(.338,.20,1.62);
 const curve=(K,c)=>{const x=K.map(k=>k[0]),y=K.map(k=>k[c]),n=x.length,d=[],m=[];for(let i=0;i<n-1;i++)d[i]=(y[i+1]-y[i])/(x[i+1]-x[i]);m[0]=d[0];m[n-1]=0;for(let i=1;i<n-1;i++){const a=d[i-1],b=d[i];if(a*b<=0)m[i]=0;else{const h0=x[i]-x[i-1],h1=x[i+1]-x[i],w1=2*h1+h0,w2=h1+2*h0;m[i]=(w1+w2)/(w1/a+w2/b)}}
   return t=>{let i=0;while(i<n-2&&t>x[i+1])i++;const h=x[i+1]-x[i],s=clamp((t-x[i])/h),s2=s*s,s3=s2*s;return y[i]*(2*s3-3*s2+1)+h*m[i]*(s3-2*s2+s)+y[i+1]*(3*s2-2*s3)+h*m[i+1]*(s3-s2)}};
-const soft=(f,w)=>t=>{let a=0,b=0;const k=Math.max(0,Math.min(w,t,END-t));for(let i=-4;i<=4;i++){const g=Math.exp(-i*i/7);a+=g*f(clamp(t+i/4*k,0,END));b+=g}return a/b},CAM=PATHS.map(K=>[soft(curve(K,1),.035),soft(curve(K,2),.035),soft(curve(K,3),.05)]);
+const soft=(f,w)=>t=>{let a=0,b=0;const k=Math.max(0,Math.min(w,t,PEND-t));for(let i=-4;i<=4;i++){const g=Math.exp(-i*i/7);a+=g*f(clamp(t+i/4*k,0,PEND));b+=g}return a/b},CAM=PATHS.map(K=>[soft(curve(K,1),.035),soft(curve(K,2),.035),soft(curve(K,3),.05)]);
 const VS=`#version 300 es
 layout(location=0) in vec3 p;layout(location=1) in vec2 uv;layout(location=2) in vec3 n;out vec2 t;out vec3 N,W;out float D;
 uniform vec3 cam;uniform vec4 lens;uniform vec2 yaw;uniform vec4 hinge;
@@ -40,7 +40,7 @@ void main(){if(mode==9){o=vec4(texture(img,gl_FragCoord.xy*a.yz).rgb,a.x);return
   if(mode==4&&night.x>0.){vec3 v=W-bulb;float d=dot(v,v),lit=1.25/(1.+d*5.5),pane=a.w>0.?0.:max(smoothstep(.266,.258,t.x),smoothstep(1.02,.94,length((t-vec2(.861,.386))/vec2(.105,.150))));
     vec3 day=c.rgb,dim=day*(vec3(.030,.034,.044)+night.y*vec3(1.,.90,.74)*lit);dim=mix(dim,day*vec3(.05,.085,.17)+night.y*day*.05,pane);c.rgb=mix(day,dim,night.x);}
   if(mode!=1&&mode!=2&&mode!=4&&veil>0.){float far=smoothstep(1.,7.,D);c.rgb=mix(c.rgb,vec3(.80,.87,.69),clamp(veil*1.7-.7*(1.-far),0.,1.));}
-  if(grid>0.){vec2 q=t*(mode==2?vec2(8.,5.):vec2(32.,18.))*(a.w>0.&&mode!=2?a.w:1.),w=fwidth(q),g=abs(fract(q-.5)-.5)/w,k=(1.-smoothstep(.4,1.4,g))*(1.-smoothstep(.10,.34,w));float l=mode==8?0.:max(k.x,k.y);if(mode==7){float s=texture(img,t,1.6).a;l=1.-smoothstep(.16,.46,abs(s-.5));}c.rgb=mix(c.rgb*(1.-(mode==1||mode==2?.45:.27)*grid),vec3(.86,.735,.51),l*.88*grid);}
+  if(grid>0.){vec2 q=mode==4&&a.w>0.?t*a.zw:t*(mode==2?vec2(8.,5.):vec2(32.,18.))*(a.w>0.&&mode!=2?a.w:1.),w=fwidth(q),g=abs(fract(q-.5)-.5)/w,k=(1.-smoothstep(.4,1.4,g))*(1.-smoothstep(.10,.34,w));float l=mode==8?0.:max(k.x,k.y);if(mode==7){float s=texture(img,t,1.6).a;l=1.-smoothstep(.16,.46,abs(s-.5));}if(mode==4&&a.w>0.&&t.y<.97){float s=texture(img,t,2.2).a;l=max(l*.62,1.-smoothstep(.20,.48,abs(s-.5)));}c.rgb=mix(c.rgb*(1.-(mode==1||mode==2?.45:.27)*grid),vec3(.302,.890,1.),l*.92*grid);}
   if(c.a<.01)discard;c.rgb*=night.z;o=c;}`;
 let pr,U={},ready=0,T={},P={};
 const mesh=(verts,ix)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);[[0,3,0],[1,2,12],[2,3,20]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,32,o)});gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ix),gl.STATIC_DRAW);return{a,n:ix.length}};
@@ -99,22 +99,26 @@ const fetchImg=(n,w=gl.CLAMP_TO_EDGE)=>new Promise((ok,no)=>{const i=new Image;i
 let p=0,mx=0,my=0,tx=0,ty=0,walk=0,at=0,pace=0,goal=0,last=0,sent='',open=0,e=0;
 const room=()=>track.offsetHeight-stage.offsetHeight,want=()=>clamp((scrollY-track.offsetTop)/room());
 function put(n,tex,mode=0,a=[1,1,0,0],h=[0,0,0,0],solid=1){if(!T[tex])return;gl.uniform1i(U.mode,mode);gl.uniform4fv(U.a,a);gl.uniform4fv(U.hinge,h);gl.depthMask(!!solid);gl.bindTexture(gl.TEXTURE_2D,T[tex]);for(const m of[P[n]].flat()){gl.bindVertexArray(m.a);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)}}
-let held,hw=0,hh=0;
+let held,hw=0,hh=0,OV=0;
+// the way out: the light goes off, the world turns to gold lines, and you are pulled back through all of it to where you began
+const REW=[[0,1.039],[12,1.045],[30,1.02],[50,.965],[66,.90],[80,.83],[92,.755],[106,.62],[118,.495],[134,.31],[144,.21],[160,.09],[178,.018],[194,0]],back=curve(REW.slice(1),1);
+const leave=t=>{const g=(t-T0)/DG,u=clamp(g/12);
+  return{t:g<=0?t:g<12?lerp(t,1.045,u*u*(3-2*u)):Math.max(0,back(Math.min(g,194))),door:1.66*(1-ease(82,100,g)),night:[.82*ease(-6,34,g)+.14*ease(44,50,g),1-ease(44,50,g),1],grid:.95*ease(48,62,g)}};
 function draw(t,sx,sy,W,H){
   if(!W){const r=Math.min(devicePixelRatio||1,2);W=Math.round(cv.clientWidth*r);H=Math.round(cv.clientHeight*r)}if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  const i=FADES.findIndex(f=>t<f[1]),n=i<0?2:i,k=i<0?0:ease(...FADES[i],t);shot(n,t,sx,sy,W,H);
+  const now=t;OV=t>T0-6*DG?leave(t):0;if(OV)t=OV.t;const i=FADES.findIndex(f=>t<f[1]),n=i<0?2:i,k=i<0?0:ease(...FADES[i],t);shot(n,t,sx,sy,W,H);
   if(k>0){ // keep this picture, draw the next one, then lay the first back over it as it fades
     gl.bindTexture(gl.TEXTURE_2D,held||=gl.createTexture());if(hw!==W||hh!==H){hw=W;hh=H;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,W,H,0,gl.RGB,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
     gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,W,H);shot(n+1,t,sx,sy,W,H);
     T.held=held;gl.disable(gl.DEPTH_TEST);put('leafcard','held',9,[1-k,1/W,1/H,0],[0,0,0,0],0);gl.enable(gl.DEPTH_TEST)}
-  const L=[[-1,-.5,.165,.205],[.265,.305,.425,.465],[.525,.565,.69,.735],[.93,.97,1.032,1.058],[1.072,1.10,1.192,1.226]];lines.forEach((l,i)=>{const[a,b,c,d]=L[i],q=ease(a,b,t);l.style.opacity=(q*(1-ease(c,d,t))*clamp(1-e*1.6)).toFixed(3);l.style.transform=`translateY(${(14*(1-q)).toFixed(2)}px)`})}
+  const L=[[-1,-.5,.165,.205],[.265,.305,.425,.465],[.525,.565,.69,.735],[.93,.97,1.034,1.052],[T0+16*DG,T0+32*DG,T0+78*DG,T0+90*DG]];t=now;lines.forEach((l,i)=>{const[a,b,c,d]=L[i],q=ease(a,b,t);l.style.opacity=(q*(1-ease(c,d,t))*clamp(1-e*1.6)).toFixed(3);l.style.transform=`translateY(${(14*(1-q)).toFixed(2)}px)`})}
 function shot(n,t,sx,sy,W,H){
   const A=W/H,k=Math.max(1,A/ASP)*1.06,x=CAM[n][0](t),z=CAM[n][1](t),y=CAM[n][2](t)*Math.PI/180;gl.viewport(0,0,W,H);gl.clearColor(...(n==1||n==2&&t<.72?[.47,.47,.46]:[.02,.025,.02]),1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  const c=Math.cos(y),s=Math.sin(y),near=t<.8?1:.5;gl.uniform3f(U.cam,x+sx*c*near,sy*near,z-sx*s*near);gl.uniform2f(U.yaw,c,s);gl.uniform1f(U.grid,Math.max(e,.95*ease(1.045,1.10,t)));gl.uniform3f(U.night,ease(.995,1.09,t),1-ease(1.164,1.172,t),1-ease(1.178,1.226,t));gl.uniform3fv(U.bulb,BULB);gl.uniform1f(U.veil,0);
+  const c=Math.cos(y),s=Math.sin(y),near=1-.5*ease(.76,.88,t);gl.uniform3f(U.cam,x+sx*c*near,sy*near,z-sx*s*near);gl.uniform2f(U.yaw,c,s);gl.uniform1f(U.grid,Math.max(e,OV?OV.grid:0));gl.uniform3f(U.night,...(OV?OV.night:[0,1,1]));gl.uniform3fv(U.bulb,BULB);gl.uniform1f(U.veil,0);
   const up=[.10,.10*ease(.40,.20,t),-.01*ease(.8,.9,t)][n];gl.uniform4f(U.lens,k,A,0,-up);
-  const door=ease(.745,.875,t)*1.66,inside=ease(.80,.93,t);
+  const door=OV&&t<.97?OV.door:ease(.745,.875,t)*1.66,inside=ease(.80,.93,t);
   if(n&&t<.93){put('sky','sky');put('house','house',0,[1,1,n>1?4.56:0,0]);if(n<2)put('leaves','leaves',6,[1,0,0,.14]);else put('gravel','gravel',5,[1,1,4.56,.14])}
-  if(n>1&&door>0){gl.uniform4f(U.lens,k,A,0,-up);put('room','room',4,[.55,inside,0,0]);for(const n of['chairl','chairr','red','sofa'])put(n,n,4,[.55,inside,0,.4])}
+  if(n>1&&door>0){gl.uniform4f(U.lens,k,A,0,-up);put('room','room',4,[.55,inside,0,0]);for(const[n,i,j]of[['chairl',6,7],['chairr',9,8],['red',13,5],['sofa',18,6]])put(n,n,4,[.55,inside,i,j])}
   if(n>1&&t<.97){const h=[XW+.02,HZ,0,door||1e-6],d=1-door*.34;put('edge','leaf',3,[d*.6,0,0,0],h);put('leaf','leaf',3,[d,0,0,.3],h);put('jamb','leaf',3,[.42,0,0,0]);put('wall','wall');if(T.roses){arrange(x+sx*c*near,z-sx*s*near,c,s);put('shade','roses',8,[1,1,0,0],[0,0,0,0],0);put('roses','roses',7,[1,1,0,0],[0,0,0,0],0)}}
   if(!n){gl.disable(gl.DEPTH_TEST);put('trees','trees',1,[0,0,0,0],[0,0,0,0],0);gl.enable(gl.DEPTH_TEST)}
   if(n<2)put('wood','bark',2,[n,0,0,0]);
