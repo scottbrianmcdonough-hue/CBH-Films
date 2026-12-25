@@ -1,0 +1,3 @@
+O="/home/user/bauble-out/CBH Christmas bauble tree reel, real fir.mp4"
+ffmpeg -v error -y -framerate 30 -i $C/%04d.jpg -i "/mnt/user-data/uploads/33e132e4-711f-4f0b-bdbc-981eb58ff164/cbh-bauble-tree (8) (1).mp4" -map 0:v -map 1:a -c:a copy -vf "scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -crf 18 -preset fast -maxrate 16M -bufsize 32M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart "$O"
+ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of csv=p=0 "$O"; ls -la "$O"; v/bin/python chk.py "$O"; ffmpeg -v error -y -i "$O" -vf "fps=1.6,scale=216:-1,tile=10x4" -frames:v 1 /tmp/claude-0/s/529373177127/scratchpad/z2.jpg; date
