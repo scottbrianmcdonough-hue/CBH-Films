@@ -8,7 +8,7 @@ function alphabet(str){const S=[...new Set(str.replace(/\s/g,''))],n=8,c=documen
   const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8);T.abc=t;
   P.card=sheet(4,4,(s,t)=>[[s,t,0],s,t])}
 function layout(str,size,z,y,align){ // [ ] mark the key word. gives each letter its place on the page, in world units
-  const g=CH.pen,k=size/FS_,L=[];let pen=0,key=0,pre='',box=null;for(const ch of str){if(ch=='['){key=1;box=[pen+0];continue}if(ch==']'){key=0;box[1]=pen;continue}const w=g.measureText(pre+ch).width-g.measureText(pre).width;if(ch!=' ')L.push({ch,x:pen,w,key});pen+=w-FS_*.012;pre+=ch}
+  const g=CH.pen,k=size/FS_,L=[];let pen=0,key=0,pre='',box=null;for(const ch of str){if(ch=='['){key=1;box=[pen+0];continue}if(ch==']'){key=0;box[1]=pen;continue}const w=g.measureText(pre+ch).width-g.measureText(pre).width;const hook=size==.235,kern=hook?0:w-g.measureText(ch).width;if(ch!=' ')L.push({ch,x:pen+kern,w,key});pen+=w-FS_*(hook?.012:ch==' '?-.05:.004);pre+=ch}
   const off=align=='c'?-pen*k/2:align=='r'?-pen*k:0;L.forEach(l=>{l.z=z+off+(l.x-90)*k;l.y=y-370*k;l.s=CELL*k;l.cz=z+off+(l.x+l.w/2)*k;l.cy=y-FS_*.27*k});return{L,k,box:box&&[z+off+(box[0]-16)*k,z+off+(box[1]+10)*k,y-300*k,y+100*k],n:L.length}}
 function letters(o,q){ // q.at(i,letter) -> {out,thick,a,spin}   q.shadow   q.boxa
   gl.disable(gl.CULL_FACE);
