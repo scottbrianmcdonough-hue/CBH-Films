@@ -3,7 +3,9 @@ import sys,os,math,glob,json,numpy as np,cv2
 import comp;from comp import W,H,E,font,MK
 from PIL import Image,ImageDraw
 CR=np.float32((227,239,245));GO=np.float32((119,171,199));LG=np.float32((85,158,195));NN={};LC={}
+SK={'xs':[29],'xq':[56,57]}   # repeated frames in the footage, skipped
 def clip(k,n,z=1.0,c=(.5,.5)):
+    if k in SK:n=int(n)+sum(int(n)+1>=x-i for i,x in enumerate(SK[k]))
     if k not in NN:NN[k]=len(glob.glob(f'fx/{k}-*.jpg'))
     im=cv2.imread(f'fx/{k}-{min(NN[k],max(1,int(n)+1)):03d}.jpg');return zoom(im,z,c)
 def photo(p,z,c):
@@ -40,10 +42,8 @@ T=json.load(open('three.json'))
 def door(f):
     c=T['door']['c'];op,s2,s3,cl,end=c   # opens, bedroom two, breakfast, closes, end
     if f<op or f>=cl+44:
-        k=min(f,72) if f<op else 72;z=1+.05*E(min(f,op)/(op*1.)) if f<op else 1.05
-        if k<48:p=lay(f'door/{k:04d}.png',z,(.6,.42),-100)
-        else:
-            a=48+(k-48)//3*3;b=min(72,a+3);p=mix(lay(f'door/{a:04d}.png',z,(.6,.42),-100),lay(f'door/{b:04d}.png',z,(.6,.42),-100),(k-a)/3.)
+        z=1+.05*E(f/float(op)) if f<op else 1.05   # every frame has its own picture, so the sign never stops dead
+        n=f if f<op else min(564,500+f-cl-44);p=lay(f"{'door5' if n<49 else 'door5b'}/{n:04d}.png",z,(.6,.42),-100)
         img=over(np.zeros((H,W,3),'f4'),p)
     else:
         d=min(f-op,44) if f<cl else cl+44-f;q=E(d/44.)
@@ -51,12 +51,61 @@ def door(f):
         elif f<s3:room=clip('hbed',f-s2+4)
         else:room=photo('ph/holdsworth-house-breakfast-in-bed.jpg',1.02+.05*(f-s3)/60.,(.46,.5))
         n=75+d;img=room.astype('f4')
-        if not(op+44<=f<cl):img*=.55+.45*q;img=over(img,lay(f'door/{min(118,n):04d}.png',1.05+.25*q*(f<cl),(.6,.42),-100))
+        if not(op+44<=f<cl):img*=.55+.45*q;img=over(img,lay(f'door5/{min(119,n):04d}.png',1.05+.25*q*(f<cl),(.6,.42),-100))
         elif f<cl:pass
         if op+20<f<cl+20:low(img,(.42+.34*E((f-s3+3)/8.))*E((f-op-20)/20.)*(1-E((f-cl)/20.)))
     if op+12<f<s3:img*=1-(.62*E((f-op-14)/16.)*(1-.25*(f>=s2))*np.exp(-((np.arange(H)-1445)/180.)**2))[:,None,None]
     if s3-3<f<cl+20:img*=1-(.55*E((f-s3+3)/8.)*(1-E((f-cl)/20.))*np.exp(-((np.arange(H)-1440)/170.)**2))[:,None,None]
     say(img,f,'RUTHIN CASTLE HOTEL','Back to bed',op+25,s2-9);say(img,f,'HAYCOCK MANOR','No alarm set',s2,s3-9);say(img,f,'HOLDSWORTH HOUSE','Breakfast in bed',s3,cl-4);say(img,f,'','See you in 2027',cl+36,9999,1555,96)
+    return img
+WH='ph/whisky-big.jpg'
+def xmas(f):
+    c=T['xmas']['c'];op,s2,s3,cl,end=c   # opens, bedroom two, breakfast, closes, end
+    if f<op or f>=cl+44:
+        k=min(f,72) if f<op else 72;z=1+.05*E(min(f,op)/(op*1.)) if f<op else 1.05
+        if k<48:p=lay(f'xdoor/{k:04d}.png',z,(.6,.42),-100)
+        else:
+            a=48+(k-48)//3*3;b=min(72,a+3);p=mix(lay(f'xdoor/{a:04d}.png',z,(.6,.42),-100),lay(f'xdoor/{b:04d}.png',z,(.6,.42),-100),(k-a)/3.)
+        img=over(np.zeros((H,W,3),'f4'),p)
+    else:
+        d=min(f-op,44) if f<cl else cl+44-f;q=E(d/44.)
+        if f<s2:room=clip('xt',(f-op)*.9,1.0)
+        elif f<s3:room=photo('ph/oaklands-hall-fireplace.jpg',1.03+.06*(f-s2)/60.,(.5,.56))
+        else:room=cv2.warpAffine(photo(WH,1.0+.05*(f-s3)/60.,(.645,.5)),np.float32([[1,0,0],[0,1,-400]]),(W,H),borderMode=cv2.BORDER_REFLECT)
+        n=75+d;img=room.astype('f4')
+        if not(op+44<=f<cl):img*=.55+.45*q;img=over(img,lay(f'xdoor/{min(118,n):04d}.png',1.05+.25*q*(f<cl),(.6,.42),-100))
+        elif f<cl:pass
+        if op+20<f<cl+20:low(img,(.42+.34*E((f-s3+3)/8.))*E((f-op-20)/20.)*(1-E((f-cl)/20.)))
+    if op+12<f<s3:img*=1-(.62*E((f-op-14)/16.)*(1-.25*(f>=s2))*np.exp(-((np.arange(H)-1445)/180.)**2))[:,None,None]
+    if s3-3<f<cl+20:img*=1-(.55*E((f-s3+3)/8.)*(1-E((f-cl)/20.))*np.exp(-((np.arange(H)-1440)/170.)**2))[:,None,None]
+    say(img,f,'RAMSIDE HALL','Presents go here',op+25,s2-9);say(img,f,'OAKLANDS HALL','Mind the fire',s2,s3-9);say(img,f,'HOGARTHS STONE MANOR','We left you this',s3,cl-4);say(img,f,'','Merry Christmas',cl+36,9999,1555,96)
+    return img
+def whisky(z):   # the photo lifted so the glasses clear the words, its table falling away to black
+    m=cv2.warpAffine(photo(WH,z,(.645,1.)),np.float32([[1,0,0],[0,1,-430]]),(W,H));y=np.arange(H)
+    return m*(1-E3((y-1180)/300.))[:,None,None]
+E3=lambda t:(lambda t:t*t*(3-2*t))(np.clip(t,0,1))
+def open_(f):
+    c=T['open_']['c'];op,s2,s3,cl,end=c   # opens, bedroom two, breakfast, closes, end
+    if f<op:
+        z=1+.05*E(f/float(op));p=lay(f'ydoor3/{f:04d}.png',z,(.6,.42),-100)
+        img=over(np.zeros((H,W,3),'f4'),p)
+    else:
+        d=min(f-op,44) if f<cl else 0;q=E(d/44.)
+        if f<s2:room=clip('xs',f-op,1.0)
+        elif f<s3:room=photo('ph/oaklands-hall-fireplace.jpg',1.03+.06*(f-s2)/60.,(.5,.56))
+        elif f<cl:room=whisky(1.0+.05*(f-s3)/60.)
+        else:room=clip('xq',44+f-cl,1.0)
+        n=98+d;img=room.astype('f4')
+        if f<op+44:img*=.55+.45*q;img=over(img,lay(f'ydoor3/{min(141,n):04d}.png',1.05+.25*q*(f<cl),(.6,.42),-100))
+        elif f>=cl:
+            g=f-cl
+            p=lay(f'yend3/{min(g,128):04d}.png',1.30-.22*E(g/46.)+.035*g/129.,(.6,.42),-100)
+            img=over(img,p)
+        if op+20<f<cl+20:low(img,(.42+.34*E((f-s3+3)/8.))*E((f-op-20)/20.)*(1-E((f-cl)/20.)))
+    if op+12<f<s3:img*=1-(.62*E((f-op-14)/16.)*(1-.25*(f>=s2))*np.exp(-((np.arange(H)-1445)/180.)**2))[:,None,None]
+    if s3-3<f<cl+20:img*=1-(.55*E((f-s3+3)/8.)*(1-E((f-cl)/20.))*np.exp(-((np.arange(H)-1440)/170.)**2))[:,None,None]
+    if f>=cl:img*=1-(.50*E((f-cl-26)/14.)*np.exp(-((np.arange(H)-1430)/230.)**2))[:,None,None]
+    say(img,f,'RAMSIDE HALL','Room by the tree',op+25,s2-9);say(img,f,'OAKLANDS HALL','Room by the fire',s2,s3-9);say(img,f,'HOGARTHS STONE MANOR','And one for you',s3,cl-4);say(img,f,'MERRY CHRISTMAS','Our doors are|always open',cl+34,9999,1440,116)
     return img
 def curtain(f):
     st,pu,s2,s3,go,end=T['curtain']['c']

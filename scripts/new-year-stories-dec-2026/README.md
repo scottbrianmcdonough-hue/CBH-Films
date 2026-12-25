@@ -13,3 +13,9 @@ Music: Late Night Big Band Swing by nickpanek (Pixabay 236168) on the clock, fro
 (plus a bell sound made in `snd.py`); Jazz Corporate Cafe by alex-morgan (Pixabay 556232) on the door; Upbeat Acoustic on the curtains.
 
 Scott's notes: ordinary numbers, never Roman numerals; black and gold, no green; the CB centred in the ring; subtle bokeh.
+
+## Do Not Disturb, second version
+
+The sign now has its own picture for every frame, so it keeps moving until the door opens.
+`nydoor.py` draws frames 0 to 48 and 75 to 119 into `door5/`. `nydoor4.py` draws 49 to 103 and
+500 to 564 into `door5b/`. `three.py door` puts them together and `fin3.sh door "name"` makes the film.
