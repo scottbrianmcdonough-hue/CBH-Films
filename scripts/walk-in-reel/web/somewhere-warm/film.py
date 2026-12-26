@@ -115,7 +115,7 @@ def water(t):
     hb=pch(t,BORE);q=np.exp(-((u-.8)/.42)**2);z+=hb*q;cr+=min(1,hb*4)*q
     ch=0*A_
     for kx,ky,om,ph,l in CH:ch+=np.sin(kx*A_+ky*B+om*t+ph)
-    z+=np.clip(cr,0,1)*fd*(.020*ch+.022*np.abs(ch))*(B<13)
+    z+=np.clip(cr,0,1)*fd*(.050*np.tanh(ch/3.2)+.018*np.sin(1.7*A_+2.9*B+1.3*t)*np.sin(4.3*A_-1.1*B))*(B<13)
     z=np.where(u<0,rise(B)-.05,z);push(wa,z,dict(u=u,crest=cr),B);FO.inputs['Location'].default_value=(0,-.8*f,0);CV.outputs[0].default_value=pch(t,COVER)
     for q in N4:q.inputs['W'].default_value=t*.22
 # ---- the words
@@ -161,7 +161,7 @@ def burst(rg,n,x,y,z,sx,sy,vx,vy,vz,t0,dt,r0,r1):P0=np.stack([x+rg.uniform(-sx,s
 rs=np.random.default_rng(3);join_=lambda L_:[np.concatenate(q) for q in zip(*L_)]
 SA=join_([burst(rs,260,l['up'].x,4.05,.02,.5,.12,.75,-.7,1.5,l['en']-.05,.05,.006,.024) for l in LT if l['big']]);XS=[l['up'].x for l in LT if l['big']]
 WS=join_([burst(rs,700,x,4.15,.08,.55,.15,.6,-.9,2.0,9.78,.22,.006,.034) for x in XS]+[burst(rs,2300,x,4.2,.35,.72,.25,1.0,-2.1,3.7,10.96,.30,.005,.036) for x in XS])
-sg=solid('sandgrain',(.50,.36,.22),.9);sp_=solid('spray',(.93,.96,.97),.12);q_=sp_.node_tree.nodes['Principled BSDF'];q_.inputs['Emission Color'].default_value=(1,.95,.90,1);q_.inputs['Emission Strength'].default_value=.55;SO,DO=specks('grains',sg,len(SA[2])),specks('drops',sp_,len(WS[2]))
+sg=solid('sandgrain',(.86,.68,.48),.9);q_=sg.node_tree.nodes['Principled BSDF'];q_.inputs['Emission Color'].default_value=(.95,.70,.46,1);q_.inputs['Emission Strength'].default_value=.38;sp_=solid('spray',(.93,.96,.97),.12);q_=sp_.node_tree.nodes['Principled BSDF'];q_.inputs['Emission Color'].default_value=(1,.95,.90,1);q_.inputs['Emission Strength'].default_value=.55;SO,DO=specks('grains',sg,len(SA[2])),specks('drops',sp_,len(WS[2]))
 def fling(o,B_,t,g_,floor):
     P0,V,t0,rad=B_;a=t-t0;p_=P0+V*np.clip(a,0,None)[:,None];p_[:,2]-=.5*g_*np.clip(a,0,None)**2;on=(a>0)&(p_[:,2]>floor);rad=rad*np.clip((1.15-a)/.55,0,1)**.7;on&=rad>1e-4;o.hide_render=not on.any()
     if o.hide_render:return

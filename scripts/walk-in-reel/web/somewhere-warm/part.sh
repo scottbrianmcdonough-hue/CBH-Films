@@ -1,0 +1,1 @@
+cd /home/user/beach-demo; i=$1; for k in 1 2 3 4 5; do KIND=l /home/user/stories3d/v/bin/python film.py out/fin 900 10 1 $i 4 1 >> out/finl$i.log 2>&1; grep -q "PART DONE" out/finl$i.log && break; sleep 5; done
