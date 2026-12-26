@@ -53,7 +53,7 @@ def pbox(x0,y0,x1,y1,rd,w=.045):dr_.rounded_rectangle([*tp(x0,y1),*tp(x1,y0)],rd
 pbox(-4.75,3.55,4.75,4.95,.70) if not STAND else None
 for t,x in(('All',-4.5),('Images',-3.55),('Maps',-1.9),('News',-.55)):ptxt(t,x,2.62,.42)
 pbox(-4.75,-.05,4.75,1.75,.30);ptxt('Weather where you are',-4.35,1.18,.38);ptxt('4°C',-4.35,.30,.84);ptxt('Rain, then more rain',-2.35,.38,.44)
-RES=(('The Thermostat','Who keeps turning the heating down?','Ask your dad.'),('Desk Life','How to look busy while looking at beaches','Keep a spreadsheet open in the other tab.'),('Small Mysteries','Why is there still sand in my shoes?','Because part of you never came home.'))
+RES=(('The Thermostat','Who keeps turning the heating down?','Ask your dad.'),('Cold Facts','How many jumpers is too many?','You will know when your arms stop bending.'),('Small Mysteries','Why is there still sand in my shoes?','Because part of you never came home.'))
 for i,(a,t_,s1) in enumerate(RES):y=-1.0-i*1.95;ptxt(t_,-4.5,y-.55,.54);ptxt(s1,-4.5,y-1.02,.36)
 pm=np.asarray(im,'f4')[::-1]/255;ix=np.clip(((X+5.4)*PX).astype(int),0,pm.shape[1]-1);iy=np.clip(((Y+7)*PX).astype(int),0,pm.shape[0]-1);pr=pm[iy,ix]*((abs(X)<5.39)&(Y>-6.99)&(Y<7.99))
 p1=smooth(pr,2.2);p2=smooth(pr,6);press=(-.055*p1+.045*np.clip(p2-p1*.9,0,1))*(1-wt)*sd
