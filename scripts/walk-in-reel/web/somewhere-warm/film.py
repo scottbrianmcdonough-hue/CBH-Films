@@ -49,9 +49,10 @@ def ptxt(t,x,y,sz,f='r500'):dr_.text(tp(x,y),t,fill=255,font=ImageFont.truetype(
 def pbox(x0,y0,x1,y1,rd,w=.045):dr_.rounded_rectangle([*tp(x0,y1),*tp(x1,y0)],rd*PX,outline=255,width=int(w*PX))
 pbox(-4.75,3.55,4.75,4.95,.70)
 for t,x in(('All',-4.5),('Images',-3.55),('Maps',-1.9),('News',-.55)):ptxt(t,x,2.62,.42)
-pbox(-4.75,-.05,4.75,1.75,.30);ptxt('Weather where you are',-4.35,1.18,.38);ptxt('4°C',-4.35,.30,.84);ptxt('Rain, then more rain',-2.35,.38,.44)
-RES=(('The Thermostat','Who keeps turning the heating down?','Ask your dad.'),('Cold Facts','How many jumpers is too many?','You will know when your arms stop bending.'),('Small Mysteries','Why is there still sand in my shoes?','Because part of you never came home.'))
-for i,(a,t_,s1) in enumerate(RES):y=-1.0-i*1.95;ptxt(t_,-4.5,y-.55,.54);ptxt(s1,-4.5,y-1.02,.36)
+DM=ImageFont.truetype(D+'tex/r500.ttf',int(.48*PX)).getlength('Did you mean: ')/PX
+ptxt('Did you mean:',-4.5,1.62,.48);ptxt('the beach',-4.5+DM,1.62,.48)
+pbox(-4.75,-.85,4.75,.95,.30);ptxt('Weather where you are',-4.35,.38,.38);ptxt('4°C',-4.35,-.50,.84);ptxt('Rain, then more rain',-2.35,-.42,.44)
+ptxt('Nearest beach',-4.5,-1.98,.62);ptxt('0 miles away',-4.5,-3.02,.96);ptxt('Open now',-4.5,-3.72,.44)
 pm=np.asarray(im,'f4')[::-1]/255;ix=np.clip(((X+5.4)*PX).astype(int),0,pm.shape[1]-1);iy=np.clip(((Y+7)*PX).astype(int),0,pm.shape[0]-1);pr=pm[iy,ix]*((abs(X)<5.39)&(Y>-6.99)&(Y<7.99))
 p1=smooth(pr,2.2*GD);p2=smooth(pr,6*GD);PR=-.055*p1+.045*np.clip(p2-p1*.9,0,1);JAG=.10*R(30)+.06*R(9)+.03*R(2.5)+.05*R(.7);LUMP=.013*R(26)+.004*R(7)+.008*np.sin(Y*7+1.4*R(40))*np.clip(.5+.5*R(60),0,1)
 g=grid('ground',xs,ys,rise(Y),dict(sd=0*X,wet=0*X))
@@ -172,8 +173,10 @@ ring(-4.02,4.29,.17,grey,.030);MG.append(S.collection.objects[-1]);k=rrect(-.03,
 FL=[]                                                       # everything else on the page: (object, y, thickness)
 def add(o,y,ex):FL.append((o,y,ex))
 for t_,x,mm,f_ in(('All',-4.5,blue,F5),('Images',-3.55,grey,F4),('Maps',-1.9,grey,F4),('News',-.55,grey,F4)):add(text(t_,x,2.62,.40,mm,f_,ex=.05),2.62,.05)
-add(rrect(-4.5,2.32,-3.98,2.37,.024,blue,.03),2.35,.03);add(rrect(-4.75,-.05,4.75,1.75,.30,line,0,.012),.6,0);add(text('Weather where you are',-4.35,1.18,.36,grey,ex=.02),1.18,.02);add(text('4°C',-4.35,.30,.80,ink,ex=.05),.3,.05);add(text('Rain, then more rain',-2.35,.38,.42,grey,ex=.03),.38,.03)
-for i,(a,t_,s1) in enumerate(RES):y=-1.0-i*1.95;add(text(a,-4.5,y,.29,grey,ex=.014),y,.014);add(text(t_,-4.5,y-.55,.50,blue,ex=.05),y-.55,.05);add(text(s1,-4.5,y-1.02,.335,grey,ex=.014),y-1.02,.014)
+add(rrect(-4.5,2.32,-3.98,2.37,.024,blue,.03),2.35,.03);green=solid('green',(.012,.20,.06))
+a_=text('Did you mean:',-4.5,1.62,.46,grey,ex=.03);add(a_,1.62,.03);bpy.context.view_layer.update();add(text('the beach',-4.5+a_.dimensions.x+.13,1.62,.46,blue,ex=.05),1.62,.05)
+add(rrect(-4.75,-.85,4.75,.95,.30,line,0,.012),-.2,0);add(text('Weather where you are',-4.35,.38,.36,grey,ex=.02),.38,.02);add(text('4°C',-4.35,-.50,.80,ink,ex=.05),-.5,.05);add(text('Rain, then more rain',-2.35,-.42,.42,grey,ex=.03),-.42,.03)
+add(text('Nearest beach',-4.5,-1.98,.58,blue,ex=.05),-1.98,.05);add(text('0 miles away',-4.5,-3.02,.92,ink,ex=.05),-3.02,.05);add(text('Open now',-4.5,-3.72,.42,green,ex=.03),-3.72,.03)
 from mathutils import Euler
 mix=lambda a,b,q:a+(b-a)*q
 def pose(t):                                                # lying in the box, flipped up into the sand, knocked loose, floating out to sea
